@@ -46590,6 +46590,14 @@ a.u-link.u-text-hover-color-var.hover {
   margin: 5px 0 0;
 }
 
+.u-footer .u-custom-html-1 {
+  margin-top: 0;
+  margin-bottom: 0;
+  width: 100%;
+  height: auto;
+  min-height: 1px;
+}
+
 .u-footer .u-layout-cell-2 {
   min-height: 159px;
 }
@@ -46619,7 +46627,7 @@ a.u-link.u-text-hover-color-var.hover {
   }
 
   .u-footer .u-layout-cell-1 {
-    min-height: 102px;
+    min-height: 125px;
   }
 
   .u-footer .u-text-1 {
@@ -46644,14 +46652,14 @@ a.u-link.u-text-hover-color-var.hover {
   .u-footer .u-sheet-1 {
     min-height: 190px;
   }
+
+  .u-footer .u-layout-cell-1 {
+    min-height: 100px;
+  }
 }
 @media (max-width: 767px) {
   .u-footer .u-sheet-1 {
     min-height: 290px;
-  }
-
-  .u-footer .u-layout-cell-1 {
-    min-height: auto;
   }
 
   .u-footer .u-container-layout-1 {

@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>용접 단면2차모멘트 계산기</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 사내 계산 도구. exe(Ver 1.1)와 같은 배치·문구, 차분하고 정확하게
+   IDEA: Mathcad 계산서 한 장 + 평면도 한 장
+   PICTURE: 왼쪽 평면도(XZ)에 단속 비드를 실제 위치대로 그림
+   COLOUR and TYPE: 회색 창 배경, 남색 제목 #1F4E79, 용접 빨강 #E53935, 결과칸 노랑 / 맑은 고딕(없으면 Noto Sans KR), 수식 Times New Roman
+   LAYOUT: 왼쪽 입력+그림(410px), 오른쪽 결과표+계산서. 900px 아래는 한 줄로 쌓기 */
+:root{color-scheme:light dark;--bg:light-dark(#DCDAD5,#1d1f23);--card:light-dark(#E8E6E2,#26292e);--ink:light-dark(#111,#ececec);--sub:light-dark(#555,#aab);--line:light-dark(#b9b5ae,#3a3e45);--head:light-dark(#1F4E79,#8cc0f0);--weld:#E53935;--paper:light-dark(#fff,#16181b);--grid:light-dark(#EDF4FA,#1f242a);--res:light-dark(#FFF8DC,#3a3320);--resb:#D4A017;--resi:light-dark(#0B3D91,#ffd77a);--thbg:light-dark(#e3e1dc,#2d3440)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 "Malgun Gothic","Noto Sans KR",sans-serif;overflow-x:clip}
+.wrap{display:grid;grid-template-columns:410px minmax(0,1fr);gap:10px;padding:10px;max-width:1600px;margin:auto}
+fieldset{border:1px solid var(--line);border-radius:4px;padding:10px 12px;margin:0 0 10px;background:var(--card)}
+legend{font-weight:700;font-size:15px;color:var(--head);padding:0 4px}
+.unit{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding-bottom:8px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.unit b{color:var(--head)}
+label.r{display:flex;align-items:center;gap:6px;padding:2px 0;cursor:pointer}
+input[type=radio],input[type=checkbox]{width:15px;height:15px;accent-color:var(--head);margin:0}
+.lbl{font-weight:700;margin:8px 0 3px}
+.wg{display:grid;grid-template-columns:4.4em 5.4em 26px 1fr 10px 1fr;gap:3px 4px;align-items:center}
+.wg .h{font-size:11.5px;text-align:center;white-space:nowrap}
+.wg .rl{font-size:12px}
+.wg input,.dim input{width:100%;font:700 15px "Malgun Gothic","Noto Sans KR",sans-serif;text-align:center;padding:3px 2px;border:1px solid #9a968f;border-radius:2px;background:var(--paper);color:var(--ink)}
+.wg input::placeholder{color:#9E9E9E;font-weight:400;font-size:12.5px}
+.dash{text-align:center;font-weight:700;font-size:16px}
+input:focus-visible{outline:2px solid var(--head);outline-offset:0}
+.note{font-size:12px;color:var(--sub);margin:4px 0 2px;line-height:1.45}
+.dim{display:grid;grid-template-columns:1fr 9.5em;gap:6px;align-items:center;margin-top:6px}
+.dim input{font-weight:400;text-align:left;padding-left:6px}
+.fig{position:relative;height:380px;background:var(--paper);border:1px solid #ccc}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.topbar{display:flex;justify-content:flex-end;align-items:center;gap:12px;margin-bottom:4px}
+.ver{font-family:Consolas,monospace;font-size:15px}
+button{font:14px "Malgun Gothic","Noto Sans KR",sans-serif;padding:5px 12px;border:1px solid #9a968f;border-radius:3px;background:light-dark(#f2f1ee,#30343a);color:var(--ink);cursor:pointer;min-height:32px}
+button:hover{background:light-dark(#fff,#3a3f46)}
+table.res{width:100%;min-width:620px;border-collapse:collapse;table-layout:fixed;background:var(--paper);font-size:15px}
+table.res th{background:var(--thbg);font-weight:700;border:1px solid var(--line);padding:4px;font-size:14px}
+table.res td{border:1px solid light-dark(#e2e0db,#30343a);padding:3px 8px;height:27px}
+table.res td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+table.res td.c{text-align:center}
+table.res td.e{color:#c62828;font-weight:700}
+.scroll{overflow-x:auto}
+.tool{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.tool .sp{flex:1}
+.sheet{background:var(--paper);border:1px solid #ccc;padding:6px 16px 14px;overflow-x:auto;max-height:640px;overflow-y:auto}
+.sheet.grid{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:18px 18px}
+.sheet h3{color:var(--head);font-size:15px;margin:12px 0 4px;border-bottom:1px solid #B8CCE4;padding-bottom:3px;white-space:nowrap}
+.sheet h4{font-size:14px;margin:8px 0 2px 4px;white-space:nowrap}
+.info{display:grid;grid-template-columns:9em 12px auto;gap:1px 6px;font-size:13px;margin-left:10px;align-items:center;width:max-content;max-width:none}
+.info .k::before{content:"• "}
+.info b{color:light-dark(#0F2C59,#a9c9ff)}
+.eq{display:grid;grid-template-columns:auto minmax(12px,1fr) 22px auto;align-items:center;margin:2px 0 2px 22px;font:17px "Times New Roman","Noto Serif",serif;white-space:nowrap;min-height:34px;width:var(--ew,760px)}
+.eq .fill{border-bottom:1px dotted #c0c8d0;margin:0 8px}
+.eq.nores{display:block;width:auto}
+.eq .box{background:var(--res);border:1px solid var(--resb);padding:1px 12px;font-weight:700;color:var(--resi);min-width:10em;text-align:right}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.8em;margin:0 3px;line-height:1.25}
+.fr>span:first-child{border-bottom:1px solid currentColor;padding:0 3px}
+.sum{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;margin:0 3px}
+.sum small{font:11px "Segoe UI",sans-serif}.sum span{font-size:1.5em}
+.ref{display:flex;gap:10px;align-items:flex-start}
+.ref svg{flex:none}
+.ref .f{border-left:1px solid #D8E2EC;padding-left:18px;font:17px "Times New Roman",serif;line-height:1.85}
+.ref .f .row{min-height:32px;line-height:32px}
+.small{font-size:12px;color:var(--sub);margin:4px 0 0 230px;white-space:nowrap}
+.modal{position:fixed;inset:0;background:#0007;display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
+.modal.on{display:flex}
+.dlg{background:var(--paper);color:var(--ink);border-radius:6px;padding:16px 18px;max-width:min(640px,100%);max-height:90vh;overflow:auto;box-shadow:0 8px 30px #0006}
+.dlg h5{margin:0 0 10px;font-size:16px;color:var(--head)}
+.dlg table{border-collapse:collapse;width:100%;font-size:13.5px;margin-bottom:10px}
+.dlg th,.dlg td{border:1px solid #999;padding:6px 8px;line-height:1.6;vertical-align:top}
+.dlg th{background:#e4e4e4;color:#111;text-align:center;white-space:nowrap}
+.dlg .btns{text-align:right;margin-top:8px}
+.dlg img{max-width:100%;border:1px solid #ccc}
+.dlg textarea{width:100%;height:240px;font:13px Consolas,monospace}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.eq{font-size:15px}.sheet{padding:4px 8px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div>
+  <fieldset>
+    <legend>1. 단위계 및 용접·치수 입력</legend>
+    <div class="unit"><b>단위계 선택:</b>
+      <label class="r"><input type="radio" name="unit" value="mm">mm (밀리미터)</label>
+      <label class="r"><input type="radio" name="unit" value="ft" checked>ft (피트)</label>
+    </div>
+    <div class="lbl">용접 기호 제원 (도면 mm 기준 개별 입력):</div>
+    <div class="wg">
+      <span></span><span class="h">각장 s [mm]</span><span></span><span class="h">용접 길이 l [mm]</span><span></span><span class="h">피치 p [mm]</span>
+      <span class="rl">너비(w) 변</span><input id="s" value="7" inputmode="decimal">
+      <svg width="26" height="24" viewBox="0 0 26 24"><polygon points="4,3 4,21 22,21" fill="#FCE4EC" stroke="#D32F2F" stroke-width="2"/></svg>
+      <input id="lw" value="100" inputmode="decimal"><span class="dash">-</span><input id="pw" value="170" inputmode="decimal">
+      <span class="rl">깊이(d) 변</span><span class="h" style="color:#777;font-size:11px">(각장 공통)</span><span></span>
+      <input id="ld" placeholder="너비와 동일"><span class="dash">-</span><input id="pd" placeholder="너비와 동일">
+    </div>
+    <p class="note">※ 연속 용접이면 너비 변 [l]·[p] 칸을 비워두세요.<br>※ 깊이 변 칸을 비우면 너비와 동일. 깊이 변만 연속이면 l 칸에 '연속'.</p>
+    <div class="lbl">용접 배치 형태:</div>
+    <div id="pats"></div>
+    <div class="lbl">단속 용접 계산 방식:</div>
+    <label class="r"><input type="radio" name="method" value="exact" checked>실제 비드 위치 적분 (양 끝단 배치)</label>
+    <label class="r"><input type="radio" name="method" value="ratio">단순 피치 비율 근사 (η = l / p)</label>
+    <div class="dim"><span>너비 w (X축, mm):</span><input id="w" value="6650" inputmode="decimal"></div>
+    <div class="dim"><span>깊이 d (Z축, mm):</span><input id="d" value="2630" inputmode="decimal"></div>
+  </fieldset>
+  <fieldset>
+    <legend>2. 용접 형상 및 좌표계 (평면도 XZ)</legend>
+    <div class="fig"><svg id="dia" font-family="Malgun Gothic, Noto Sans KR, sans-serif"></svg></div>
+  </fieldset>
+</div>
+<div>
+  <div class="topbar"><span class="ver" id="ver"></span><button id="btnInfo" type="button">정보</button></div>
+  <fieldset>
+    <legend>3. 단면2차모멘트 및 단면계수 계산 결과 요약</legend>
+    <div class="scroll"><table class="res" id="res"></table></div>
+  </fieldset>
+  <fieldset>
+    <legend>4. 상세 수식 계산서 (Mathcad Style Equation Sheet)</legend>
+    <div class="tool"><label class="r"><input type="checkbox" id="grid" checked>모눈종이 배경 표시</label><span class="sp"></span>
+      <button id="btnText" type="button">계산서 텍스트 복사</button><button id="btnImg" type="button">계산서 이미지 복사</button></div>
+    <div class="sheet grid" id="sheet"></div>
+  </fieldset>
+</div>
+</div>
+<div class="modal" id="modal"><div class="dlg" id="dlg"></div></div>
+<script>
+{
+const APP_VERSION = "Ver. 1.1", APP_BUILD_DATE = "2026.12.04", MM_PER_FT = 304.8;
+const $ = id => document.getElementById(id);
+const PATS = [["2줄_가로","2줄 용접 - 너비(w) 변 평행 배치"],["2줄_깊이","2줄 용접 - 깊이(d) 변 평행 배치"],["3면_좌","3면 용접 - ㄷ자 배치 (좌측 수직변)"],["3면_우","3면 용접 - 역ㄷ자 배치 (우측 수직변)"],["4면","4면 전체 둘레 용접 (폐단면)"]];
+$("pats").innerHTML = PATS.map(([v,t]) => `<label class="r"><input type="radio" name="pat" value="${v}"${v==="2줄_가로"?" checked":""}>${t}</label>`).join("");
+$("ver").textContent = APP_VERSION;
+
+// ---------- 파이썬 서식 흉내 ----------
+function g(x) { // Python f"{x:g}"
+  if (x === 0) return "0";
+  let s = x.toPrecision(6);
+  if (s.includes("e")) {
+    let [m, e] = s.split("e"); if (m.includes(".")) m = m.replace(/\.?0+$/, "");
+    const n = +e; if (n < -4 || n >= 6) return `${m}e${n<0?"-":"+"}${String(Math.abs(n)).padStart(2,"0")}`;
+    s = x.toFixed(Math.max(0, 5 - n));
+  }
+  const n = Math.floor(Math.log10(Math.abs(+s)));
+  if (n < -4 || n >= 6) { let [m, e] = x.toExponential(5).split("e"); m = m.replace(/\.?0+$/, ""); const k=+e; return `${m}e${k<0?"-":"+"}${String(Math.abs(k)).padStart(2,"0")}`; }
+  return s.includes(".") ? s.replace(/\.?0+$/, "") : s;
+}
+function fx(x, n, grp = true) { // Python f"{x:,.nf}" 처럼 이진수 값 그대로 반올림 (toFixed)
+  let s = Math.abs(x).toFixed(n), [i, f] = s.split(".");
+  if (grp) i = i.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  return (x < 0 && /[1-9]/.test(s) ? "-" : "") + i + (f ? "." + f : "");
+}
+const fr = (a, b) => `<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const sb = (a, b) => `${a}<sub>${b}</sub>`;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+// ---------- 계산 (파이썬 Ver 1.1 calculate 와 같은 식) ----------
+function intervals(span, l, p) {
+  const half = span / 2;
+  if (l >= span || 2*l >= span || l >= p) return [[0, half]];
+  const gap = p - l, endIn = half - l, out = [[endIn, half]];
+  for (let x = gap/2; x + l <= endIn + 1e-9; x += p) out.push([x, x + l]);
+  return out.sort((a, b) => b[1] - a[1]);
+}
+function sideProps(span, l, p, method) {
+  if (l == null) return {cont:true, eta:1, eff:span, Iown:span**3/12, n:1, segs:null, merged:false};
+  if (method === "ratio") { const eta = l/p; return {cont:false, eta, eff:eta*span, Iown:eta*span**3/12, n:eta*span/l, segs:null, merged:false}; }
+  const segs = intervals(span, l, p);
+  let eff = 0, Iown = 0; for (const [a, b] of segs) { eff += 2*(b-a); Iown += (2/3)*(b**3 - a**3); }
+  const merged = segs.length === 1 && segs[0][0] === 0;
+  return {cont:false, eta:l/p, eff, Iown, n: merged ? 1 : 2*segs.length, segs, merged};
+}
+function parseLP(ls, ps, who) {
+  if (!ls && !ps) return [null, null];
+  if (!ls || !ps) throw new Error(`${who}: 단속 용접은 [용접 길이 l]과 [피치 p]를 모두 입력해야 합니다. (연속 용접일 경우 두 칸 모두 비워주세요.)`);
+  const l = num(ls), p = num(ps);
+  if (l <= 0 || p <= 0) throw new Error(`${who}: 용접 길이(l)와 피치(p)는 0보다 커야 합니다.`);
+  if (l > p) throw new Error(`${who}: 용접 길이(${g(l)} mm)는 피치(${g(p)} mm)보다 클 수 없습니다.`);
+  return [l, p];
+}
+function num(s) { const v = Number(String(s).trim()); if (String(s).trim() === "" || !isFinite(v)) throw new Error("숫자가 아닌 값이 입력되었습니다. 입력값을 확인해주세요."); return v; }
+
+function compute(inp) {
+  const {unit, pattern, method} = inp;
+  const sStr = String(inp.s).trim();
+  if (!sStr) throw new Error("용접 각장(s)을 입력해주세요.");
+  const s_mm = num(sStr); if (s_mm <= 0) throw new Error("용접 각장(s)은 0보다 커야 합니다.");
+  const [lw_mm, pw_mm] = parseLP(String(inp.lw).trim(), String(inp.pw).trim(), "너비(w) 변");
+  const a = String(inp.ld).trim(), b = String(inp.pd).trim();
+  let ld_mm, pd_mm;
+  if (a === "연속" || b === "연속") { ld_mm = null; pd_mm = null; }
+  else if (!a && !b) { ld_mm = lw_mm; pd_mm = pw_mm; }
+  else [ld_mm, pd_mm] = parseLP(a, b, "깊이(d) 변");
+  let separate = !(ld_mm === lw_mm && pd_mm === pw_mm);
+  const w_mm = num(inp.w), d_mm = num(inp.d);
+  if (w_mm <= 0 || d_mm <= 0) throw new Error("너비(w)와 깊이(d) 치수는 0보다 커야 합니다.");
+  const ch = pattern === "3면_좌" || pattern === "3면_우", useW = pattern !== "2줄_깊이", useD = pattern !== "2줄_가로";
+  const k = unit === "mm" ? 1 : 1/MM_PER_FT, fd = unit === "mm" ? 2 : 3;
+  const t_mm = 0.707*s_mm, w = w_mm*k, d = d_mm*k, t = t_mm*k, cv = v => v == null ? null : v*k;
+  const W = sideProps(w, cv(lw_mm), cv(pw_mm), method), D = sideProps(d, cv(ld_mm), cv(pd_mm), method);
+  const sides = [];
+  if (useW) sides.push({nm:"너비", sp:W, cnt:2, l:lw_mm, p:pw_mm});
+  if (useD) sides.push({nm:"깊이", sp:D, cnt: ch ? 1 : 2, l:ld_mm, p:pd_mm});
+  const inter = sides.some(x => !x.sp.cont);
+  separate = separate && sides.length === 2;
+  let Ix, Iz, xbar = null, Leff;
+  if (pattern === "2줄_가로") { Leff = 2*W.eff; Ix = 2*W.eff*(d/2)**2; Iz = 2*W.Iown; }
+  else if (pattern === "2줄_깊이") { Leff = 2*D.eff; Ix = 2*D.Iown; Iz = 2*D.eff*(w/2)**2; }
+  else if (ch) { Leff = 2*W.eff + D.eff; xbar = W.eff*w/Leff; Ix = 2*W.eff*(d/2)**2 + D.Iown; Iz = 2*(W.Iown + W.eff*(w/2)**2) - Leff*xbar**2; }
+  else { Leff = 2*(W.eff + D.eff); Ix = 2*W.eff*(d/2)**2 + 2*D.Iown; Iz = 2*W.Iown + 2*D.eff*(w/2)**2; }
+  const J = Ix + Iz;
+  const Lgross = ch ? 2*w + d : pattern === "2줄_가로" ? 2*w : pattern === "2줄_깊이" ? 2*d : 2*(w + d);
+  let nBeads = null, breakdown;
+  if (inter) {
+    nBeads = sides.reduce((acc, x) => acc + ((!x.sp.cont || method === "exact") ? x.cnt*x.sp.n : 0), 0);
+    breakdown = method === "exact" ? sides.map(x => `${x.nm} ${x.sp.n}개` + (x.cnt > 1 ? `×${x.cnt}` : "")).join(" + ") : "비율 η 기준";
+  } else breakdown = {"2줄_가로":"2줄 기준","2줄_깊이":"2줄 기준","4면":"4면 둘레 기준"}[pattern] || "3면 ㄷ자 기준";
+  const cz = d/2, cx = ch ? w - xbar : w/2;
+  const r = {unit, pattern, method, s_mm, t_mm, t, w_mm, d_mm, w, d, W, D, sides, inter, separate, ch, Ix, Iz, J, xbar, Leff, Lgross,
+    nBeads, breakdown, totLen: Leff, totLenMm: Leff/k, cz, cx, Zx: Ix/cz, Zz: Iz/cx, fd, lw_mm, pw_mm, ld_mm, pd_mm,
+    patName: PATS.find(p => p[0] === pattern)[1]};
+  r.report = report(r);
+  return r;
+}
+const F = (r, x) => fx(x, r.fd);
+function tLenStr(r) { return r.unit === "mm" ? `${fx(r.totLen,2)} mm` : `${fx(r.totLen,3)} ft (${fx(r.totLenMm,0)} mm)`; }
+function report(r) { // 파이썬 plain_report_text 와 같은 문장
+  const u = r.unit, td = u === "mm" ? fx(r.t,3,false) : fx(r.t,5,false);
+  const dim = u === "mm" ? `w = ${g(r.w_mm)} mm, d = ${g(r.d_mm)} mm` : `w = ${g(r.w)} ft (${g(r.w_mm)} mm), d = ${g(r.d)} ft (${g(r.d_mm)} mm)`;
+  const bead = r.inter ? (r.method === "exact" ? `- 총 용접 비드: ${r.nBeads}개 (${r.breakdown}), Lt = ${tLenStr(r)}\n` : `- 등가 용접 비드: ${fx(r.nBeads,2,false)}개 (${r.breakdown}), Lt = ${tLenStr(r)}\n`) : `- 총 용접 길이: Lt = ${tLenStr(r)}\n`;
+  let cen = "";
+  if (r.ch) { const xf = ((r.inter && r.method === "exact") || r.separate) ? "w_eff·w/Lt" : "w²/L"; cen = `- 용접군 도심 위치: 수직선으로부터 x̄ = ${xf} = ${F(r,r.xbar)} ${u} (cx = ${F(r,r.cx)} ${u})\n`; }
+  const parts = r.sides.map(x => { const spec = x.l == null ? "연속" : `${g(x.l)}-${g(x.p)}`; return (r.separate || r.sides.length === 2) ? `${x.nm} 변 ${g(r.s_mm)} ◣ ${spec}` : `${g(r.s_mm)} ◣ ${spec}`; });
+  const sym = r.separate ? parts.join(", ") : parts[0].split("변 ").pop();
+  return `[용접 단면2차모멘트 계산 요약 - 단위: ${u}]\n- 용접 기호: ${sym}\n- 배치 형태: ${r.patName} (${dim})\n${cen}${bead}` +
+    `- I_ux = ${F(r,r.Ix)} ${u}³  (c_z = ${g(r.cz)} ${u}, Z_ux = ${F(r,r.Zx)} ${u}²)\n` +
+    `- I_uz = ${F(r,r.Iz)} ${u}³  (c_x = ${F(r,r.cx)} ${u}, Z_uz = ${F(r,r.Zz)} ${u}²)\n` +
+    `- J_uy = ${F(r,r.J)} ${u}³\n- 목두께 t = ${td} ${u} 반영: Ix = ${F(r,r.Ix*r.t)} ${u}⁴, Iz = ${F(r,r.Iz*r.t)} ${u}⁴, Jy = ${F(r,r.J*r.t)} ${u}⁴`;
+}
+window.weldCompute = compute; // 검증용
+
+// ---------- 화면 ----------
+const val = n => document.querySelector(`[name=${n}]:checked`).value;
+let last = null;
+function readInputs() { return {unit:val("unit"), pattern:val("pat"), method:val("method"), s:$("s").value, lw:$("lw").value, pw:$("pw").value, ld:$("ld").value, pd:$("pd").value, w:$("w").value, d:$("d").value}; }
+function render() {
+  const u = val("unit");
+  try { last = compute(readInputs()); }
+  catch (e) {
+    last = null;
+    $("res").innerHTML = head(u) + `<tr><td class="c e">입력 오류</td><td class="e" colspan="3">${esc(e.message)}</td></tr>`;
+    $("sheet").innerHTML = ""; $("dia").innerHTML = ""; return;
+  }
+  const r = last, F2 = x => F(r, x);
+  const rows = [["X축 (수평)","단면2차모멘트 (Ix)",r.Ix,"³","⁴"],["Z축 (수평)","단면2차모멘트 (Iz)",r.Iz,"³","⁴"],["Y축 (회전)","극단면2차모멘트 (Jy)",r.J,"³","⁴"],["X축 (굽힘)","단면계수 (Zx = Ix / cz)",r.Zx,"²","³"],["Z축 (굽힘)","단면계수 (Zz = Iz / cx)",r.Zz,"²","³"]];
+  $("res").innerHTML = head(u) + rows.map(([a,b,v,p1,p2]) => `<tr><td class="c">${a}</td><td>${b}</td><td class="n">${F2(v)}&nbsp; ${u}${p1}</td><td class="n">${F2(v*r.t)}&nbsp; ${u}${p2}</td></tr>`).join("");
+  sheet(r); diagram(r);
+}
+function head(u) { return `<colgroup><col style="width:17%"><col style="width:29%"><col style="width:27%"><col style="width:27%"></colgroup><tr><th>기준 축</th><th>항목 (기호)</th><th>선(Line) 기준 [${u}³ / ${u}²]</th><th>목두께(t) 반영 [${u}⁴ / ${u}³]</th></tr>`; }
+
+function refRows(p) {
+  const L = sb("<b>L</b>",""), Iux = sb("<b>I</b>","ux"), Iuz = sb("<b>I</b>","uz"), Juy = sb("<b>J</b>","uy");
+  const bar = `x̄ &nbsp;=&nbsp; ${fr("w","2")} ,&nbsp;&nbsp;&nbsp; z̄ &nbsp;=&nbsp; ${fr("d","2")}`;
+  const j = `${Juy} &nbsp;=&nbsp; ${Iux} + ${Iuz}`;
+  if (p === "2줄_가로") return [`<b>L</b> &nbsp;=&nbsp; 2w`, bar, `${Iux} &nbsp;=&nbsp; ${fr("w · d²","2")}`, `${Iuz} &nbsp;=&nbsp; ${fr("w³","6")}`, j];
+  if (p === "2줄_깊이") return [`<b>L</b> &nbsp;=&nbsp; 2d`, bar, `${Iux} &nbsp;=&nbsp; ${fr("d³","6")}`, `${Iuz} &nbsp;=&nbsp; ${fr("w² · d","2")}`, j];
+  if (p === "4면") return [`<b>L</b> &nbsp;=&nbsp; 2(w + d)`, bar, `${Iux} &nbsp;=&nbsp; ${fr("d² (3w + d)","6")}`, `${Iuz} &nbsp;=&nbsp; ${fr("w² (3d + w)","6")}`, j];
+  return [`<b>L</b> &nbsp;=&nbsp; 2w + d`, `x̄ &nbsp;=&nbsp; ${fr("w²","L")} &nbsp;(${p==="3면_좌"?"좌측":"우측"} 수직선 기준)`, `${Iux} &nbsp;=&nbsp; ${fr("d² (6w + d)","12")}`, `${Iuz} &nbsp;=&nbsp; ${fr("w³ (w + 2d)","3L")}`, j];
+}
+function refSvg(p) {
+  const R = "#E53935", D = "#666", x1 = 70, x2 = 132, y1 = 30, y2 = 104, xm = 101, ym = 67;
+  const hz = p !== "2줄_깊이", lv = ["2줄_깊이","3면_좌","4면"].includes(p), rv = ["2줄_깊이","3면_우","4면"].includes(p);
+  const cen = (cx, cy, r) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#fff" stroke="#111" stroke-width="1.2"/><path d="M${cx},${cy} L${cx},${cy-r} A${r},${r} 0 0 0 ${cx-r},${cy} Z M${cx},${cy} L${cx},${cy+r} A${r},${r} 0 0 0 ${cx+r},${cy} Z" fill="#111"/>`;
+  let o = `<svg width="200" height="140" viewBox="0 0 200 140" font-family="Malgun Gothic, sans-serif"><defs><marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" fill="#555"/></marker></defs>
+  <line x1="14" y1="68" x2="34" y2="68" stroke="#555" stroke-width="1.3" marker-end="url(#ar)"/><text x="38" y="72" font-size="11" font-weight="700" fill="#555">X</text>
+  <line x1="14" y1="68" x2="14" y2="48" stroke="#555" stroke-width="1.3" marker-end="url(#ar)"/><text x="14" y="42" font-size="11" font-weight="700" fill="#555" text-anchor="middle">Z</text>${cen(14,68,4.2)}<text x="14" y="84" font-size="11" font-weight="700" fill="#333" text-anchor="middle">G</text>
+  <line x1="${x1}" y1="${y1-3}" x2="${x1}" y2="${y1-16}" stroke="${D}"/><line x1="${x2}" y1="${y1-3}" x2="${x2}" y2="${y1-16}" stroke="${D}"/>
+  <line x1="${xm-9}" y1="${y1-11}" x2="${x1}" y2="${y1-11}" stroke="${D}" marker-end="url(#ar)"/><line x1="${xm+9}" y1="${y1-11}" x2="${x2}" y2="${y1-11}" stroke="${D}" marker-end="url(#ar)"/><text x="${xm}" y="${y1-7}" font-size="12" font-weight="700" text-anchor="middle" fill="#111">w</text>
+  <line x1="${x1-3}" y1="${y1}" x2="${x1-18}" y2="${y1}" stroke="${D}"/><line x1="${x1-3}" y1="${y2}" x2="${x1-18}" y2="${y2}" stroke="${D}"/>
+  <line x1="${x1-12}" y1="${ym-8}" x2="${x1-12}" y2="${y1}" stroke="${D}" marker-end="url(#ar)"/><line x1="${x1-12}" y1="${ym+8}" x2="${x1-12}" y2="${y2}" stroke="${D}" marker-end="url(#ar)"/><text x="${x1-12}" y="${ym+4}" font-size="12" font-weight="700" text-anchor="middle" fill="#111">d</text>
+  <rect x="${x1}" y="${y1}" width="${x2-x1}" height="${y2-y1}" fill="none" stroke="#E0E0E0"/>`;
+  const ln = (a,b,c,d) => `<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${R}" stroke-width="3.2"/>`;
+  if (hz) o += ln(x1,y1,x2,y1) + ln(x1,y2,x2,y2);
+  if (lv) o += ln(x1,y1,x1,y2); if (rv) o += ln(x2,y1,x2,y2);
+  if (p.startsWith("3면")) { const left = p === "3면_좌", gx = left ? x1+21 : x2-21;
+    o += cen(gx, ym, 5) + `<line x1="${gx}" y1="${ym+5}" x2="${gx}" y2="${y2+22}" stroke="${D}"/><line x1="${left?x1:x2}" y1="${y2+3}" x2="${left?x1:x2}" y2="${y2+22}" stroke="${D}"/>
+    <text x="${left?gx+6:gx-6}" y="${y2+20}" font-size="11" font-weight="700" font-family="Times New Roman" text-anchor="${left?"start":"end"}" fill="#111">x̄ = w²/L</text>`; }
+  else o += cen(xm, ym, 5) + `<text x="${xm}" y="${y2+18}" font-size="10.5" text-anchor="middle" fill="#444">도심 G (대칭 중심)</text>`;
+  return o + "</svg>";
+}
+function eq(lhs, res) { return `<div class="eq${res?"":" nores"}"><span class="l">${lhs}</span>${res?`<span class="fill"></span><span>=</span><span class="box">${res}</span>`:""}</div>`; }
+function info(k, v) { return `<span class="k">${k}</span><span>:</span><span>${v}</span>`; }
+function sheet(r) {
+  const u = r.unit, F2 = x => F(r, x), ex = r.inter && r.method === "exact";
+  const Iux = sb("<b>I</b>","ux"), Iuz = sb("<b>I</b>","uz"), cz = sb("<b>c</b>","z"), cxs = sb("<b>c</b>","x"), Lt = sb("L","t");
+  let h = `<h3>1. 적용 단면2차모멘트 표준 공식 (Reference Formula - Line Method)</h3><div class="ref">${refSvg(r.pattern)}<div class="f">${refRows(r.pattern).map(x=>`<div class="row">${x}</div>`).join("")}</div></div>`;
+  if (r.inter) h += `<p class="small">${r.separate ? "※ 단속 용접 시: 피치 비율 근사는 변마다 ηw = lw/pw, ηd = ld/pd를 따로 적용, 정밀 적분은 실제 비드 구간 적분 적용" : "※ 단속 용접 시: 피치 비율 근사는 위 식에 η = l / p 적용, 정밀 적분은 실제 비드 구간 적분 적용"}</p>`;
+  h += `<h3>2. 용접 제원 및 기하학적 조건 (Weld &amp; Section Information)</h3><div class="info">`;
+  h += info("용접 배치 형태", `<b>${r.patName}</b>`);
+  h += info("외형 치수", `w = <b>${u==="mm"?`${g(r.w)} mm`:`${g(r.w)} ft (${g(r.w_mm)} mm)`}</b>&nbsp; (X방향), &nbsp;&nbsp; d = <b>${u==="mm"?`${g(r.d)} mm`:`${g(r.d)} ft (${g(r.d_mm)} mm)`}</b>&nbsp; (Z방향)`);
+  if (r.ch) { const side = r.pattern === "3면_좌" ? "좌측" : "우측";
+    h += info("용접군 도심 위치", (ex || r.separate)
+      ? `${side} 수직선 기준 &nbsp;x̄ = ${fr("∑(Lᵢ · xᵢ)", Lt)} = ${fr(sb("w","eff"), Lt)} · w = <b>${F2(r.xbar)} ${u}</b> &nbsp; (개구부 연단거리 ${sb("c","x")} = w - x̄ = ${F2(r.cx)} ${u})`
+      : `${side} 수직선 기준 &nbsp;L = 2w + d = ${F2(r.Lgross)} ${u} &nbsp; → &nbsp; x̄ = ${fr("w²","L")} = ${fr(`${g(r.w)}²`, F2(r.Lgross))} = <b>${F2(r.xbar)} ${u}</b> &nbsp; (${sb("c","x")} = w - x̄ = ${F2(r.cx)} ${u})`); }
+  h += info("필렛 용접 각장", `s = <b>${g(r.s_mm)} mm</b> &nbsp; → &nbsp; t = 0.707 · s = <b>${u==="mm"?`${fx(r.t_mm,3,false)} mm`:`${fx(r.t,5,false)} ft (${fx(r.t_mm,3,false)} mm)`}</b>`);
+  if (r.inter) {
+    for (const x of r.sides) {
+      const lbl = (r.sides.length === 2 || r.separate) ? `${x.nm} 변 용접` : "단속 용접 사양";
+      if (x.sp.cont) h += info(lbl, `<b>연속 용접 (Continuous, &nbsp;η = 1.0)</b>`);
+      else if (x.sp.merged) h += info(lbl, `l = <b>${g(x.l)} mm</b>, &nbsp;p = <b>${g(x.p)} mm</b> &nbsp; → &nbsp;${x.l >= x.p ? "빈 간격 0" : "변 길이 ≤ 2l, 양 끝 비드 겹침"} &nbsp;→ &nbsp;<b>이 변은 연속 용접으로 계산</b>`);
+      else h += info(lbl, `용접길이 l = <b>${g(x.l)} mm</b>, &nbsp; 피치 p = <b>${g(x.p)} mm</b> &nbsp; (빈 간격 = ${g(x.p - x.l)} mm, &nbsp;비율 η = ${fr(g(x.l), g(x.p))} = ${fx(x.l/x.p,4,false)})`);
+    }
+    h += info("총 비드 / 용접길이", r.method === "exact" ? `N = <b>${r.nBeads} 개</b> (${r.breakdown}) &nbsp; → &nbsp; ${Lt} = <b>${tLenStr(r)}</b>` : `등가 N = <b>${fx(r.nBeads,2,false)} 개</b> (${r.breakdown}) &nbsp; → &nbsp; ${Lt} = <b>${tLenStr(r)}</b>`);
+  } else h += info("용접 연속성", `<b>연속 용접 (Continuous Weld, &nbsp;η = 1.0)</b> &nbsp; → &nbsp; 총 용접길이 ${Lt} = <b>${tLenStr(r)}</b>`);
+  h += `</div><h3>3. 선(Line) 기준 단면2차모멘트 및 단면계수 산출 (단위: ${u}³, ${u}²)</h3><h4>3.1 X-X 축 굽힘 (about X-X axis)</h4>`;
+  const sum = (up, lo) => `<span class="sum"><small>${up||"&nbsp;"}</small><span>∑</span><small>${lo}</small></span>`;
+  const eta = r.inter ? "η · " : "";
+  const fw = {"2줄_가로":[fr("w · d²","2"),fr("w³","6")],"2줄_깊이":[fr("d³","6"),fr("w² · d","2")],"4면":[fr("d² (3w + d)","6"),fr("w² (3d + w)","6")]}[r.pattern] || [fr("d² (6w + d)","12"),fr("w³ (w + 2d)","3L")];
+  const sepF = r.separate && ["3면_좌","3면_우","4면"].includes(r.pattern);
+  const ew = sb("η","w"), ed = sb("η","d");
+  let lx;
+  if (ex && r.pattern === "2줄_가로") lx = `${Iux} &nbsp;=&nbsp; ${sum(r.W.segs.length*2,"i=1")} (-1)<sup>i+1</sup> · (${fr("1","2")} · ${sb("w","i")} · d<sup>2</sup>)`;
+  else if (ex) lx = `${Iux} &nbsp;=&nbsp; ${sum("","beads")} ∫ z<sup>2</sup> dL`;
+  else if (sepF) lx = `${Iux} &nbsp;=&nbsp; ${ew} · ${fr("w · d²","2")} + ${ed} · ${fr("d³", r.ch ? "12" : "6")}`;
+  else lx = `${Iux} &nbsp;=&nbsp; ${eta}${fw[0]}`;
+  h += eq(lx, `${F2(r.Ix)} ${u}³`);
+  h += eq(`${cz} &nbsp;=&nbsp; ${fr("d","2")} &nbsp;=&nbsp; ${g(r.cz)} ${u}`);
+  h += eq(`${sb("<b>Z</b>","ux")} &nbsp;=&nbsp; ${fr(sb("I","ux"), sb("c","z"))} &nbsp;=&nbsp; ${fr(F2(r.Ix), g(r.cz))}`, `${F2(r.Zx)} ${u}²`);
+  h += `<h4>3.2 Z-Z 축 굽힘 (about Z-Z centroidal axis)</h4>`;
+  let lz;
+  if (ex && r.pattern === "2줄_가로") lz = `${Iuz} &nbsp;=&nbsp; ${sum(r.W.segs.length*2,"i=1")} (-1)<sup>i+1</sup> · (${fr("1","6")} · ${sb("w","i")}<sup>3</sup>)`;
+  else if (ex) lz = `${Iuz} &nbsp;=&nbsp; ${sum("","beads")} ∫ ${r.ch ? "(x - x̄)" : "x"}<sup>2</sup> dL`;
+  else if (sepF) lz = r.ch ? `${Iuz} &nbsp;=&nbsp; ${ew} · ${fr("2w³","3")} &nbsp;−&nbsp; ${Lt} · x̄²` : `${Iuz} &nbsp;=&nbsp; ${ew} · ${fr("w³","6")} + ${ed} · ${fr("w² · d","2")}`;
+  else lz = `${Iuz} &nbsp;=&nbsp; ${eta}${fw[1]}`;
+  h += eq(lz, `${F2(r.Iz)} ${u}³`);
+  h += eq(r.ch ? `${cxs} &nbsp;=&nbsp; w - x̄ &nbsp;=&nbsp; ${g(r.w)} - ${F2(r.xbar)} &nbsp;=&nbsp; ${F2(r.cx)} ${u}` : `${cxs} &nbsp;=&nbsp; ${fr("w","2")} &nbsp;=&nbsp; ${g(r.cx)} ${u}`);
+  h += eq(`${sb("<b>Z</b>","uz")} &nbsp;=&nbsp; ${fr(sb("I","uz"), sb("c","x"))} &nbsp;=&nbsp; ${fr(F2(r.Iz), F2(r.cx))}`, `${F2(r.Zz)} ${u}²`);
+  h += `<h4>3.3 Y-Y 축 회전 / 비틀림 (Polar Moment of Inertia for Twisting)</h4>`;
+  h += eq(`${sb("<b>J</b>","uy")} &nbsp;=&nbsp; ${Iux} + ${Iuz} &nbsp;=&nbsp; ${F2(r.Ix)} + ${F2(r.Iz)}`, `${F2(r.J)} ${u}³`);
+  const td = u === "mm" ? fx(r.t,3,false) : fx(r.t,5,false);
+  h += `<h3>4. 이론 목두께(t = ${td} ${u}) 반영 실제 단면 특성 (단위: ${u}⁴)</h3>`;
+  for (const [a, b, v] of [[sb("<b>I</b>","x"), Iux, r.Ix], [sb("<b>I</b>","z"), Iuz, r.Iz], [sb("<b>J</b>","y"), sb("<b>J</b>","uy"), r.J]])
+    h += eq(`${a} &nbsp;=&nbsp; ${b} · t &nbsp;=&nbsp; ${F2(v)} × ${td}`, `${F2(v*r.t)} ${u}⁴`);
+  const sh = $("sheet"); sh.innerHTML = h;
+  // 결과칸이 한 줄로 서도록 왼쪽 칸 너비를 가장 긴 식에 맞춤
+  let ml = 340, mb = 120;
+  for (const e of sh.querySelectorAll(".eq .l")) ml = Math.max(ml, e.getBoundingClientRect().width);
+  for (const e of sh.querySelectorAll(".eq .box")) mb = Math.max(mb, e.getBoundingClientRect().width);
+  sh.style.setProperty("--ew", Math.ceil(ml + 40 + 22 + mb) + "px");
+}
+function diagram(r) {
+  const s = $("dia"), cw = s.clientWidth, chh = s.clientHeight; if (cw < 40) return;
+  const R = "#E53935", sc = Math.min(Math.max(cw - 165, 80) / r.w, Math.max(chh - 110, 60) / r.d);
+  const rw = r.w*sc, rh = r.d*sc, cx = cw/2 - 10, cy = chh/2 + 2, x1 = cx - rw/2, x2 = cx + rw/2, y1 = cy - rh/2, y2 = cy + rh/2;
+  const ln = (a,b,c,d) => `<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${R}" stroke-width="4"/>`;
+  let o = `<rect x="${x1}" y="${y1}" width="${rw}" height="${rh}" style="fill:light-dark(#F4F6F9,#22262c)" stroke="#999" stroke-width="2"/>
+  <line x1="${cx}" y1="${y1-12}" x2="${cx}" y2="${y2+12}" stroke="#bbb" stroke-dasharray="6 3"/><line x1="${x1-12}" y1="${cy}" x2="${x2+12}" y2="${cy}" stroke="#bbb" stroke-dasharray="6 3"/>`;
+  const k = r.unit === "ft" ? 1/MM_PER_FT : 1;
+  const uniform = (xs, ys, xe, ye, span, l, p) => { let q = ""; for (let pos = 0; pos < span - 1e-9; pos += p) { const e = Math.min(pos + l, span), t1 = pos/span, t2 = e/span; q += ln(xs+(xe-xs)*t1, ys+(ye-ys)*t1, xs+(xe-xs)*t2, ys+(ye-ys)*t2); } return q; };
+  if (r.pattern !== "2줄_깊이") {
+    const S = r.W;
+    if (r.inter && S.segs) for (const [a, b] of S.segs) for (const yy of [y1, y2]) o += ln(cx+a*sc, yy, cx+b*sc, yy) + ln(cx-b*sc, yy, cx-a*sc, yy);
+    else if (r.inter && !S.cont && !S.merged) { o += uniform(x1,y1,x2,y1,r.w,r.lw_mm*k,r.pw_mm*k) + uniform(x1,y2,x2,y2,r.w,r.lw_mm*k,r.pw_mm*k); }
+    else o += ln(x1,y1,x2,y1) + ln(x1,y2,x2,y2);
+  }
+  const vx = r.pattern === "4면" || r.pattern === "2줄_깊이" ? [x1, x2] : r.pattern === "3면_좌" ? [x1] : r.pattern === "3면_우" ? [x2] : [];
+  if (vx.length) { const S = r.D;
+    if (r.inter && S.segs) { for (const [a, b] of S.segs) for (const xx of vx) o += ln(xx, cy+a*sc, xx, cy+b*sc) + ln(xx, cy-b*sc, xx, cy-a*sc); }
+    else if (r.inter && !S.cont && !S.merged) { for (const xx of vx) o += uniform(xx,y1,xx,y2,r.d,r.ld_mm*k,r.pd_mm*k); }
+    else for (const xx of vx) o += ln(xx, y1, xx, y2);
+  }
+  const T = (x, y, t, a = "middle", st = "") => `<text x="${x}" y="${y}" text-anchor="${a}" font-size="12.5" fill="currentColor" ${st}>${t}</text>`;
+  if (r.ch) { const gx = r.pattern === "3면_좌" ? x1 + r.xbar*sc : x2 - r.xbar*sc;
+    o += `<line x1="${gx}" y1="${y1-10}" x2="${gx}" y2="${y2+10}" stroke="#1976D2" stroke-dasharray="4 2" stroke-width="1.5"/><circle cx="${gx}" cy="${cy}" r="3.5" fill="#1976D2" stroke="#fff"/>` + T(gx, y2+20, `G (x̄=${g(r.xbar)})`, "middle", 'font-size="11" font-weight="700" fill="#1976D2"'); }
+  o += T(cx, y1-14, `w = ${g(r.w)} ${r.unit}`, "middle", 'font-weight="700" style="fill:var(--head)"') + T(x2+8, cy+4, `d = ${g(r.d)} ${r.unit}`, "start", 'font-weight="700" style="fill:var(--head)"');
+  const ox = 26, oy = chh - 24;
+  o += `<g stroke="currentColor" stroke-width="2"><line x1="${ox}" y1="${oy}" x2="${ox+26}" y2="${oy}"/><line x1="${ox}" y1="${oy}" x2="${ox}" y2="${oy-26}"/></g><path d="M${ox+30},${oy} l-7,-4 v8z M${ox},${oy-30} l-4,7 h8z" fill="currentColor"/>` +
+    T(ox+38, oy+4, "X", "middle", 'font-weight="700"') + T(ox, oy-34, "Z", "middle", 'font-weight="700"') +
+    `<circle cx="${ox}" cy="${oy}" r="5" fill="#fff" stroke="#D32F2F" stroke-width="2"/><circle cx="${ox}" cy="${oy}" r="2" fill="#D32F2F"/>` + T(ox+36, oy-16, "Y (회전축)", "middle", 'font-size="11" font-weight="700" fill="#D32F2F"');
+  o += `<text x="${cw-10}" y="18" text-anchor="end" font-size="12.5" fill="${R}">■ 빨간선: 용접부 ${r.inter ? "(단속 비드 배치)" : "(연속)"}</text>`;
+  const lt = r.unit === "mm" ? `총 용접길이 Lt = ${fx(r.totLen,2)} mm` : `총 용접길이 Lt = ${fx(r.totLen,3)} ft`;
+  const cnt = r.inter ? (r.method === "exact" ? `총 비드 수: ${r.nBeads}개 (${r.breakdown})` : `등가 비드 수: ${fx(r.nBeads,2,false)}개 (비율 η)`) : `연속 용접 (${r.breakdown})`;
+  o += T(cw-10, chh-26, cnt, "end", 'font-weight="700" style="fill:light-dark(#0F2C59,#a9c9ff)"') + T(cw-10, chh-10, lt, "end");
+  s.innerHTML = o;
+}
+
+// ---------- 대화상자·복사 ----------
+function modal(html) { $("dlg").innerHTML = html + `<div class="btns"><button type="button" id="mClose">확인</button></div>`; $("modal").classList.add("on"); $("mClose").focus(); $("mClose").onclick = closeModal; }
+function closeModal() { $("modal").classList.remove("on"); lastClose = performance.now(); }
+$("modal").addEventListener("click", e => { if (e.target.id === "modal") closeModal(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && $("modal").classList.contains("on")) closeModal(); });
+let clicks = 0, lastClose = 0;
+document.addEventListener("pointerdown", e => { if (!e.target.closest("#btnInfo") && !e.target.closest("#modal")) clicks = 0; });
+$("btnInfo").onclick = () => {
+  const now = performance.now();
+  clicks = (clicks === 0 || now - lastClose <= 3000) ? clicks + 1 : 1;
+  if (clicks >= 5) { clicks = 0; modal(`<h5>숨겨진 메세지</h5><p>제작자 : 이성형</p>`); return; }
+  modal(`<h5>Information</h5><table><tr><th>제작날짜</th><td>${APP_BUILD_DATE} (${APP_VERSION})</td></tr>
+  <tr><th>Ver.1.1</th><td>깊이(d) 변 단속 용접 길이·피치 별도 입력 (비우면 너비와 동일)<br>변 길이 ≤ 2l일 때 양 끝 비드 겹침 이중 계산 수정 (연속으로 계산)<br>l = p일 때 연속으로 계산, 총 용접길이 표기 수정<br>입력 오류 시 이전 결과가 남지 않도록 수정</td></tr>
+  <tr><th>Ver.1.0<br>(2026.11.14)</th><td>용접 단면2차모멘트(Line Method) 계산 프로그램 배포<br>mm / ft 단위계 실시간 자동 계산 및 변환 지원<br>2줄, 3면(ㄷ자/역ㄷ자), 4면 용접 배치 형태 지원<br>단속 용접 정밀 비드 위치 적분 및 피치 비율 근사 지원<br>용접 형상 평면도(XZ) 및 이동 도심(G) 시각화 추가<br>Mathcad 스타일 상세 수식 계산서 및 이미지 복사 기능 추가</td></tr></table>`);
+};
+$("btnText").onclick = async () => {
+  if (!last) return;
+  try { await navigator.clipboard.writeText(last.report); modal(`<h5>복사 완료</h5><p>계산서 텍스트가 클립보드에 복사되었습니다.</p>`); }
+  catch { modal(`<h5>계산서 텍스트</h5><p>자동 복사가 막혀 있어요. 아래 글을 선택해 Ctrl+C로 복사하세요.</p><textarea readonly>${esc(last.report)}</textarea>`); const ta = $("dlg").querySelector("textarea"); ta.focus(); ta.select(); }
+};
+// 계산서를 SVG(foreignObject)로 감싸 캔버스에 그려 PNG를 만듦 — 외부 라이브러리 없이 동작
+async function sheetPng() {
+  const sh = $("sheet"), W = sh.scrollWidth + 4, css = [...document.querySelectorAll("style")].map(x => x.textContent).join("\n");
+  const inner = new XMLSerializer().serializeToString(sh.cloneNode(true));
+  const meas = sh.cloneNode(true); meas.style.cssText = `position:absolute;left:-99999px;top:0;width:${W}px;max-height:none;overflow:visible;--ew:${getComputedStyle(sh).getPropertyValue("--ew")}`;
+  document.body.appendChild(meas); const H = meas.scrollHeight + 4; meas.remove();
+  const html = `<div xmlns="http://www.w3.org/1999/xhtml" class="host" style="width:${W}px;color-scheme:light;font:14px/1.5 'Malgun Gothic','Noto Sans KR',sans-serif;color:#111"><style>${css.replace(/</g,"\\3c ")} .host .sheet{max-height:none;overflow:visible;border:0;width:${W}px;--ew:${getComputedStyle(sh).getPropertyValue("--ew")}}</style>${inner}</div>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><foreignObject width="100%" height="100%">${html}</foreignObject></svg>`;
+  const img = new Image(); img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+  await img.decode();
+  const sc = 2, cv = document.createElement("canvas"); cv.width = W*sc; cv.height = H*sc;
+  const cx = cv.getContext("2d"); cx.fillStyle = "#fff"; cx.fillRect(0, 0, cv.width, cv.height); cx.scale(sc, sc); cx.drawImage(img, 0, 0);
+  return cv;
+}
+$("btnImg").onclick = async () => {
+  if (!last) return;
+  let cv;
+  try { cv = await sheetPng(); } catch (e) { modal(`<h5>이미지 복사 오류</h5><p>계산서 이미지를 만들지 못했습니다. (${esc(e.message || e)})</p>`); return; }
+  try {
+    const blob = await new Promise(ok => cv.toBlob(ok, "image/png"));
+    await navigator.clipboard.write([new ClipboardItem({"image/png": blob})]);
+    modal(`<h5>이미지 복사 완료</h5><p>계산서 전체 이미지(${cv.width} × ${cv.height} px)가 클립보드에 복사되었습니다.<br>한글, Word, Excel 등에서 Ctrl+V로 바로 붙여넣을 수 있습니다.</p>`);
+  } catch {
+    let src = ""; try { src = cv.toDataURL("image/png"); } catch {}
+    modal(src ? `<h5>계산서 이미지</h5><p>이 화면에서는 자동 복사가 막혀 있어요. 아래 그림을 오른쪽 클릭 → "이미지 복사" 하세요.</p><img alt="계산서 이미지" src="${src}">`
+              : `<h5>이미지 복사 오류</h5><p>이 브라우저에서는 이미지 만들기가 막혀 있습니다. 계산서 텍스트 복사를 이용해 주세요.</p>`);
+  }
+};
+$("grid").onchange = () => $("sheet").classList.toggle("grid", $("grid").checked);
+
+document.addEventListener("input", e => { if (e.target.matches(".wg input,.dim input")) render(); });
+document.addEventListener("change", e => { if (e.target.matches("[name=unit],[name=pat],[name=method]")) render(); });
+new ResizeObserver(() => { if (last) diagram(last); }).observe($("dia"));
+render();
+}
+</script>
+</body>
+</html>

@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="KO-PyMathcad-Worksheet.css" media="screen">
     <script class="u-script" type="text/javascript" src="jquery.js" defer=""></script>
     <script class="u-script" type="text/javascript" src="nicepage.js" defer=""></script>
-    <meta name="generator" content="Nicepage 9.0.8, nicepage.com">
+    <meta name="generator" content="Nicepage 9.0.11, nicepage.com">
     
     
     
@@ -343,6 +343,9 @@ c6.177,6.18,9.262,14.271,9.262,22.366C354.708,234.018,351.617,242.115,345.441,24
               <div class="u-align-left u-container-align-left u-container-style u-layout-cell u-left-cell u-size-30 u-layout-cell-1">
                 <div class="u-container-layout u-valign-top-lg u-valign-top-md u-valign-top-sm u-valign-top-xs u-container-layout-1">
                   <h6 class="u-text u-text-1">Infomation</h6>
+                  <div class="u-clearfix u-custom-html u-custom-html-1"><!-- Projects cards: mouse wheel scrolls sideways -->
+                    <script> (function(){function init(){document.querySelectorAll('.u-layout-horizontal > .u-repeater').forEach(function(r){if(r.dataset.wheelX)return;r.dataset.wheelX='1';var busy=false;r.addEventListener('wheel',function(e){if(Math.abs(e.deltaX)>Math.abs(e.deltaY))return;var d=e.deltaY>0?1:-1;var max=r.scrollWidth-r.clientWidth;if(max<=2)return;if((d>0&&r.scrollLeft>=max-2)||(d<0&&r.scrollLeft<=2))return;e.preventDefault();if(busy)return;busy=true;var it=r.querySelector('.u-repeater-item');var step=it?it.getBoundingClientRect().width+parseFloat(getComputedStyle(r).columnGap||0):r.clientWidth/3;r.scrollBy({left:d*step,behavior:'smooth'});setTimeout(function(){busy=false;},260);},{passive:false});});}if(document.readyState!=='loading')init();else document.addEventListener('DOMContentLoaded',init);})(); </script>
+                  </div>
                 </div>
               </div>
               <div class="u-align-left u-container-align-left u-container-align-right u-container-style u-layout-cell u-right-cell u-size-30 u-layout-cell-2">

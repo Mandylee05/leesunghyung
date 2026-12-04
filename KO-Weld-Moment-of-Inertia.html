@@ -9,7 +9,8 @@
 <link rel="stylesheet" href="KO-Weld-Moment-of-Inertia.css" media="screen">
     <script class="u-script" type="text/javascript" src="jquery.js" defer=""></script>
     <script class="u-script" type="text/javascript" src="nicepage.js" defer=""></script>
-    <meta name="generator" content="Nicepage 9.0.8, nicepage.com">
+    <meta name="generator" content="Nicepage 9.0.11, nicepage.com">
+    
     
     
     
@@ -222,7 +223,20 @@ c6.177,6.18,9.262,14.271,9.262,22.366C354.708,234.018,351.617,242.115,345.441,24
         <a href="KO-Download.html" data-page-id="2837025103" class="u-active-custom-color-3 u-align-center u-btn u-button-style u-custom-color-1 u-hover-custom-color-1 u-btn-2" title="Download">다운로드</a>
       </div>
     </section>
-    <section class="u-align-center u-clearfix u-container-align-center u-custom-color-2 u-section-2" id="block-3">
+    <section class="u-clearfix u-color-var u-section-2" id="block-5">
+      <div class="u-clearfix u-sheet u-sheet-1">
+        <div class="u-clearfix u-custom-html u-expanded-width u-custom-html-1">
+          <div class="weld-webapp" style="width:100%">
+            <iframe class="weld-webapp-frame" src="https://www.leesunghyung.com/tools/weld-moi-calculator.html" title="용접 단면2차모멘트 계산기" loading="lazy" style="display:block;width:100%;height:1040px;border:0;margin:0 auto"></iframe>
+            <p class="weld-webapp-note" style="display:none;margin:0;padding:24px 16px;text-align:center;color:#2e4ba3;font-size:1rem;line-height:1.7;border:1px solid #c9d2ea;border-radius:10px;background:#fff">이 계산기는 화면이 넓어야 제대로 보입니다.<br>PC 화면에서 확인해 주세요.
+            </p>
+          </div>
+          <style> @media (max-width:991px){.weld-webapp-frame{height:2020px !important}}
+@media (max-width:767px){.weld-webapp-frame{display:none !important}.weld-webapp-note{display:block !important}} </style>
+        </div>
+      </div>
+    </section>
+    <section class="u-align-center u-clearfix u-container-align-center u-custom-color-2 u-section-3" id="block-3">
       <div class="u-clearfix u-sheet u-valign-middle-lg u-valign-middle-sm u-valign-middle-xs u-sheet-1">
         <h2 class="u-align-center u-text u-text-default u-text-1">계산과정</h2>
         <div class="u-expanded-width-lg u-expanded-width-xl u-list u-list-1">
@@ -275,7 +289,7 @@ c6.177,6.18,9.262,14.271,9.262,22.366C354.708,234.018,351.617,242.115,345.441,24
         </div>
       </div>
     </section>
-    <section class="u-clearfix u-custom-color-2 u-section-3" id="sec-9280">
+    <section class="u-clearfix u-custom-color-2 u-section-4" id="sec-9280">
       <div class="u-clearfix u-sheet u-valign-bottom-lg u-valign-bottom-md u-valign-middle-sm u-valign-middle-xs u-sheet-1">
         <div class="data-layout-selected u-clearfix u-expanded-width u-layout-wrap u-layout-wrap-1">
           <div class="u-layout">
@@ -346,6 +360,9 @@ c6.177,6.18,9.262,14.271,9.262,22.366C354.708,234.018,351.617,242.115,345.441,24
               <div class="u-align-left u-container-align-left u-container-style u-layout-cell u-left-cell u-size-30 u-layout-cell-1">
                 <div class="u-container-layout u-valign-top-lg u-valign-top-md u-valign-top-sm u-valign-top-xs u-container-layout-1">
                   <h6 class="u-text u-text-1">Infomation</h6>
+                  <div class="u-clearfix u-custom-html u-custom-html-1"><!-- Projects cards: mouse wheel scrolls sideways -->
+                    <script> (function(){function init(){document.querySelectorAll('.u-layout-horizontal > .u-repeater').forEach(function(r){if(r.dataset.wheelX)return;r.dataset.wheelX='1';var busy=false;r.addEventListener('wheel',function(e){if(Math.abs(e.deltaX)>Math.abs(e.deltaY))return;var d=e.deltaY>0?1:-1;var max=r.scrollWidth-r.clientWidth;if(max<=2)return;if((d>0&&r.scrollLeft>=max-2)||(d<0&&r.scrollLeft<=2))return;e.preventDefault();if(busy)return;busy=true;var it=r.querySelector('.u-repeater-item');var step=it?it.getBoundingClientRect().width+parseFloat(getComputedStyle(r).columnGap||0):r.clientWidth/3;r.scrollBy({left:d*step,behavior:'smooth'});setTimeout(function(){busy=false;},260);},{passive:false});});}if(document.readyState!=='loading')init();else document.addEventListener('DOMContentLoaded',init);})(); </script>
+                  </div>
                 </div>
               </div>
               <div class="u-align-left u-container-align-left u-container-align-right u-container-style u-layout-cell u-right-cell u-size-30 u-layout-cell-2">
