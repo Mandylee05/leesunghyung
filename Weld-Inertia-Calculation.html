@@ -1,451 +1,73 @@
 <!DOCTYPE html>
-<html style="font-size: 16px;" lang="en"><head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- 이 페이지 정보 -->
-    <title>Weld Inertia Calculation</title>
-    <meta name="keywords" content="Coherence Function">
-    <meta name="description" content="">
-    <meta property="og:title" content="Weld Inertia Calculation">
-    <meta property="og:description" content="">
-    <meta property="og:type" content="website">
-    <!-- [공통 HEAD 시작] 이 사이는 _common/head.html 내용으로 build.py 가 자동으로 채웁니다. 직접 고치지 마세요 -->
-    <meta name="theme-color" content="#478ac9">
-    <link rel="stylesheet" href="nicepage.css" media="screen">
-    <link rel="stylesheet" href="site.css" media="screen">
-    <link id="u-page-google-font" rel="stylesheet" href="https://fonts.googleapis.com/css2?display=swap&amp;family=Roboto:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900">
-    <script class="u-script" type="text/javascript" src="jquery.js" defer=""></script>
-    <script class="u-script" type="text/javascript" src="nicepage.js" defer=""></script>
-    <script type="text/javascript" src="site.js" defer=""></script>
-    <!-- [공통 HEAD 끝] -->
-    <!-- 이 페이지 전용 CSS -->
-    <link rel="stylesheet" href="Weld-Inertia-Calculation.css" media="screen">
+<html lang="en" data-title-en="Weld Moment of Inertia Calculation · Lee Sunghyung" data-title-ko="용접부 단면2차모멘트 계산과정 · 이성형">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* 언어: 주소 ?lang=ko → 지난번 선택 → 브라우저 언어 순 */(function(){var l=null;try{l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('lang')}catch(e){}if(l!=='ko'&&l!=='en')l=(navigator.language||'').toLowerCase().indexOf('ko')===0?'ko':'en';document.documentElement.lang=l;try{localStorage.setItem('lang',l)}catch(e){};if(l==='ko')document.title=document.documentElement.getAttribute('data-title-ko')})();</script>
+<title>Weld Moment of Inertia Calculation · Lee Sunghyung</title>
+<meta name="description" content="where t : throat thickness s : leg length of the fillet weld I , Z : moment of inertia and section modulus of the weld I u , Z u : values for the weld trea">
+<meta name="menu-here" content="Weld-Moment-of-Inertia.html">
+<meta property="og:title" content="Weld Moment of Inertia Calculation · Lee Sunghyung">
+<meta property="og:description" content="where t : throat thickness s : leg length of the fillet weld I , Z : moment of inertia and section modulus of the weld I u , Z u : values for the weld trea">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://www.leesunghyung.com/images/home/lab-still.jpg">
+<meta name="theme-color" content="#eef0f3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%233dff7a%22/%3E%3Ctext x=%2216%22 y=%2221%22 font-family=%22Arial%22 font-weight=%22700%22 font-size=%2211%22 fill=%22%230b2414%22 text-anchor=%22middle%22%3ELSH%3C/text%3E%3C/svg%3E">
+<link rel="canonical" href="https://www.leesunghyung.com/Weld-Inertia-Calculation.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<!-- 모양: home/home.css(공통) + home/page.css(내부 페이지). 영어·한국어 글이 한 파일에 같이 있고 class l-en / l-ko 로 하나만 보입니다 -->
+<link rel="stylesheet" href="home/home.css">
+<link rel="stylesheet" href="home/page.css">
 </head>
-  <body data-path-to-root="./" data-include-products="false" class="u-body u-clearfix u-xl-mode" data-lang="en"><!-- [공통 머리글 시작] 이 사이는 _common/header.html, menu-en.txt, menu-ko.txt 로 build.py 가 자동으로 채웁니다 -->
-<header class="u-box-shadow u-clearfix u-gradient u-header u-header" id="header" data-animation-name="" data-animation-duration="0" data-animation-delay="0" data-animation-direction=""><div class="u-clearfix u-sheet u-sheet-1">
-        <nav class="u-align-right u-dropdown-icon u-menu u-menu-hamburger u-menu-open-right u-offcanvas u-menu-1" role="navigation" data-responsive-from="XL">
-          <div class="menu-collapse">
-            <a class="u-button-style u-custom-text-color u-custom-text-hover-color u-hamburger-link u-nav-link" aria-label="Open menu" aria-controls="bb96" href="#">
-              <svg class="u-svg-link" viewBox="0 0 24 24"><use xlink:href="#svg-8176"></use></svg>
-              <svg class="u-svg-content" version="1.1" id="svg-8176" viewBox="0 0 16 16" x="0px" y="0px" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg"><g><rect y="1" width="16" height="2"></rect><rect y="7" width="16" height="2"></rect><rect y="13" width="16" height="2"></rect>
-</g></svg>
-            </a>
-          </div>
-          <div class="u-custom-menu u-nav-container">
-            <ul role="menubar" class="u-nav u-unstyled"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-custom-color-1 u-text-hover-custom-color-3" href="./">Home</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-custom-color-1 u-text-hover-custom-color-3" href="About.html">About</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-custom-color-1 u-text-hover-custom-color-3" href="#">Background</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="Background menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Seismic-Analysis.html">Seismic Analysis</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Floor-Response-Spectrum.html">Floor Response Spectrum</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-custom-color-1 u-text-hover-custom-color-3" href="#">Spectrum Tools</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="Spectrum Tools menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Coherence.html">Coherence</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="SRS-Analysis-Transfer.html">SRS Analysis Transfer</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="FFT-Analyzer.html">FFT Analyzer</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="RRS-Verification.html">RRS Verification</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-custom-color-1 u-text-hover-custom-color-3" href="#">ANSYS Tools</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="ANSYS Tools menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Ansys-Scripts.html">Ansys Scripts</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="APDL-Seismic-Analysis.html">APDL Seismic Analysis</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Extract-Nodal-Load.html">Extract Nodal Load</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Modal-to-Word.html">Modal to Word</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-custom-color-1 u-text-hover-custom-color-3" href="#">Calculation Tools</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="Calculation Tools menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Weld-Moment-of-Inertia.html">Weld Moment of Inertia</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="AutoPlot-Excel-to-Word.html">AutoPlot Excel to Word</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="PyMathcad-Worksheet.html">PyMathcad Worksheet</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="MPT-English.html">Modern Portfolio Theory</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-custom-color-1 u-text-hover-custom-color-3" href="Download.html">Download</a>
-</li></ul>
-          </div>
-          <div id="bb96" role="region" aria-label="Menu panel" class="u-custom-menu u-nav-container-collapse">
-            <div class="u-container-style u-custom-color-1 u-inner-container-layout u-opacity u-opacity-95 u-sidenav">
-              <div class="u-inner-container-layout u-sidenav-overflow">
-                <div class="u-menu-close" tabindex="-1" aria-controls="bb96" aria-label="Close menu"></div>
-                <ul role="menubar" class="u-align-center u-nav u-popupmenu-items u-text-active-custom-color-3 u-text-custom-color-2 u-text-hover-palette-1-base u-unstyled u-nav-6"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="./">Home</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="About.html">About</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="#">Background</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="Background menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Seismic-Analysis.html">Seismic Analysis</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Floor-Response-Spectrum.html">Floor Response Spectrum</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="#">Spectrum Tools</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="Spectrum Tools menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Coherence.html">Coherence</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="SRS-Analysis-Transfer.html">SRS Analysis Transfer</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="FFT-Analyzer.html">FFT Analyzer</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="RRS-Verification.html">RRS Verification</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="#">ANSYS Tools</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="ANSYS Tools menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Ansys-Scripts.html">Ansys Scripts</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="APDL-Seismic-Analysis.html">APDL Seismic Analysis</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Extract-Nodal-Load.html">Extract Nodal Load</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Modal-to-Word.html">Modal to Word</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="#">Calculation Tools</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="Calculation Tools menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Weld-Moment-of-Inertia.html">Weld Moment of Inertia</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="AutoPlot-Excel-to-Word.html">AutoPlot Excel to Word</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="PyMathcad-Worksheet.html">PyMathcad Worksheet</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="MPT-English.html">Modern Portfolio Theory</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Download.html">Download</a>
-</li></ul>
-              </div>
-            </div>
-            <div class="u-custom-color-2 u-menu-overlay u-opacity u-opacity-70"></div>
-          </div>
-          <style class="menu-style">@media (max-width: 1199px) {
-                    [data-responsive-from="LG"] .u-nav-container {
-                        display: none;
-                    }
-                    [data-responsive-from="LG"] .menu-collapse {
-                        display: block;
-                    }
-                }</style>
-        </nav>
-        <img class="u-align-left u-image u-image-contain u-image-default u-preserve-proportions u-image-1" src="images/ae8ee035-170c-245c-ffb7-a8663eb57a17.png" alt="" data-image-width="1024" data-image-height="1024" data-href="./" data-page-id="77279015" title="Home">
-        <nav class="u-align-right u-dropdown-icon u-menu u-menu-hamburger u-menu-open-right u-offcanvas u-menu-2" role="navigation" data-responsive-from="XL">
-          <div class="menu-collapse">
-            <a class="u-button-style u-custom-text-color u-custom-text-hover-color u-hamburger-link u-nav-link" aria-label="Open menu" aria-controls="bb96" href="#">
-              <svg class="u-svg-link" viewBox="0 0 24 24"><use xlink:href="#svg-6881"></use></svg>
-              <svg class="u-svg-content" version="1.1" id="svg-6881" viewBox="0 0 16 16" x="0px" y="0px" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg"><g><rect y="1" width="16" height="2"></rect><rect y="7" width="16" height="2"></rect><rect y="13" width="16" height="2"></rect>
-</g></svg>
-            </a>
-          </div>
-          <div class="u-custom-menu u-nav-container">
-            <ul role="menubar" class="menu-ko u-nav u-unstyled"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-custom-color-1 u-text-hover-custom-color-3" href="KO-Home.html">홈</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-custom-color-1 u-text-hover-custom-color-3" href="KO-About.html">소개</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-custom-color-1 u-text-hover-custom-color-3" href="#">배경 이론</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="배경 이론 menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Seismic-Analysis.html">지진해석</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Floor-Response-Spectrum.html">층응답스펙트럼(FRS)</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-custom-color-1 u-text-hover-custom-color-3" href="#">Spectrum 도구</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="Spectrum 도구 menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Coherence.html">Coherence</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-SRS-Analysis-Transfer.html">SRS 분석</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-FFT-Analyzer.html">FFT 분석기</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-RRS-Verification.html">RRS 검증</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-custom-color-1 u-text-hover-custom-color-3" href="#">ANSYS 도구</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="ANSYS 도구 menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Ansys-Scripts.html">Ansys Scripts</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-APDL-Seismic-Analysis.html">APDL 지진해석</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Extract-Nodal-Load.html">Nodal Load 추출</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Modal-to-Word.html">Modal 결과 Word 변환</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-custom-color-1 u-text-hover-custom-color-3" href="#">계산 도구</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="계산 도구 menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Weld-Moment-of-Inertia.html">용접부 단면2차모멘트</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-AutoPlot-Excel-to-Word.html">AutoPlot Excel→Word</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-PyMathcad-Worksheet.html">PyMathcad Worksheet</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Modern-Portfolio-Theory.html">현대 포트폴리오 이론</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-custom-color-1 u-text-hover-custom-color-3" href="KO-Download.html">다운로드</a>
-</li></ul>
-          </div>
-          <div id="bb96" role="region" aria-label="Menu panel" class="u-custom-menu u-nav-container-collapse">
-            <div class="u-container-style u-custom-color-1 u-inner-container-layout u-opacity u-opacity-95 u-sidenav">
-              <div class="u-inner-container-layout u-sidenav-overflow">
-                <div class="u-menu-close" tabindex="-1" aria-controls="bb96" aria-label="Close menu"></div>
-                <ul role="menubar" class="u-align-center u-nav u-popupmenu-items u-text-active-custom-color-3 u-text-custom-color-2 u-text-hover-palette-1-base u-unstyled u-nav-16"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Home.html">홈</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-About.html">소개</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="#">배경 이론</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="배경 이론 menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Seismic-Analysis.html">지진해석</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Floor-Response-Spectrum.html">층응답스펙트럼(FRS)</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="#">Spectrum 도구</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="Spectrum 도구 menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Coherence.html">Coherence</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-SRS-Analysis-Transfer.html">SRS 분석</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-FFT-Analyzer.html">FFT 분석기</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-RRS-Verification.html">RRS 검증</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="#">ANSYS 도구</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="ANSYS 도구 menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Ansys-Scripts.html">Ansys Scripts</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-APDL-Seismic-Analysis.html">APDL 지진해석</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Extract-Nodal-Load.html">Nodal Load 추출</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Modal-to-Word.html">Modal 결과 Word 변환</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="#">계산 도구</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="계산 도구 menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Weld-Moment-of-Inertia.html">용접부 단면2차모멘트</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-AutoPlot-Excel-to-Word.html">AutoPlot Excel→Word</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-PyMathcad-Worksheet.html">PyMathcad Worksheet</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Modern-Portfolio-Theory.html">현대 포트폴리오 이론</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Download.html">다운로드</a>
-</li></ul>
-              </div>
-            </div>
-            <div class="u-custom-color-2 u-menu-overlay u-opacity u-opacity-70"></div>
-          </div>
-          <style class="menu-style">@media (max-width: 1199px) {
-                    [data-responsive-from="LG"] .u-nav-container {
-                        display: none;
-                    }
-                    [data-responsive-from="LG"] .menu-collapse {
-                        display: block;
-                    }
-                }</style>
-        </nav>
-        <p class="u-text u-text-1">
-          <a href="./" data-page-id="77279015" class="u-active-none u-border-none u-btn u-button-link u-button-style u-hover-none u-none u-text-palette-1-base">EN</a> | <a href="KO-Home.html" data-page-id="99432168" class="u-active-none u-border-none u-btn u-button-link u-button-style u-hover-none u-none u-text-palette-1-base">한국어</a>
-        </p>
-      </div></header>
-<!-- [공통 머리글 끝] -->
-    <section class="u-align-center u-clearfix u-container-align-center u-custom-color-2 u-section-1" id="sec-c0df">
-      <div class="u-clearfix u-sheet u-valign-middle-lg u-valign-middle-md u-valign-middle-sm u-valign-middle-xl u-sheet-1">
-        <a href="Weld-Moment-of-Inertia.html" data-page-id="626700360" class="u-active-custom-color-3 u-btn u-button-style u-custom-color-1 u-hover-custom-color-1 u-btn-1" title="Weld Moment of Inertia">Return to the Weld Moment of Inertia Page</a>
-        <h2 class="u-align-center u-text u-text-default u-text-1">1. Throat Thickness</h2>
-        <div class="custom-expanded u-expanded-width-lg u-expanded-width-md u-expanded-width-sm u-expanded-width-xl u-layout-horizontal u-list u-list-1">
-          <div class="u-repeater u-repeater-1">
-            <div class="u-align-left u-container-align-center u-container-align-left u-container-style u-custom-item u-list-item u-repeater-item u-list-item-1">
-              <div class="u-container-layout u-similar-container u-container-layout-1">
-                <h4 class="u-align-center u-text u-text-2">Fillet Weld Throat</h4>
-                <img class="u-expanded-width u-image u-image-contain u-image-round u-radius u-image-1" alt="" data-image-width="557" data-image-height="82" src="images/w_eq_throat1.png">
-              </div>
-            </div>
-            <div class="u-align-left u-container-align-center u-container-align-left u-container-style u-custom-item u-list-item u-repeater-item u-list-item-2">
-              <div class="u-container-layout u-similar-container u-container-layout-2">
-                <h4 class="u-align-center u-text u-text-3">Line to Weld Conversion</h4>
-                <img class="u-expanded-width u-image u-image-contain u-image-round u-radius u-image-2" alt="" data-image-width="232" data-image-height="166" src="images/w_eq_throat2.png">
-              </div>
-            </div>
-          </div>
-          <a class="u-absolute-vcenter u-gallery-nav u-gallery-nav-prev u-grey-70 u-icon-circle u-opacity u-opacity-70 u-spacing-10 u-text-white u-gallery-nav-1" href="#" role="button"><span aria-hidden="true">
-              <svg viewBox="0 0 451.847 451.847"><path d="M97.141,225.92c0-8.095,3.091-16.192,9.259-22.366L300.689,9.27c12.359-12.359,32.397-12.359,44.751,0
-c12.354,12.354,12.354,32.388,0,44.748L173.525,225.92l171.903,171.909c12.354,12.354,12.354,32.391,0,44.744
-c-12.354,12.365-32.386,12.365-44.745,0l-194.29-194.281C100.226,242.115,97.141,234.018,97.141,225.92z"></path></svg></span><span class="sr-only">
-              <svg viewBox="0 0 451.847 451.847"><path d="M97.141,225.92c0-8.095,3.091-16.192,9.259-22.366L300.689,9.27c12.359-12.359,32.397-12.359,44.751,0
-c12.354,12.354,12.354,32.388,0,44.748L173.525,225.92l171.903,171.909c12.354,12.354,12.354,32.391,0,44.744
-c-12.354,12.365-32.386,12.365-44.745,0l-194.29-194.281C100.226,242.115,97.141,234.018,97.141,225.92z"></path></svg></span>
-          </a>
-          <a class="u-absolute-vcenter u-gallery-nav u-gallery-nav-next u-grey-70 u-icon-circle u-opacity u-opacity-70 u-spacing-10 u-text-white u-gallery-nav-2" href="#" role="button"><span aria-hidden="true">
-              <svg viewBox="0 0 451.846 451.847"><path d="M345.441,248.292L151.154,442.573c-12.359,12.365-32.397,12.365-44.75,0c-12.354-12.354-12.354-32.391,0-44.744
-L278.318,225.92L106.409,54.017c-12.354-12.359-12.354-32.394,0-44.748c12.354-12.359,32.391-12.359,44.75,0l194.287,194.284
-c6.177,6.18,9.262,14.271,9.262,22.366C354.708,234.018,351.617,242.115,345.441,248.292z"></path></svg></span><span class="sr-only">
-              <svg viewBox="0 0 451.846 451.847"><path d="M345.441,248.292L151.154,442.573c-12.359,12.365-32.397,12.365-44.75,0c-12.354-12.354-12.354-32.391,0-44.744
-L278.318,225.92L106.409,54.017c-12.354-12.359-12.354-32.394,0-44.748c12.354-12.359,32.391-12.359,44.75,0l194.287,194.284
-c6.177,6.18,9.262,14.271,9.262,22.366C354.708,234.018,351.617,242.115,345.441,248.292z"></path></svg></span>
-          </a>
-        </div>
-      </div>
-    </section>
-    <section class="u-align-center u-clearfix u-container-align-center u-custom-color-2 u-section-2" id="block-5">
-      <div class="u-clearfix u-sheet u-sheet-1">
-        <p class="u-align-center u-text u-text-1"><span style="display:inline-block;text-align:left"><i>where</i>
-            <br>&nbsp;&nbsp;<i>t</i> : throat thickness<br>&nbsp;&nbsp;<i>s</i> : leg length of the fillet weld<br>&nbsp;&nbsp;<i>I</i>, <i>Z</i> : moment of inertia and section modulus of the weld<br>&nbsp;&nbsp;<i>I</i>
-            <sub><i>u</i>
-            </sub>, <i>Z</i>
-            <sub><i>u</i>
-            </sub> : values for the weld treated as a line</span>
-          <br>
-          <br>The strength of a weld is governed not by its leg length but by the thinnest section where failure occurs, the throat.<br>For an equal-leg fillet weld the throat is 0.707 times the leg, and the program first treats the weld as a line with no thickness, then multiplies by the throat to get the actual section properties.<br>This way the same method works for any weld layout.
-        </p>
-      </div>
-    </section>
-    <section class="u-align-center u-clearfix u-container-align-center u-custom-color-2 u-section-3" id="sec-bb3c">
-      <div class="u-clearfix u-sheet u-sheet-1">
-        <h2 class="u-align-center u-text u-text-default u-text-1">2. Line Properties</h2>
-        <div class="custom-expanded u-expanded-width-lg u-expanded-width-md u-expanded-width-sm u-expanded-width-xl u-layout-horizontal u-list u-list-1">
-          <div class="u-repeater u-repeater-1">
-            <div class="u-align-left u-container-align-left u-container-style u-list-item u-repeater-item">
-              <div class="u-container-layout u-similar-container u-valign-top u-container-layout-1">
-                <h4 class="u-align-center u-text u-text-2">4-Side Weld (All Around)</h4>
-                <img class="u-image u-image-contain u-image-round u-radius u-image-1" alt="" data-image-width="370" data-image-height="349" src="images/w_eq_line1.png">
-              </div>
-            </div>
-            <div class="u-align-left u-container-align-left u-container-style u-list-item u-repeater-item">
-              <div class="u-container-layout u-similar-container u-valign-top u-container-layout-2">
-                <h4 class="u-align-center u-text u-text-3">3-Side Weld (C Shape)</h4>
-                <img class="u-image u-image-contain u-image-round u-radius u-image-2" alt="" data-image-width="456" data-image-height="418" src="images/w_eq_line2.png">
-              </div>
-            </div>
-          </div>
-          <a class="u-absolute-vcenter u-gallery-nav u-gallery-nav-prev u-grey-70 u-icon-circle u-opacity u-opacity-70 u-spacing-10 u-text-white u-gallery-nav-1" href="#" role="button"><span aria-hidden="true">
-              <svg viewBox="0 0 451.847 451.847"><path d="M97.141,225.92c0-8.095,3.091-16.192,9.259-22.366L300.689,9.27c12.359-12.359,32.397-12.359,44.751,0
-c12.354,12.354,12.354,32.388,0,44.748L173.525,225.92l171.903,171.909c12.354,12.354,12.354,32.391,0,44.744
-c-12.354,12.365-32.386,12.365-44.745,0l-194.29-194.281C100.226,242.115,97.141,234.018,97.141,225.92z"></path></svg></span><span class="sr-only">
-              <svg viewBox="0 0 451.847 451.847"><path d="M97.141,225.92c0-8.095,3.091-16.192,9.259-22.366L300.689,9.27c12.359-12.359,32.397-12.359,44.751,0
-c12.354,12.354,12.354,32.388,0,44.748L173.525,225.92l171.903,171.909c12.354,12.354,12.354,32.391,0,44.744
-c-12.354,12.365-32.386,12.365-44.745,0l-194.29-194.281C100.226,242.115,97.141,234.018,97.141,225.92z"></path></svg></span>
-          </a>
-          <a class="u-absolute-vcenter u-gallery-nav u-gallery-nav-next u-grey-70 u-icon-circle u-opacity u-opacity-70 u-spacing-10 u-text-white u-gallery-nav-2" href="#" role="button"><span aria-hidden="true">
-              <svg viewBox="0 0 451.846 451.847"><path d="M345.441,248.292L151.154,442.573c-12.359,12.365-32.397,12.365-44.75,0c-12.354-12.354-12.354-32.391,0-44.744
-L278.318,225.92L106.409,54.017c-12.354-12.359-12.354-32.394,0-44.748c12.354-12.359,32.391-12.359,44.75,0l194.287,194.284
-c6.177,6.18,9.262,14.271,9.262,22.366C354.708,234.018,351.617,242.115,345.441,248.292z"></path></svg></span><span class="sr-only">
-              <svg viewBox="0 0 451.846 451.847"><path d="M345.441,248.292L151.154,442.573c-12.359,12.365-32.397,12.365-44.75,0c-12.354-12.354-12.354-32.391,0-44.744
-L278.318,225.92L106.409,54.017c-12.354-12.359-12.354-32.394,0-44.748c12.354-12.359,32.391-12.359,44.75,0l194.287,194.284
-c6.177,6.18,9.262,14.271,9.262,22.366C354.708,234.018,351.617,242.115,345.441,248.292z"></path></svg></span>
-          </a>
-        </div>
-      </div>
-    </section>
-    <section class="u-align-center u-clearfix u-container-align-center u-custom-color-2 u-section-4" id="block-6">
-      <div class="u-clearfix u-sheet u-sheet-1">
-        <p class="u-align-center u-text u-text-1"><span style="display:inline-block;text-align:left"><i>where</i>
-            <br>&nbsp;&nbsp;<i>L</i> : total weld length<br>&nbsp;&nbsp;<i>w</i>, <i>d</i> : width and depth of the weld group<br>&nbsp;&nbsp;<i>I</i>
-            <sub><i>ux</i>
-            </sub>, <i>I</i>
-            <sub><i>uz</i>
-            </sub> : line moments of inertia about the x and z axes<br>&nbsp;&nbsp;<i>x̄</i> : distance to the centroid</span>
-          <br>
-          <br>When a weld group is treated as lines, the centroid and moment of inertia can be found from the length and position of each weld line alone.<br>A four-sided weld has its centroid at the center, but a three-sided C-shaped weld has it shifted to one side, so the offset must be included with the parallel axis theorem.<br>For this reason the centroid has to be located again whenever the weld shape changes.
-        </p>
-      </div>
-    </section>
-    <section class="u-align-center u-clearfix u-container-align-center u-custom-color-2 u-section-5" id="sec-f563">
-      <div class="u-clearfix u-sheet u-valign-middle-lg u-valign-middle-md u-valign-middle-sm u-valign-middle-xl u-sheet-1">
-        <h2 class="u-align-center u-text u-text-default u-text-1">3. Intermittent Welds</h2>
-        <div class="custom-expanded u-expanded-width-lg u-expanded-width-md u-expanded-width-sm u-expanded-width-xl u-layout-horizontal u-list u-list-1">
-          <div class="u-repeater u-repeater-1">
-            <div class="u-align-left u-container-align-left u-container-style u-list-item u-repeater-item">
-              <div class="u-container-layout u-similar-container u-valign-top u-container-layout-1">
-                <h4 class="u-align-center u-text u-text-2">Exact Bead Integration</h4>
-                <img class="u-image u-image-contain u-image-round u-radius u-image-1" alt="" data-image-width="439" data-image-height="265" src="images/w_eq_beads1.png">
-              </div>
-            </div>
-            <div class="u-align-left u-container-align-left u-container-align-left-lg u-container-align-left-md u-container-align-left-xl u-container-style u-list-item u-repeater-item">
-              <div class="u-container-layout u-similar-container u-valign-top u-container-layout-2">
-                <h4 class="u-align-center u-text u-text-3">Pitch Ratio Approximation</h4>
-                <img class="custom-expanded u-image u-image-contain u-image-round u-radius u-image-2" alt="" data-image-width="364" data-image-height="233" src="images/w_eq_beads2.png">
-              </div>
-            </div>
-          </div>
-          <a class="u-absolute-vcenter u-gallery-nav u-gallery-nav-prev u-grey-70 u-icon-circle u-opacity u-opacity-70 u-spacing-10 u-text-white u-gallery-nav-1" href="#" role="button"><span aria-hidden="true">
-              <svg viewBox="0 0 451.847 451.847"><path d="M97.141,225.92c0-8.095,3.091-16.192,9.259-22.366L300.689,9.27c12.359-12.359,32.397-12.359,44.751,0
-c12.354,12.354,12.354,32.388,0,44.748L173.525,225.92l171.903,171.909c12.354,12.354,12.354,32.391,0,44.744
-c-12.354,12.365-32.386,12.365-44.745,0l-194.29-194.281C100.226,242.115,97.141,234.018,97.141,225.92z"></path></svg></span><span class="sr-only">
-              <svg viewBox="0 0 451.847 451.847"><path d="M97.141,225.92c0-8.095,3.091-16.192,9.259-22.366L300.689,9.27c12.359-12.359,32.397-12.359,44.751,0
-c12.354,12.354,12.354,32.388,0,44.748L173.525,225.92l171.903,171.909c12.354,12.354,12.354,32.391,0,44.744
-c-12.354,12.365-32.386,12.365-44.745,0l-194.29-194.281C100.226,242.115,97.141,234.018,97.141,225.92z"></path></svg></span>
-          </a>
-          <a class="u-absolute-vcenter u-gallery-nav u-gallery-nav-next u-grey-70 u-icon-circle u-opacity u-opacity-70 u-spacing-10 u-text-white u-gallery-nav-2" href="#" role="button"><span aria-hidden="true">
-              <svg viewBox="0 0 451.846 451.847"><path d="M345.441,248.292L151.154,442.573c-12.359,12.365-32.397,12.365-44.75,0c-12.354-12.354-12.354-32.391,0-44.744
-L278.318,225.92L106.409,54.017c-12.354-12.359-12.354-32.394,0-44.748c12.354-12.359,32.391-12.359,44.75,0l194.287,194.284
-c6.177,6.18,9.262,14.271,9.262,22.366C354.708,234.018,351.617,242.115,345.441,248.292z"></path></svg></span><span class="sr-only">
-              <svg viewBox="0 0 451.846 451.847"><path d="M345.441,248.292L151.154,442.573c-12.359,12.365-32.397,12.365-44.75,0c-12.354-12.354-12.354-32.391,0-44.744
-L278.318,225.92L106.409,54.017c-12.354-12.359-12.354-32.394,0-44.748c12.354-12.359,32.391-12.359,44.75,0l194.287,194.284
-c6.177,6.18,9.262,14.271,9.262,22.366C354.708,234.018,351.617,242.115,345.441,248.292z"></path></svg></span>
-          </a>
-        </div>
-      </div>
-    </section>
-    <section class="u-align-center u-clearfix u-container-align-center u-custom-color-2 u-section-6" id="block-7">
-      <div class="u-clearfix u-sheet u-sheet-1">
-        <p class="u-align-center u-text u-text-1"><span style="display:inline-block;text-align:left"><i>where</i>
-            <br>&nbsp;&nbsp;<i>x</i>
-            <sub>1,<i>i</i>
-            </sub>, <i>x</i>
-            <sub>2,<i>i</i>
-            </sub> : start and end positions of bead i<br>&nbsp;&nbsp;<i>I</i>
-            <sub><i>u</i>
-            </sub> : line moment of inertia from the beads<br>&nbsp;&nbsp;<i>η</i> : pitch ratio<br>&nbsp;&nbsp;<i>l</i>, <i>p</i> : bead length and pitch<br>&nbsp;&nbsp;<i>I</i>
-            <sub><i>u, int</i>
-            </sub>, <i>I</i>
-            <sub><i>u, cont</i>
-            </sub> : values of the intermittent and continuous weld</span>
-          <br>
-          <br>An intermittent weld is interrupted at a regular pitch, so its section properties are smaller than those of a continuous weld.<br>They can be reduced simply by the pitch ratio (bead length/pitch), but the result depends on where the beads actually are, so the program integrates each bead separately for an exact value.<br>Comparing the two methods shows how conservative the approximation is.
-        </p>
-      </div>
-    </section>
-    <section class="u-align-center u-clearfix u-container-align-center u-custom-color-2 u-section-7" id="sec-8e77">
-      <div class="u-clearfix u-sheet u-valign-middle-lg u-valign-middle-md u-valign-middle-sm u-valign-middle-xl u-sheet-1">
-        <h2 class="u-align-center u-text u-text-default u-text-1">4. Section Properties</h2>
-        <div class="custom-expanded u-expanded-width-lg u-expanded-width-md u-expanded-width-sm u-expanded-width-xl u-layout-horizontal u-list u-list-1">
-          <div class="u-repeater u-repeater-1">
-            <div class="u-align-left u-container-align-left u-container-align-left-lg u-container-align-left-md u-container-align-left-sm u-container-align-left-xl u-container-style u-list-item u-repeater-item">
-              <div class="u-container-layout u-similar-container u-valign-top-lg u-valign-top-md u-valign-top-sm u-valign-top-xl u-container-layout-1">
-                <h4 class="u-align-center u-text u-text-2">Polar Moment of Inertia</h4>
-                <img class="u-image u-image-contain u-image-round u-radius u-image-1" alt="" data-image-width="315" data-image-height="161" src="images/w_eq_section1.png">
-              </div>
-            </div>
-            <div class="u-align-left u-container-align-left u-container-align-left-lg u-container-align-left-xl u-container-style u-list-item u-repeater-item">
-              <div class="u-container-layout u-similar-container u-valign-top-lg u-valign-top-md u-valign-top-sm u-valign-top-xl u-container-layout-2">
-                <h4 class="u-align-center u-text u-text-3">Section Modulus</h4>
-                <img class="custom-expanded u-image u-image-contain u-image-round u-radius u-image-2" alt="" data-image-width="532" data-image-height="284" src="images/w_eq_section2.png">
-              </div>
-            </div>
-          </div>
-          <a class="u-absolute-vcenter u-gallery-nav u-gallery-nav-prev u-grey-70 u-icon-circle u-opacity u-opacity-70 u-spacing-10 u-text-white u-gallery-nav-1" href="#" role="button"><span aria-hidden="true">
-              <svg viewBox="0 0 451.847 451.847"><path d="M97.141,225.92c0-8.095,3.091-16.192,9.259-22.366L300.689,9.27c12.359-12.359,32.397-12.359,44.751,0
-c12.354,12.354,12.354,32.388,0,44.748L173.525,225.92l171.903,171.909c12.354,12.354,12.354,32.391,0,44.744
-c-12.354,12.365-32.386,12.365-44.745,0l-194.29-194.281C100.226,242.115,97.141,234.018,97.141,225.92z"></path></svg></span><span class="sr-only">
-              <svg viewBox="0 0 451.847 451.847"><path d="M97.141,225.92c0-8.095,3.091-16.192,9.259-22.366L300.689,9.27c12.359-12.359,32.397-12.359,44.751,0
-c12.354,12.354,12.354,32.388,0,44.748L173.525,225.92l171.903,171.909c12.354,12.354,12.354,32.391,0,44.744
-c-12.354,12.365-32.386,12.365-44.745,0l-194.29-194.281C100.226,242.115,97.141,234.018,97.141,225.92z"></path></svg></span>
-          </a>
-          <a class="u-absolute-vcenter u-gallery-nav u-gallery-nav-next u-grey-70 u-icon-circle u-opacity u-opacity-70 u-spacing-10 u-text-white u-gallery-nav-2" href="#" role="button"><span aria-hidden="true">
-              <svg viewBox="0 0 451.846 451.847"><path d="M345.441,248.292L151.154,442.573c-12.359,12.365-32.397,12.365-44.75,0c-12.354-12.354-12.354-32.391,0-44.744
-L278.318,225.92L106.409,54.017c-12.354-12.359-12.354-32.394,0-44.748c12.354-12.359,32.391-12.359,44.75,0l194.287,194.284
-c6.177,6.18,9.262,14.271,9.262,22.366C354.708,234.018,351.617,242.115,345.441,248.292z"></path></svg></span><span class="sr-only">
-              <svg viewBox="0 0 451.846 451.847"><path d="M345.441,248.292L151.154,442.573c-12.359,12.365-32.397,12.365-44.75,0c-12.354-12.354-12.354-32.391,0-44.744
-L278.318,225.92L106.409,54.017c-12.354-12.359-12.354-32.394,0-44.748c12.354-12.359,32.391-12.359,44.75,0l194.287,194.284
-c6.177,6.18,9.262,14.271,9.262,22.366C354.708,234.018,351.617,242.115,345.441,248.292z"></path></svg></span>
-          </a>
-        </div>
-      </div>
-    </section>
-    <section class="u-align-center u-clearfix u-container-align-center u-custom-color-2 u-section-8" id="sec-cb67">
-      <div class="u-clearfix u-sheet u-valign-middle-lg u-valign-middle-md u-valign-middle-sm u-valign-middle-xs u-sheet-1">
-        <p class="u-align-center u-text u-text-1"><span style="display:inline-block;text-align:left"><i>where</i>
-            <br>&nbsp;&nbsp;<i>J</i>
-            <sub><i>uy</i>
-            </sub>, <i>J</i>
-            <sub><i>y</i>
-            </sub> : polar moment of inertia (line and actual)<br>&nbsp;&nbsp;<i>I</i>
-            <sub><i>ux</i>
-            </sub>, <i>I</i>
-            <sub><i>uz</i>
-            </sub> : line moments of inertia<br>&nbsp;&nbsp;<i>I</i>
-            <sub><i>x</i>
-            </sub>, <i>I</i>
-            <sub><i>z</i>
-            </sub> : moments of inertia<br>&nbsp;&nbsp;<i>Z</i>
-            <sub><i>x</i>
-            </sub>, <i>Z</i>
-            <sub><i>z</i>
-            </sub> : section moduli<br>&nbsp;&nbsp;<i>c</i>
-            <sub><i>x</i>
-            </sub>, <i>c</i>
-            <sub><i>z</i>
-            </sub> : distances from the centroid to the farthest point</span>
-          <br>
-          <br>Section modulus and polar moment of inertia are needed to find the bending and torsional stresses in a weld.<br>The polar moment J is the sum of the moments of inertia about the two axes, and the section modulus is the moment of inertia divided by the distance from the centroid to the farthest point.<br>These values become the input for the weld stress check that follows.
-        </p>
-        <a href="Weld-Moment-of-Inertia.html" data-page-id="626700360" class="u-active-custom-color-3 u-btn u-button-style u-custom-color-1 u-hover-custom-color-1 u-btn-1" title="Weld Moment of Inertia">Return to the Weld Moment of Inertia Page</a>
-      </div>
-    </section>
-    <section class="u-align-center u-clearfix u-color-var u-container-align-center u-section-9" id="block-4">
-      <div class="u-clearfix u-sheet u-valign-middle-lg u-valign-middle-md u-valign-middle-sm u-valign-middle-xs u-sheet-1">
-        <h5 class="u-align-center u-text u-text-default u-text-1">EXAMPLE 2</h5>
-        <h2 class="u-align-center u-text u-text-default u-text-2">Pump Support Frame Example</h2>
-        <p class="u-align-center u-text u-text-3">This example checks the weld group of a safety-related pump support frame (w = 1,500 mm, d = 1,200 mm) welded on three sides in a C shape. The fillet weld is 8 mm with 75 mm beads at a 200 mm pitch, so the throat is 5.656 mm and 22 beads (1,650 mm) are placed. The centroid moves to x̄ = 545.5 mm from the left weld. Exact bead integration gives Ix = 2.80 × 10⁹ mm⁴, Iz = 2.50 × 10⁹ mm⁴ and Jy = 5.30 × 10⁹ mm⁴, which are 8 to 13 % larger than the simple pitch ratio (η = 0.375).</p>
-        <img class="u-image u-image-contain u-image-default u-image-1" src="images/w_ex2_input.png" alt="" data-image-width="1449" data-image-height="541">
-        <img class="u-image u-image-contain u-image-default u-image-2" src="images/w_ex2_result.png" alt="" data-image-width="1512" data-image-height="661">
-        <a href="Weld-Moment-of-Inertia.html" data-page-id="626700360" class="u-active-custom-color-3 u-align-center u-btn u-button-style u-custom-color-1 u-hover-custom-color-1 u-btn-1" title="Weld Moment of Inertia">Return to the Weld Moment of Inertia Page</a>
-      </div>
-    </section>
-    
-    
-    
-    <!-- [공통 바닥글 시작] 이 사이는 _common/footer.html 로 build.py 가 자동으로 채웁니다 -->
-<footer class="u-clearfix u-footer u-gradient u-footer" id="footer"><div class="u-clearfix u-sheet u-valign-middle u-sheet-1">
-        <div class="data-layout-selected u-clearfix u-expanded-width u-gutter-30 u-layout-wrap u-layout-wrap-1">
-          <div class="u-gutter-0 u-layout">
-            <div class="u-layout-row">
-              <div class="u-align-left u-container-align-left u-container-style u-layout-cell u-left-cell u-size-30 u-layout-cell-1">
-                <div class="u-container-layout u-valign-top-lg u-valign-top-md u-valign-top-sm u-valign-top-xs u-container-layout-1">
-                  <h6 class="u-text u-text-1">Infomation</h6>
-                  <div class="u-clearfix u-custom-html u-custom-html-1"><!-- 프로젝트 카드 휠 스크립트는 site.js 로 옮겼습니다 -->
-                  </div>
-                </div>
-              </div>
-              <div class="u-align-left u-container-align-left u-container-align-right u-container-style u-layout-cell u-right-cell u-size-30 u-layout-cell-2">
-                <div class="u-container-layout u-valign-top u-container-layout-2">
-                  <h6 class="u-align-right u-text u-text-2"> mguklee0505@naver.com</h6>
-                  <p class="u-align-right u-small-text u-text u-text-variant u-text-3"> © 2025 by Lee Sung-hyung's website.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div></footer>
-<!-- [공통 바닥글 끝] -->
-  
-</body></html>
+<body class="pg">
+<header class="card top">
+  <a class="brand" href="./"><i>LSH</i><span class="l-en">Lee Sunghyung</span><span class="l-ko">이성형</span></a>
+  <!-- [홈 메뉴 시작] 이 사이는 _common/menu-en.txt 로 build.py 가 자동으로 채웁니다. 직접 고치지 마세요 -->
+    <nav class="hnav l-en"><a href="./">Home</a><a href="About.html">About</a><div class="dd"><button type="button">Background</button><div class="pop"><a href="Seismic-Analysis.html">Seismic Analysis</a><a href="Floor-Response-Spectrum.html">Floor Response Spectrum</a></div></div><div class="dd"><button type="button">Spectrum Tools</button><div class="pop"><a href="Coherence.html">Coherence</a><a href="SRS-Analysis-Transfer.html">SRS Analysis Transfer</a><a href="FFT-Analyzer.html">FFT Analyzer</a><a href="RRS-Verification.html">RRS Verification</a></div></div><div class="dd"><button type="button">ANSYS Tools</button><div class="pop"><a href="Ansys-Scripts.html">Ansys Scripts</a><a href="APDL-Seismic-Analysis.html">APDL Seismic Analysis</a><a href="Extract-Nodal-Load.html">Extract Nodal Load</a><a href="Modal-to-Word.html">Modal to Word</a></div></div><div class="dd cur"><button type="button">Calculation Tools</button><div class="pop"><a href="Weld-Moment-of-Inertia.html" class="on">Weld Moment of Inertia</a><a href="AutoPlot-Excel-to-Word.html">AutoPlot Excel to Word</a><a href="PyMathcad-Worksheet.html">PyMathcad Worksheet</a><a href="Modern-Portfolio-Theory.html">Modern Portfolio Theory</a></div></div><a href="Download.html">Download</a></nav>
+    <nav class="hnav l-ko"><a href="./">홈</a><a href="About.html">소개</a><div class="dd"><button type="button">배경 이론</button><div class="pop"><a href="Seismic-Analysis.html">지진해석</a><a href="Floor-Response-Spectrum.html">층응답스펙트럼(FRS)</a></div></div><div class="dd"><button type="button">Spectrum 도구</button><div class="pop"><a href="Coherence.html">Coherence</a><a href="SRS-Analysis-Transfer.html">SRS 분석</a><a href="FFT-Analyzer.html">FFT 분석기</a><a href="RRS-Verification.html">RRS 검증</a></div></div><div class="dd"><button type="button">ANSYS 도구</button><div class="pop"><a href="Ansys-Scripts.html">Ansys Scripts</a><a href="APDL-Seismic-Analysis.html">APDL 지진해석</a><a href="Extract-Nodal-Load.html">Nodal Load 추출</a><a href="Modal-to-Word.html">Modal 결과 Word 변환</a></div></div><div class="dd cur"><button type="button">계산 도구</button><div class="pop"><a href="Weld-Moment-of-Inertia.html" class="on">용접부 단면2차모멘트</a><a href="AutoPlot-Excel-to-Word.html">AutoPlot Excel→Word</a><a href="PyMathcad-Worksheet.html">PyMathcad Worksheet</a><a href="Modern-Portfolio-Theory.html">현대 포트폴리오 이론</a></div></div><a href="Download.html">다운로드</a></nav>
+    <div class="sheet" id="sheet"><div class="srbox"><input class="sr" type="search" aria-label="search"><div class="sres"></div></div><div class="l-en"><a href="./">Home</a><a href="About.html">About</a><div class="grp"><b>Background</b><a href="Seismic-Analysis.html">Seismic Analysis</a><a href="Floor-Response-Spectrum.html">Floor Response Spectrum</a></div><div class="grp"><b>Spectrum Tools</b><a href="Coherence.html">Coherence</a><a href="SRS-Analysis-Transfer.html">SRS Analysis Transfer</a><a href="FFT-Analyzer.html">FFT Analyzer</a><a href="RRS-Verification.html">RRS Verification</a></div><div class="grp"><b>ANSYS Tools</b><a href="Ansys-Scripts.html">Ansys Scripts</a><a href="APDL-Seismic-Analysis.html">APDL Seismic Analysis</a><a href="Extract-Nodal-Load.html">Extract Nodal Load</a><a href="Modal-to-Word.html">Modal to Word</a></div><div class="grp cur"><b>Calculation Tools</b><a href="Weld-Moment-of-Inertia.html" class="on">Weld Moment of Inertia</a><a href="AutoPlot-Excel-to-Word.html">AutoPlot Excel to Word</a><a href="PyMathcad-Worksheet.html">PyMathcad Worksheet</a><a href="Modern-Portfolio-Theory.html">Modern Portfolio Theory</a></div><a href="Download.html">Download</a></div><div class="l-ko"><a href="./">홈</a><a href="About.html">소개</a><div class="grp"><b>배경 이론</b><a href="Seismic-Analysis.html">지진해석</a><a href="Floor-Response-Spectrum.html">층응답스펙트럼(FRS)</a></div><div class="grp"><b>Spectrum 도구</b><a href="Coherence.html">Coherence</a><a href="SRS-Analysis-Transfer.html">SRS 분석</a><a href="FFT-Analyzer.html">FFT 분석기</a><a href="RRS-Verification.html">RRS 검증</a></div><div class="grp"><b>ANSYS 도구</b><a href="Ansys-Scripts.html">Ansys Scripts</a><a href="APDL-Seismic-Analysis.html">APDL 지진해석</a><a href="Extract-Nodal-Load.html">Nodal Load 추출</a><a href="Modal-to-Word.html">Modal 결과 Word 변환</a></div><div class="grp cur"><b>계산 도구</b><a href="Weld-Moment-of-Inertia.html" class="on">용접부 단면2차모멘트</a><a href="AutoPlot-Excel-to-Word.html">AutoPlot Excel→Word</a><a href="PyMathcad-Worksheet.html">PyMathcad Worksheet</a><a href="Modern-Portfolio-Theory.html">현대 포트폴리오 이론</a></div><a href="Download.html">다운로드</a></div></div>
+    <!-- [홈 메뉴 끝] -->
+  <div class="search"><span>⌕</span><input type="search" placeholder="Search pages…" aria-label="Search"><div class="sres"></div></div>
+  <span class="lang"><button data-l="en">EN</button> · <button data-l="ko">한국어</button></span>
+  <button class="mbtn" id="mbtn" aria-label="Menu">☰</button>
+</header>
+<main class="wrap">
+<!-- 본문 시작 -->
+<div class="crumb"><a href="./"><span class="l-en">Home</span><span class="l-ko">홈</span></a> › <span class="l-en">Calculation Tools</span><span class="l-ko">계산 도구</span> › <a href="Weld-Moment-of-Inertia.html"><span class="l-en">Weld Moment of Inertia</span><span class="l-ko">용접부 단면2차모멘트</span></a> › <b><span class="l-en">Calculation</span><span class="l-ko">계산과정</span></b></div>
+<section class="hero2 noside"><div class="ht"><small><span class="l-en">CALCULATION</span><span class="l-ko">계산과정</span></small><h1><span class="l-en">Weld Moment of Inertia Calculation</span><span class="l-ko">용접부 단면2차모멘트 계산과정</span></h1><div class="hbtn"><a class="btn" href="Weld-Moment-of-Inertia.html"><span class="l-en">← Weld Moment of Inertia</span><span class="l-ko">← 용접부 단면2차모멘트</span></a></div></div></section>
+<nav class="mtoc"><a href="#sec-c0df"><span class="l-en">1. Throat Thickness</span><span class="l-ko">1. 목두께</span></a><a href="#sec-bb3c"><span class="l-en">2. Line Properties</span><span class="l-ko">2. 선 특성</span></a><a href="#sec-f563"><span class="l-en">3. Intermittent Welds</span><span class="l-ko">3. 단속 용접</span></a><a href="#sec-8e77"><span class="l-en">4. Section Properties</span><span class="l-ko">4. 단면 특성</span></a><a href="#block-4"><span class="l-en">Pump Support Frame Example</span><span class="l-ko">펌프 지지 프레임 예제</span></a></nav>
+<div class="grid">
+<nav class="card toc"><b><span class="l-en">ON THIS PAGE</span><span class="l-ko">이 페이지</span></b><a href="#sec-c0df"><span class="l-en">1. Throat Thickness</span><span class="l-ko">1. 목두께</span></a><a href="#sec-bb3c"><span class="l-en">2. Line Properties</span><span class="l-ko">2. 선 특성</span></a><a href="#sec-f563"><span class="l-en">3. Intermittent Welds</span><span class="l-ko">3. 단속 용접</span></a><a href="#sec-8e77"><span class="l-en">4. Section Properties</span><span class="l-ko">4. 단면 특성</span></a><a href="#block-4"><span class="l-en">Pump Support Frame Example</span><span class="l-ko">펌프 지지 프레임 예제</span></a></nav>
+<article>
+<section class="card sec" id="sec-c0df">
+<h2><span class="l-en">1. Throat Thickness</span><span class="l-ko">1. 목두께</span></h2><div class="eqs">
+<figure class="eq"><figcaption><span class="l-en">Fillet Weld Throat</span><span class="l-ko">필릿 용접 목두께</span></figcaption><img src="images/w_eq_throat1.png" alt="Fillet Weld Throat" loading="lazy" width="557" height="82"></figure>
+<figure class="eq"><figcaption><span class="l-en">Line to Weld Conversion</span><span class="l-ko">선에서 용접부로 변환</span></figcaption><img src="images/w_eq_throat2.png" alt="Line to Weld Conversion" loading="lazy" width="232" height="166"></figure></div>
+<p class="where"><span class="l-en"><i>where</i><br><i>t</i> : throat thickness<br><i>s</i> : leg length of the fillet weld<br><i>I</i>, <i>Z</i> : moment of inertia and section modulus of the weld<br><i>I</i><sub><i>u</i></sub>, <i>Z</i><sub><i>u</i></sub> : values for the weld treated as a line<br><br>The strength of a weld is governed not by its leg length but by the thinnest section where failure occurs, the throat.<br>For an equal-leg fillet weld the throat is 0.707 times the leg, and the program first treats the weld as a line with no thickness, then multiplies by the throat to get the actual section properties.<br>This way the same method works for any weld layout.</span><span class="l-ko">여기서<br><i>t</i> : 목두께<br><i>s</i> : 필릿 용접의 다리 길이<br><i>I</i>, <i>Z</i> : 용접부의 단면2차모멘트와 단면계수<br><i>I</i><sub><i>u</i></sub>, <i>Z</i><sub><i>u</i></sub> : 용접을 선으로 본 값<br><br>용접부의 강도는 다리 길이가 아니라 파단이 일어나는 가장 얇은 단면, 즉 목두께로 정해집니다.<br>등각 필릿 용접의 목두께는 다리 길이의 0.707배이고, 프로그램은 용접을 두께가 없는 선으로 계산한 뒤 이 목두께를 곱해서 실제 단면 특성으로 바꿉니다.<br>이렇게 하면 용접 배치가 바뀌어도 같은 방법으로 계산할 수 있습니다.</span></p></section>
+<section class="card sec" id="sec-bb3c">
+<h2><span class="l-en">2. Line Properties</span><span class="l-ko">2. 선 특성</span></h2><div class="eqs">
+<figure class="eq"><figcaption><span class="l-en">4-Side Weld (All Around)</span><span class="l-ko">4면 용접 (전둘레)</span></figcaption><img src="images/w_eq_line1.png" alt="4-Side Weld (All Around)" loading="lazy" width="370" height="349"></figure>
+<figure class="eq"><figcaption><span class="l-en">3-Side Weld (C Shape)</span><span class="l-ko">3면 용접 (C자형)</span></figcaption><img src="images/w_eq_line2.png" alt="3-Side Weld (C Shape)" loading="lazy" width="456" height="418"></figure></div>
+<p class="where"><span class="l-en"><i>where</i><br><i>L</i> : total weld length<br><i>w</i>, <i>d</i> : width and depth of the weld group<br><i>I</i><sub><i>ux</i></sub>, <i>I</i><sub><i>uz</i></sub> : line moments of inertia about the x and z axes<br><i>x̄</i> : distance to the centroid<br><br>When a weld group is treated as lines, the centroid and moment of inertia can be found from the length and position of each weld line alone.<br>A four-sided weld has its centroid at the center, but a three-sided C-shaped weld has it shifted to one side, so the offset must be included with the parallel axis theorem.<br>For this reason the centroid has to be located again whenever the weld shape changes.</span><span class="l-ko">여기서<br><i>L</i> : 용접 전체 길이<br><i>w</i>, <i>d</i> : 용접군의 너비와 깊이<br><i>I</i><sub><i>ux</i></sub>, <i>I</i><sub><i>uz</i></sub> : x축·z축에 대한 선 단면2차모멘트<br><i>x̄</i> : 도심까지의 거리<br><br>용접군을 선으로 보면, 각 용접선의 길이와 위치만으로 도심과 단면2차모멘트를 구할 수 있습니다.<br>4면 용접은 도심이 가운데에 있지만, C자형 3면 용접은 도심이 한쪽으로 치우치기 때문에 평행축 정리로 이동량을 반영해야 합니다.<br>그래서 용접 형상이 바뀌면 도심 위치부터 다시 잡는 것이 중요합니다.</span></p></section>
+<section class="card sec" id="sec-f563">
+<h2><span class="l-en">3. Intermittent Welds</span><span class="l-ko">3. 단속 용접</span></h2><div class="eqs">
+<figure class="eq"><figcaption><span class="l-en">Exact Bead Integration</span><span class="l-ko">비드 정밀 적분</span></figcaption><img src="images/w_eq_beads1.png" alt="Exact Bead Integration" loading="lazy" width="439" height="265"></figure>
+<figure class="eq"><figcaption><span class="l-en">Pitch Ratio Approximation</span><span class="l-ko">피치 비율 근사</span></figcaption><img src="images/w_eq_beads2.png" alt="Pitch Ratio Approximation" loading="lazy" width="364" height="233"></figure></div>
+<p class="where"><span class="l-en"><i>where</i><br><i>x</i><sub>1,<i>i</i></sub>, <i>x</i><sub>2,<i>i</i></sub> : start and end positions of bead i<br><i>I</i><sub><i>u</i></sub> : line moment of inertia from the beads<br><i>η</i> : pitch ratio<br><i>l</i>, <i>p</i> : bead length and pitch<br><i>I</i><sub><i>u, int</i></sub>, <i>I</i><sub><i>u, cont</i></sub> : values of the intermittent and continuous weld<br><br>An intermittent weld is interrupted at a regular pitch, so its section properties are smaller than those of a continuous weld.<br>They can be reduced simply by the pitch ratio (bead length/pitch), but the result depends on where the beads actually are, so the program integrates each bead separately for an exact value.<br>Comparing the two methods shows how conservative the approximation is.</span><span class="l-ko">여기서<br><i>x</i><sub>1,<i>i</i></sub>, <i>x</i><sub>2,<i>i</i></sub> : i번째 비드의 시작·끝 위치<br><i>I</i><sub><i>u</i></sub> : 비드로 구한 선 단면2차모멘트<br><i>η</i> : 피치 비율<br><i>l</i>, <i>p</i> : 비드 길이와 피치<br><i>I</i><sub><i>u, int</i></sub>, <i>I</i><sub><i>u, cont</i></sub> : 단속 용접과 연속 용접의 값<br><br>단속 용접은 비드가 일정한 피치로 끊어져 있기 때문에, 연속 용접보다 단면 특성이 작습니다.<br>피치 비율(비드 길이/피치)을 곱해 간단히 줄일 수도 있지만, 비드의 실제 위치에 따라 결과가 달라지므로 프로그램은 비드마다 따로 적분해서 정밀하게 계산합니다.<br>두 방법을 비교하면 근사 계산이 얼마나 보수적인지 알 수 있습니다.</span></p></section>
+<section class="card sec" id="sec-8e77">
+<h2><span class="l-en">4. Section Properties</span><span class="l-ko">4. 단면 특성</span></h2><div class="eqs">
+<figure class="eq"><figcaption><span class="l-en">Polar Moment of Inertia</span><span class="l-ko">극관성모멘트</span></figcaption><img src="images/w_eq_section1.png" alt="Polar Moment of Inertia" loading="lazy" width="315" height="161"></figure>
+<figure class="eq"><figcaption><span class="l-en">Section Modulus</span><span class="l-ko">단면계수</span></figcaption><img src="images/w_eq_section2.png" alt="Section Modulus" loading="lazy" width="532" height="284"></figure></div>
+<p class="where"><span class="l-en"><i>where</i><br><i>J</i><sub><i>uy</i></sub>, <i>J</i><sub><i>y</i></sub> : polar moment of inertia (line and actual)<br><i>I</i><sub><i>ux</i></sub>, <i>I</i><sub><i>uz</i></sub> : line moments of inertia<br><i>I</i><sub><i>x</i></sub>, <i>I</i><sub><i>z</i></sub> : moments of inertia<br><i>Z</i><sub><i>x</i></sub>, <i>Z</i><sub><i>z</i></sub> : section moduli<br><i>c</i><sub><i>x</i></sub>, <i>c</i><sub><i>z</i></sub> : distances from the centroid to the farthest point<br><br>Section modulus and polar moment of inertia are needed to find the bending and torsional stresses in a weld.<br>The polar moment J is the sum of the moments of inertia about the two axes, and the section modulus is the moment of inertia divided by the distance from the centroid to the farthest point.<br>These values become the input for the weld stress check that follows.</span><span class="l-ko">여기서<br><i>J</i><sub><i>uy</i></sub>, <i>J</i><sub><i>y</i></sub> : 극관성모멘트(선, 실제)<br><i>I</i><sub><i>ux</i></sub>, <i>I</i><sub><i>uz</i></sub> : 선 단면2차모멘트<br><i>I</i><sub><i>x</i></sub>, <i>I</i><sub><i>z</i></sub> : 단면2차모멘트<br><i>Z</i><sub><i>x</i></sub>, <i>Z</i><sub><i>z</i></sub> : 단면계수<br><i>c</i><sub><i>x</i></sub>, <i>c</i><sub><i>z</i></sub> : 도심에서 가장 먼 점까지의 거리<br><br>용접부에 생기는 굽힘 응력과 비틀림 응력을 구하려면 단면계수와 극관성모멘트가 필요합니다.<br>극관성모멘트 J는 두 축의 단면2차모멘트를 더한 값이고, 단면계수는 단면2차모멘트를 도심에서 가장 먼 점까지의 거리로 나눈 값입니다.<br>이 값들이 이후 용접부 응력 검토의 입력이 됩니다.</span></p></section>
+<section class="card sec" id="block-4"><small class="ey"><span class="l-en">EXAMPLE 2</span><span class="l-ko">예제문제 2</span></small>
+<h2><span class="l-en">Pump Support Frame Example</span><span class="l-ko">펌프 지지 프레임 예제</span></h2>
+<p><span class="l-en">This example checks the weld group of a safety-related pump support frame (w = 1,500 mm, d = 1,200 mm) welded on three sides in a C shape. The fillet weld is 8 mm with 75 mm beads at a 200 mm pitch, so the throat is 5.656 mm and 22 beads (1,650 mm) are placed. The centroid moves to x̄ = 545.5 mm from the left weld. Exact bead integration gives Ix = 2.80 × 10⁹ mm⁴, Iz = 2.50 × 10⁹ mm⁴ and Jy = 5.30 × 10⁹ mm⁴, which are 8 to 13 % larger than the simple pitch ratio (η = 0.375).</span><span class="l-ko">안전성 관련 펌프 지지 프레임(w = 1,500 mm, d = 1,200 mm)을 C자형으로 3면 용접한 용접군을 검토한 예제입니다.<br>필릿 용접은 8 mm, 비드는 75 mm, 피치는 200 mm이므로 목두께는 5.656 mm이고 비드 22개(1,650 mm)가 배치됩니다.<br>도심은 왼쪽 용접선에서 x̄ = 545.5 mm 위치로 이동합니다.<br>비드 정밀 적분으로 구한 값은 Ix = 2.80 × 10⁹ mm⁴, Iz = 2.50 × 10⁹ mm⁴, Jy = 5.30 × 10⁹ mm⁴이며,<br>간단한 피치 비율(η = 0.375)로 구한 값보다 8~13 % 큽니다.</span></p><div class="figs">
+<figure><img src="images/w_ex2_input.png" alt="" loading="lazy" width="1449" height="541"></figure>
+<figure><img src="images/w_ex2_result.png" alt="" loading="lazy" width="1512" height="661"></figure></div></section></article></div>
+<!-- 본문 끝 -->
+</main>
+<footer class="foot"><span><span class="l-en">© 2025 Lee Sung-hyung</span><span class="l-ko">© 2025 이성형</span></span><a href="mailto:mguklee0505@naver.com">mguklee0505@naver.com</a></footer>
+<script src="home/page.js"></script>
+</body>
+</html>

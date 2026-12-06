@@ -1,516 +1,161 @@
 <!DOCTYPE html>
-<html style="font-size: 16px;" lang="en"><head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- 이 페이지 정보 -->
-    <title>Modern Portfolio Theory</title>
-    <meta name="keywords" content="Coherence Function">
-    <meta name="description" content="">
-    <meta property="og:title" content="Modern Portfolio Theory">
-    <meta property="og:description" content="">
-    <meta property="og:type" content="website">
-    <!-- [공통 HEAD 시작] 이 사이는 _common/head.html 내용으로 build.py 가 자동으로 채웁니다. 직접 고치지 마세요 -->
-    <meta name="theme-color" content="#478ac9">
-    <link rel="stylesheet" href="nicepage.css" media="screen">
-    <link rel="stylesheet" href="site.css" media="screen">
-    <link id="u-page-google-font" rel="stylesheet" href="https://fonts.googleapis.com/css2?display=swap&amp;family=Roboto:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900">
-    <script class="u-script" type="text/javascript" src="jquery.js" defer=""></script>
-    <script class="u-script" type="text/javascript" src="nicepage.js" defer=""></script>
-    <script type="text/javascript" src="site.js" defer=""></script>
-    <!-- [공통 HEAD 끝] -->
-    <!-- 이 페이지 전용 CSS -->
-    <link rel="stylesheet" href="Modern-Portfolio-Theory.css" media="screen">
+<html lang="en" data-title-en="Modern Portfolio Theory · Lee Sunghyung" data-title-ko="현대 포트폴리오 이론 · 이성형">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* 언어: 주소 ?lang=ko → 지난번 선택 → 브라우저 언어 순 */(function(){var l=null;try{l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('lang')}catch(e){}if(l!=='ko'&&l!=='en')l=(navigator.language||'').toLowerCase().indexOf('ko')===0?'ko':'en';document.documentElement.lang=l;try{localStorage.setItem('lang',l)}catch(e){};if(l==='ko')document.title=document.documentElement.getAttribute('data-title-ko')})();</script>
+<title>Modern Portfolio Theory · Lee Sunghyung</title>
+<meta name="description" content="Why hold stocks and bonds at 60:40?">
+<meta name="menu-here" content="Modern-Portfolio-Theory.html">
+<meta property="og:title" content="Modern Portfolio Theory · Lee Sunghyung">
+<meta property="og:description" content="Why hold stocks and bonds at 60:40?">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://www.leesunghyung.com/images/home/lab-still.jpg">
+<meta name="theme-color" content="#eef0f3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%233dff7a%22/%3E%3Ctext x=%2216%22 y=%2221%22 font-family=%22Arial%22 font-weight=%22700%22 font-size=%2211%22 fill=%22%230b2414%22 text-anchor=%22middle%22%3ELSH%3C/text%3E%3C/svg%3E">
+<link rel="canonical" href="https://www.leesunghyung.com/Modern-Portfolio-Theory.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<!-- 모양: home/home.css(공통) + home/page.css(내부 페이지). 영어·한국어 글이 한 파일에 같이 있고 class l-en / l-ko 로 하나만 보입니다 -->
+<link rel="stylesheet" href="home/home.css">
+<link rel="stylesheet" href="home/page.css">
 </head>
-  <body data-path-to-root="./" data-include-products="false" class="u-body u-clearfix u-xl-mode" data-lang="en"><!-- [공통 머리글 시작] 이 사이는 _common/header.html, menu-en.txt, menu-ko.txt 로 build.py 가 자동으로 채웁니다 -->
-<header class="u-box-shadow u-clearfix u-gradient u-header u-header" id="header" data-animation-name="" data-animation-duration="0" data-animation-delay="0" data-animation-direction=""><div class="u-clearfix u-sheet u-sheet-1">
-        <nav class="u-align-right u-dropdown-icon u-menu u-menu-hamburger u-menu-open-right u-offcanvas u-menu-1" role="navigation" data-responsive-from="XL">
-          <div class="menu-collapse">
-            <a class="u-button-style u-custom-text-color u-custom-text-hover-color u-hamburger-link u-nav-link" aria-label="Open menu" aria-controls="bb96" href="#">
-              <svg class="u-svg-link" viewBox="0 0 24 24"><use xlink:href="#svg-8176"></use></svg>
-              <svg class="u-svg-content" version="1.1" id="svg-8176" viewBox="0 0 16 16" x="0px" y="0px" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg"><g><rect y="1" width="16" height="2"></rect><rect y="7" width="16" height="2"></rect><rect y="13" width="16" height="2"></rect>
-</g></svg>
-            </a>
-          </div>
-          <div class="u-custom-menu u-nav-container">
-            <ul role="menubar" class="u-nav u-unstyled"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-custom-color-1 u-text-hover-custom-color-3" href="./">Home</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-custom-color-1 u-text-hover-custom-color-3" href="About.html">About</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-custom-color-1 u-text-hover-custom-color-3" href="#">Background</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="Background menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Seismic-Analysis.html">Seismic Analysis</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Floor-Response-Spectrum.html">Floor Response Spectrum</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-custom-color-1 u-text-hover-custom-color-3" href="#">Spectrum Tools</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="Spectrum Tools menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Coherence.html">Coherence</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="SRS-Analysis-Transfer.html">SRS Analysis Transfer</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="FFT-Analyzer.html">FFT Analyzer</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="RRS-Verification.html">RRS Verification</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-custom-color-1 u-text-hover-custom-color-3" href="#">ANSYS Tools</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="ANSYS Tools menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Ansys-Scripts.html">Ansys Scripts</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="APDL-Seismic-Analysis.html">APDL Seismic Analysis</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Extract-Nodal-Load.html">Extract Nodal Load</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Modal-to-Word.html">Modal to Word</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-custom-color-1 u-text-hover-custom-color-3" href="#">Calculation Tools</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="Calculation Tools menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Weld-Moment-of-Inertia.html">Weld Moment of Inertia</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="AutoPlot-Excel-to-Word.html">AutoPlot Excel to Word</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="PyMathcad-Worksheet.html">PyMathcad Worksheet</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="MPT-English.html">Modern Portfolio Theory</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-custom-color-1 u-text-hover-custom-color-3" href="Download.html">Download</a>
-</li></ul>
-          </div>
-          <div id="bb96" role="region" aria-label="Menu panel" class="u-custom-menu u-nav-container-collapse">
-            <div class="u-container-style u-custom-color-1 u-inner-container-layout u-opacity u-opacity-95 u-sidenav">
-              <div class="u-inner-container-layout u-sidenav-overflow">
-                <div class="u-menu-close" tabindex="-1" aria-controls="bb96" aria-label="Close menu"></div>
-                <ul role="menubar" class="u-align-center u-nav u-popupmenu-items u-text-active-custom-color-3 u-text-custom-color-2 u-text-hover-palette-1-base u-unstyled u-nav-6"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="./">Home</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="About.html">About</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="#">Background</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="Background menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Seismic-Analysis.html">Seismic Analysis</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Floor-Response-Spectrum.html">Floor Response Spectrum</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="#">Spectrum Tools</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="Spectrum Tools menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Coherence.html">Coherence</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="SRS-Analysis-Transfer.html">SRS Analysis Transfer</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="FFT-Analyzer.html">FFT Analyzer</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="RRS-Verification.html">RRS Verification</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="#">ANSYS Tools</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="ANSYS Tools menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Ansys-Scripts.html">Ansys Scripts</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="APDL-Seismic-Analysis.html">APDL Seismic Analysis</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Extract-Nodal-Load.html">Extract Nodal Load</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Modal-to-Word.html">Modal to Word</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="#">Calculation Tools</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="Calculation Tools menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Weld-Moment-of-Inertia.html">Weld Moment of Inertia</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="AutoPlot-Excel-to-Word.html">AutoPlot Excel to Word</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="PyMathcad-Worksheet.html">PyMathcad Worksheet</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="MPT-English.html">Modern Portfolio Theory</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Download.html">Download</a>
-</li></ul>
-              </div>
-            </div>
-            <div class="u-custom-color-2 u-menu-overlay u-opacity u-opacity-70"></div>
-          </div>
-          <style class="menu-style">@media (max-width: 1199px) {
-                    [data-responsive-from="LG"] .u-nav-container {
-                        display: none;
-                    }
-                    [data-responsive-from="LG"] .menu-collapse {
-                        display: block;
-                    }
-                }</style>
-        </nav>
-        <img class="u-align-left u-image u-image-contain u-image-default u-preserve-proportions u-image-1" src="images/ae8ee035-170c-245c-ffb7-a8663eb57a17.png" alt="" data-image-width="1024" data-image-height="1024" data-href="./" data-page-id="77279015" title="Home">
-        <nav class="u-align-right u-dropdown-icon u-menu u-menu-hamburger u-menu-open-right u-offcanvas u-menu-2" role="navigation" data-responsive-from="XL">
-          <div class="menu-collapse">
-            <a class="u-button-style u-custom-text-color u-custom-text-hover-color u-hamburger-link u-nav-link" aria-label="Open menu" aria-controls="bb96" href="#">
-              <svg class="u-svg-link" viewBox="0 0 24 24"><use xlink:href="#svg-6881"></use></svg>
-              <svg class="u-svg-content" version="1.1" id="svg-6881" viewBox="0 0 16 16" x="0px" y="0px" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg"><g><rect y="1" width="16" height="2"></rect><rect y="7" width="16" height="2"></rect><rect y="13" width="16" height="2"></rect>
-</g></svg>
-            </a>
-          </div>
-          <div class="u-custom-menu u-nav-container">
-            <ul role="menubar" class="menu-ko u-nav u-unstyled"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-custom-color-1 u-text-hover-custom-color-3" href="KO-Home.html">홈</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-custom-color-1 u-text-hover-custom-color-3" href="KO-About.html">소개</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-custom-color-1 u-text-hover-custom-color-3" href="#">배경 이론</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="배경 이론 menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Seismic-Analysis.html">지진해석</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Floor-Response-Spectrum.html">층응답스펙트럼(FRS)</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-custom-color-1 u-text-hover-custom-color-3" href="#">Spectrum 도구</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="Spectrum 도구 menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Coherence.html">Coherence</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-SRS-Analysis-Transfer.html">SRS 분석</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-FFT-Analyzer.html">FFT 분석기</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-RRS-Verification.html">RRS 검증</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-custom-color-1 u-text-hover-custom-color-3" href="#">ANSYS 도구</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="ANSYS 도구 menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Ansys-Scripts.html">Ansys Scripts</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-APDL-Seismic-Analysis.html">APDL 지진해석</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Extract-Nodal-Load.html">Nodal Load 추출</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Modal-to-Word.html">Modal 결과 Word 변환</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-custom-color-1 u-text-hover-custom-color-3" href="#">계산 도구</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="계산 도구 menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Weld-Moment-of-Inertia.html">용접부 단면2차모멘트</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-AutoPlot-Excel-to-Word.html">AutoPlot Excel→Word</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-PyMathcad-Worksheet.html">PyMathcad Worksheet</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Modern-Portfolio-Theory.html">현대 포트폴리오 이론</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-custom-color-1 u-text-hover-custom-color-3" href="KO-Download.html">다운로드</a>
-</li></ul>
-          </div>
-          <div id="bb96" role="region" aria-label="Menu panel" class="u-custom-menu u-nav-container-collapse">
-            <div class="u-container-style u-custom-color-1 u-inner-container-layout u-opacity u-opacity-95 u-sidenav">
-              <div class="u-inner-container-layout u-sidenav-overflow">
-                <div class="u-menu-close" tabindex="-1" aria-controls="bb96" aria-label="Close menu"></div>
-                <ul role="menubar" class="u-align-center u-nav u-popupmenu-items u-text-active-custom-color-3 u-text-custom-color-2 u-text-hover-palette-1-base u-unstyled u-nav-16"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Home.html">홈</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-About.html">소개</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="#">배경 이론</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="배경 이론 menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Seismic-Analysis.html">지진해석</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Floor-Response-Spectrum.html">층응답스펙트럼(FRS)</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="#">Spectrum 도구</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="Spectrum 도구 menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Coherence.html">Coherence</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-SRS-Analysis-Transfer.html">SRS 분석</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-FFT-Analyzer.html">FFT 분석기</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-RRS-Verification.html">RRS 검증</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="#">ANSYS 도구</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="ANSYS 도구 menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Ansys-Scripts.html">Ansys Scripts</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-APDL-Seismic-Analysis.html">APDL 지진해석</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Extract-Nodal-Load.html">Nodal Load 추출</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Modal-to-Word.html">Modal 결과 Word 변환</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="#">계산 도구</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="계산 도구 menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Weld-Moment-of-Inertia.html">용접부 단면2차모멘트</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-AutoPlot-Excel-to-Word.html">AutoPlot Excel→Word</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-PyMathcad-Worksheet.html">PyMathcad Worksheet</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Modern-Portfolio-Theory.html">현대 포트폴리오 이론</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Download.html">다운로드</a>
-</li></ul>
-              </div>
-            </div>
-            <div class="u-custom-color-2 u-menu-overlay u-opacity u-opacity-70"></div>
-          </div>
-          <style class="menu-style">@media (max-width: 1199px) {
-                    [data-responsive-from="LG"] .u-nav-container {
-                        display: none;
-                    }
-                    [data-responsive-from="LG"] .menu-collapse {
-                        display: block;
-                    }
-                }</style>
-        </nav>
-        <p class="u-text u-text-1">
-          <a href="./" data-page-id="77279015" class="u-active-none u-border-none u-btn u-button-link u-button-style u-hover-none u-none u-text-palette-1-base">EN</a> | <a href="KO-Home.html" data-page-id="99432168" class="u-active-none u-border-none u-btn u-button-link u-button-style u-hover-none u-none u-text-palette-1-base">한국어</a>
-        </p>
-      </div></header>
-<!-- [공통 머리글 끝] -->
-    <section class="ko-page u-align-center u-clearfix u-container-align-center u-container-align-center-lg u-container-align-center-md u-container-align-center-sm u-container-align-center-xl u-custom-color-2 u-section-1" id="sec-7b0e">
-      <div class="u-clearfix u-sheet u-valign-middle-lg u-valign-middle-md u-sheet-1">
-        <a href="KO-Home.html" data-page-id="99432168" class="u-active-custom-color-3 u-align-center u-btn u-button-style u-custom-color-1 u-hover-custom-color-1 u-btn-1" title="홈">홈 페이지로 돌아가기</a>
-        <h2 class="u-align-center u-text u-text-1"> Modern Portfolio Theory</h2>
-        <h4 class="u-align-center u-text u-text-2"> 왜 주식과 채권을 6:4로 보유해야 하나요?&nbsp;</h4>
-        <div class="u-align-center-xs u-expanded-width-xs u-layout-horizontal u-list u-list-1">
-          <div class="u-repeater u-repeater-1">
-            <div class="u-align-left u-container-align-center-xs u-container-align-left u-container-align-left-lg u-container-align-left-md u-container-align-left-sm u-container-align-left-xl u-container-style u-list-item u-repeater-item">
-              <div class="u-container-layout u-similar-container u-container-layout-1">
-                <img class="u-align-center u-image u-image-contain u-image-default u-preserve-proportions u-image-1" alt="" data-image-width="2285" data-image-height="1376" src="images/01EfficientFrontierSharpeMax.png">
-                <a href="" class="u-active-custom-color-3 u-align-center u-btn u-button-style u-custom-color-1 u-hover-custom-color-1 u-btn-2">다운로드<br>(준비중) 
-                </a>
-              </div>
-            </div>
-          </div>
-          <a class="u-absolute-vcenter u-gallery-nav u-gallery-nav-prev u-grey-70 u-icon-circle u-opacity u-opacity-70 u-spacing-10 u-text-white u-gallery-nav-1" href="#" role="button"><span aria-hidden="true">
-              <svg viewBox="0 0 451.847 451.847"><path d="M97.141,225.92c0-8.095,3.091-16.192,9.259-22.366L300.689,9.27c12.359-12.359,32.397-12.359,44.751,0
-c12.354,12.354,12.354,32.388,0,44.748L173.525,225.92l171.903,171.909c12.354,12.354,12.354,32.391,0,44.744
-c-12.354,12.365-32.386,12.365-44.745,0l-194.29-194.281C100.226,242.115,97.141,234.018,97.141,225.92z"></path></svg></span><span class="sr-only">
-              <svg viewBox="0 0 451.847 451.847"><path d="M97.141,225.92c0-8.095,3.091-16.192,9.259-22.366L300.689,9.27c12.359-12.359,32.397-12.359,44.751,0
-c12.354,12.354,12.354,32.388,0,44.748L173.525,225.92l171.903,171.909c12.354,12.354,12.354,32.391,0,44.744
-c-12.354,12.365-32.386,12.365-44.745,0l-194.29-194.281C100.226,242.115,97.141,234.018,97.141,225.92z"></path></svg></span>
-          </a>
-          <a class="u-absolute-vcenter u-gallery-nav u-gallery-nav-next u-grey-70 u-icon-circle u-opacity u-opacity-70 u-spacing-10 u-text-white u-gallery-nav-2" href="#" role="button"><span aria-hidden="true">
-              <svg viewBox="0 0 451.846 451.847"><path d="M345.441,248.292L151.154,442.573c-12.359,12.365-32.397,12.365-44.75,0c-12.354-12.354-12.354-32.391,0-44.744
-L278.318,225.92L106.409,54.017c-12.354-12.359-12.354-32.394,0-44.748c12.354-12.359,32.391-12.359,44.75,0l194.287,194.284
-c6.177,6.18,9.262,14.271,9.262,22.366C354.708,234.018,351.617,242.115,345.441,248.292z"></path></svg></span><span class="sr-only">
-              <svg viewBox="0 0 451.846 451.847"><path d="M345.441,248.292L151.154,442.573c-12.359,12.365-32.397,12.365-44.75,0c-12.354-12.354-12.354-32.391,0-44.744
-L278.318,225.92L106.409,54.017c-12.354-12.359-12.354-32.394,0-44.748c12.354-12.359,32.391-12.359,44.75,0l194.287,194.284
-c6.177,6.18,9.262,14.271,9.262,22.366C354.708,234.018,351.617,242.115,345.441,248.292z"></path></svg></span>
-          </a>
-        </div>
-        <p class="u-align-center u-text u-text-3"> 많은 사람들이 자산증식을 위해 증권시장에서 투자를 합니다.&nbsp;<br>각 개인은 기업가치와 기업정보를 분석하고 투자대상을 물색하여 합리적인 판단 하에 증권을 구매합니다.&nbsp;<br>
-          <br>하지만 선택한 증권의 가치가 아무리 유망하더라도&nbsp;기대수익이 클 수록 위험이 따릅니다.&nbsp;<br>반대로, 리스크를 줄이면 줄일수록 기대수익은 점점 낮아집니다.&nbsp;<br>
-          <br>투자자는 주식에 투자해서 큰 리스크를 떠앉은 채 한 순간 큰 수익을 노리거나&nbsp;<br>채권과 금과 같이 안전자산에 투자해서 리스크를 줄이되, 예금, 적금에 준하는 소소한 수익을 버는&nbsp;<br>이 두 가지 방법 밖에 없을까요?&nbsp;&nbsp;<br>
-          <br>만일 위험자산과 안전자산을 반반 보유하면 어떻게 될까요?&nbsp;<br>중간 위험, 중간 수익이 될까요?<br>
-          <br>1952년, 해리 마코위츠(Harry Markowitz)는 연구논문&nbsp;“Portfolio Selection”을 통해&nbsp;<br>현대 포트폴리오 이론(Modern Portfolio Theory, MPT)을 발표했습니다.<br>
-          <br>현대 포트폴리오 이론에선 위험자산과 안전자산 간 위험과 수익은 비선형 관계를 가짐을 입증하고<br>이를 효율적 프론티어로 불리는 그래프로 시각적으로 나타내었습니다.&nbsp;<br>
-          <br>이 페이지에선 현대 포트폴리오 이론의 효율적 프론티어를 직접 그려보고&nbsp;<br>수익과 위험의 두 목표의 비선형 관계를 확인하는 것이 목표입니다.
-        </p>
-      </div>
-    </section>
-    <section class="u-align-center u-clearfix u-container-align-center u-custom-color-2 u-section-2" id="sec-6633">
-      <div class="u-clearfix u-sheet u-valign-middle-lg u-valign-middle-md u-valign-middle-sm u-sheet-1">
-        <h2 class="u-align-center u-text u-text-default u-text-1">계산과정 </h2>
-        <div class="u-expanded-width u-layout-horizontal u-list u-list-1">
-          <div class="u-repeater u-repeater-1">
-            <div class="u-align-left u-container-align-center-sm u-container-align-center-xs u-container-align-left u-container-style u-list-item u-repeater-item u-list-item-1">
-              <div class="u-container-layout u-similar-container u-valign-top-md u-container-layout-1">
-                <p class="u-align-center u-text u-text-default u-text-2">
-                  <a class="u-active-none u-border-none u-btn u-button-link u-button-style u-hover-none u-none u-text-custom-color-1 u-btn-1" href="Modern-Portfolio-Theory.html#block-3" data-page-id="1154124349">1. 분석대상 준비 </a>
-                </p>
-              </div>
-            </div>
-            <div class="u-align-left u-container-align-center-sm u-container-align-center-xs u-container-align-left u-container-style u-list-item u-repeater-item u-list-item-2">
-              <div class="u-container-layout u-similar-container u-valign-top-md u-container-layout-2">
-                <p class="u-align-center u-text u-text-default u-text-3">
-                  <a class="u-active-none u-border-none u-btn u-button-link u-button-style u-hover-none u-none u-text-custom-color-1 u-btn-2" href="Modern-Portfolio-Theory.html#sec-39a7" data-page-id="1154124349">2. 일일 평균&nbsp;<br>기대수익률
-                  </a>
-                </p>
-              </div>
-            </div>
-            <div class="u-align-left u-container-align-center-sm u-container-align-center-xs u-container-align-left u-container-style u-list-item u-repeater-item u-list-item-3">
-              <div class="u-container-layout u-similar-container u-valign-top-md u-container-layout-3">
-                <p class="u-align-center u-text u-text-default u-text-4">
-                  <a class="u-active-none u-border-none u-btn u-button-link u-button-style u-hover-none u-none u-text-custom-color-1 u-btn-3" href="Modern-Portfolio-Theory.html#sec-c72e" data-page-id="1154124349">3. 표준편차 (위험)</a>
-                </p>
-              </div>
-            </div>
-            <div class="u-align-left u-container-align-center-sm u-container-align-center-xs u-container-align-left u-container-style u-list-item u-repeater-item u-list-item-4">
-              <div class="u-container-layout u-similar-container u-valign-top-md u-container-layout-4">
-                <p class="u-align-center u-text u-text-default u-text-5">
-                  <a class="u-active-none u-border-none u-btn u-button-link u-button-style u-hover-none u-none u-text-custom-color-1 u-btn-4" href="Modern-Portfolio-Theory.html#sec-df64" data-page-id="1154124349">4. 공분산, 상관계수</a>
-                </p>
-              </div>
-            </div>
-            <div class="u-align-left u-container-align-center-sm u-container-align-center-xs u-container-align-left u-container-style u-list-item u-repeater-item u-list-item-5">
-              <div class="u-container-layout u-similar-container u-valign-top-md u-container-layout-5">
-                <p class="u-align-center u-text u-text-default u-text-6">
-                  <a class="u-active-none u-border-none u-btn u-button-link u-button-style u-hover-none u-none u-text-custom-color-1 u-btn-5" href="Modern-Portfolio-Theory.html#sec-e744" data-page-id="1154124349">5. 몬테카를로&nbsp;<br>시뮬레이션
-                  </a>
-                </p>
-              </div>
-            </div>
-            <div class="u-align-left u-container-align-center-sm u-container-align-center-xs u-container-align-left u-container-style u-list-item u-repeater-item u-list-item-6">
-              <div class="u-container-layout u-similar-container u-valign-top-md u-container-layout-6">
-                <p class="u-align-center u-text u-text-default u-text-7">
-                  <a class="u-active-none u-border-none u-btn u-button-link u-button-style u-hover-none u-none u-text-custom-color-1 u-btn-6" href="Modern-Portfolio-Theory.html#sec-cedc" data-page-id="1154124349">6. 효율적 프론티어&nbsp;<br>시각화
-                  </a>
-                </p>
-              </div>
-            </div>
-            <div class="u-align-left u-container-align-center-sm u-container-align-center-xs u-container-align-left u-container-style u-list-item u-repeater-item u-list-item-7">
-              <div class="u-container-layout u-similar-container u-valign-top-md u-container-layout-7">
-                <p class="u-align-center u-text u-text-default u-text-8">
-                  <a class="u-active-none u-border-none u-btn u-button-link u-button-style u-hover-none u-none u-text-custom-color-1 u-btn-7" href="Modern-Portfolio-Theory.html#sec-89d6" data-page-id="1154124349">7. E-V Rule (샤프지수)</a>
-                </p>
-              </div>
-            </div>
-          </div>
-          <a class="u-absolute-vcenter u-gallery-nav u-gallery-nav-prev u-grey-70 u-icon-circle u-opacity u-opacity-70 u-spacing-10 u-text-white u-gallery-nav-1" href="#" role="button"><span aria-hidden="true">
-              <svg viewBox="0 0 451.847 451.847"><path d="M97.141,225.92c0-8.095,3.091-16.192,9.259-22.366L300.689,9.27c12.359-12.359,32.397-12.359,44.751,0
-c12.354,12.354,12.354,32.388,0,44.748L173.525,225.92l171.903,171.909c12.354,12.354,12.354,32.391,0,44.744
-c-12.354,12.365-32.386,12.365-44.745,0l-194.29-194.281C100.226,242.115,97.141,234.018,97.141,225.92z"></path></svg></span><span class="sr-only">
-              <svg viewBox="0 0 451.847 451.847"><path d="M97.141,225.92c0-8.095,3.091-16.192,9.259-22.366L300.689,9.27c12.359-12.359,32.397-12.359,44.751,0
-c12.354,12.354,12.354,32.388,0,44.748L173.525,225.92l171.903,171.909c12.354,12.354,12.354,32.391,0,44.744
-c-12.354,12.365-32.386,12.365-44.745,0l-194.29-194.281C100.226,242.115,97.141,234.018,97.141,225.92z"></path></svg></span>
-          </a>
-          <a class="u-absolute-vcenter u-gallery-nav u-gallery-nav-next u-grey-70 u-icon-circle u-opacity u-opacity-70 u-spacing-10 u-text-white u-gallery-nav-2" href="#" role="button"><span aria-hidden="true">
-              <svg viewBox="0 0 451.846 451.847"><path d="M345.441,248.292L151.154,442.573c-12.359,12.365-32.397,12.365-44.75,0c-12.354-12.354-12.354-32.391,0-44.744
-L278.318,225.92L106.409,54.017c-12.354-12.359-12.354-32.394,0-44.748c12.354-12.359,32.391-12.359,44.75,0l194.287,194.284
-c6.177,6.18,9.262,14.271,9.262,22.366C354.708,234.018,351.617,242.115,345.441,248.292z"></path></svg></span><span class="sr-only">
-              <svg viewBox="0 0 451.846 451.847"><path d="M345.441,248.292L151.154,442.573c-12.359,12.365-32.397,12.365-44.75,0c-12.354-12.354-12.354-32.391,0-44.744
-L278.318,225.92L106.409,54.017c-12.354-12.359-12.354-32.394,0-44.748c12.354-12.359,32.391-12.359,44.75,0l194.287,194.284
-c6.177,6.18,9.262,14.271,9.262,22.366C354.708,234.018,351.617,242.115,345.441,248.292z"></path></svg></span>
-          </a>
-        </div>
-      </div>
-    </section>
-    <section class="u-align-center u-clearfix u-container-align-center u-custom-color-2 u-section-3" id="block-3">
-      <div class="u-clearfix u-sheet u-valign-middle-lg u-valign-middle-md u-valign-middle-sm u-valign-middle-xs u-sheet-1">
-        <h2 class="u-align-center u-text u-text-1">1. 분석대상 준비&nbsp;</h2>
-        <p class="u-align-center u-text u-text-2"> 우선, 증권시장에 올라온 증권을 분석하기 위해 분석대상의 “Historical Stock Data”를 불러와야 합니다.&nbsp;<br>이번 예제에서는 아래의 3가지의 증권을 대상으로 분석을 수행합니다.&nbsp;<br>분석날짜는 현재로부터 대략 1년 **1 동안의 일일 종가 **2 를 불러왔습니다.&nbsp;
-        </p>
-        <img class="custom-expanded u-align-center u-image u-image-contain u-image-1" src="images/image.png" data-image-width="1325" data-image-height="264">
-        <h2 class="u-align-center u-text u-text-3">1. 분석대상 준비&nbsp;<br>(예제문제)
-        </h2>
-        <img class="u-image u-image-contain u-image-default u-image-2" src="images/image-1.png" alt="" data-image-width="764" data-image-height="672">
-        <blockquote class="u-align-left u-text u-text-4"> **1 ​) 분석날짜 : 2024-09-16 ~ 2025-09-12&nbsp;<br>**2 ) 요즘 증권시장에서는 다양한 ETF가 출시되어 있으며 배당(분배금) 지급을 목적으로 하는 상품이 많습니다.<br>높은 배당을 지급하는 ETF의 경우 반드시 배당을 재투자함을 가정한 “수정종가(adjusted close)”를 이용하여 계산을 수행하여야 합니다.
-        </blockquote>
-      </div>
-    </section>
-    <section class="u-align-center u-clearfix u-container-align-center u-container-align-center-lg u-container-align-center-md u-container-align-center-sm u-container-align-center-xl u-custom-color-2 u-section-4" id="sec-39a7">
-      <div class="u-clearfix u-sheet u-valign-middle-lg u-valign-middle-md u-valign-middle-sm u-sheet-1">
-        <h2 class="u-align-center u-text u-text-1"> 2. 일일 평균 기대수익률</h2>
-        <p class="u-align-center u-text u-text-2"> 각 주식(ETF)을 지난 1년간 보유했다고 가정했을 때 일일 평균 기대수익률(expected returns)을 계산합니다.<br>기대수익률은 아래와 같이 계산할 수 있습니다.&nbsp;
-        </p>
-        <img class="u-expanded-width-xs u-image u-image-contain u-image-default u-image-1" src="images/image-2.png" alt="" data-image-width="374" data-image-height="373">
-        <p class="u-align-center u-text u-text-3"> 좀더 쉽게 풀어쓰면 아래와 같습니다.</p>
-        <img class="u-align-center-xs u-image u-image-contain u-image-default u-image-2" src="images/image-3.png" alt="" data-image-width="716" data-image-height="163">
-        <h2 class="u-align-center u-text u-text-4"> 2. 일일 평균&nbsp;<br>기대수익률<br>(예제문제)
-        </h2>
-        <img class="u-image u-image-contain u-image-default u-image-3" src="images/image-4.png" alt="" data-image-width="1906" data-image-height="638">
-        <p class="u-align-center u-text u-text-5"> 이때 일일 평균 기대 수익률은 값이 미미하여 쉽게 와닿지 않으므로,&nbsp;<br>연간 평균 기대수익률로 변환하고자 할 때에는 아래 식과 같이 변환할 수 있습니다.
-        </p>
-        <img class="u-image u-image-contain u-image-default u-image-4" src="images/image-5.png" alt="" data-image-width="787" data-image-height="62">
-        <p class="u-align-center u-text u-text-6"> &nbsp;SPY : 0.070% / 1일 -&gt; 19.33% / 1년&nbsp;<br>&nbsp; GLD : 0.143% / 1일 -&gt; 43.50% / 1년&nbsp;<br>TLT : -0.027% / 1일 -&gt; -6.60% / 1년
-        </p>
-        <blockquote class="u-align-left u-text u-text-7"> **1 ) 개장일 : &nbsp;±252일 (주말,공휴일 제외)&nbsp;</blockquote>
-      </div>
-    </section>
-    <section class="u-align-center u-clearfix u-container-align-center u-container-align-center-lg u-container-align-center-md u-container-align-center-sm u-container-align-center-xl u-custom-color-2 u-section-5" id="sec-c72e">
-      <div class="u-clearfix u-sheet u-sheet-1">
-        <h2 class="u-align-center u-text u-text-1"> 3. 일일 수익률의 변동성<br>(표준편차)
-        </h2>
-        <p class="u-align-center u-text u-text-2"> 각 주식(ETF)을 지난 1년간 보유했다고 가정했을 때 일일 수익률의 변동성(표준편차)**1을 계산합니다.&nbsp;<br>일일 수익률의 변동성(표준편차)은 아래와 같이 계산할 수 있습니다.&nbsp;
-        </p>
-        <img class="u-align-center-xs u-image u-image-contain u-image-default u-image-1" src="images/image-8.png" alt="" data-image-width="594" data-image-height="785">
-        <p class="u-align-center u-text u-text-3">좀더 쉽게 풀어쓰면 아래와 같습니다. </p>
-        <img class="u-align-center u-image u-image-contain u-image-default u-image-2" src="images/image-9.png" alt="" data-image-width="1722" data-image-height="139">
-        <h2 class="u-align-center u-text u-text-4"> 3. 일일 수익률의 변동성<br>(표준편차)<br>(예제문제)
-        </h2>
-        <img class="u-align-center u-image u-image-contain u-image-default u-image-3" src="images/image-10.png" alt="" data-image-width="1906" data-image-height="641">
-        <p class="u-align-center u-text u-text-5"> 이때 일일 수익률의 가격 변동성은 값이 미미하여 쉽게 와닿지 않으므로,&nbsp;<br>연간 수익률의 가격 변동성으로 변환하고자 할 때에는 아래 식과 같이 변환할 수 있습니다.
-        </p>
-        <img class="u-align-center u-image u-image-contain u-image-default u-image-4" src="images/image-11.png" alt="" data-image-width="940" data-image-height="62">
-        <p class="u-align-center u-text u-text-6"> SPY : 2.612 / 1일&nbsp;-&gt; 19.60% / 1년&nbsp;<br>GLD : 2.318% / 1일 -&gt; 17.57% / 1년&nbsp;<br>TLT : 1.107% / 1일 -&gt; 13.50% / 1년
-        </p>
-        <blockquote class="u-align-left u-text u-text-7"> **1&nbsp; ) 표준편차 : 측정된 각각의 데이터가 “평균”값으로부터 “평균적으로” 얼마나 떨어져 있는가(편차)를 설명하는 방법</blockquote>
-      </div>
-    </section>
-    <section class="u-align-center u-clearfix u-container-align-center u-container-align-center-lg u-container-align-center-md u-container-align-center-sm u-container-align-center-xl u-custom-color-2 u-section-6" id="sec-df64">
-      <div class="u-clearfix u-sheet u-valign-middle-lg u-valign-middle-md u-sheet-1">
-        <h2 class="u-align-center u-text u-text-1"> 4. 공분산, 상관계수</h2>
-        <p class="u-align-center u-text u-text-2"> 공분산은 두 데이터간 상관관계를 정량적으로 계측하기 위한 수단입니다.&nbsp;<br>“Portfolio Selection”에서 나타낸 공분산 수식은 아래와 같습니다.
-        </p>
-        <img class="u-image u-image-contain u-image-default u-image-1" src="images/image-12.png" alt="" data-image-width="629" data-image-height="320">
-        <p class="u-align-center u-text u-text-3"> 위 식을 일반적인 공분산 수식으로 풀어쓰면 아래와 같습니다.</p>
-        <img class="u-align-center u-image u-image-contain u-image-default u-image-2" src="images/image-13.png" alt="" data-image-width="628" data-image-height="182">
-        <h2 class="u-align-center u-text u-text-4"> 4. 공분산, 상관계수<br>(예제문제)
-        </h2>
-        <p class="u-align-center u-text u-text-5"> 본 예제에서는 둘 이상의 증권(SPY, GLD, TLT)을 대상으로 연산을 수행하므로<br>(그리고 이후에도 다수의 증권을 대상으로 계산할 예정이므로)&nbsp;<br>행렬 연산으로 표현하면 아래와 같습니다. (간단한 계산을 위해, 3일치의 종가를 대상으로 계산하는 경우)
-        </p>
-        <img class="u-align-center u-image u-image-contain u-image-default u-image-3" src="images/image-14.png" alt="" data-image-width="1844" data-image-height="293">
-        <img class="u-align-center u-image u-image-contain u-image-default u-image-4" src="images/image-15.png" alt="" data-image-width="370" data-image-height="90">
-        <img class="u-align-center u-image u-image-contain u-image-default u-image-5" src="images/image-16.png" alt="" data-image-width="1272" data-image-height="104">
-        <p class="u-align-center u-text u-text-6"> 공분산을 계산하는건 둘 이상의 데이터의 상관관계를 확인하기 위함입니다.<br>하지만 공분산의 결과만으로는 서로간의 연관성을 직관적으로 확인하기 어렵습<span style="font-size: 1.25rem;"></span>니다.&nbsp;<br>따라서 공분산의 범위를 -1 ~ 1의 범위로 정규화(Normalizing)를 수행합니다.&nbsp; &nbsp;<br>이는 마치 서로간의 연관성이 70%인가 20%인가 처럼 백분율로 나타내는 것과 같습니다.<br>공분산 결과를 다시 불러옵니다.
-        </p>
-        <img class="u-align-center u-image u-image-contain u-image-default u-image-6" src="images/image-18.png" alt="" data-image-width="1469" data-image-height="145">
-        <p class="u-align-center u-text u-text-7"> 공분산 행렬은 각각의 데이터간의 (공)분산으로 이루어져있습니다.&nbsp;<br>상관계수(Correlation)은 아래와 같이 구합니다.&nbsp;
-        </p>
-        <img class="u-align-center u-image u-image-contain u-image-default u-image-7" src="images/image-20.png" alt="" data-image-width="881" data-image-height="297">
-        <img class="u-align-center u-image u-image-default u-image-8" src="images/image-21.png" alt="" data-image-width="558" data-image-height="157">
-        <p class="u-align-center u-text u-text-8"> 같은 자산 간에는 상관계수가 1로 나타납니다. 예) SPY vs. SPY&nbsp;<br>서로 다른 자산간에는 상관계수가 아래와 같이 계산되었습니다. 예) SPY vs. GLD&nbsp;
-        </p>
-        <img class="u-image u-image-contain u-image-default u-preserve-proportions u-image-9" src="images/image-22.png" alt="" data-image-width="202" data-image-height="78">
-        <p class="u-align-center u-text u-text-9"> 상관계수 계산 과정에서, 분자로는 두 자산간의 함께 변화하는 정도((공)분산)를&nbsp;<br>분모로 두 자산의 표준편차의 곱(분산)로 나누었습니다.<br>이에 따라 상관계수는 -1~1사이의 값을 갖도록 정규화되었습니다.<br>1에 가까울 수록 서로 양의 상관관계를 가지며&nbsp;<br>-1에 가까울 수록 서로 음의 상관관계를 가지며&nbsp;<br>0에 가까울 수록 서로 어떠한 상관관계가 없음을 의미합니다.
-        </p>
-        <p class="u-align-center u-text u-text-10"> 자산간의 상관관계 계산결과, 각 자산간 상관성이 충분히 낮다고 판단됩니다.<br>SPY vs. GLD : 0.042 : 4.2%&nbsp;<br>SPY vs. TLT : 0.114 : 11.4%&nbsp;<br>GLD vs. TLT : -0.02 : -2%
-        </p>
-        <blockquote class="u-align-left u-text u-text-11"> ** ) 공분산 계산 시 모집단을 대상으로 측정하는 경우 n으로 나누지만 표본집단(예제에서는 1년치의 데이터)을 대상으로 계산할 경우 n-1을 적용합니다.<br>**1 ) 둘 이상의 데이터를 대상으로 공분산을 계산할 경우, 공분산 행렬의 기호는&nbsp;"Σ"" 가&nbsp;사용됩니다.<br>**2 ) 각 자산의 분산과 같습니다. (계산 검산에 유용합니다.)&nbsp;<br>**3 ) 이 상관계수 값은 현재 예제에서 구한 3일치 공분산으로 구한 것이 아니라, 지난 1년간의 종가를 이용하여 구했습니다. (단 3일치의 공분산으로 상관계수를 계산하는 경우 터무니없는 값이 나오므로)
-        </blockquote>
-      </div>
-    </section>
-    <section class="u-align-center u-clearfix u-container-align-center u-container-align-center-lg u-container-align-center-md u-container-align-center-sm u-container-align-center-xl u-custom-color-2 u-section-7" id="sec-e744">
-      <div class="u-clearfix u-sheet u-sheet-1">
-        <h2 class="u-align-center u-text u-text-1"> 5. 몬테카를로&nbsp;<br>시뮬레이션
-        </h2>
-        <p class="u-align-center u-text u-text-2"> 이전까지 수행한 분석 결과는 아래와 같습니다.</p>
-        <img class="u-align-center u-image u-image-contain u-image-default u-image-1" src="images/image-23.png" alt="" data-image-width="372" data-image-height="68">
-        <img class="custom-expanded u-align-center u-image u-image-contain u-image-default u-image-2" src="images/image-24.png" alt="" data-image-width="276" data-image-height="91">
-        <p class="u-align-center u-text u-text-3"> 상관계수 계산 결과, 이 자산들은 서로 간 연관성이 충분히 낮아, 최적의 자산 분배 비율을 탐색하는데에 적합합니다.<br>(상관계수가 높은 자산들로 보유하는 것은 위험을 분산하면서 수익률을 극대화 하는 방법을 찾기 어렵습니다.)
-        </p>
-        <p class="u-align-center u-text u-text-4"> 위험자산 중 하나인 SPY만 보유할 시, 연간 19.3% 기대 수익이 있고, 가격 변동성은 19.6% 입니다.&nbsp;<br>안전자산 중 하나인 TLT만 보유할 시, 연간 -6.6% 손실이 발생하고, 가격 변동성은 13.5% 입니다.&nbsp;<br>안전자산 중 하나인 GLD만 보유할 시, 연간 43.5% 기대 수익이 있고, 가격 변동성은 17.6%입니다.&nbsp;
-        </p>
-        <p class="u-align-center u-text u-text-5"> 직관적으로 보면, 단순히 금만 보유하는 것이 합리적인 것 같습니다.<br>이 자산들을 분산해서 보유하면 중간 기대 수익에 중간 가격 변동성(위험)일까요?&nbsp;<br>수 많은 경우의 수를, 수도 없이 고려해서 그 결과를 확인해보겠습니다.
-        </p>
-        <p class="u-align-center u-text u-text-6"> 몬테카를로 시뮬레이션은 주어진 문제에서 수행할 수 있는 경우 **1 를 경계조건 **2 내 에서 수 없이 변화해가며(랜덤) 진행해보았을 때&nbsp;<br>그에 따른 결과 **3 를 나열하여 의도된 결과 **3 를 이끌어내기 위한 인자 **1 를 추정하는 귀납적 추론 방식입니다.&nbsp;<br>한마디로, 수도 없이 많은 무작위 Case Study를 시도한다는 뜻입니다.&nbsp;<br>이번 문제에서는 총 2000개의 무작위 Case Study를 수행하였습니다.
-        </p>
-        <img class="custom-expanded u-align-center u-image u-image-contain u-image-default u-image-3" src="images/image-25.png" alt="" data-image-width="918" data-image-height="525">
-      </div>
-    </section>
-    <section class="u-align-center u-clearfix u-container-align-center u-container-align-center-lg u-container-align-center-md u-container-align-center-sm u-container-align-center-xl u-custom-color-2 u-section-8" id="sec-cedc">
-      <div class="u-clearfix u-sheet u-valign-middle-lg u-valign-middle-md u-valign-middle-sm u-valign-middle-xs u-sheet-1">
-        <h2 class="u-align-center u-text u-text-1"> 6. 효율적 프론티어&nbsp;<br>시각화
-        </h2>
-        <p class="u-align-center u-text u-text-2"> 몬테카를로 시뮬레이션 결과는 아래 그래프와 같습니다.&nbsp;<br>이 그래프는 “효율적 프론티어(Efficient Frontier)”라 불립니다.&nbsp;<br>이 결과를 보면 각각의 자산들을 단독보유 했을 때 보다, 좀 더 합리적인 구간이 보입니다. (초록색 실선)&nbsp;<br>이를 “파레토 세트(Pareto Set)”라고 부릅니다.
-        </p>
-        <img class="u-align-center u-image u-image-contain u-image-default u-image-1" src="images/image-26.png" alt="" data-image-width="1241" data-image-height="747">
-        <p class="u-align-center u-text u-text-3"> 예를들어 SPY 단독보유 입장에서, 기대수익은 약 20%이고 변동성(위험)도 약 20%입니다.&nbsp;<br>하지만 자산 분배에 따라 기대수익은 동일하게 약 20%지만 변동성(위험)이 약 11%로 줄어드는 구간이 있습니다. (아래)&nbsp;
-        </p>
-        <img class="u-align-center u-image u-image-contain u-image-default u-image-2" src="images/image-27.png" alt="" data-image-width="1240" data-image-height="747">
-        <p class="u-align-center u-text u-text-4"> 예를들어 TLT 단독보유 입장에서, 변동성(위험)은 약 13%이고, 수익률은 -6.6%로 이미 손실입니다.&nbsp;<br>하지만 자산 분배에 따라, 변동성(위험)은 약 13%로 유지한 채, 수익률은 약 33%로 증가하는 구간이 있습니다. (아래)&nbsp;&nbsp;
-        </p>
-        <img class="u-align-center u-image u-image-contain u-image-default u-image-3" src="images/image-28.png" alt="" data-image-width="1240" data-image-height="747">
-        <p class="u-align-center u-text u-text-5"> 예를들어 GLD 단독보유 입장에서, 기대수익은 약 43%이고 변동성(위험)은 약 19%입니다.&nbsp;<br>GLD는 이미 파레토 세트에 걸쳐져 있으므로 GLD 단독보유도 합리적입니다.&nbsp;<br>하지만, 합리성을 유지한 채로 위험부담을 낮출 수 있는 다른 선택지(파레토 세트) 또한 보입니다. (아래)
-        </p>
-        <img class="u-image u-image-contain u-image-default u-image-4" src="images/image-29.png" alt="" data-image-width="1242" data-image-height="747">
-        <p class="u-align-center u-text u-text-6"> 여러 증권을 대상으로 분산투자를 하였을 때, 파레토 세트에 걸쳐져 있는 결과를 얻도록<br>&nbsp;자산 배분을 해야한다는 것을 알게되었습니다.&nbsp;<br>그렇다면 파레토 세트(초록색 실선) 중 어떤 선택을 해야 할까요<br>(파레토 세트는 주어진 조건에서 가장 최선의 선택의 집합이므로 이들 중 하나를 마음대로 선택하여도 무방합니다.)<br>(파레토 세트는 연속 집합이라 선택지가 무한개이므로 합리적인 하나의 선택지를 고르는 방법을 이어서 설명합니다.)
-        </p>
-      </div>
-    </section>
-    <section class="u-align-center u-clearfix u-container-align-center u-container-align-center-lg u-container-align-center-md u-container-align-center-sm u-container-align-center-xl u-custom-color-2 u-section-9" id="sec-89d6">
-      <div class="u-clearfix u-sheet u-valign-middle-lg u-valign-middle-md u-valign-middle-sm u-valign-middle-xs u-sheet-1">
-        <h2 class="u-align-center u-text u-text-1"> 7. E-V Rule (샤프지수)</h2>
-        <p class="u-align-center u-text u-text-2"> 마코위츠는 합리적인 비율을 선택하기 위해선 기대수익률(E)를 최대화하고,&nbsp;<br>변동성(분산(V),표준편차)를 최소화 해야하는 E-V Rule를 제시하였습니다.&nbsp;
-        </p>
-        <p class="u-align-center u-text u-text-3"> 이는 절충(Trade-off)관계를 가지는 두 목적함수를 최적화하는 다목적최적화 문제로써,&nbsp;<br>E-V Rule은 “샤프지수” 최대화 문제로 발전합니다.&nbsp; &nbsp;
-        </p>
-        <p class="u-align-center u-text u-text-4"> 샤프지수는 아래와 같이 구할 수 있습니다.&nbsp;</p>
-        <img class="u-align-center u-image u-image-contain u-image-default u-image-1" src="images/image-30.png" alt="" data-image-width="464" data-image-height="230">
-        <p class="u-align-center u-text u-text-5"> 샤프지수는 연간 1 위험당 기대할 수 있는 평균적인 연간 수익을 의미합니다.&nbsp;<br>즉, 샤프지수가 가장 높게 계산되는 자산 배분 비율을 찾아야 합니다.
-        </p>
-        <p class="u-align-center u-text u-text-6"> 그 비율을 찾기 전에, 기존에 수행했던 몬테카를로 시뮬레이션 (2000회의 랜덤 시뮬레이션) 결과에서&nbsp;<br>가장 높은 샤프지수를 가지는 결과를 찾아보았습니다.
-        </p>
-        <img class="u-align-center u-image u-image-contain u-image-default u-image-2" src="images/image-31.png" alt="" data-image-width="1039" data-image-height="625">
-        <img class="u-align-center u-image u-image-contain u-image-default u-image-3" src="images/image-32.png" alt="" data-image-width="792" data-image-height="117">
-        <p class="u-align-center u-text u-text-7"> 탐색 결과, 569번째 Case에서 가장 높은 샤프지수(2.617)가 계산되었고 이때의 수익과 위험, 자산 분배 비율을 표시했습니다. (위)<br>분석 결과, TLT는 사실상 보유하지 않고, SPY : GLD = 25 : 75 로 보유했을 때, 샤프지수가 가장 높은것으로 나타났습니다. **1
-        </p>
-        <p class="u-align-center u-text u-text-8"> 몬테카를로 시뮬레이션 결과에서 샤프지수 최대 결과를 선택하는 것도 충분합니다.&nbsp;<br>하지만, 분석 대상의 증권 수가 많거나, 몬테카를로 시뮬레이션을 매번 수행하는 경우 부담이 될 수도 있습니다.&nbsp;<br>이러한 경우 아래의 최적화 정식화 문제를 푸는 방법으로 샤프지수 최대값을 구할 수 있습니다.&nbsp;
-        </p>
-        <p class="u-align-center u-text u-text-9"> 우선 파레토 세트를 구하기 위한 최적화 정식화는 아래와 같습니다.</p>
-        <img class="u-align-center u-image u-image-contain u-image-default u-image-4" src="images/image-33.png" alt="" data-image-width="403" data-image-height="406">
-        <p class="u-align-center u-text u-text-10"> 이는 둘 이상의 목적함수를 가지는 다중목적 최적화 문제입니다.&nbsp;<br>다중목적 최적화 문제를 풀기위한 방법은 수도 없이 많습니다.<br>(가중치법(Weighting Method),&nbsp;ε 제한법(ε&nbsp;Constraint Method), STOM(Satisficing Trade-Off Method), 등)&nbsp;
-        </p>
-        <p class="u-align-center u-text u-text-11"> 이때, 파레토 세트 중 마코위츠가 제안했던 E-V Rule(샤프지수 최대화)를 만족하는 해를 찾기위한 정식화는 아래와 같습니다.</p>
-        <img class="u-image u-image-contain u-image-default u-image-5" src="images/image-34.png" alt="" data-image-width="434" data-image-height="238">
-        <p class="u-align-center u-text u-text-12"> 적절한 최적화 툴을 이용하여 최적화를 수행하고&nbsp;<br>아래의 표에 몬테카를로 시뮬레이션에서 선택한 해와 최적해를 비교했습니다.&nbsp;<br>두 방법 간 샤프지수 차이는 0.001로 큰 차이가 없어, 둘 중 사용하기 편한 방법으로 자산 분배 비율을 구하면 됩니다.
-        </p>
-        <img class="u-align-center u-image u-image-contain u-image-default u-image-6" src="images/image-35.png" alt="" data-image-width="792" data-image-height="150">
-        <blockquote class="u-align-left u-text u-text-13"> **1 ) 이 예제는 임의의 3가지 증권을 대상으로 단순히 지난 1년동안의 데이터로 분석한 결과입니다.&nbsp;&nbsp;</blockquote>
-      </div>
-    </section>
-    <section class="u-align-center u-clearfix u-container-align-center u-container-align-center-lg u-container-align-center-md u-container-align-center-sm u-container-align-center-xl u-custom-color-2 u-section-10" id="sec-9a1e">
-      <div class="u-clearfix u-sheet u-valign-middle-lg u-valign-middle-md u-valign-middle-sm u-valign-middle-xs u-sheet-1">
-        <h2 class="u-align-center u-text u-text-1"> 결론</h2>
-        <p class="u-align-center u-text u-text-2"> 각각의 자산들을 단독보유 했을 때 보다, 자산 분배에 따라 좀 더 합리적인 구간이 보입니다. (초록색 실선)&nbsp;<br>이를 “파레토 세트(Pareto Set)”라고 부릅니다.
-        </p>
-        <img class="u-align-center u-image u-image-contain u-image-default u-image-1" src="images/image-27.png" alt="" data-image-width="1240" data-image-height="747">
-        <p class="u-align-center u-text u-text-3"> 예를들어 SPY 단독보유 입장에서, 기대수익은 약 20%이고 변동성(위험)도 약 20%입니다.&nbsp;<br>하지만 자산 분배에 따라 기대수익은 동일하게 약 20%지만 변동성(위험)이 약 11%로 줄어드는 구간이 있습니다. (아래)&nbsp;
-        </p>
-        <img class="u-align-center u-image u-image-contain u-image-default u-image-2" src="images/image-28.png" alt="" data-image-width="1240" data-image-height="747">
-        <p class="u-align-center u-text u-text-4"> 예를들어 TLT 단독보유 입장에서, 변동성(위험)은 약 13%이고, 수익률은 -6.6%로 이미 손실입니다.&nbsp;<br>하지만 자산 분배에 따라, 변동성(위험)은 약 13%로 유지한 채, 수익률은 약 33%로 증가하는 구간이 있습니다. (아래)&nbsp;&nbsp;
-        </p>
-        <img class="u-align-center u-image u-image-contain u-image-default u-image-3" src="images/image-29.png" alt="" data-image-width="1242" data-image-height="747">
-        <p class="u-align-center u-text u-text-5"> 예를들어 GLD 단독보유 입장에서, 기대수익은 약 43%이고 변동성(위험)은 약 19%입니다.&nbsp;<br>GLD는 이미 파레토 세트에 걸쳐져 있으므로 GLD 단독보유도 합리적입니다.&nbsp;<br>하지만, 합리성을 유지한 채로 위험부담을 낮출 수 있는 다른 선택지(파레토 세트) 또한 보입니다. (아래)
-        </p>
-        <img class="u-align-center u-image u-image-contain u-image-default u-image-4" src="images/image-29.png" alt="" data-image-width="1242" data-image-height="747">
-        <p class="u-align-center u-text u-text-6"> 여러 증권을 분산투자를 하였을 때, 파레토 세트에 걸쳐져 있는 결과를 얻도록<br>&nbsp;자산 배분을 해야한다는 것을 알게되었습니다.&nbsp;
-        </p>
-        <p class="u-align-center u-text u-text-7"> 마코위츠는 합리적인 비율을 선택하기 위해선 기대수익률(E)를 최대화하고,&nbsp;<br>변동성(분산(V),표준편차)를 최소화 해야하는 E-V Rule를 제시하였습니다. (샤프지수 최대화 문제)
-        </p>
-        <p class="u-align-center u-text u-text-8"> 샤프지수는 연간 1 위험당 기대할 수 있는 평균적인 연간 수익을 의미합니다.&nbsp;<br>즉, 샤프지수가 가장 높게 계산되는 자산 배분 비율을 찾아야 합니다.<br>본 예제 문제에서는 TLT는 사실상 보유하지 않고, SPY : GLD = 25 : 75 로 보유했을 때, 샤프지수가 가장 높은것으로 나타났습니다. **1
-        </p>
-        <p class="u-align-center u-text u-text-custom-color-3 u-text-9"> 본 페이지 상단에서 소개한 "​왜 주식과 채권을 6:4로 보유해야 하나요?" 물음의 대답은<br>말 그대로 주식과 채권을 6:4로 보유하라는 의미는 아니고<br>위험자산과 안전자산을 분배해서 보유하되, 최소한 파레토 세트 내에 걸쳐있는 분배 비율을 찾아서 보유하거나<br>샤프지수가 최대가 되는 분배 비율을 계산하여 보유해야 한다는 것입니다.
-        </p>
-        <blockquote class="u-align-left u-text u-text-10"> **1 ) 이 예제는 임의의 3가지 증권을 대상으로 단순히 지난 1년동안의 데이터로 분석한 결과입니다.&nbsp;&nbsp;</blockquote>
-      </div>
-    </section>
-    
-    
-    
-    <!-- [공통 바닥글 시작] 이 사이는 _common/footer.html 로 build.py 가 자동으로 채웁니다 -->
-<footer class="u-clearfix u-footer u-gradient u-footer" id="footer"><div class="u-clearfix u-sheet u-valign-middle u-sheet-1">
-        <div class="data-layout-selected u-clearfix u-expanded-width u-gutter-30 u-layout-wrap u-layout-wrap-1">
-          <div class="u-gutter-0 u-layout">
-            <div class="u-layout-row">
-              <div class="u-align-left u-container-align-left u-container-style u-layout-cell u-left-cell u-size-30 u-layout-cell-1">
-                <div class="u-container-layout u-valign-top-lg u-valign-top-md u-valign-top-sm u-valign-top-xs u-container-layout-1">
-                  <h6 class="u-text u-text-1">Infomation</h6>
-                  <div class="u-clearfix u-custom-html u-custom-html-1"><!-- 프로젝트 카드 휠 스크립트는 site.js 로 옮겼습니다 -->
-                  </div>
-                </div>
-              </div>
-              <div class="u-align-left u-container-align-left u-container-align-right u-container-style u-layout-cell u-right-cell u-size-30 u-layout-cell-2">
-                <div class="u-container-layout u-valign-top u-container-layout-2">
-                  <h6 class="u-align-right u-text u-text-2"> mguklee0505@naver.com</h6>
-                  <p class="u-align-right u-small-text u-text u-text-variant u-text-3"> © 2025 by Lee Sung-hyung's website.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div></footer>
-<!-- [공통 바닥글 끝] -->
-  
-</body></html>
+<body class="pg">
+<header class="card top">
+  <a class="brand" href="./"><i>LSH</i><span class="l-en">Lee Sunghyung</span><span class="l-ko">이성형</span></a>
+  <!-- [홈 메뉴 시작] 이 사이는 _common/menu-en.txt 로 build.py 가 자동으로 채웁니다. 직접 고치지 마세요 -->
+    <nav class="hnav l-en"><a href="./">Home</a><a href="About.html">About</a><div class="dd"><button type="button">Background</button><div class="pop"><a href="Seismic-Analysis.html">Seismic Analysis</a><a href="Floor-Response-Spectrum.html">Floor Response Spectrum</a></div></div><div class="dd"><button type="button">Spectrum Tools</button><div class="pop"><a href="Coherence.html">Coherence</a><a href="SRS-Analysis-Transfer.html">SRS Analysis Transfer</a><a href="FFT-Analyzer.html">FFT Analyzer</a><a href="RRS-Verification.html">RRS Verification</a></div></div><div class="dd"><button type="button">ANSYS Tools</button><div class="pop"><a href="Ansys-Scripts.html">Ansys Scripts</a><a href="APDL-Seismic-Analysis.html">APDL Seismic Analysis</a><a href="Extract-Nodal-Load.html">Extract Nodal Load</a><a href="Modal-to-Word.html">Modal to Word</a></div></div><div class="dd cur"><button type="button">Calculation Tools</button><div class="pop"><a href="Weld-Moment-of-Inertia.html">Weld Moment of Inertia</a><a href="AutoPlot-Excel-to-Word.html">AutoPlot Excel to Word</a><a href="PyMathcad-Worksheet.html">PyMathcad Worksheet</a><a href="Modern-Portfolio-Theory.html" class="on">Modern Portfolio Theory</a></div></div><a href="Download.html">Download</a></nav>
+    <nav class="hnav l-ko"><a href="./">홈</a><a href="About.html">소개</a><div class="dd"><button type="button">배경 이론</button><div class="pop"><a href="Seismic-Analysis.html">지진해석</a><a href="Floor-Response-Spectrum.html">층응답스펙트럼(FRS)</a></div></div><div class="dd"><button type="button">Spectrum 도구</button><div class="pop"><a href="Coherence.html">Coherence</a><a href="SRS-Analysis-Transfer.html">SRS 분석</a><a href="FFT-Analyzer.html">FFT 분석기</a><a href="RRS-Verification.html">RRS 검증</a></div></div><div class="dd"><button type="button">ANSYS 도구</button><div class="pop"><a href="Ansys-Scripts.html">Ansys Scripts</a><a href="APDL-Seismic-Analysis.html">APDL 지진해석</a><a href="Extract-Nodal-Load.html">Nodal Load 추출</a><a href="Modal-to-Word.html">Modal 결과 Word 변환</a></div></div><div class="dd cur"><button type="button">계산 도구</button><div class="pop"><a href="Weld-Moment-of-Inertia.html">용접부 단면2차모멘트</a><a href="AutoPlot-Excel-to-Word.html">AutoPlot Excel→Word</a><a href="PyMathcad-Worksheet.html">PyMathcad Worksheet</a><a href="Modern-Portfolio-Theory.html" class="on">현대 포트폴리오 이론</a></div></div><a href="Download.html">다운로드</a></nav>
+    <div class="sheet" id="sheet"><div class="srbox"><input class="sr" type="search" aria-label="search"><div class="sres"></div></div><div class="l-en"><a href="./">Home</a><a href="About.html">About</a><div class="grp"><b>Background</b><a href="Seismic-Analysis.html">Seismic Analysis</a><a href="Floor-Response-Spectrum.html">Floor Response Spectrum</a></div><div class="grp"><b>Spectrum Tools</b><a href="Coherence.html">Coherence</a><a href="SRS-Analysis-Transfer.html">SRS Analysis Transfer</a><a href="FFT-Analyzer.html">FFT Analyzer</a><a href="RRS-Verification.html">RRS Verification</a></div><div class="grp"><b>ANSYS Tools</b><a href="Ansys-Scripts.html">Ansys Scripts</a><a href="APDL-Seismic-Analysis.html">APDL Seismic Analysis</a><a href="Extract-Nodal-Load.html">Extract Nodal Load</a><a href="Modal-to-Word.html">Modal to Word</a></div><div class="grp cur"><b>Calculation Tools</b><a href="Weld-Moment-of-Inertia.html">Weld Moment of Inertia</a><a href="AutoPlot-Excel-to-Word.html">AutoPlot Excel to Word</a><a href="PyMathcad-Worksheet.html">PyMathcad Worksheet</a><a href="Modern-Portfolio-Theory.html" class="on">Modern Portfolio Theory</a></div><a href="Download.html">Download</a></div><div class="l-ko"><a href="./">홈</a><a href="About.html">소개</a><div class="grp"><b>배경 이론</b><a href="Seismic-Analysis.html">지진해석</a><a href="Floor-Response-Spectrum.html">층응답스펙트럼(FRS)</a></div><div class="grp"><b>Spectrum 도구</b><a href="Coherence.html">Coherence</a><a href="SRS-Analysis-Transfer.html">SRS 분석</a><a href="FFT-Analyzer.html">FFT 분석기</a><a href="RRS-Verification.html">RRS 검증</a></div><div class="grp"><b>ANSYS 도구</b><a href="Ansys-Scripts.html">Ansys Scripts</a><a href="APDL-Seismic-Analysis.html">APDL 지진해석</a><a href="Extract-Nodal-Load.html">Nodal Load 추출</a><a href="Modal-to-Word.html">Modal 결과 Word 변환</a></div><div class="grp cur"><b>계산 도구</b><a href="Weld-Moment-of-Inertia.html">용접부 단면2차모멘트</a><a href="AutoPlot-Excel-to-Word.html">AutoPlot Excel→Word</a><a href="PyMathcad-Worksheet.html">PyMathcad Worksheet</a><a href="Modern-Portfolio-Theory.html" class="on">현대 포트폴리오 이론</a></div><a href="Download.html">다운로드</a></div></div>
+    <!-- [홈 메뉴 끝] -->
+  <div class="search"><span>⌕</span><input type="search" placeholder="Search pages…" aria-label="Search"><div class="sres"></div></div>
+  <span class="lang"><button data-l="en">EN</button> · <button data-l="ko">한국어</button></span>
+  <button class="mbtn" id="mbtn" aria-label="Menu">☰</button>
+</header>
+<main class="wrap">
+<!-- 본문 시작 -->
+<div class="crumb"><a href="./"><span class="l-en">Home</span><span class="l-ko">홈</span></a> › <span class="l-en">Calculation Tools</span><span class="l-ko">계산 도구</span> › <b><span class="l-en">Modern Portfolio Theory</span><span class="l-ko">현대 포트폴리오 이론</span></b></div>
+<section class="hero2"><div class="ht"><small><span class="l-en">CALCULATION TOOLS</span><span class="l-ko">계산 도구</span></small><h1>Modern Portfolio Theory</h1>
+<p class="lead"><span class="l-en">Why hold stocks and bonds at 60:40?</span><span class="l-ko">왜 주식과 채권을 6:4로 보유해야 하나요?</span></p><div class="hbtn"><a class="btn pri" href=""><span class="l-en">Download<br>(coming soon)</span><span class="l-ko">다운로드<br>(준비중)</span></a></div></div>
+<figure class="card shot"><img class="l-en" src="images/en-mpt-01.png" alt="Modern Portfolio Theory" loading="lazy" width="1920" height="1156"><img class="l-ko" src="images/01EfficientFrontierSharpeMax.png" alt="Modern Portfolio Theory" loading="lazy" width="2285" height="1376"></figure></section>
+<nav class="mtoc"><a href="#sec-7b0e"><span class="l-en">Introduction</span><span class="l-ko">들어가며</span></a><a href="#sec-6633"><span class="l-en">Calculation Steps</span><span class="l-ko">계산과정</span></a><a href="#block-3"><span class="l-en">1. Preparing the Data</span><span class="l-ko">1. 분석대상 준비</span></a><a href="#s4"><span class="l-en">1. Preparing the Data (Example)</span><span class="l-ko">1. 분석대상 준비 (예제문제)</span></a><a href="#sec-39a7"><span class="l-en">2. Daily Mean Expected Return</span><span class="l-ko">2. 일일 평균 기대수익률</span></a><a href="#s6"><span class="l-en">2. Daily Mean Expected Return (Example)</span><span class="l-ko">2. 일일 평균 기대수익률 (예제문제)</span></a><a href="#sec-c72e"><span class="l-en">3. Volatility of Daily Returns (Standard Deviation)</span><span class="l-ko">3. 일일 수익률의 변동성 (표준편차)</span></a><a href="#s8"><span class="l-en">3. Volatility of Daily Returns (Standard Deviation) (Example)</span><span class="l-ko">3. 일일 수익률의 변동성 (표준편차) (예제문제)</span></a><a href="#sec-df64"><span class="l-en">4. Covariance and Correlation</span><span class="l-ko">4. 공분산, 상관계수</span></a><a href="#s10"><span class="l-en">4. Covariance and Correlation (Example)</span><span class="l-ko">4. 공분산, 상관계수 (예제문제)</span></a><a href="#sec-e744"><span class="l-en">5. Monte Carlo Simulation</span><span class="l-ko">5. 몬테카를로 시뮬레이션</span></a><a href="#sec-cedc"><span class="l-en">6. Efficient Frontier Visualization</span><span class="l-ko">6. 효율적 프론티어 시각화</span></a><a href="#sec-89d6"><span class="l-en">7. E-V Rule (Sharpe Ratio)</span><span class="l-ko">7. E-V Rule (샤프지수)</span></a><a href="#sec-9a1e"><span class="l-en">Conclusion</span><span class="l-ko">결론</span></a></nav>
+<div class="grid">
+<nav class="card toc"><b><span class="l-en">ON THIS PAGE</span><span class="l-ko">이 페이지</span></b><a href="#sec-7b0e"><span class="l-en">Introduction</span><span class="l-ko">들어가며</span></a><a href="#sec-6633"><span class="l-en">Calculation Steps</span><span class="l-ko">계산과정</span></a><a href="#block-3"><span class="l-en">1. Preparing the Data</span><span class="l-ko">1. 분석대상 준비</span></a><a href="#s4"><span class="l-en">1. Preparing the Data (Example)</span><span class="l-ko">1. 분석대상 준비 (예제문제)</span></a><a href="#sec-39a7"><span class="l-en">2. Daily Mean Expected Return</span><span class="l-ko">2. 일일 평균 기대수익률</span></a><a href="#s6"><span class="l-en">2. Daily Mean Expected Return (Example)</span><span class="l-ko">2. 일일 평균 기대수익률 (예제문제)</span></a><a href="#sec-c72e"><span class="l-en">3. Volatility of Daily Returns (Standard Deviation)</span><span class="l-ko">3. 일일 수익률의 변동성 (표준편차)</span></a><a href="#s8"><span class="l-en">3. Volatility of Daily Returns (Standard Deviation) (Example)</span><span class="l-ko">3. 일일 수익률의 변동성 (표준편차) (예제문제)</span></a><a href="#sec-df64"><span class="l-en">4. Covariance and Correlation</span><span class="l-ko">4. 공분산, 상관계수</span></a><a href="#s10"><span class="l-en">4. Covariance and Correlation (Example)</span><span class="l-ko">4. 공분산, 상관계수 (예제문제)</span></a><a href="#sec-e744"><span class="l-en">5. Monte Carlo Simulation</span><span class="l-ko">5. 몬테카를로 시뮬레이션</span></a><a href="#sec-cedc"><span class="l-en">6. Efficient Frontier Visualization</span><span class="l-ko">6. 효율적 프론티어 시각화</span></a><a href="#sec-89d6"><span class="l-en">7. E-V Rule (Sharpe Ratio)</span><span class="l-ko">7. E-V Rule (샤프지수)</span></a><a href="#sec-9a1e"><span class="l-en">Conclusion</span><span class="l-ko">결론</span></a></nav>
+<article>
+<section class="card sec" id="sec-7b0e">
+<p><span class="l-en">Many people invest in the stock market to grow their assets.<br>Each investor analyzes company value and information, looks for targets and buys securities based on a rational judgment.<br><br>But however promising a security may be, a higher expected return always comes with higher risk.<br>Conversely, the more you reduce the risk, the lower the expected return becomes.<br><br>Are these really the only two options?<br>Invest in stocks and take on a large risk for a chance at a big return,<br>or invest in safe assets such as bonds and gold to cut the risk, and earn only a small return close to a savings account.<br><br>What if you hold risky and safe assets half and half?<br>Would you get medium risk and medium return?<br><br>In 1952, Harry Markowitz published Modern Portfolio Theory (MPT) in his paper “Portfolio Selection”.<br><br>Modern Portfolio Theory proved that risk and return between risky and safe assets have a nonlinear relationship,<br>and showed it visually in a graph called the efficient frontier.<br><br>The goal of this page is to draw the efficient frontier of Modern Portfolio Theory yourself<br>and see the nonlinear relationship between the two objectives, return and risk.</span><span class="l-ko">많은 사람들이 자산증식을 위해 증권시장에서 투자를 합니다.<br>각 개인은 기업가치와 기업정보를 분석하고 투자대상을 물색하여 합리적인 판단 하에 증권을 구매합니다.<br><br>하지만 선택한 증권의 가치가 아무리 유망하더라도 기대수익이 클 수록 위험이 따릅니다.<br>반대로, 리스크를 줄이면 줄일수록 기대수익은 점점 낮아집니다.<br><br>투자자는 주식에 투자해서 큰 리스크를 떠앉은 채 한 순간 큰 수익을 노리거나<br>채권과 금과 같이 안전자산에 투자해서 리스크를 줄이되, 예금, 적금에 준하는 소소한 수익을 버는<br>이 두 가지 방법 밖에 없을까요?<br><br>만일 위험자산과 안전자산을 반반 보유하면 어떻게 될까요?<br>중간 위험, 중간 수익이 될까요?<br><br>1952년, 해리 마코위츠(Harry Markowitz)는 연구논문 “Portfolio Selection”을 통해<br>현대 포트폴리오 이론(Modern Portfolio Theory, MPT)을 발표했습니다.<br><br>현대 포트폴리오 이론에선 위험자산과 안전자산 간 위험과 수익은 비선형 관계를 가짐을 입증하고<br>이를 효율적 프론티어로 불리는 그래프로 시각적으로 나타내었습니다.<br><br>이 페이지에선 현대 포트폴리오 이론의 효율적 프론티어를 직접 그려보고<br>수익과 위험의 두 목표의 비선형 관계를 확인하는 것이 목표입니다.</span></p></section>
+<section class="card sec" id="sec-6633">
+<h2><span class="l-en">Calculation Steps</span><span class="l-ko">계산과정</span></h2>
+<nav class="steplinks"><a href="#block-3"><span><span class="l-en">1. Preparing the Data</span><span class="l-ko">1. 분석대상 준비</span></span></a><a href="#sec-39a7"><span><span class="l-en">2. Daily Mean<br>Expected Return</span><span class="l-ko">2. 일일 평균<br>기대수익률</span></span></a><a href="#sec-c72e"><span><span class="l-en">3. Standard Deviation (Risk)</span><span class="l-ko">3. 표준편차 (위험)</span></span></a><a href="#sec-df64"><span><span class="l-en">4. Covariance and<br>Correlation</span><span class="l-ko">4. 공분산, 상관계수</span></span></a><a href="#sec-e744"><span><span class="l-en">5. Monte Carlo<br>Simulation</span><span class="l-ko">5. 몬테카를로<br>시뮬레이션</span></span></a><a href="#sec-cedc"><span><span class="l-en">6. Efficient Frontier<br>Visualization</span><span class="l-ko">6. 효율적 프론티어<br>시각화</span></span></a><a href="#sec-89d6"><span><span class="l-en">7. E-V Rule (Sharpe Ratio)</span><span class="l-ko">7. E-V Rule (샤프지수)</span></span></a></nav></section>
+<section class="card sec" id="block-3">
+<h2><span class="l-en">1. Preparing the Data</span><span class="l-ko">1. 분석대상 준비</span></h2>
+<p><span class="l-en">First, to analyze securities listed on the market, we need to load the “Historical Stock Data” of each target.<br>In this example, the analysis is performed on the three securities below.<br>The daily closing prices **2 for about the last year **1 were loaded.</span><span class="l-ko">우선, 증권시장에 올라온 증권을 분석하기 위해 분석대상의 “Historical Stock Data”를 불러와야 합니다.<br>이번 예제에서는 아래의 3가지의 증권을 대상으로 분석을 수행합니다.<br>분석날짜는 현재로부터 대략 1년 **1 동안의 일일 종가 **2 를 불러왔습니다.</span></p>
+<figure><img class="l-en" src="images/en-mpt-02.png" alt="" loading="lazy" width="1325" height="264"><img class="l-ko" src="images/image.png" alt="" loading="lazy" width="1325" height="264"></figure></section>
+<section class="card sec" id="s4">
+<h2><span class="l-en">1. Preparing the Data<br>(Example)</span><span class="l-ko">1. 분석대상 준비<br>(예제문제)</span></h2>
+<figure><img class="l-en" src="images/en-mpt-03.png" alt="" loading="lazy" width="764" height="672"><img class="l-ko" src="images/image-1.png" alt="" loading="lazy" width="764" height="672"></figure></section>
+<section class="card sec" id="sec-39a7">
+<h2><span class="l-en">2. Daily Mean Expected Return</span><span class="l-ko">2. 일일 평균 기대수익률</span></h2>
+<p><span class="l-en">Assuming each stock (ETF) was held for the past year, we calculate its daily mean expected return.<br>The expected return can be calculated as follows.</span><span class="l-ko">각 주식(ETF)을 지난 1년간 보유했다고 가정했을 때 일일 평균 기대수익률(expected returns)을 계산합니다.<br>기대수익률은 아래와 같이 계산할 수 있습니다.</span></p>
+<figure><img class="l-en" src="images/en-mpt-04.png" alt="" loading="lazy" width="374" height="373"><img class="l-ko" src="images/image-2.png" alt="" loading="lazy" width="374" height="373"></figure>
+<p><span class="l-en">Written out more simply, it looks like this.</span><span class="l-ko">좀더 쉽게 풀어쓰면 아래와 같습니다.</span></p>
+<figure><img class="l-en" src="images/en-mpt-05.png" alt="" loading="lazy" width="716" height="163"><img class="l-ko" src="images/image-3.png" alt="" loading="lazy" width="716" height="163"></figure></section>
+<section class="card sec" id="s6">
+<h2><span class="l-en">2. Daily Mean<br>Expected Return<br>(Example)</span><span class="l-ko">2. 일일 평균<br>기대수익률<br>(예제문제)</span></h2>
+<figure><img class="l-en" src="images/en-mpt-06.png" alt="" loading="lazy" width="1906" height="638"><img class="l-ko" src="images/image-4.png" alt="" loading="lazy" width="1906" height="638"></figure>
+<p><span class="l-en">The daily mean expected return is so small that it is hard to get a feel for,<br>so it can be converted to an annual mean expected return with the formula below.</span><span class="l-ko">이때 일일 평균 기대 수익률은 값이 미미하여 쉽게 와닿지 않으므로,<br>연간 평균 기대수익률로 변환하고자 할 때에는 아래 식과 같이 변환할 수 있습니다.</span></p>
+<figure><img class="l-en" src="images/en-mpt-07.png" alt="" loading="lazy" width="787" height="62"><img class="l-ko" src="images/image-5.png" alt="" loading="lazy" width="787" height="62"></figure>
+<p><span class="l-en">SPY : 0.070% / day -&gt; 19.33% / year<br>GLD : 0.143% / day -&gt; 43.50% / year<br>TLT : -0.027% / day -&gt; -6.60% / year</span><span class="l-ko">SPY : 0.070% / 1일 -&gt; 19.33% / 1년<br>GLD : 0.143% / 1일 -&gt; 43.50% / 1년<br>TLT : -0.027% / 1일 -&gt; -6.60% / 1년</span></p></section>
+<section class="card sec" id="sec-c72e">
+<h2><span class="l-en">3. Volatility of Daily Returns<br>(Standard Deviation)</span><span class="l-ko">3. 일일 수익률의 변동성<br>(표준편차)</span></h2>
+<p><span class="l-en">Assuming each stock (ETF) was held for the past year, we calculate the volatility (standard deviation) **1 of its daily returns.<br>The volatility (standard deviation) of daily returns can be calculated as follows.</span><span class="l-ko">각 주식(ETF)을 지난 1년간 보유했다고 가정했을 때 일일 수익률의 변동성(표준편차)**1을 계산합니다.<br>일일 수익률의 변동성(표준편차)은 아래와 같이 계산할 수 있습니다.</span></p>
+<figure><img class="l-en" src="images/en-mpt-08.png" alt="" loading="lazy" width="594" height="785"><img class="l-ko" src="images/image-8.png" alt="" loading="lazy" width="594" height="785"></figure>
+<p><span class="l-en">Written out more simply, it looks like this.</span><span class="l-ko">좀더 쉽게 풀어쓰면 아래와 같습니다.</span></p>
+<figure><img class="l-en" src="images/en-mpt-09.png" alt="" loading="lazy" width="1722" height="139"><img class="l-ko" src="images/image-9.png" alt="" loading="lazy" width="1722" height="139"></figure></section>
+<section class="card sec" id="s8">
+<h2><span class="l-en">3. Volatility of Daily Returns<br>(Standard Deviation)<br>(Example)</span><span class="l-ko">3. 일일 수익률의 변동성<br>(표준편차)<br>(예제문제)</span></h2>
+<figure><img class="l-en" src="images/en-mpt-10.png" alt="" loading="lazy" width="1906" height="641"><img class="l-ko" src="images/image-10.png" alt="" loading="lazy" width="1906" height="641"></figure>
+<p><span class="l-en">The daily price volatility is so small that it is hard to get a feel for,<br>so it can be converted to annual price volatility with the formula below.</span><span class="l-ko">이때 일일 수익률의 가격 변동성은 값이 미미하여 쉽게 와닿지 않으므로,<br>연간 수익률의 가격 변동성으로 변환하고자 할 때에는 아래 식과 같이 변환할 수 있습니다.</span></p>
+<figure><img class="l-en" src="images/en-mpt-11.png" alt="" loading="lazy" width="940" height="62"><img class="l-ko" src="images/image-11.png" alt="" loading="lazy" width="940" height="62"></figure>
+<p><span class="l-en">SPY : 2.612 / day -&gt; 19.60% / year<br>GLD : 2.318% / day -&gt; 17.57% / year<br>TLT : 1.107% / day -&gt; 13.50% / year</span><span class="l-ko">SPY : 2.612 / 1일 -&gt; 19.60% / 1년<br>GLD : 2.318% / 1일 -&gt; 17.57% / 1년<br>TLT : 1.107% / 1일 -&gt; 13.50% / 1년</span></p></section>
+<section class="card sec" id="sec-df64">
+<h2><span class="l-en">4. Covariance and Correlation</span><span class="l-ko">4. 공분산, 상관계수</span></h2>
+<p><span class="l-en">Covariance is a way to measure the relationship between two data sets quantitatively.<br>The covariance formula given in “Portfolio Selection” is as follows.</span><span class="l-ko">공분산은 두 데이터간 상관관계를 정량적으로 계측하기 위한 수단입니다.<br>“Portfolio Selection”에서 나타낸 공분산 수식은 아래와 같습니다.</span></p>
+<figure><img class="l-en" src="images/en-mpt-12.png" alt="" loading="lazy" width="629" height="320"><img class="l-ko" src="images/image-12.png" alt="" loading="lazy" width="629" height="320"></figure>
+<p><span class="l-en">Written as the usual covariance formula, it becomes the following.</span><span class="l-ko">위 식을 일반적인 공분산 수식으로 풀어쓰면 아래와 같습니다.</span></p>
+<figure><img src="images/image-13.png" alt="" loading="lazy" width="628" height="182"></figure></section>
+<section class="card sec" id="s10">
+<h2><span class="l-en">4. Covariance and Correlation<br>(Example)</span><span class="l-ko">4. 공분산, 상관계수<br>(예제문제)</span></h2>
+<p><span class="l-en">In this example the calculation is done for more than one security (SPY, GLD, TLT),<br>(and many securities will be handled later as well),<br>so it is written as a matrix operation as below. (For a simple calculation, only three days of closing prices are used.)</span><span class="l-ko">본 예제에서는 둘 이상의 증권(SPY, GLD, TLT)을 대상으로 연산을 수행하므로<br>(그리고 이후에도 다수의 증권을 대상으로 계산할 예정이므로)<br>행렬 연산으로 표현하면 아래와 같습니다. (간단한 계산을 위해, 3일치의 종가를 대상으로 계산하는 경우)</span></p><div class="figs">
+<figure><img class="l-en" src="images/en-mpt-14.png" alt="" loading="lazy" width="1844" height="293"><img class="l-ko" src="images/image-14.png" alt="" loading="lazy" width="1844" height="293"></figure>
+<figure><img src="images/image-15.png" alt="" loading="lazy" width="370" height="90"></figure>
+<figure><img src="images/image-16.png" alt="" loading="lazy" width="1272" height="104"></figure></div>
+<p><span class="l-en">We calculate the covariance to check the relationship between two or more data sets.<br>But the covariance alone does not show intuitively how strongly they are related.<br>So the covariance is normalized to the range of -1 to 1.<br>This is like expressing the relationship as a percentage, such as 70% or 20%.<br>Let’s bring back the covariance result.</span><span class="l-ko">공분산을 계산하는건 둘 이상의 데이터의 상관관계를 확인하기 위함입니다.<br>하지만 공분산의 결과만으로는 서로간의 연관성을 직관적으로 확인하기 어렵습니다.<br>따라서 공분산의 범위를 -1 ~ 1의 범위로 정규화(Normalizing)를 수행합니다.<br>이는 마치 서로간의 연관성이 70%인가 20%인가 처럼 백분율로 나타내는 것과 같습니다.<br>공분산 결과를 다시 불러옵니다.</span></p>
+<figure><img class="l-en" src="images/en-mpt-17.png" alt="" loading="lazy" width="1469" height="145"><img class="l-ko" src="images/image-18.png" alt="" loading="lazy" width="1469" height="145"></figure>
+<p><span class="l-en">The covariance matrix is made up of the (co)variances between each pair of data sets.<br>The correlation coefficient is obtained as follows.</span><span class="l-ko">공분산 행렬은 각각의 데이터간의 (공)분산으로 이루어져있습니다.<br>상관계수(Correlation)은 아래와 같이 구합니다.</span></p><div class="figs">
+<figure><img src="images/image-20.png" alt="" loading="lazy" width="881" height="297"></figure>
+<figure><img class="l-en" src="images/en-mpt-19.png" alt="" loading="lazy" width="558" height="157"><img class="l-ko" src="images/image-21.png" alt="" loading="lazy" width="558" height="157"></figure></div>
+<p><span class="l-en">Between the same asset, the correlation coefficient is 1. e.g. SPY vs. SPY<br>Between different assets, the correlation coefficient was calculated as below. e.g. SPY vs. GLD</span><span class="l-ko">같은 자산 간에는 상관계수가 1로 나타납니다. 예) SPY vs. SPY<br>서로 다른 자산간에는 상관계수가 아래와 같이 계산되었습니다. 예) SPY vs. GLD</span></p>
+<figure><img src="images/image-22.png" alt="" loading="lazy" width="202" height="78"></figure>
+<p><span class="l-en">In the correlation calculation, the numerator is how much the two assets move together ((co)variance),<br>and it is divided by the product of their standard deviations.<br>As a result, the correlation coefficient is normalized between -1 and 1.<br>Closer to 1 means a positive correlation,<br>closer to -1 means a negative correlation,<br>and closer to 0 means no correlation at all.</span><span class="l-ko">상관계수 계산 과정에서, 분자로는 두 자산간의 함께 변화하는 정도((공)분산)를<br>분모로 두 자산의 표준편차의 곱(분산)로 나누었습니다.<br>이에 따라 상관계수는 -1~1사이의 값을 갖도록 정규화되었습니다.<br>1에 가까울 수록 서로 양의 상관관계를 가지며<br>-1에 가까울 수록 서로 음의 상관관계를 가지며<br>0에 가까울 수록 서로 어떠한 상관관계가 없음을 의미합니다.</span></p>
+<p><span class="l-en">From the correlation results, the correlation between the assets is judged to be low enough.<br>SPY vs. GLD : 0.042 : 4.2%<br>SPY vs. TLT : 0.114 : 11.4%<br>GLD vs. TLT : -0.02 : -2%</span><span class="l-ko">자산간의 상관관계 계산결과, 각 자산간 상관성이 충분히 낮다고 판단됩니다.<br>SPY vs. GLD : 0.042 : 4.2%<br>SPY vs. TLT : 0.114 : 11.4%<br>GLD vs. TLT : -0.02 : -2%</span></p></section>
+<section class="card sec" id="sec-e744">
+<h2><span class="l-en">5. Monte Carlo<br>Simulation</span><span class="l-ko">5. 몬테카를로<br>시뮬레이션</span></h2>
+<p><span class="l-en">The results of the analysis so far are as follows.</span><span class="l-ko">이전까지 수행한 분석 결과는 아래와 같습니다.</span></p><div class="figs">
+<figure><img class="l-en" src="images/en-mpt-21.png" alt="" loading="lazy" width="372" height="68"><img class="l-ko" src="images/image-23.png" alt="" loading="lazy" width="372" height="68"></figure>
+<figure><img class="l-en" src="images/en-mpt-22.png" alt="" loading="lazy" width="276" height="91"><img class="l-ko" src="images/image-24.png" alt="" loading="lazy" width="276" height="91"></figure></div>
+<p><span class="l-en">The correlation results show that these assets are only weakly related, so they are suitable for searching for the best allocation.<br>(With highly correlated assets, it is hard to find a way to spread the risk while maximizing the return.)</span><span class="l-ko">상관계수 계산 결과, 이 자산들은 서로 간 연관성이 충분히 낮아, 최적의 자산 분배 비율을 탐색하는데에 적합합니다.<br>(상관계수가 높은 자산들로 보유하는 것은 위험을 분산하면서 수익률을 극대화 하는 방법을 찾기 어렵습니다.)</span></p>
+<p><span class="l-en">Holding only SPY, one of the risky assets, gives an expected return of 19.3% a year with a volatility of 19.6%.<br>Holding only TLT, one of the safe assets, gives a loss of -6.6% a year with a volatility of 13.5%.<br>Holding only GLD, one of the safe assets, gives an expected return of 43.5% a year with a volatility of 17.6%.</span><span class="l-ko">위험자산 중 하나인 SPY만 보유할 시, 연간 19.3% 기대 수익이 있고, 가격 변동성은 19.6% 입니다.<br>안전자산 중 하나인 TLT만 보유할 시, 연간 -6.6% 손실이 발생하고, 가격 변동성은 13.5% 입니다.<br>안전자산 중 하나인 GLD만 보유할 시, 연간 43.5% 기대 수익이 있고, 가격 변동성은 17.6%입니다.</span></p>
+<p><span class="l-en">At first glance, simply holding only gold seems reasonable.<br>If these assets are held together, will the result be a medium expected return with medium volatility (risk)?<br>Let’s check by trying a huge number of cases.</span><span class="l-ko">직관적으로 보면, 단순히 금만 보유하는 것이 합리적인 것 같습니다.<br>이 자산들을 분산해서 보유하면 중간 기대 수익에 중간 가격 변동성(위험)일까요?<br>수 많은 경우의 수를, 수도 없이 고려해서 그 결과를 확인해보겠습니다.</span></p>
+<p><span class="l-en">Monte Carlo simulation is an inductive method: the inputs **1 of a problem are changed randomly again and again within the boundary conditions **2,<br>the resulting outcomes **3 are listed, and the inputs **1 that lead to the intended outcome **3 are estimated from them.<br>In short, it means trying countless random case studies.<br>In this problem, a total of 2000 random case studies were performed.</span><span class="l-ko">몬테카를로 시뮬레이션은 주어진 문제에서 수행할 수 있는 경우 **1 를 경계조건 **2 내 에서 수 없이 변화해가며(랜덤) 진행해보았을 때<br>그에 따른 결과 **3 를 나열하여 의도된 결과 **3 를 이끌어내기 위한 인자 **1 를 추정하는 귀납적 추론 방식입니다.<br>한마디로, 수도 없이 많은 무작위 Case Study를 시도한다는 뜻입니다.<br>이번 문제에서는 총 2000개의 무작위 Case Study를 수행하였습니다.</span></p>
+<figure><img class="l-en" src="images/en-mpt-23.png" alt="" loading="lazy" width="918" height="525"><img class="l-ko" src="images/image-25.png" alt="" loading="lazy" width="918" height="525"></figure></section>
+<section class="card sec" id="sec-cedc">
+<h2><span class="l-en">6. Efficient Frontier<br>Visualization</span><span class="l-ko">6. 효율적 프론티어<br>시각화</span></h2>
+<p><span class="l-en">The result of the Monte Carlo simulation is shown in the graph below.<br>This graph is called the “Efficient Frontier”.<br>It shows a region that is more reasonable than holding any single asset alone. (green solid line)<br>This region is called the “Pareto Set”.</span><span class="l-ko">몬테카를로 시뮬레이션 결과는 아래 그래프와 같습니다.<br>이 그래프는 “효율적 프론티어(Efficient Frontier)”라 불립니다.<br>이 결과를 보면 각각의 자산들을 단독보유 했을 때 보다, 좀 더 합리적인 구간이 보입니다. (초록색 실선)<br>이를 “파레토 세트(Pareto Set)”라고 부릅니다.</span></p>
+<figure><img class="l-en" src="images/en-mpt-24.png" alt="" loading="lazy" width="1241" height="747"><img class="l-ko" src="images/image-26.png" alt="" loading="lazy" width="1241" height="747"></figure>
+<p><span class="l-en">For example, holding SPY alone gives an expected return of about 20% with a volatility (risk) of about 20%.<br>But depending on the allocation, there is a region where the expected return stays at about 20% while the volatility (risk) drops to about 11%. (below)</span><span class="l-ko">예를들어 SPY 단독보유 입장에서, 기대수익은 약 20%이고 변동성(위험)도 약 20%입니다.<br>하지만 자산 분배에 따라 기대수익은 동일하게 약 20%지만 변동성(위험)이 약 11%로 줄어드는 구간이 있습니다. (아래)</span></p>
+<figure><img class="l-en" src="images/en-mpt-25.png" alt="" loading="lazy" width="1240" height="747"><img class="l-ko" src="images/image-27.png" alt="" loading="lazy" width="1240" height="747"></figure>
+<p><span class="l-en">For example, holding TLT alone gives a volatility (risk) of about 13% and a return of -6.6%, which is already a loss.<br>But depending on the allocation, there is a region where the volatility (risk) stays at about 13% while the return rises to about 33%. (below)</span><span class="l-ko">예를들어 TLT 단독보유 입장에서, 변동성(위험)은 약 13%이고, 수익률은 -6.6%로 이미 손실입니다.<br>하지만 자산 분배에 따라, 변동성(위험)은 약 13%로 유지한 채, 수익률은 약 33%로 증가하는 구간이 있습니다. (아래)</span></p>
+<figure><img class="l-en" src="images/en-mpt-26.png" alt="" loading="lazy" width="1240" height="747"><img class="l-ko" src="images/image-28.png" alt="" loading="lazy" width="1240" height="747"></figure>
+<p><span class="l-en">For example, holding GLD alone gives an expected return of about 43% with a volatility (risk) of about 19%.<br>GLD already lies on the Pareto set, so holding GLD alone is also reasonable.<br>But there are other choices (the Pareto set) that lower the risk while staying reasonable. (below)</span><span class="l-ko">예를들어 GLD 단독보유 입장에서, 기대수익은 약 43%이고 변동성(위험)은 약 19%입니다.<br>GLD는 이미 파레토 세트에 걸쳐져 있으므로 GLD 단독보유도 합리적입니다.<br>하지만, 합리성을 유지한 채로 위험부담을 낮출 수 있는 다른 선택지(파레토 세트) 또한 보입니다. (아래)</span></p>
+<figure><img class="l-en" src="images/en-mpt-27.png" alt="" loading="lazy" width="1242" height="747"><img class="l-ko" src="images/image-29.png" alt="" loading="lazy" width="1242" height="747"></figure>
+<p><span class="l-en">When investing in several securities, we learned that the allocation should give a result that lies on the Pareto set.<br>Then which point on the Pareto set (green solid line) should we choose?<br>(The Pareto set is the set of the best choices under the given conditions, so any of them can be chosen.)<br>(The Pareto set is continuous and has infinitely many choices, so a way to pick one reasonable choice is explained next.)</span><span class="l-ko">여러 증권을 대상으로 분산투자를 하였을 때, 파레토 세트에 걸쳐져 있는 결과를 얻도록<br>자산 배분을 해야한다는 것을 알게되었습니다.<br>그렇다면 파레토 세트(초록색 실선) 중 어떤 선택을 해야 할까요<br>(파레토 세트는 주어진 조건에서 가장 최선의 선택의 집합이므로 이들 중 하나를 마음대로 선택하여도 무방합니다.)<br>(파레토 세트는 연속 집합이라 선택지가 무한개이므로 합리적인 하나의 선택지를 고르는 방법을 이어서 설명합니다.)</span></p></section>
+<section class="card sec" id="sec-89d6">
+<h2><span class="l-en">7. E-V Rule (Sharpe Ratio)</span><span class="l-ko">7. E-V Rule (샤프지수)</span></h2>
+<p><span class="l-en">To choose a reasonable ratio, Markowitz proposed the E-V Rule:<br>maximize the expected return (E) and minimize the volatility (variance (V), standard deviation).</span><span class="l-ko">마코위츠는 합리적인 비율을 선택하기 위해선 기대수익률(E)를 최대화하고,<br>변동성(분산(V),표준편차)를 최소화 해야하는 E-V Rule를 제시하였습니다.</span></p>
+<p><span class="l-en">This is a multi-objective optimization problem that optimizes two objectives in a trade-off,<br>and the E-V Rule develops into the problem of maximizing the “Sharpe ratio”.</span><span class="l-ko">이는 절충(Trade-off)관계를 가지는 두 목적함수를 최적화하는 다목적최적화 문제로써,<br>E-V Rule은 “샤프지수” 최대화 문제로 발전합니다.</span></p>
+<p><span class="l-en">The Sharpe ratio can be obtained as follows.</span><span class="l-ko">샤프지수는 아래와 같이 구할 수 있습니다.</span></p>
+<figure><img class="l-en" src="images/en-mpt-28.png" alt="" loading="lazy" width="464" height="230"><img class="l-ko" src="images/image-30.png" alt="" loading="lazy" width="464" height="230"></figure>
+<p><span class="l-en">The Sharpe ratio is the average annual return you can expect per unit of annual risk.<br>In other words, we need to find the allocation with the highest Sharpe ratio.</span><span class="l-ko">샤프지수는 연간 1 위험당 기대할 수 있는 평균적인 연간 수익을 의미합니다.<br>즉, 샤프지수가 가장 높게 계산되는 자산 배분 비율을 찾아야 합니다.</span></p>
+<p><span class="l-en">Before finding that ratio, we looked for the case with the highest Sharpe ratio<br>in the earlier Monte Carlo simulation (2000 random cases).</span><span class="l-ko">그 비율을 찾기 전에, 기존에 수행했던 몬테카를로 시뮬레이션 (2000회의 랜덤 시뮬레이션) 결과에서<br>가장 높은 샤프지수를 가지는 결과를 찾아보았습니다.</span></p><div class="figs">
+<figure><img class="l-en" src="images/en-mpt-29.png" alt="" loading="lazy" width="1039" height="625"><img class="l-ko" src="images/image-31.png" alt="" loading="lazy" width="1039" height="625"></figure>
+<figure><img class="l-en" src="images/en-mpt-30.png" alt="" loading="lazy" width="792" height="117"><img class="l-ko" src="images/image-32.png" alt="" loading="lazy" width="792" height="117"></figure></div>
+<p><span class="l-en">The highest Sharpe ratio (2.617) was found in case 569, and its return, risk and allocation are shown. (above)<br>The result shows that the Sharpe ratio is highest when TLT is practically not held and SPY : GLD = 25 : 75. **1</span><span class="l-ko">탐색 결과, 569번째 Case에서 가장 높은 샤프지수(2.617)가 계산되었고 이때의 수익과 위험, 자산 분배 비율을 표시했습니다. (위)<br>분석 결과, TLT는 사실상 보유하지 않고, SPY : GLD = 25 : 75 로 보유했을 때, 샤프지수가 가장 높은것으로 나타났습니다. **1</span></p>
+<p><span class="l-en">Choosing the case with the maximum Sharpe ratio from the Monte Carlo results is good enough.<br>But when there are many securities, or the Monte Carlo simulation has to be run every time, it can become a burden.<br>In that case, the maximum Sharpe ratio can be found by solving the optimization problem below.</span><span class="l-ko">몬테카를로 시뮬레이션 결과에서 샤프지수 최대 결과를 선택하는 것도 충분합니다.<br>하지만, 분석 대상의 증권 수가 많거나, 몬테카를로 시뮬레이션을 매번 수행하는 경우 부담이 될 수도 있습니다.<br>이러한 경우 아래의 최적화 정식화 문제를 푸는 방법으로 샤프지수 최대값을 구할 수 있습니다.</span></p>
+<p><span class="l-en">First, the optimization formulation for the Pareto set is as follows.</span><span class="l-ko">우선 파레토 세트를 구하기 위한 최적화 정식화는 아래와 같습니다.</span></p>
+<figure><img class="l-en" src="images/en-mpt-31.png" alt="" loading="lazy" width="403" height="406"><img class="l-ko" src="images/image-33.png" alt="" loading="lazy" width="403" height="406"></figure>
+<p><span class="l-en">This is a multi-objective optimization problem with two or more objective functions.<br>There are countless ways to solve multi-objective optimization problems.<br>(Weighting Method, ε Constraint Method, STOM (Satisficing Trade-Off Method), etc.)</span><span class="l-ko">이는 둘 이상의 목적함수를 가지는 다중목적 최적화 문제입니다.<br>다중목적 최적화 문제를 풀기위한 방법은 수도 없이 많습니다.<br>(가중치법(Weighting Method), ε 제한법(ε Constraint Method), STOM(Satisficing Trade-Off Method), 등)</span></p>
+<p><span class="l-en">The formulation for finding the solution on the Pareto set that satisfies Markowitz’s E-V Rule (maximum Sharpe ratio) is as follows.</span><span class="l-ko">이때, 파레토 세트 중 마코위츠가 제안했던 E-V Rule(샤프지수 최대화)를 만족하는 해를 찾기위한 정식화는 아래와 같습니다.</span></p>
+<figure><img class="l-en" src="images/en-mpt-32.png" alt="" loading="lazy" width="434" height="238"><img class="l-ko" src="images/image-34.png" alt="" loading="lazy" width="434" height="238"></figure>
+<p><span class="l-en">The optimization was run with a suitable optimization tool,<br>and the table below compares the solution chosen from the Monte Carlo simulation with the optimum.<br>The Sharpe ratios of the two methods differ by only 0.001, so either method can be used to find the allocation.</span><span class="l-ko">적절한 최적화 툴을 이용하여 최적화를 수행하고<br>아래의 표에 몬테카를로 시뮬레이션에서 선택한 해와 최적해를 비교했습니다.<br>두 방법 간 샤프지수 차이는 0.001로 큰 차이가 없어, 둘 중 사용하기 편한 방법으로 자산 분배 비율을 구하면 됩니다.</span></p>
+<figure><img class="l-en" src="images/en-mpt-33.png" alt="" loading="lazy" width="792" height="150"><img class="l-ko" src="images/image-35.png" alt="" loading="lazy" width="792" height="150"></figure></section>
+<section class="card sec" id="sec-9a1e">
+<h2><span class="l-en">Conclusion</span><span class="l-ko">결론</span></h2>
+<p><span class="l-en">Depending on the allocation, there is a region that is more reasonable than holding any single asset alone. (green solid line)<br>This region is called the “Pareto Set”.</span><span class="l-ko">각각의 자산들을 단독보유 했을 때 보다, 자산 분배에 따라 좀 더 합리적인 구간이 보입니다. (초록색 실선)<br>이를 “파레토 세트(Pareto Set)”라고 부릅니다.</span></p>
+<figure><img class="l-en" src="images/en-mpt-25.png" alt="" loading="lazy" width="1240" height="747"><img class="l-ko" src="images/image-27.png" alt="" loading="lazy" width="1240" height="747"></figure>
+<p><span class="l-en">For example, holding SPY alone gives an expected return of about 20% with a volatility (risk) of about 20%.<br>But depending on the allocation, there is a region where the expected return stays at about 20% while the volatility (risk) drops to about 11%. (below)</span><span class="l-ko">예를들어 SPY 단독보유 입장에서, 기대수익은 약 20%이고 변동성(위험)도 약 20%입니다.<br>하지만 자산 분배에 따라 기대수익은 동일하게 약 20%지만 변동성(위험)이 약 11%로 줄어드는 구간이 있습니다. (아래)</span></p>
+<figure><img class="l-en" src="images/en-mpt-26.png" alt="" loading="lazy" width="1240" height="747"><img class="l-ko" src="images/image-28.png" alt="" loading="lazy" width="1240" height="747"></figure>
+<p><span class="l-en">For example, holding TLT alone gives a volatility (risk) of about 13% and a return of -6.6%, which is already a loss.<br>But depending on the allocation, there is a region where the volatility (risk) stays at about 13% while the return rises to about 33%. (below)</span><span class="l-ko">예를들어 TLT 단독보유 입장에서, 변동성(위험)은 약 13%이고, 수익률은 -6.6%로 이미 손실입니다.<br>하지만 자산 분배에 따라, 변동성(위험)은 약 13%로 유지한 채, 수익률은 약 33%로 증가하는 구간이 있습니다. (아래)</span></p>
+<figure><img class="l-en" src="images/en-mpt-27.png" alt="" loading="lazy" width="1242" height="747"><img class="l-ko" src="images/image-29.png" alt="" loading="lazy" width="1242" height="747"></figure>
+<p><span class="l-en">For example, holding GLD alone gives an expected return of about 43% with a volatility (risk) of about 19%.<br>GLD already lies on the Pareto set, so holding GLD alone is also reasonable.<br>But there are other choices (the Pareto set) that lower the risk while staying reasonable. (below)</span><span class="l-ko">예를들어 GLD 단독보유 입장에서, 기대수익은 약 43%이고 변동성(위험)은 약 19%입니다.<br>GLD는 이미 파레토 세트에 걸쳐져 있으므로 GLD 단독보유도 합리적입니다.<br>하지만, 합리성을 유지한 채로 위험부담을 낮출 수 있는 다른 선택지(파레토 세트) 또한 보입니다. (아래)</span></p>
+<figure><img class="l-en" src="images/en-mpt-27.png" alt="" loading="lazy" width="1242" height="747"><img class="l-ko" src="images/image-29.png" alt="" loading="lazy" width="1242" height="747"></figure>
+<p><span class="l-en">When investing in several securities, we learned that the allocation should give a result that lies on the Pareto set.</span><span class="l-ko">여러 증권을 분산투자를 하였을 때, 파레토 세트에 걸쳐져 있는 결과를 얻도록<br>자산 배분을 해야한다는 것을 알게되었습니다.</span></p>
+<p><span class="l-en">To choose a reasonable ratio, Markowitz proposed the E-V Rule:<br>maximize the expected return (E) and minimize the volatility (variance (V), standard deviation). (Sharpe ratio maximization problem)</span><span class="l-ko">마코위츠는 합리적인 비율을 선택하기 위해선 기대수익률(E)를 최대화하고,<br>변동성(분산(V),표준편차)를 최소화 해야하는 E-V Rule를 제시하였습니다. (샤프지수 최대화 문제)</span></p>
+<p><span class="l-en">The Sharpe ratio is the average annual return you can expect per unit of annual risk.<br>In other words, we need to find the allocation with the highest Sharpe ratio.<br>In this example, the Sharpe ratio is highest when TLT is practically not held and SPY : GLD = 25 : 75. **1</span><span class="l-ko">샤프지수는 연간 1 위험당 기대할 수 있는 평균적인 연간 수익을 의미합니다.<br>즉, 샤프지수가 가장 높게 계산되는 자산 배분 비율을 찾아야 합니다.<br>본 예제 문제에서는 TLT는 사실상 보유하지 않고, SPY : GLD = 25 : 75 로 보유했을 때, 샤프지수가 가장 높은것으로 나타났습니다. **1</span></p>
+<p><span class="l-en">The answer to the question at the top of this page, “Why hold stocks and bonds at 60:40?”,<br>is not literally that you should hold stocks and bonds at 60:40.<br>It means you should split your holdings between risky and safe assets, and at least choose an allocation that lies on the Pareto set,<br>or calculate and hold the allocation that maximizes the Sharpe ratio.</span><span class="l-ko">본 페이지 상단에서 소개한 "왜 주식과 채권을 6:4로 보유해야 하나요?" 물음의 대답은<br>말 그대로 주식과 채권을 6:4로 보유하라는 의미는 아니고<br>위험자산과 안전자산을 분배해서 보유하되, 최소한 파레토 세트 내에 걸쳐있는 분배 비율을 찾아서 보유하거나<br>샤프지수가 최대가 되는 분배 비율을 계산하여 보유해야 한다는 것입니다.</span></p></section><div class="cta"><b><span class="l-en">Next</span><span class="l-ko">다음</span></b><a href="#sec-89d6"><span class="l-en">7. E-V Rule (Sharpe Ratio)</span><span class="l-ko">7. E-V Rule (샤프지수)</span></a></div></article></div>
+<!-- 본문 끝 -->
+</main>
+<footer class="foot"><span><span class="l-en">© 2025 Lee Sung-hyung</span><span class="l-ko">© 2025 이성형</span></span><a href="mailto:mguklee0505@naver.com">mguklee0505@naver.com</a></footer>
+<script src="home/page.js"></script>
+</body>
+</html>

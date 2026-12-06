@@ -1,27 +1,27 @@
-# 한국어 메뉴 (KO- 페이지에서 보이는 메뉴)
+# 한국어 메뉴 (한국어 버튼을 눌렀을 때 보이는 메뉴). 링크는 영어 메뉴와 같은 파일 (한 페이지에 두 언어)
 # 쓰는 법
 #   이름 | 연결할 파일        → 메뉴 한 줄
 #   이름만 쓰기               → 드롭다운 그룹 제목 (누르면 펼쳐짐)
 #     - 이름 | 연결할 파일    → 바로 위 그룹 안의 항목 (앞에 공백 2칸 + "- ")
 # 고친 뒤 저장소 폴더에서  python build.py  를 실행하면 모든 페이지에 반영됩니다.
-홈 | KO-Home.html
-소개 | KO-About.html
+홈 | ./
+소개 | About.html
 배경 이론
-  - 지진해석 | KO-Seismic-Analysis.html
-  - 층응답스펙트럼(FRS) | KO-Floor-Response-Spectrum.html
+  - 지진해석 | Seismic-Analysis.html
+  - 층응답스펙트럼(FRS) | Floor-Response-Spectrum.html
 Spectrum 도구
-  - Coherence | KO-Coherence.html
-  - SRS 분석 | KO-SRS-Analysis-Transfer.html
-  - FFT 분석기 | KO-FFT-Analyzer.html
-  - RRS 검증 | KO-RRS-Verification.html
+  - Coherence | Coherence.html
+  - SRS 분석 | SRS-Analysis-Transfer.html
+  - FFT 분석기 | FFT-Analyzer.html
+  - RRS 검증 | RRS-Verification.html
 ANSYS 도구
-  - Ansys Scripts | KO-Ansys-Scripts.html
-  - APDL 지진해석 | KO-APDL-Seismic-Analysis.html
-  - Nodal Load 추출 | KO-Extract-Nodal-Load.html
-  - Modal 결과 Word 변환 | KO-Modal-to-Word.html
+  - Ansys Scripts | Ansys-Scripts.html
+  - APDL 지진해석 | APDL-Seismic-Analysis.html
+  - Nodal Load 추출 | Extract-Nodal-Load.html
+  - Modal 결과 Word 변환 | Modal-to-Word.html
 계산 도구
-  - 용접부 단면2차모멘트 | KO-Weld-Moment-of-Inertia.html
-  - AutoPlot Excel→Word | KO-AutoPlot-Excel-to-Word.html
-  - PyMathcad Worksheet | KO-PyMathcad-Worksheet.html
+  - 용접부 단면2차모멘트 | Weld-Moment-of-Inertia.html
+  - AutoPlot Excel→Word | AutoPlot-Excel-to-Word.html
+  - PyMathcad Worksheet | PyMathcad-Worksheet.html
   - 현대 포트폴리오 이론 | Modern-Portfolio-Theory.html
-다운로드 | KO-Download.html
+다운로드 | Download.html

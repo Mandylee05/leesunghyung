@@ -27,23 +27,23 @@
   const mkLists = () => ({
     projects: [
       { web: 1, name: P('Weld Moment of Inertia', '용접부 단면2차모멘트'), href: 'tools/weld-moi-calculator.html' },
-      { ic: 'fft', name: P('FFT Analyzer', 'FFT 분석기'), sub: 'Spectrum · Python', href: P('FFT-Analyzer.html', 'KO-FFT-Analyzer.html') },
-      { ic: 'rrs', name: P('RRS Verification', 'RRS 검증'), sub: 'Spectrum · Python', href: P('RRS-Verification.html', 'KO-RRS-Verification.html') },
-      { ic: 'apdl', name: P('APDL Seismic Analysis', 'APDL 지진해석'), sub: 'ANSYS · APDL', href: P('APDL-Seismic-Analysis.html', 'KO-APDL-Seismic-Analysis.html') },
-      { ic: 'nodal', name: P('Extract Nodal Load', 'Nodal Load 추출'), sub: 'ANSYS · Python', href: P('Extract-Nodal-Load.html', 'KO-Extract-Nodal-Load.html') },
-      { ic: 'modal', name: P('Modal to Word', 'Modal 결과 Word 변환'), sub: 'ANSYS · Python', href: P('Modal-to-Word.html', 'KO-Modal-to-Word.html') },
-      { ic: 'autoplot', name: P('AutoPlot Excel to Word', 'AutoPlot Excel→Word'), sub: 'Calculation · Python', href: P('AutoPlot-Excel-to-Word.html', 'KO-AutoPlot-Excel-to-Word.html') },
-      { ic: 'mathcad', name: P('PyMathcad Worksheet', 'PyMathcad Worksheet'), sub: 'Calculation · Python', href: P('PyMathcad-Worksheet.html', 'KO-PyMathcad-Worksheet.html') }
+      { ic: 'fft', name: P('FFT Analyzer', 'FFT 분석기'), sub: 'Spectrum · Python', href: 'FFT-Analyzer.html' },
+      { ic: 'rrs', name: P('RRS Verification', 'RRS 검증'), sub: 'Spectrum · Python', href: 'RRS-Verification.html' },
+      { ic: 'apdl', name: P('APDL Seismic Analysis', 'APDL 지진해석'), sub: 'ANSYS · APDL', href: 'APDL-Seismic-Analysis.html' },
+      { ic: 'nodal', name: P('Extract Nodal Load', 'Nodal Load 추출'), sub: 'ANSYS · Python', href: 'Extract-Nodal-Load.html' },
+      { ic: 'modal', name: P('Modal to Word', 'Modal 결과 Word 변환'), sub: 'ANSYS · Python', href: 'Modal-to-Word.html' },
+      { ic: 'autoplot', name: P('AutoPlot Excel to Word', 'AutoPlot Excel→Word'), sub: 'Calculation · Python', href: 'AutoPlot-Excel-to-Word.html' },
+      { ic: 'mathcad', name: P('PyMathcad Worksheet', 'PyMathcad Worksheet'), sub: 'Calculation · Python', href: 'PyMathcad-Worksheet.html' }
     ],
     background: [
-      { sym: '∿', name: P('Seismic Analysis', '지진해석'), sub: P('Response spectrum and time history', 'Response spectrum과 Time history'), href: P('Seismic-Analysis.html', 'KO-Seismic-Analysis.html') },
-      { sym: '▤', name: P('Floor Response Spectrum', '층응답스펙트럼(FRS)'), sub: P('3-story building example', '3층 건물 예제'), href: P('Floor-Response-Spectrum.html', 'KO-Floor-Response-Spectrum.html') },
-      { sym: '≈', name: 'Coherence', sub: P('Statistical independence of input motions', '입력 지진파의 통계적 독립성'), href: P('Coherence.html', 'KO-Coherence.html') },
-      { sym: '◎', name: P('SRS Analysis Transfer', 'SRS 분석'), sub: P('Shock response spectrum', 'Shock response spectrum'), href: P('SRS-Analysis-Transfer.html', 'KO-SRS-Analysis-Transfer.html') }
+      { sym: '∿', name: P('Seismic Analysis', '지진해석'), sub: P('Response spectrum and time history', 'Response spectrum과 Time history'), href: 'Seismic-Analysis.html' },
+      { sym: '▤', name: P('Floor Response Spectrum', '층응답스펙트럼(FRS)'), sub: P('3-story building example', '3층 건물 예제'), href: 'Floor-Response-Spectrum.html' },
+      { sym: '≈', name: 'Coherence', sub: P('Statistical independence of input motions', '입력 지진파의 통계적 독립성'), href: 'Coherence.html' },
+      { sym: '◎', name: P('SRS Analysis Transfer', 'SRS 분석'), sub: P('Shock response spectrum', 'Shock response spectrum'), href: 'SRS-Analysis-Transfer.html' }
     ],
     download: [
-      { sym: '⇩', name: P('Download', '다운로드'), sub: P('Programs and example files', '프로그램과 예제 파일'), href: P('Download.html', 'KO-Download.html') },
-      { sym: 'i', name: P('About', '소개'), sub: P('Who runs this site', '이 사이트를 만든 사람'), href: P('About.html', 'KO-About.html') }
+      { sym: '⇩', name: P('Download', '다운로드'), sub: P('Programs and example files', '프로그램과 예제 파일'), href: 'Download.html' },
+      { sym: 'i', name: P('About', '소개'), sub: P('Who runs this site', '이 사이트를 만든 사람'), href: 'About.html' }
     ]
   });
   const row = t => t.web

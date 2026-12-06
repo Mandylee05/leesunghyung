@@ -23,5 +23,5 @@ Calculation Tools
   - Weld Moment of Inertia | Weld-Moment-of-Inertia.html
   - AutoPlot Excel to Word | AutoPlot-Excel-to-Word.html
   - PyMathcad Worksheet | PyMathcad-Worksheet.html
-  - Modern Portfolio Theory | MPT-English.html
+  - Modern Portfolio Theory | Modern-Portfolio-Theory.html
 Download | Download.html

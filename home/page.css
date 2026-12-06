@@ -1,0 +1,98 @@
+/* 내부 페이지 공용 (E안 스타일) — home.css 위에 덧씌움 */
+body.pg{background:#eef0f3 linear-gradient(#e6e9ed 1px,transparent 1px) 0 0/100% 48px;background-image:linear-gradient(#e4e7eb 1px,transparent 1px),linear-gradient(90deg,#e4e7eb 1px,transparent 1px);background-size:48px 48px}
+.pg .top{position:sticky;top:12px;margin:12px 16px 0;z-index:50}
+.wrap{max-width:1180px;margin:0 auto;padding:22px 20px 10px}
+.crumb{font-size:12.5px;color:var(--mute);margin:4px 2px 14px}.crumb a:hover{color:var(--ink)}.crumb b{color:var(--ink);font-weight:500}
+.hero2{display:grid;grid-template-columns:1fr 340px;gap:18px;align-items:start}
+.hero2 .ht{padding:8px 4px}.hero2 small,.sec small.ey{color:var(--acc);font-weight:600;letter-spacing:.06em;font-size:12px}
+.hero2 h1{font-size:44px;line-height:1.05;margin:8px 0 14px}
+.lead{font-size:16px;line-height:1.7;color:#3f4851;margin:0;max-width:680px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}.chips span{font-size:12px;padding:4px 10px;border-radius:99px;background:#fff;border:1px solid var(--line);color:#4f5862}
+.pg .card{position:relative;left:auto;top:auto;right:auto;bottom:auto}
+.kcard{padding:14px 16px}.kcard h3{font-size:15px;margin:10px 0 8px}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:8px}.kv div{background:#f4f6f9;border-radius:10px;padding:8px 10px}.kv small{display:block;color:var(--mute);font-size:11.5px}.kv b{font:600 18px "Inter Tight";font-variant-numeric:tabular-nums}
+.kv .wide{grid-column:1/-1}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:22px 0}
+.flow .card{padding:12px 14px}.flow i{font:600 11px "JetBrains Mono",monospace;color:#6b737c;font-style:normal;display:flex;align-items:center;gap:6px}
+
+.flow b{display:block;font:600 15px "Inter Tight";margin:6px 0 2px}.flow span{font-size:12.5px;color:var(--mute);line-height:1.45;display:block}
+.grid{display:grid;grid-template-columns:220px 1fr;gap:18px;align-items:start}
+.toc{position:sticky!important;top:88px;padding:12px 10px}.toc b{display:block;font-size:11.5px;color:var(--mute);letter-spacing:.06em;padding:4px 8px}
+.toc a{display:block;padding:7px 8px;border-radius:8px;font-size:13.5px}.toc a:hover,.toc a.on{background:#fff}.toc hr{border:0;border-top:1px solid var(--line);margin:8px 4px}
+.sec{padding:22px 26px;margin-bottom:18px}.sec h2{font-size:26px;margin:6px 0 12px}.sec p{font-size:15px;line-height:1.75;color:#3f4851;margin:0 0 12px}
+figure{margin:16px 0 4px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;overflow:hidden}figure img{width:100%;display:block}figcaption{font-size:12px;color:var(--mute);margin-top:8px}
+.chart{position:relative;height:300px}.chart canvas{position:absolute;inset:0;width:100%;height:100%}
+.ctl{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}.ctl button{font-size:12px;padding:4px 10px;border-radius:99px;border:1px solid var(--line);background:#fff;display:flex;align-items:center;gap:6px}.ctl button i{width:14px;height:3px;border-radius:2px}.ctl button.off{opacity:.4}
+.ro{font:500 12px "JetBrains Mono",monospace;color:#4f5862;min-height:18px}
+table.dt{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums;margin-top:14px}
+.dt th{background:#eef0f2;font-weight:600;text-align:right;padding:7px 10px}.dt th:first-child,.dt td:first-child{text-align:left}
+.dt td{text-align:right;padding:6px 10px;border-top:1px solid var(--line)}.dt tr.pk td{background:#f3fbf5;font-weight:600}
+.cta{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 22px;background:#16181b;color:#fff;border-radius:16px;margin-bottom:18px}
+.cta b{font:600 18px "Inter Tight"}.cta span{color:#b9c0c8;font-size:13px;display:block}.cta a{background:#fff;color:#16181b;padding:10px 16px;border-radius:10px;font-weight:600;white-space:nowrap}
+@media(max-width:1024px){.pg .top{margin:8px 10px 0;top:8px}.hero2{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.toc{display:none}.flow{grid-template-columns:repeat(5,minmax(150px,1fr));overflow-x:auto;scrollbar-width:none;margin-right:-20px;padding-right:20px}}
+@media(max-width:700px){.wrap{padding:14px 12px 6px}.hero2 h1{font-size:32px}.lead{font-size:15px}.sec{padding:18px 16px}.sec h2{font-size:22px}.chart{height:240px}.cta{flex-direction:column;align-items:flex-start}.dt{font-size:12px}.dt th,.dt td{padding:6px 6px}}
+.kv b{font-size:16px}details{margin-top:12px}summary{cursor:pointer;font-size:13px;font-weight:600;color:#4f5862;padding:6px 2px}
+@media(max-width:700px){#theory figure{overflow-x:auto}#theory figure img{min-width:620px}}
+
+/* 초록 LED = 지금 보고 있는 곳 (목차·메뉴) */
+.toc a[href^="#"]{display:flex;align-items:center;gap:8px}
+.toc a[href^="#"]::before,.mtoc a::before{content:"";width:7px;height:7px;border-radius:50%;background:#cfd5db;flex:none;transition:.25s}
+.toc a.on,.mtoc a.on{background:#fff;font-weight:600}
+.toc a.on::before,.mtoc a.on::before{background:#3dff7a;box-shadow:0 0 6px #3dff7a,0 0 12px #22c55e99}
+.hnav .dd.cur>button{color:var(--ink);font-weight:600}
+.hnav .dd.cur>button::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#3dff7a;box-shadow:0 0 6px #22c55e;margin-right:6px;vertical-align:2px}
+.mtoc{display:none}
+html{scroll-behavior:smooth}.sec,figure{scroll-margin-top:90px}
+@media(max-width:1024px){.mtoc{display:flex;gap:6px;position:sticky;top:70px;z-index:40;margin:14px -4px 0;padding:6px 4px;overflow-x:auto;scrollbar-width:none}
+.mtoc a{display:flex;align-items:center;gap:7px;white-space:nowrap;font-size:13px;padding:7px 12px;border-radius:99px;background:#ffffffd9;backdrop-filter:blur(10px);border:1px solid var(--line)}}
+.pg .card.top{position:sticky}.pg .card.toc{position:sticky;top:88px}
+.pg .card.top{top:12px}@media(max-width:1024px){.pg .card.top{top:8px}}
+
+/* ── 내부 페이지 자동 변환용 (conv.py) ───────────────────────── */
+.hero2.noside{grid-template-columns:1fr}
+.hero2 .ht{min-width:0}
+.hbtn{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 15px;border-radius:10px;background:#fff;border:1px solid var(--line);font-weight:600;font-size:14px;color:var(--ink)}
+.btn:hover{border-color:#b9c0c8}.btn.pri{background:#16181b;color:#fff;border-color:#16181b}.btn.pri:hover{background:#2a2e33}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.shot{margin:0;padding:10px}.shot img{border-radius:8px;cursor:zoom-in}
+.sec h3{font:600 17px "Inter Tight","Noto Sans KR",sans-serif;margin:20px 0 8px}
+.sec p.where{background:#f6f7f9;border-radius:12px;padding:12px 16px;font-size:14px}
+.sec p.where i,.sec .eq i{font-family:"Times New Roman",serif;font-size:1.08em}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:6px}
+.steps .step{padding:14px 14px 12px;display:flex;flex-direction:column;background:#fff;box-shadow:none;border:1px solid var(--line)}
+.step .sh{display:flex;align-items:center;justify-content:space-between}
+.step .sh i{font:600 12px "JetBrains Mono",monospace;color:#6b737c;font-style:normal}
+.step .sh img{width:40px;height:40px;object-fit:contain}
+.step h3{font-size:15.5px;margin:10px 0 6px}.step p{font-size:13.5px!important;line-height:1.6!important;margin:0 0 10px!important}
+.step .more{margin-top:auto;font-size:13px;font-weight:600;color:var(--ink)}.step .more:hover{text-decoration:underline}
+ol.howto{counter-reset:h;list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+ol.howto li{counter-increment:h;display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;font-size:15px;line-height:1.65;color:#3f4851}
+ol.howto li::before{content:counter(h,decimal-leading-zero);font:600 12px "JetBrains Mono",monospace;color:#6b737c;background:#f1f3f6;border-radius:8px;text-align:center;padding:4px 0;margin-top:2px}
+.eqs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin:10px 0 14px}
+.eqs figure{margin:0;display:flex;flex-direction:column}.eqs figcaption{order:-1;margin:0 0 8px;font:600 14px "Inter Tight","Noto Sans KR",sans-serif;color:var(--ink)}
+.eqs img{margin:auto;max-width:100%;width:auto;max-height:190px;object-fit:contain}
+figure img{cursor:zoom-in;height:auto}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}.figs figure{margin:12px 0 4px}
+.steplinks{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px;margin:12px 0 16px}
+.steplinks a{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:14px}
+.steplinks a:hover{border-color:#b9c0c8}.steplinks i{font:600 12px "JetBrains Mono",monospace;color:#6b737c;font-style:normal}
+.tw{overflow-x:auto;margin:10px 0}.tw .dt td,.tw .dt th{text-align:left;vertical-align:middle}.tw .dt th{white-space:nowrap}
+a.tb{display:inline-block;padding:4px 10px;border-radius:8px;background:#16181b;color:#fff;font-size:12.5px;font-weight:600;white-space:nowrap;margin:2px 0}
+.appframe iframe{display:block;width:100%;height:1040px;border:0;border-radius:12px;background:#fff}
+.grid.one{grid-template-columns:1fr}
+.cta a{display:inline-flex}
+.sec>p:last-child,.sec>ol:last-child{margin-bottom:0}
+html[lang=ko] .sec p,html[lang=ko] .lead,html[lang=ko] ol.howto li{word-break:keep-all}
+/* 그림 크게 보기 */
+.lbx{position:fixed;inset:0;z-index:200;background:#0d0f12e6;display:flex;align-items:center;justify-content:center;padding:20px;cursor:zoom-out}
+.lbx img{max-width:100%;max-height:100%;background:#fff;border-radius:10px;box-shadow:0 20px 60px #0008}
+@media(max-width:1100px){.steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:1024px){.shot{max-width:640px}.appframe iframe{height:2020px}}
+@media(max-width:700px){.steps{grid-template-columns:1fr}.hbtn .btn{flex:1 1 auto;justify-content:center}.eqs{grid-template-columns:1fr}.figs{grid-template-columns:1fr}ol.howto li{font-size:14.5px}.sec p.where{font-size:13.5px}}
+.tline{display:grid;gap:14px;margin-top:6px}.tline div{display:grid;grid-template-columns:90px 1fr;gap:14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.tline b{font:600 20px "Inter Tight";color:var(--ink)}.tline span{font-size:15px;line-height:1.65;color:#3f4851}
+.appnote{display:none}
+@media(max-width:767px){.appframe{display:none}.appnote{display:block;background:#f6f7f9;border-radius:12px;padding:16px;text-align:center}}
+.mtoc a{flex:none}
+.cta a span{color:inherit;display:inline}
