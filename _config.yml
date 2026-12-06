@@ -1,0 +1,5 @@
+# GitHub Pages 설정
+# 아래 파일·폴더는 웹사이트에 올리지 않습니다. (밑줄(_)로 시작하는 폴더는 원래 안 올라갑니다)
+exclude:
+  - README.md
+  - build.py
