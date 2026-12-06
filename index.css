@@ -879,3 +879,27 @@
     width: 320px;
   }
 }
+/* EN/KO home: keep every block the same height on both pages, so the layout matches
+   even though the Korean and English texts wrap to a different number of lines.
+   (index.css and KO-Home.css carry the same block) */
+@media (min-width: 1200px) {
+  #block-5 { min-height: 746px; }
+}
+@media (min-width: 992px) and (max-width: 1199px) {
+  #block-5 { min-height: 756px; }
+  #block-7 { min-height: 605px; }
+}
+@media (min-width: 768px) and (max-width: 991px) {
+  #block-5 { min-height: 739px; }
+  #block-7 { min-height: 1062px; }
+}
+@media (min-width: 576px) and (max-width: 767px) {
+  #block-4 { min-height: 756px; }
+  #block-5 { min-height: 820px; }
+  #block-7 { min-height: 1422px; }
+}
+@media (max-width: 575px) {
+  #block-1 { min-height: 450px; }
+  #block-4 { min-height: 677px; }
+  #block-7 { min-height: 1169px; }
+}
