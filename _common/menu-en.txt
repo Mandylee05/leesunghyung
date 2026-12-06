@@ -1,0 +1,27 @@
+# 영어 메뉴 (영어 페이지에서 보이는 메뉴)
+# 쓰는 법
+#   이름 | 연결할 파일        → 메뉴 한 줄
+#   이름만 쓰기               → 드롭다운 그룹 제목 (누르면 펼쳐짐)
+#     - 이름 | 연결할 파일    → 바로 위 그룹 안의 항목 (앞에 공백 2칸 + "- ")
+# 고친 뒤 저장소 폴더에서  python build.py  를 실행하면 모든 페이지에 반영됩니다.
+Home | ./
+About | About.html
+Background
+  - Seismic Analysis | Seismic-Analysis.html
+  - Floor Response Spectrum | Floor-Response-Spectrum.html
+Spectrum Tools
+  - Coherence | Coherence.html
+  - SRS Analysis Transfer | SRS-Analysis-Transfer.html
+  - FFT Analyzer | FFT-Analyzer.html
+  - RRS Verification | RRS-Verification.html
+ANSYS Tools
+  - Ansys Scripts | Ansys-Scripts.html
+  - APDL Seismic Analysis | APDL-Seismic-Analysis.html
+  - Extract Nodal Load | Extract-Nodal-Load.html
+  - Modal to Word | Modal-to-Word.html
+Calculation Tools
+  - Weld Moment of Inertia | Weld-Moment-of-Inertia.html
+  - AutoPlot Excel to Word | AutoPlot-Excel-to-Word.html
+  - PyMathcad Worksheet | PyMathcad-Worksheet.html
+  - Modern Portfolio Theory | MPT-English.html
+Download | Download.html
