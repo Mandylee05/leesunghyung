@@ -162,6 +162,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .card.top{z-index:5}
 .search{overflow:visible}
 @media(min-width:1025px) and (max-width:1280px){.search input{width:0;opacity:0}.search:focus-within{flex:0 0 220px;justify-content:flex-start;padding:7px 12px}.search:focus-within input{width:100%;opacity:1}}
+.brand i{background:#3dff7a;color:#0b2414;box-shadow:0 0 0 1px #22c55e55,0 0 10px #3dff7a88,inset 0 1px 0 #ffffff80}
 
 .trow .wi.sym{background:#eef0f2;color:var(--ink);font-weight:600}
 html[lang=ko] .l-en,html:not([lang=ko]) .l-ko{display:none!important}
