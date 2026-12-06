@@ -96,3 +96,4 @@ html[lang=ko] .sec p,html[lang=ko] .lead,html[lang=ko] ol.howto li{word-break:ke
 @media(max-width:767px){.appframe{display:none}.appnote{display:block;background:#f6f7f9;border-radius:12px;padding:16px;text-align:center}}
 .mtoc a{flex:none}
 .cta a span{color:inherit;display:inline}
+.pg .steps::before{display:none}.pg .steps{position:static}
