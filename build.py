@@ -18,6 +18,8 @@ from urllib.parse import unquote
 ROOT = os.path.dirname(os.path.abspath(__file__))
 COMMON = os.path.join(ROOT, "_common")
 SKIP = {"Home.html"}          # Home.html 은 홈(./)으로 넘겨주는 짧은 파일이라 제외
+# 홈 두 장은 E안 화면(home/ 폴더)이라 공통 머리글·바닥글 대신 [홈 메뉴] 칸만 채웁니다
+HOME_PAGES = {"index.html": "menu-en.txt", "KO-Home.html": "menu-ko.txt"}
 
 # ── 1. 메뉴 파일 읽기 ─────────────────────────────────────────────
 def read_menu(path):
@@ -81,6 +83,23 @@ def build_header():
 def read_common(name):
     return open(os.path.join(COMMON, name), encoding="utf-8").read().strip("\r\n")
 
+def render_home_menu(items, page):
+    """홈(E안) 상단 메뉴: PC는 드롭다운, 휴대폰은 ☰ 시트. 같은 메뉴 파일에서 만듭니다."""
+    esc = lambda x: html.escape(x, quote=False)
+    here = {"index.html": "./", "KO-Home.html": "KO-Home.html"}[page]
+    nav, sheet = ['<nav class="hnav">'], ['<div class="sheet" id="sheet"><div class="srbox"><input class="sr" type="search" aria-label="search"><div class="sres"></div></div>']
+    for name, href, children in items:
+        on = ' class="on"' if href == here else ''
+        if children:
+            nav.append(f'<div class="dd"><button type="button">{esc(name)}</button><div class="pop">'
+                       + "".join(f'<a href="{html.escape(h)}">{esc(n)}</a>' for n, h in children) + '</div></div>')
+            sheet.append(f'<div class="grp"><b>{esc(name)}</b>'
+                         + "".join(f'<a href="{html.escape(h)}">{esc(n)}</a>' for n, h in children) + '</div>')
+        else:
+            nav.append(f'<a href="{html.escape(href)}"{on}>{esc(name)}</a>')
+            sheet.append(f'<a href="{html.escape(href)}"{on}>{esc(name)}</a>')
+    return "".join(nav) + "</nav>\n    " + "".join(sheet) + "</div>"
+
 # ── 2. 각 페이지에 공통 부분 넣기 ───────────────────────────────────
 REGIONS = [("공통 HEAD", "head.html"), ("공통 머리글", None), ("공통 바닥글", "footer.html")]
 
@@ -104,8 +123,12 @@ def main():
         with open(p, encoding="utf-8", newline="") as f:
             old = f.read()
         new = old
-        for label, _ in REGIONS:
-            new = replace_region(new, label, common[label], name)
+        if name in HOME_PAGES:
+            menu = render_home_menu(read_menu(os.path.join(COMMON, HOME_PAGES[name])), name)
+            new = replace_region(new, "홈 메뉴", "\n    " + menu + "\n    ", name)
+        else:
+            for label, _ in REGIONS:
+                new = replace_region(new, label, common[label], name)
         if new != old:
             with open(p, "w", encoding="utf-8", newline="") as f:
                 f.write(new)

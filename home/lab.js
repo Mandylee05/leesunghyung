@@ -1,0 +1,316 @@
+/* E안 v2: 위에서 내려다보는 내진시험장 (Three.js 0.128, 로컬 vendor)
+   순서: 화물차 입고 → 지게차가 진동대 옆 바닥에 내려놓음 → 천장 호이스트가 진동대에 올림
+         → Resonance search → OBE → SSE → 판정 → 호이스트·지게차·화물차 역순 반출 (62초 반복)
+   입력: frs_record.js (Cabinet FRS X·Y에 맞춘 인공지진파 30 s, 200 Hz + 이중적분 변위)
+   응답: Newmark 평균가속도, Δt 1 ms, 5개 모드 (cabinet.js 엔진). 진동대와 캐비닛 바닥은 같은 변위로 움직임 */
+(function () {
+  const CB = window.Cabinet, REC = window.FRSREC, DT = CB.DT, G = CB.G, H = CB.H, Y0 = CB.Y0, MODES = CB.MODES, FR = CB.FR, SH = CB.SH;
+  const LOOP = 62, T_RS = 24, T_OBE = 27, T_SSE = 31, T_END = 40, SPEED = 0.15, REC0 = 4, DEF = 20, TBL = 3, HOOK = 3.2;
+  const lerp = (a, b, u) => a + (b - a) * u, ss = u => u * u * (3 - 2 * u), PI = Math.PI;
+  function key(K, t) { for (let i = 0; i < K.length - 1; i++) { const a = K[i], b = K[i + 1]; if (t >= a[0] && t <= b[0]) { const u = ss((t - a[0]) / (b[0] - a[0] || 1)); return a.map((v, j) => j ? lerp(v, b[j], u) : t) } } return K[K.length - 1] }
+  /* 지게차: 실제 차처럼 경로(3차 베지어)를 따라 전진·후진, 방향은 경로 접선 */
+  const PA = [5.6, 4.2, -PI / 2], PT = [-2, 5.65, 0], PD = [3.2, 1.95, PI], PK = [-3.2, 3.6, PI / 2], PB = [5.0, 4.0, -PI / 2];
+  // [t0, t1, 'f'전진 | 'r'후진 | 'h'정지, 시작 자세, 끝 자세, 포크0, 포크1, 핸들 거리]
+  const FS = [[0, 5, 'h', PA, PA, .1, .1], [5, 9, 'f', PA, PT, .1, 1.17, 3], [9, 9.6, 'h', PT, PT, 1.17, 1.4], [9.6, 11.4, 'r', PT, PK, 1.4, 1.4, 1.2],
+    [11.4, 14, 'f', PK, PD, 1.4, .25, 2.6], [14, 14.6, 'h', PD, PD, .25, 0], [14.6, 16.6, 'r', PD, PA, 0, .1, 1.4], [16.6, 45, 'h', PA, PA, .1, .1],
+    [45, 47.5, 'f', PA, PD, .1, 0, 1.5], [47.5, 50, 'h', PD, PD, 0, 0], [50, 50.5, 'h', PD, PD, 0, .3], [50.5, 52.3, 'r', PD, PB, .3, 1.4, 1.3],
+    [52.3, 55, 'f', PB, PT, 1.4, 1.4, 3], [55, 55.5, 'h', PT, PT, 1.4, 1.17], [55.5, 59.5, 'r', PT, PA, 1.17, .1, 2.4], [59.5, 62, 'h', PA, PA, .1, .1]];
+  const fwd = y => [Math.sin(y), Math.cos(y)];
+  function fk(t) {
+    const g = FS.find(a => t >= a[0] && t <= a[1]) || FS[FS.length - 1], u = ss(Math.min(1, Math.max(0, (t - g[0]) / (g[1] - g[0])))), lift = lerp(g[5], g[6], g[2] === 'h' ? u : ss(Math.min(1, u * 1.4)));
+    if (g[2] === 'h') return [t, g[3][0], g[3][1], g[3][2], lift, 0];
+    const [x0, z0, y0] = g[3], [x1, z1, y1] = g[4], d = g[7] || 2, sg = g[2] === 'f' ? 1 : -1, f0 = fwd(y0), f1 = fwd(y1);
+    const P = [[x0, z0], [x0 + sg * d * f0[0], z0 + sg * d * f0[1]], [x1 - sg * d * f1[0], z1 - sg * d * f1[1]], [x1, z1]];
+    const b = (k, v) => (1 - v) ** 3 * P[0][k] + 3 * (1 - v) ** 2 * v * P[1][k] + 3 * (1 - v) * v * v * P[2][k] + v ** 3 * P[3][k];
+    const db = (k, v) => 3 * (1 - v) ** 2 * (P[1][k] - P[0][k]) + 6 * (1 - v) * v * (P[2][k] - P[1][k]) + 3 * v * v * (P[3][k] - P[2][k]);
+    let dx = db(0, u), dz = db(1, u); if (Math.hypot(dx, dz) < 1e-6) { dx = db(0, Math.min(.999, u + .01)); dz = db(1, Math.min(.999, u + .01)) }
+    let yaw = Math.atan2(dx, dz) + (sg < 0 ? PI : 0);
+    return [t, b(0, u), b(1, u), yaw, lift, sg]
+  }
+  /* 호이스트 [t, 브리지 x, 훅 높이] — 훅 = 캐비닛 바닥 + HOOK */
+  const HK = [[0, 3.2, 4.35], [15.5, 3.2, 4.35], [17, 3.2, 3.26], [18.5, 3.2, 4.1], [21, 0, 4.1], [22.5, 0, 3.58], [23.5, 0, 4.35],
+    [41.5, 0, 4.35], [42.5, 0, 3.58], [44, 0, 4.1], [46.5, 3.2, 4.1], [48, 3.2, 3.26], [49, 3.2, 4.35], [62, 3.2, 4.35]];
+  function truckX(t) { if (t < 5) return lerp(-32, -.5, 1 - (1 - t / 5) ** 2); if (t < 57) return -.5; return lerp(-.5, 34, Math.min(1, ((t - 57) / 4.5) ** 2)) }
+  function stage(t) { return t < 5 ? 0 : t < T_RS ? 1 : t < T_OBE ? 2 : t < T_SSE ? 3 : t < T_END ? 4 : t < 41.5 ? 5 : 6 }
+  function where(t) { return t < 9.6 || t >= 55.5 ? 'truck' : t < 14.6 || (t >= 50.5 && t < 55.5) ? 'fork' : t < 17 || (t >= 48 && t < 50.5) ? 'ground' : t < 22.5 || (t >= 42.5 && t < 48) ? 'hook' : 'table' }
+
+  function mount(box, opt = {}) {
+    /* ---------- 응답 계산 ---------- */
+    const S = { G, HN: 600, hI: 0, k: 0, peakT: 0, peakG: 0, peakD: 0, runMax: .2, aTop: [0, 0], dTop: 0, curG: 0, lvl: '', base: [0, 0] };
+    S.hG = new Float32Array(S.HN); S.hT = new Float32Array(S.HN);
+    const NREC = REC.x.length, RDT = REC.dt, NS = Math.floor((NREC - 1) * RDT / DT);
+    const at = (arr, tt) => { const p = tt / RDT, i = Math.max(0, Math.min(NREC - 2, Math.floor(p))), r = p - i; return arr[i] * (1 - r) + arr[i + 1] * r };
+    let MB, fac = 1;
+    function newRecord(lv) {
+      S.lvl = lv; fac = lv === 'obe' ? .5 : 1; S.fac = fac; const z = lv === 'obe' ? .02 : .03;
+      S.SX = CB.bank(FR, z); S.SY = CB.bank(FR, z); MB = CB.bank(MODES.map(m => m.f), z);
+      S.k = 0; S.peakT = S.peakG = S.peakD = 0; S.runMax = .2; S.hG.fill(0); S.hT.fill(0)
+    }
+    function step() {
+      const tt = S.k * DT, ax = S.k < NS ? at(REC.x, tt) * fac * G : 0, ay = S.k < NS ? at(REC.y, tt) * fac * G : 0;
+      for (let j = 0; j < FR.length; j++) { CB.adv(S.SX, j, -ax); CB.adv(S.SY, j, -ay); const a1 = Math.abs(S.SX.a[j] + ax), a2 = Math.abs(S.SY.a[j] + ay); if (a1 > S.SX.mx[j]) S.SX.mx[j] = a1; if (a2 > S.SY.mx[j]) S.SY.mx[j] = a2 }
+      let tx = ax, ty = ay, ux = 0, uy = 0, th = 0;
+      for (let i = 0; i < 5; i++) { const m = MODES[i]; CB.adv(MB, i, -(m.ex[0] * ax + m.ex[1] * ay)); const q = MB.u[i]; if (m.ax === 'x') { tx += m.p * MB.a[i]; ux += m.p * q } else if (m.ax === 'y') { ty += m.p * MB.a[i]; uy += m.p * q } else th += m.p * q }
+      S.aTop = [tx, ty]; S.curG = ax; S.dTop = Math.hypot(ux + .3 * th, uy + .4 * th) * 1000;
+      S.peakG = Math.max(S.peakG, Math.abs(ax)); S.peakT = Math.max(S.peakT, Math.abs(tx)); S.peakD = Math.max(S.peakD, S.dTop); S.runMax = Math.max(S.runMax, S.dTop);
+      if (S.k % 10 === 0) { S.hG[S.hI] = ax / G; S.hT[S.hI] = tx / G; S.hI = (S.hI + 1) % S.HN } S.k++
+    }
+    newRecord('sse'); S.lvl = '';
+
+    /* ---------- 장면 ---------- */
+    const R = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+    R.setPixelRatio(Math.min(devicePixelRatio, 2)); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
+    R.domElement.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block'; box.prepend(R.domElement);
+    const scene = new THREE.Scene(); scene.background = new THREE.Color(0xeef0f3);
+    const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, -100, 200);
+    scene.add(new THREE.HemisphereLight(0xffffff, 0xb4bcc6, .78));
+    const sun = new THREE.DirectionalLight(0xffffff, .82); sun.position.set(-12, 22, 10); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+    Object.assign(sun.shadow.camera, { left: -16, right: 16, top: 16, bottom: -16, near: 1, far: 60 }); sun.shadow.bias = -.0006; scene.add(sun);
+    const MC = {}, M = (c, o = {}) => { const k = c + JSON.stringify(o); return MC[k] || (MC[k] = new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: .8, metalness: .05, flatShading: true }, o))) };
+    function bx(w, h, d, x, y, z, c, par = scene, o = {}) { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), o.mat || M(c, o.m)); m.position.set(x, y + h / 2, z); m.castShadow = o.cast !== false; m.receiveShadow = true; par.add(m); return m }
+    function cy(r, h, x, y, z, c, par = scene, ax = 'y', seg = 14) { const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, seg), M(c)); m.position.set(x, y, z); if (ax === 'x') m.rotation.z = PI / 2; if (ax === 'z') m.rotation.x = PI / 2; m.castShadow = true; m.receiveShadow = true; par.add(m); return m }
+    /* 바퀴: 바깥 그룹이 굴림 회전만 받음 → 휘지 않음 */
+    function wheel(par, x, y, z, r, w, axis) {
+      const g = new THREE.Group(); g.position.set(x, y, z); par.add(g);
+      const tire = new THREE.Mesh(new THREE.CylinderGeometry(r, r, w, 18), M(0x23272b)), hub = new THREE.Mesh(new THREE.CylinderGeometry(r * .52, r * .52, w + .02, 10), M(0xc9ced4, { metalness: .5 }));
+      for (const m of [tire, hub]) { if (axis === 'z') m.rotation.x = PI / 2; else m.rotation.z = PI / 2; m.castShadow = true; g.add(m) }
+      const spoke = new THREE.Mesh(new THREE.BoxGeometry(axis === 'z' ? r * .95 : w + .04, axis === 'z' ? r * .14 : r * .14, axis === 'z' ? w + .04 : r * .95), M(0x7b838b)); g.add(spoke);
+      g.userData = { r }; return g
+    }
+
+    /* 바닥·건물 */
+    bx(90, .1, 90, 0, -.1, 0, 0xeef0f3, scene, { cast: false });
+    bx(90, .02, 30, 0, -.04, 25.2, 0xe2eadf, scene, { cast: false });
+    bx(19, .06, 13.4, -.5, 0, -.4, 0xfafbfc, scene, { cast: false });
+    for (let i = -9; i <= 9.5; i += 1.5) bx(.02, .005, 13.4, i, .06, -.4, 0xe9ecf0, scene, { cast: false });
+    for (let k = -7; k <= 6; k += 1.5) bx(19, .005, .02, -.5, .06, k, 0xe9ecf0, scene, { cast: false });
+    bx(.4, 3.4, 13.4, -10.2, 0, -.4, 0xfbfbf9); bx(19.4, 3.4, .4, -.5, 0, -7.3, 0xfbfbf9);
+    bx(.44, .25, 13.44, -10.2, 3.4, -.4, 0x3b4148); bx(19.44, .25, .44, -.5, 3.4, -7.3, 0x3b4148);
+    for (const z of [-4.6, -1.2, 2.2]) { bx(.5, 2.8, .18, -10.0, 0, z - 1.15, 0x3b4148); bx(.5, 2.8, .18, -10.0, 0, z + 1.15, 0x3b4148); bx(.5, .22, 2.5, -10.0, 2.8, z, 0x3b4148); for (let s = 0; s < 9; s++) bx(.04, .26, 2.1, -9.97, .05 + s * .29, z, s % 2 ? 0xd9dee5 : 0xe6eaef, scene, { cast: false }) }
+    for (const x of [2.8, 6.8]) { bx(.18, 2.8, .5, x - 1.15, 0, -7.1, 0x3b4148); bx(.18, 2.8, .5, x + 1.15, 0, -7.1, 0x3b4148); bx(2.5, .22, .5, x, 2.8, -7.1, 0x3b4148); bx(2.1, 2.6, .05, x, 0, -7.07, 0xdfe4ea) }
+    const cv = document.createElement('canvas'); cv.width = 1024; cv.height = 160; const c2 = cv.getContext('2d');
+    c2.fillStyle = '#fbfbf9'; c2.fillRect(0, 0, 1024, 160); c2.fillStyle = '#16181b'; c2.font = '700 80px Inter Tight, Inter, sans-serif'; c2.textBaseline = 'middle'; c2.fillText('SEISMIC TEST LAB', 36, 80); c2.fillStyle = '#f2c230'; c2.fillRect(36, 128, 160, 8);
+    const sign = new THREE.Mesh(new THREE.PlaneGeometry(6.4, 1), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(cv) })); sign.position.set(-5.4, 2.2, -7.09); scene.add(sign);
+    const yel = (x, z, w, d) => { for (const [a, b, ww, dd] of [[0, d / 2, w, .07], [0, -d / 2, w, .07], [w / 2, 0, .07, d], [-w / 2, 0, .07, d]]) bx(ww, .01, dd, x + a, .06, z + b, 0xf2c230, scene, { cast: false }) };
+    yel(3.2, 0, 1.4, 1.2); yel(-7.4, 1.4, 3.4, 3.2);
+    for (let i = 0; i < 12; i++) bx(.25, .011, .25, -1 + i * .5 + .12, .06, 5.9, i % 2 ? 0x16181b : 0xf2c230, scene, { cast: false });
+    bx(90, .03, 3.6, 0, 0, 8.1, 0x464c53, scene, { cast: false });
+    for (let x = -34; x < 34; x += 3) bx(1.4, .01, .14, x, .035, 8.1, 0xf3efe4, scene, { cast: false });
+    bx(90, .12, .3, 0, 0, 6.15, 0xd8d2c3);
+    for (let x = -34; x <= 34; x += 3.4) { cy(.09, .8, x, .4, 10.8, 0x8a6a4a); const c = new THREE.Mesh(new THREE.IcosahedronGeometry(.62, 0), M(0x8cc17a)); c.position.set(x, 1.3, 10.8); c.castShadow = true; scene.add(c) }
+    for (let x = -34; x <= 34; x += 1.2) bx(.05, .6, .05, x, 0, 10.2, 0xb9c2cc, scene, { cast: false });
+    bx(68, .04, .04, 0, .55, 10.2, 0xb9c2cc, scene, { cast: false }); bx(68, .04, .04, 0, .3, 10.2, 0xb9c2cc, scene, { cast: false });
+    bx(7, 3.8, 6, 14.6, 0, -3.5, 0xffffff); bx(7.04, .25, 6.04, 14.6, 3.8, -3.5, 0xc9ced4);
+    for (const y of [.9, 2.3]) { bx(7.02, .55, .1, 14.6, y, -.45, 0x9fb4d8, scene, { cast: false }); bx(.1, .55, 6.02, 11.05, y, -3.5, 0x9fb4d8, scene, { cast: false }) }
+    for (let i = 0; i < 4; i++) bx(.8, .35, .6, 12.5 + i * 1.3, 4.05, -4.5, 0xd6dbe1);
+    bx(3.4, 2.6, 2.6, -7.4, 0, -4.8, 0xffffff); bx(3.42, .8, 2.62, -7.4, 1.35, -4.8, 0x4a5058, scene, { cast: false }); bx(3.44, .12, 2.64, -7.4, 2.6, -4.8, 0xd6dbe1);
+    bx(1.8, .75, .6, -5.6, 0, -1.6, 0xd7dbe0); bx(.55, .38, .05, -5.95, .78, -1.8, 0x16181b); bx(.55, .38, .05, -5.3, .78, -1.8, 0x16181b); bx(.5, .02, .3, -5.6, .76, -1.45, 0x9aa1a8);
+    /* 사람: 관절(엉덩이·어깨·팔꿈치) 있는 작업자, 부드러운 음영, 안전모·형광 조끼 */
+    const SM = (c) => M(c, { flatShading: false, roughness: .7 });
+    function limb(r1, r2, len, c, par, y) { const p = new THREE.Group(); p.position.y = y; par.add(p); const m = new THREE.Mesh(new THREE.CylinderGeometry(r1, r2, len, 10), SM(c)); m.position.y = -len / 2; m.castShadow = true; p.add(m); const j = new THREE.Mesh(new THREE.SphereGeometry(r1, 10, 8), SM(c)); p.add(j); return p }
+    function person(x, z, ry, vest, o = {}) {
+      const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; scene.add(g);
+      const body = new THREE.Group(); g.add(body);
+      const pants = o.pants || 0x34393f, shirt = o.shirt || 0x3d4652, skin = o.skin || 0xe2b48c;
+      const legs = [-1, 1].map(sd => { const hip = new THREE.Group(); hip.position.set(sd * .095, .9, 0); body.add(hip);
+        const th = limb(.078, .066, .44, pants, hip, 0); const kn = limb(.064, .052, .42, pants, th, -.44);
+        const shoe = new THREE.Mesh(new THREE.BoxGeometry(.12, .09, .27), SM(0x2a2522)); shoe.position.set(0, -.44, .05); shoe.castShadow = true; kn.add(shoe); return { th, kn } });
+      const pel = new THREE.Mesh(new THREE.CylinderGeometry(.16, .15, .16, 12), SM(pants)); pel.scale.z = .7; pel.position.y = .93; pel.castShadow = true; body.add(pel);
+      const tor = new THREE.Mesh(new THREE.CylinderGeometry(.2, .155, .54, 12), SM(shirt)); tor.scale.z = .68; tor.position.y = 1.27; tor.castShadow = true; body.add(tor);
+      const ve = new THREE.Mesh(new THREE.CylinderGeometry(.208, .165, .4, 12, 1, true), SM(vest)); ve.scale.z = .7; ve.position.y = 1.24; body.add(ve);
+      for (const yy of [1.13, 1.3]) { const st = new THREE.Mesh(new THREE.CylinderGeometry(.211, .2, .035, 12, 1, true), SM(0xdfe5ea)); st.scale.z = .71; st.position.y = yy; body.add(st) }
+      const nk = new THREE.Mesh(new THREE.CylinderGeometry(.05, .055, .1, 8), SM(skin)); nk.position.y = 1.58; body.add(nk);
+      const head = new THREE.Group(); head.position.y = 1.62; body.add(head);
+      const hd = new THREE.Mesh(new THREE.SphereGeometry(.11, 14, 12), SM(skin)); hd.scale.set(.92, 1.08, 1); hd.position.y = .1; hd.castShadow = true; head.add(hd);
+      const hat = new THREE.Mesh(new THREE.SphereGeometry(.128, 14, 8, 0, 2 * PI, 0, PI / 2), SM(o.hat || 0xf2c230)); hat.position.y = .15; hat.scale.set(1, .95, 1.08); head.add(hat);
+      const brim = new THREE.Mesh(new THREE.CylinderGeometry(.15, .15, .015, 16), SM(o.hat || 0xf2c230)); brim.position.set(0, .155, .03); brim.scale.z = 1.12; head.add(brim);
+      const arms = [-1, 1].map(sd => { const sh = new THREE.Group(); sh.position.set(sd * .235, 1.49, 0); body.add(sh);
+        const up = limb(.056, .048, .3, shirt, sh, 0); up.rotation.z = sd * .1; const fo = limb(.046, .04, .27, shirt, up, -.3);
+        const hand = new THREE.Mesh(new THREE.SphereGeometry(.045, 8, 8), SM(o.glove || 0x6b6f3a)); hand.position.y = -.29; fo.add(hand);
+        if (o.clip && sd > 0) { const cb = new THREE.Mesh(new THREE.BoxGeometry(.2, .015, .26), SM(0x8a6a4a)); cb.position.set(0, -.3, .05); cb.rotation.x = -.5; fo.add(cb); const pp = new THREE.Mesh(new THREE.BoxGeometry(.17, .016, .2), SM(0xffffff)); pp.position.set(0, -.292, .05); pp.rotation.x = -.5; fo.add(pp) }
+        return { sd, up, fo } });
+      return { g, body, legs, arms, head }
+    }
+    function pose(P, a) { /* a: {legs:[[th,kn],[th,kn]], arms:[[sx,sz,el],[..]], head, bob} */
+      P.legs.forEach((L, i) => { const v = a.legs ? a.legs[i] : [0, 0]; L.th.rotation.x = v[0]; L.kn.rotation.x = v[1] });
+      P.arms.forEach((A, i) => { const v = a.arms ? a.arms[i] : [0, 0, 0]; A.up.rotation.x = v[0]; A.up.rotation.z = A.sd * (.1 + v[1]); A.fo.rotation.x = v[2] });
+      P.head.rotation.y = a.head || 0; P.head.rotation.x = a.nod || 0; P.body.position.y = a.bob || 0; P.body.rotation.x = a.lean || 0
+    }
+    const opr = person(-5.6, -.75, PI, 0x8bd13c, { shirt: 0x34404f });            // 제어실 앞 시험 운전자
+    const sig = person(6.4, 1.2, -PI * .62, 0xff7a2f, { pants: 0x3a3f46 });         // 호이스트 신호수
+    const ins = person(1.6, -3.1, PI / 2, 0xc8f23a, { shirt: 0x4a5058, hat: 0xffffff, clip: 1 }); // 점검원(걸어다님)
+    function people(t) {
+      const br = .006 * Math.sin(t * 2.1);
+      /* 운전자: 데스크 조작, 가진 중엔 테이블 쪽으로 고개 */
+      const shake = t >= T_RS && t < T_END;
+      pose(opr, { arms: [[-.75 + .05 * Math.sin(t * 3.1), .05, -.55], [-.8 + .06 * Math.sin(t * 2.7 + 1), .05, -.5]], head: shake ? -.9 : -.2 + .15 * Math.sin(t * .4), nod: shake ? -.05 : .25, lean: .12, bob: br });
+      /* 신호수: 호이스트 구간에 팔 들어 수신호 */
+      const hoist = (t > 16.6 && t < 22.6) || (t > 42.4 && t < 48.2);
+      const wave = Math.sin(t * 4);
+      if (hoist) pose(sig, { arms: [[-.25, .15, -.2], [-2.6, .25 + .12 * wave, -.35]], head: .35, nod: -.15, bob: br });
+      else pose(sig, { arms: [[.05, .02, -.15], [.05, .02, -.15]], head: shake ? .5 : .2 * Math.sin(t * .3), bob: br });
+      /* 점검원: z 1.5 ↔ -2.6 왕복, 끝에서 멈춰 테이블 확인 (가진 중엔 정지) */
+      const C = 16, u = (t % C) / C, A = 1.6, B = 4.1;
+      let zz, dir = 0;
+      if (shake) zz = 2.4;
+      else if (u < .3) { zz = A + (B - A) * (u / .3); dir = 1 } else if (u < .5) zz = B; else if (u < .8) { zz = B + (A - B) * ((u - .5) / .3); dir = -1 } else zz = A;
+      ins.g.position.x = zz; const yaw = dir > 0 ? PI / 2 : dir < 0 ? -PI / 2 : 0; ins.g.rotation.y = yaw;
+      if (dir) { const ph = zz / .62 * PI; const s = Math.sin(ph);
+        pose(ins, { legs: [[.45 * s, Math.max(0, -.7 * Math.cos(ph))], [-.45 * s, Math.max(0, .7 * Math.cos(ph))]], arms: [[-.35 * s, .02, -.2], [-.35, .02, -1.2]], bob: .025 * Math.abs(Math.cos(ph)), head: 0 }) }
+      else pose(ins, { arms: [[.05 + .02 * Math.sin(t), .03, -.1], [-.35, .02, -1.25]], head: .25 * Math.sin(t * .5), nod: .35, bob: br })
+    }
+    function pallet(x, z, c, n) { bx(1, .14, 1, x, .06, z, 0xc79a5b); for (let i = 0; i < n; i++) { bx(.9, .42, .9, x, .2 + i * .44, z, c); bx(.92, .05, .2, x, .2 + i * .44 + .2, z, 0xffffff, scene, { cast: false }) } }
+    pallet(-8.1, .8, 0xb7beba, 3); pallet(-6.9, .8, 0xb7beba, 2); pallet(-8.1, 2.1, 0xd8b98a, 2); pallet(6.4, -5.3, 0xb7beba, 3); pallet(5.2, -5.3, 0xd8b98a, 2); pallet(7.6, -5.3, 0xb7beba, 1);
+    for (let x = -8; x <= 8; x += 4) { const c = new THREE.Mesh(new THREE.ConeGeometry(.18, .5, 10), M(0xff7a2f)); c.position.set(x, .25, 6.15); c.castShadow = true; scene.add(c); bx(.32, .03, .32, x, 0, 6.15, 0x16181b) }
+
+    /* 진동대: 반력 블록 + 테이블 + X·Y 액추에이터 */
+    bx(4.8, .3, 4.8, 0, 0, 0, 0xc4c8cd); bx(4.4, .02, 4.4, 0, .3, 0, 0x6e757c, scene, { cast: false });
+    for (const [x, z, w, d] of [[0, 2.45, 5, .14], [0, -2.45, 5, .14], [2.45, 0, .14, 5], [-2.45, 0, .14, 5]]) bx(w, .02, d, x, .3, z, 0xf2c230, scene, { cast: false });
+    const table = new THREE.Group(); scene.add(table);
+    bx(3, .12, 3, 0, .26, 0, 0x9aa1a8, table, { m: { metalness: .45, roughness: .45 } });
+    for (let i = -1.25; i <= 1.26; i += .5) for (let j = -1.25; j <= 1.26; j += .5) bx(.05, .005, .05, i, .38, j, 0x5d656d, table, { cast: false });
+    for (const s of [-1, 1]) {
+      bx(.9, .8, .7, -4.2, .05, s * .8, 0x5b636b); bx(.3, .3, .3, -3.6, .3, s * .8, 0x3b4148); cy(.17, 1.1, -3.0, .45, s * .8, 0xa9b0b7, scene, 'x');
+      cy(.07, 1.2, -2.0, .45, s * .8, 0xdfe3e7, table, 'x'); bx(.2, .22, .22, -1.48, .34, s * .8, 0x3b4148, table); cy(.03, 1.2, -3.7, .9, s * .8 + .2, 0x16181b, scene, 'x');
+      bx(.7, .8, .9, s * .8, .05, -4.2, 0x5b636b); bx(.3, .3, .3, s * .8, .3, -3.6, 0x3b4148); cy(.17, 1.1, s * .8, .45, -3.0, 0xa9b0b7, scene, 'z');
+      cy(.07, 1.2, s * .8, .45, -2.0, 0xdfe3e7, table, 'z'); bx(.22, .22, .2, s * .8, .34, -1.48, 0x3b4148, table)
+    }
+    bx(1.2, .9, 1.0, -4.6, 0, -3.8, 0x3b4148); bx(1.0, .1, .8, -4.6, .9, -3.8, 0xff7a2f);
+
+    /* 천장 호이스트 */
+    const RZ = 2.1, HY = 4.9;
+    for (const x of [-3.7, 4.7]) for (const z of [-RZ, RZ]) { bx(.25, HY, .25, x, 0, z, 0xf2c230); bx(.5, .05, .5, x, 0, z, 0x5b636b) }
+    for (const z of [-RZ, RZ]) { bx(8.7, .3, .22, .5, HY, z, 0xf2c230); bx(8.7, .05, .34, .5, HY - .02, z, 0xd8ab1f) }
+    const bridge = new THREE.Group(); scene.add(bridge);
+    bx(.32, .34, 2 * RZ + .5, 0, HY + .2, 0, 0xd8ab1f, bridge); bx(.5, .2, .5, 0, HY + .2, -RZ, 0x16181b, bridge); bx(.5, .2, .5, 0, HY + .2, RZ, 0x16181b, bridge);
+    bx(.6, .45, .55, 0, HY - .25, 0, 0x2c3238, bridge); bx(.3, .2, .6, .4, HY - .2, 0, 0xff7a2f, bridge);
+    const cable = cy(.022, 1, 0, 0, 0, 0x2c3238, bridge); const hook = new THREE.Group(); bridge.add(hook);
+    bx(.32, .3, .2, 0, -.05, 0, 0xf2c230, hook); const hk = new THREE.Mesh(new THREE.TorusGeometry(.09, .025, 6, 12, PI * 1.4), M(0x5b636b)); hk.position.set(0, -.12, 0); hk.castShadow = true; hook.add(hk);
+    const slings = [[-.32, -.24], [.32, -.24], [-.32, .24], [.32, .24]].map(([x, z]) => { const s = cy(.012, 1, 0, 0, 0, 0x16181b, scene); s.userData = { x, z }; return s });
+
+    /* 화물차 (+x 방향) */
+    const truck = new THREE.Group(); scene.add(truck); truck.position.z = 8;
+    bx(.4, .3, 2.2, 4.85, .35, 0, 0x2c3238, truck);
+    bx(2.1, 1.75, 2.2, 3.7, .7, 0, 0xe4572e, truck); bx(1.6, .7, 2.2, 3.45, 2.45, 0, 0xe4572e, truck);
+    bx(.05, .62, 1.9, 4.27, 2.48, 0, 0x22303c, truck, { m: { metalness: .4, roughness: .2 } }); bx(.9, .5, .03, 3.4, 2.5, 1.11, 0x22303c, truck); bx(.9, .5, .03, 3.4, 2.5, -1.11, 0x22303c, truck);
+    bx(.05, .5, 1.4, 4.77, .75, 0, 0x8d949b, truck); for (const z of [-.8, .8]) bx(.06, .14, .3, 4.78, 1.2, z, 0xfff6c8, truck);
+    for (const z of [-1.25, 1.25]) { bx(.06, .35, .06, 4.1, 2.3, z, 0x16181b, truck); bx(.08, .25, .12, 4.1, 2.45, z * 1.02, 0x16181b, truck) }
+    bx(.25, .4, .25, 2.75, 2.45, .9, 0xc9ced4, truck); bx(1.2, .03, 2.24, 3.45, 3.14, 0, 0xf6f6f2, truck);
+    bx(7, .22, 1.0, -.6, .55, 0, 0x2c3238, truck);
+    bx(6.2, .22, 2.3, -.8, .95, 0, 0x9aa1a8, truck, { m: { metalness: .3 } });
+    for (let x = -3.8; x <= 2.2; x += .6) bx(.05, .03, 2.3, x, 1.17, 0, 0x7b838b, truck, { cast: false });
+    bx(.12, .5, 2.3, 2.35, 1.17, 0, 0x5d656d, truck);
+    for (const z of [-1.2, 1.2]) for (const x of [3.6, -2.0, -3.0]) bx(.95, .08, .25, x, 1.08, z, 0x2c3238, truck);
+    const wheels = []; for (const x of [3.6, -2.0, -3.0]) for (const z of [-1.05, 1.05]) wheels.push(wheel(truck, x, .5, z, .5, .38, 'z'));
+    
+
+    /* 지게차 (+z 방향) */
+    const fork = new THREE.Group(); scene.add(fork);
+    bx(1.3, .55, 2.0, 0, .3, -.1, 0xf2b705, fork); bx(1.32, .1, 2.02, 0, .85, -.1, 0x2c3238, fork);
+    bx(1.3, .75, .55, 0, .45, -.95, 0x3b4148, fork); bx(1.32, .12, .5, 0, 1.2, -.95, 0xf2b705, fork);
+    bx(.55, .12, .55, 0, .95, -.25, 0x2c3238, fork); bx(.55, .55, .12, 0, 1.05, -.5, 0x2c3238, fork);
+    cy(.03, .45, 0, 1.25, .25, 0x2c3238, fork); const sw = new THREE.Mesh(new THREE.TorusGeometry(.16, .025, 6, 16), M(0x16181b)); sw.position.set(0, 1.45, .32); sw.rotation.x = PI / 2.6; fork.add(sw);
+    for (const x of [-.58, .58]) for (const z of [-.8, .5]) bx(.07, 1.45, .07, x, .95, z, 0x2c3238, fork);
+    bx(1.24, .06, 1.4, 0, 2.4, -.15, 0x2c3238, fork); for (let i = -.4; i <= .41; i += .27) bx(.03, .03, 1.38, i, 2.38, -.15, 0x5b636b, fork);
+    const bea = new THREE.Mesh(new THREE.CylinderGeometry(.07, .07, .1, 10), new THREE.MeshStandardMaterial({ color: 0xff8a00, emissive: 0xff6a00, emissiveIntensity: .8 })); bea.position.set(0, 2.5, -.6); fork.add(bea);
+    for (const x of [-.42, .42]) { bx(.09, 2.7, .12, x, .15, 1.05, 0x4a5058, fork); bx(.05, 2.6, .05, x * .6, .2, 1.1, 0x9aa1a8, fork) }
+    bx(.9, .08, .1, 0, 2.8, 1.05, 0x4a5058, fork);
+    const fw = []; for (const [x, z, r] of [[-.62, .55, .34], [.62, .55, .34], [-.62, -.75, .28], [.62, -.75, .28]]) fw.push(wheel(fork, x, r, z, r, .26, 'x'));
+    const carr = new THREE.Group(); fork.add(carr);
+    bx(1.0, .55, .08, 0, 0, 1.13, 0x2c3238, carr); for (let i = -.4; i <= .41; i += .2) bx(.03, .5, .03, i, .55, 1.12, 0x2c3238, carr);
+    for (const x of [-.25, .25]) { bx(.12, .05, 1.6, x, 0, 1.95, 0x2c3238, carr); bx(.12, .5, .06, x, 0, 1.17, 0x2c3238, carr) }
+
+    /* 캐비닛 */
+    const cab = new THREE.Group(); scene.add(cab); const parts = []; const BCOL = CB.BANDS.map(c => new THREE.Color(c));
+    function cp(w, h, d, x, y, z, col, o = {}) {
+      const g = new THREE.BoxGeometry(w, h, d, o.ws || 1, o.hs || 1, 1); g.translate(x, y, z); const n = g.attributes.position.count, cc = new Float32Array(n * 3), c = new THREE.Color(col);
+      for (let i = 0; i < n; i++) { cc[i * 3] = c.r; cc[i * 3 + 1] = c.g; cc[i * 3 + 2] = c.b } g.setAttribute('color', new THREE.BufferAttribute(cc, 3));
+      const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, metalness: .3, roughness: .55, transparent: !!o.op, opacity: o.op || 1, emissive: o.em || 0, depthWrite: !o.op }));
+      m.castShadow = !o.op; m.receiveShadow = true; cab.add(m); parts.push({ g, o: Float32Array.from(g.attributes.position.array), base: c, st: !!o.st })
+    }
+    cp(.9, .1, .7, 0, .05, 0, 0x2b3136); for (const sx of [-1, 1]) for (const sz of [-1, 1]) cp(.06, .04, .06, sx * .4, .1, sz * .3, 0xb8a060);
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) cp(.05, H, .05, sx * .375, Y0 + H / 2, sz * .275, 0xbfc6c2, { hs: 14, st: 1 });
+    for (const sx of [-1, 1]) cp(.012, H, .55, sx * .394, Y0 + H / 2, 0, 0xc9cfca, { hs: 14, st: 1, op: .5 });
+    cp(.75, H, .012, 0, Y0 + H / 2, -.294, 0xc9cfca, { hs: 14, ws: 4, st: 1 }); cp(.82, .05, .62, 0, Y0 + H + .025, 0, 0xb7beba, { st: 1, ws: 4 });
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) cp(.05, .08, .02, sx * .32, Y0 + H + .09, sz * .24, 0x8d949b, { hs: 1 });
+    cp(.72, H * .96, .008, 0, Y0 + H / 2, .3, 0xaed4e6, { hs: 14, ws: 4, op: .16 }); cp(.025, .16, .03, .31, Y0 + 1.1, .315, 0x22272b);
+    cp(.06, H * .9, .04, -.33, Y0 + H / 2, -.25, 0x3b4148, { hs: 12 });
+    const cols = [0xd7dcdf, 0x2a2e33, 0xd7dcdf, 0x3b5f86];
+    [.45, .95, 1.45, 1.9].forEach((y, s) => { cp(.7, .02, .5, 0, Y0 + y - .2, 0, 0x8d9591, { st: 1 }); for (let i = 0; i < 4; i++) { const x = -.255 + i * .17, h = .2 + ((i + s) % 3) * .04; cp(.13, h, .32, x, Y0 + y - .19 + h / 2, 0, cols[(i + s) % 4]); cp(.02, .02, .01, x + .04, Y0 + y - .19 + h - .04, .165, (i + s) % 3 ? 0x29ff6a : 0xff4433, { em: (i + s) % 3 ? 0x1aa847 : 0xc22a20 }) } });
+    for (const y of [.7, 1.4, 1.7]) cp(.05, .05, .05, .39, Y0 + y, .2, 0xff2d55, { em: 0x991133 });
+    function deform(amp, Sc, cmax, contour) {
+      for (const P of parts) {
+        const pos = P.g.attributes.position.array, o = P.o, cc = P.g.attributes.color.array, n = o.length / 3;
+        for (let v = 0; v < n; v++) {
+          const x = o[v * 3], y = o[v * 3 + 1], z = o[v * 3 + 2]; let xi = (y - Y0) / H; if (xi < 0) xi = 0; if (xi > 1.06) xi = 1.06;
+          const b1 = SH.b1(xi), b2 = SH.b2(xi), ux = amp[0] * b1 + amp[3] * b2, uz = amp[1] * b1 + amp[4] * b2, tt = amp[2] * xi, dx = ux - tt * z, dz = uz + tt * x;
+          pos[v * 3] = x + dx * Sc; pos[v * 3 + 2] = z + dz * Sc;
+          if (P.st) { let c = P.base; if (contour) { const m = Math.hypot(dx, dz) * 1000 / cmax; c = BCOL[Math.min(8, Math.max(0, Math.floor(m * 9)))] } cc[v * 3] = c.r; cc[v * 3 + 1] = c.g; cc[v * 3 + 2] = c.b }
+        }
+        P.g.attributes.position.needsUpdate = true; if (P.st) P.g.attributes.color.needsUpdate = true
+      }
+    }
+
+    /* 카메라 */
+    let VW = 1, VH = 1; const fit = () => { const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return; R.setSize(w, h, false); VW = w; VH = h };
+    new ResizeObserver(fit).observe(box); fit();
+    const CK = [[0, -4, 4.5, 34], [5, -2.5, 4, 26], [9, -.5, 3, 18], [14.5, 1.6, 1.2, 15], [23, .5, .5, 11], [T_END, .4, .4, 10.5], [42, .8, 1, 14], [50, 1.5, 2.5, 18], [56, -1.5, 4, 24], [62, -4, 4.5, 34]];
+    function camAt(t) {
+      const ofs = opt.offset || [0, 0], asp0 = VW / VH, [, x, z, vh0] = key(CK, t), vh = vh0 * (opt.zoom || 1) * (opt.uz || 1) * Math.max(1, (opt.minAsp || 0) / asp0), az = PI / 4 + .22 * Math.sin(2 * PI * t / LOOP), el = .72, asp = VW / VH;
+      cam.top = vh / 2 + ofs[1] * vh; cam.bottom = -vh / 2 + ofs[1] * vh; cam.left = -vh * asp / 2 - ofs[0] * vh * asp; cam.right = vh * asp / 2 - ofs[0] * vh * asp; cam.updateProjectionMatrix();
+      cam.position.set(x + 40 * Math.cos(el) * Math.sin(az), 40 * Math.sin(el), z + 40 * Math.cos(el) * Math.cos(az)); cam.lookAt(x, 0, z)
+    }
+
+    const q = new URLSearchParams(location.search), fixed = q.has('lt') ? +q.get('lt') : null;
+    let t0 = performance.now(), lastT = -1, lastF = null, vis = true;
+    if ('IntersectionObserver' in window) new IntersectionObserver(e => { vis = e[0].isIntersecting }).observe(box);
+    S.restart = () => { t0 = performance.now() };
+    const UP = new THREE.Vector3(0, 1, 0), tmpA = new THREE.Vector3(), tmpB = new THREE.Vector3();
+    S.stage = 0;
+    function frame(now) {
+      if (!vis && window.__LT === undefined) { requestAnimationFrame(frame); return }
+      const t = window.__LT !== undefined ? window.__LT : fixed !== null ? fixed : ((now - t0) / 1000) % LOOP;
+      const shaking = t >= T_OBE && t < T_END, sweep = t >= T_RS && t < T_OBE;
+      if (shaking) {
+        const want = t < T_SSE ? 'obe' : 'sse', st0 = t < T_SSE ? T_OBE : T_SSE;
+        if (S.lvl !== want || t < lastT) { newRecord(want); while (S.k * DT < REC0) { S.k++ } }
+        const recT = REC0 + (t - st0) * SPEED; let c = 0; while (S.k * DT < recT && c < 30000) { step(); c++ }
+      } else if (t >= T_END) {
+        if (!S.final) { newRecord('sse'); while (S.k < NS) step(); for (let i = 0; i < 2000; i++) step(); S.final = true; S.dTop = 0; S.aTop = [0, 0] }
+      } else if (S.lvl) { newRecord('sse'); S.lvl = '' }
+      if (t < T_END) S.final = false;
+      lastT = t;
+      const recT = S.k * DT, bxd = shaking ? at(REC.dx, recT) * fac : 0, bzd = shaking ? at(REC.dy, recT) * fac : 0;
+      S.base = [bxd, bzd]; S.sweepF = sweep ? Math.pow(50, (t - T_RS) / (T_OBE - T_RS)) : 0; S.shaking = shaking; S.sweep = sweep; S.recT = recT;
+      /* 진동대: 기록 변위 ×TBL (X → 장면 x, Y → 장면 z), 캐비닛 바닥도 같은 위치 */
+      let sx = bxd * TBL, sz = bzd * TBL, swA = 0;
+      if (sweep) { const f = S.sweepF; swA = Math.min(8, 1 / Math.sqrt((1 - (f / 11.8) ** 2) ** 2 + (.06 * f / 11.8) ** 2)); sx = .004 * Math.sin(2 * PI * 3 * t) }
+      table.position.set(sx, 0, sz);
+      const tx = truckX(t); truck.position.x = tx; wheels.forEach(w => w.rotation.z = -tx / w.userData.r);
+      const st = where(t);
+      const [, fx, fz, fy, lift, fdir] = fk(t); fork.position.set(fx, 0, fz); fork.rotation.y = fy; carr.position.y = lift;
+      if (lastF) { const dd = Math.hypot(fx - lastF[0], fz - lastF[1]); if (dd < 1) fw.forEach(w => w.rotation.x += (fdir || 1) * dd / w.userData.r) } lastF = [fx, fz];
+      bea.material.emissiveIntensity = .3 + .7 * Math.abs(Math.sin(t * 6));
+      const [, hx, hy] = key(HK, t); bridge.position.x = hx; const len = HY - .45 - hy; cable.scale.y = Math.max(.01, len); cable.position.set(0, HY - .45 - len / 2, 0); hook.position.set(0, hy, 0);
+      /* 캐비닛 위치 */
+      if (st === 'truck') { cab.position.set(tx - 1.5, 1.17, 7.6); cab.rotation.y = -PI / 2 }
+      else if (st === 'fork') { const p = new THREE.Vector3(0, lift + .05, 1.95).applyAxisAngle(UP, fy); cab.position.set(fx + p.x, p.y, fz + p.z); cab.rotation.y = fy - PI / 2 }
+      else if (st === 'ground') { cab.position.set(3.2, .06, 0); cab.rotation.y = PI / 2 }
+      else if (st === 'hook') { cab.position.set(hx, hy - HOOK, 0); cab.rotation.y = PI / 2 }
+      else { cab.position.set(sx, .38, sz); cab.rotation.y = PI / 2 }
+      /* 슬링: 훅이 캐비닛 바로 위에 있을 때만 */
+      const near = Math.abs(hx - cab.position.x) < .08 && hy - cab.position.y - HOOK < .5 && (st === 'hook' || st === 'ground' || st === 'table') && !shaking && !sweep;
+      slings.forEach(s => { s.visible = near; if (!near) return; tmpA.set(hx, hy - .14, 0); tmpB.set(cab.position.x + s.userData.z, cab.position.y + Y0 + H + .12, s.userData.x); const d = tmpB.clone().sub(tmpA); s.position.copy(tmpA).addScaledVector(d, .5); s.scale.y = d.length(); s.quaternion.setFromUnitVectors(UP, d.normalize()) });
+      /* 변형 ×DEF (캐비닛이 π/2 돌아 있으므로 국부 x = 장면 -z, 국부 z = 장면 x) */
+      if (shaking) { const u = MODES.map((m, i) => m.p * MB.u[i]); deform([-u[1], u[0], u[2], -u[4], u[3]], DEF, S.runMax, true) }
+      else if (sweep) { const a = swA * .002 * Math.sin(2 * PI * 1.2 * t); deform([0, a, 0, 0, 0], DEF, Math.max(.4, Math.abs(a) * 1000), true) }
+      else deform([0, 0, 0, 0, 0], 0, 1, false);
+      people(t); S.stage = stage(t); S.t = t; S.where = st;
+      camAt(t); R.render(scene, cam); opt.onTick && opt.onTick(S);
+      requestAnimationFrame(frame)
+    }
+    requestAnimationFrame(frame);
+    S.REC = REC; return S
+  }
+  window.Lab = { mount, LOOP };
+})();

@@ -52,6 +52,22 @@ python build.py
 3. 본문 글·그림을 바꿉니다.
 4. 메뉴에 넣으려면 `_common/menu-en.txt` (한국어면 `menu-ko.txt`) 에 한 줄 추가하고 `python build.py` 를 실행합니다.
 
+## 홈 화면 (E안: 3D 내진시험장)
+
+`index.html`(영어)과 `KO-Home.html`(한국어)은 다른 페이지와 달리 Nicepage 틀을 쓰지 않습니다.
+
+| 고치고 싶은 것 | 고칠 파일 |
+|---|---|
+| 홈 문구 (제목, 설명, 버튼 이름) | `index.html`, `KO-Home.html` |
+| 홈 모양 (배치, 색, 휴대폰 화면) | `home/home.css` |
+| 홈 동작 (프로젝트 목록, 검색, 시험 단계 글) | `home/home.js` |
+| 3D 시험장 장면·애니메이션 | `home/lab.js` |
+| 가진 기록 (FRS 페이지 3층 건물 예제 Roof FRS에 맞춘 인공지진파) | `home/frs_record.js` |
+
+- 홈 상단 메뉴도 `_common/menu-en.txt`, `menu-ko.txt` 에서 만들어집니다. 메뉴를 고친 뒤 `python build.py` 를 실행하면 홈에도 반영됩니다.
+- 3D는 브라우저 안에서 Three.js(`home/three.min.js`, MIT 라이선스)로 그립니다. 진동 응답은 Newmark 적분으로 직접 계산하며, 외부 서버나 AI를 쓰지 않습니다.
+- 3D가 안 되는 브라우저에서는 `images/home/lab-still.jpg` 정지 화면이 대신 보입니다.
+
 ## 올리기
 
 GitHub Desktop에서 바뀐 파일을 확인하고 커밋한 뒤 Push origin 을 누릅니다.
