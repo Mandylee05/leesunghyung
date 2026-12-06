@@ -1,63 +1,8 @@
 <!DOCTYPE html>
-<html lang="ko">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="ko"><head><meta charset="utf-8">
+<!-- 한국어 홈은 이제 index.html 한 장에서 언어만 바꿔 보여줍니다. 예전 주소로 들어오면 한국어로 열어줍니다 -->
 <title>이성형 · 원자력 기기 내진검증</title>
-<meta name="description" content="원자력 기기 내진검증: 층응답스펙트럼, 해석, 진동대 시험과 Python·ANSYS 도구를 정리했습니다.">
-<meta property="og:title" content="이성형 · 원자력 기기 내진검증">
-<meta property="og:description" content="원자력 기기 내진검증: 층응답스펙트럼, 해석, 진동대 시험과 Python·ANSYS 도구를 정리했습니다.">
-<meta property="og:type" content="website">
-<meta property="og:image" content="https://www.leesunghyung.com/images/home/lab-still.jpg">
-<meta name="theme-color" content="#eef0f3">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%232b3036%22/%3E%3Ctext x=%2216%22 y=%2221%22 font-family=%22Arial%22 font-weight=%22700%22 font-size=%2211%22 fill=%22white%22 text-anchor=%22middle%22%3ELSH%3C/text%3E%3C/svg%3E">
-<link rel="canonical" href="https://www.leesunghyung.com/KO-Home.html">
-<link rel="alternate" hreflang="en" href="https://www.leesunghyung.com/"><link rel="alternate" hreflang="ko" href="https://www.leesunghyung.com/KO-Home.html">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&display=swap">
-<!-- 홈 전용 모양: home/home.css (다른 페이지의 nicepage.css·site.css 는 쓰지 않음) -->
-<link rel="stylesheet" href="home/home.css">
-</head>
-<body>
-<div class="app">
-  <header class="card top">
-    <a class="brand" href="KO-Home.html"><i>LSH</i>이성형</a>
-    <!-- [홈 메뉴 시작] 이 사이는 _common/menu-ko.txt 로 build.py 가 자동으로 채웁니다. 직접 고치지 마세요 -->
-    <nav class="hnav"><a href="KO-Home.html" class="on">홈</a><a href="KO-About.html">소개</a><div class="dd"><button type="button">배경 이론</button><div class="pop"><a href="KO-Seismic-Analysis.html">지진해석</a><a href="KO-Floor-Response-Spectrum.html">층응답스펙트럼(FRS)</a></div></div><div class="dd"><button type="button">Spectrum 도구</button><div class="pop"><a href="KO-Coherence.html">Coherence</a><a href="KO-SRS-Analysis-Transfer.html">SRS 분석</a><a href="KO-FFT-Analyzer.html">FFT 분석기</a><a href="KO-RRS-Verification.html">RRS 검증</a></div></div><div class="dd"><button type="button">ANSYS 도구</button><div class="pop"><a href="KO-Ansys-Scripts.html">Ansys Scripts</a><a href="KO-APDL-Seismic-Analysis.html">APDL 지진해석</a><a href="KO-Extract-Nodal-Load.html">Nodal Load 추출</a><a href="KO-Modal-to-Word.html">Modal 결과 Word 변환</a></div></div><div class="dd"><button type="button">계산 도구</button><div class="pop"><a href="KO-Weld-Moment-of-Inertia.html">용접부 단면2차모멘트</a><a href="KO-AutoPlot-Excel-to-Word.html">AutoPlot Excel→Word</a><a href="KO-PyMathcad-Worksheet.html">PyMathcad Worksheet</a><a href="Modern-Portfolio-Theory.html">현대 포트폴리오 이론</a></div></div><a href="KO-Download.html">다운로드</a></nav>
-    <div class="sheet" id="sheet"><div class="srbox"><input class="sr" type="search" aria-label="search"><div class="sres"></div></div><a href="KO-Home.html" class="on">홈</a><a href="KO-About.html">소개</a><div class="grp"><b>배경 이론</b><a href="KO-Seismic-Analysis.html">지진해석</a><a href="KO-Floor-Response-Spectrum.html">층응답스펙트럼(FRS)</a></div><div class="grp"><b>Spectrum 도구</b><a href="KO-Coherence.html">Coherence</a><a href="KO-SRS-Analysis-Transfer.html">SRS 분석</a><a href="KO-FFT-Analyzer.html">FFT 분석기</a><a href="KO-RRS-Verification.html">RRS 검증</a></div><div class="grp"><b>ANSYS 도구</b><a href="KO-Ansys-Scripts.html">Ansys Scripts</a><a href="KO-APDL-Seismic-Analysis.html">APDL 지진해석</a><a href="KO-Extract-Nodal-Load.html">Nodal Load 추출</a><a href="KO-Modal-to-Word.html">Modal 결과 Word 변환</a></div><div class="grp"><b>계산 도구</b><a href="KO-Weld-Moment-of-Inertia.html">용접부 단면2차모멘트</a><a href="KO-AutoPlot-Excel-to-Word.html">AutoPlot Excel→Word</a><a href="KO-PyMathcad-Worksheet.html">PyMathcad Worksheet</a><a href="Modern-Portfolio-Theory.html">현대 포트폴리오 이론</a></div><a href="KO-Download.html">다운로드</a></div>
-    <!-- [홈 메뉴 끝] -->
-    <div class="search"><span>⌕</span><input type="search" placeholder="페이지 찾기…" aria-label="페이지 찾기…"><div class="sres"></div></div>
-    <span class="lang"><a href="./">EN</a> · <b>한국어</b></span>
-    <button class="mbtn" id="mbtn" aria-label="메뉴">☰</button>
-  </header>
-  <section class="card hello"><small>원자력 기기 내진검증</small><h1>기기가 지진을 견디는지,<br>이렇게 확인합니다.</h1><p>층응답스펙트럼(FRS)이 요구 수준을 정합니다.<br>해석과 진동대 시험으로 여유를 확인합니다.<br>릴레이 캐비닛 하나가 거치는 과정을 따라가 보겠습니다.</p></section>
-  <div id="v3d" role="img" aria-label="릴레이 캐비닛"><div class="sov"><div class="sov-top"><div class="leds"><span data-k="pwr"><i></i>PWR</span><span data-k="hyd"><i></i>HYD</span><span data-k="daq"><i></i>DAQ</span><span data-k="run"><i></i>RUN</span></div><span class="pill" id="pill2">●</span></div>
-    <div class="sov-bot"><div class="r1"><b id="mStep">1/7</b><span id="mName"></span><em id="mNow"></em></div><div class="seg" id="mSeg"></div></div></div></div>
-  <div class="card zoom"><button aria-label="확대" title="확대">＋</button><button aria-label="축소" title="축소">－</button><button aria-label="처음부터" title="처음부터">⟲</button><button aria-label="원래 보기" title="원래 보기">⌂</button></div>
-  <aside class="card side">
-    <div class="hd"><i>🗄</i><div><small class="k">시뮬레이션 · 예시 시편</small><h3>릴레이 캐비닛</h3><div class="sub">높이 2.2 m · 1차 11.8 Hz X · 2차 14.6 Hz Y · <span title="변형 배율">×20</span></div></div></div>
-    <div class="stat"><div class="leds" id="leds"><span data-k="pwr"><i></i>PWR</span><span data-k="hyd"><i></i>HYD</span><span data-k="daq"><i></i>DAQ</span><span data-k="run"><i></i>RUN</span></div><span class="pill" id="pill">●</span></div>
-    <div class="grid2">
-      <div><small>상단 변위</small><b id="sD">0.00 mm</b></div>
-      <div><small>증폭비</small><b id="sA">0.00×</b></div>
-    </div>
-    <div class="lbl2"><span>시간이력</span><em id="thL"></em></div><div class="fig th"><canvas id="cT"></canvas></div>
-    <div class="lbl2"><span>응답스펙트럼</span><em>목표: <a href="KO-Floor-Response-Spectrum.html">3층 건물 예제 Roof FRS</a></em></div><div class="fig"><canvas id="cR"></canvas></div>
-    <div class="leg"><span><i style="background:#9aa3ab"></i>진동대</span><span><i style="background:var(--x)"></i>상단 / TRS X</span><span><i style="background:var(--y)"></i>TRS Y</span><span><i style="border-top:2px dashed #16181b"></i>FRS 목표</span></div>
-    <div class="verdict"><span>TRS ≥ FRS, 0.5–50 Hz</span><b id="vd">—</b></div>
-  </aside>
-  <div class="card track">
-    <div class="hd"><h3>🚚 시험 순서</h3><span id="tNow"></span></div>
-    <div class="steps" id="steps"><div class="prog" id="prog"></div></div>
-  </div>
-  <div class="card tools">
-    <div class="tabs"><button data-k="projects">프로젝트</button><button data-k="background">배경 이론</button><button data-k="download">다운로드</button></div>
-    <div id="tl" class="list"></div>
-  </div>
-</div>
-<footer class="foot"><span>© 2025 이성형 · 위 시험은 예제 스펙트럼으로 계산한 시뮬레이션이며, 실제 시험 기록이 아닙니다.</span><a href="mailto:mguklee0505@naver.com">mguklee0505@naver.com</a></footer>
-<script src="home/three.min.js"></script>
-<script src="home/cabinet.js"></script><script src="home/frs_record.js"></script><script src="home/lab.js"></script>
-<script src="home/home.js"></script>
-</body>
-</html>
+<meta http-equiv="refresh" content="0; url=./?lang=ko">
+<link rel="canonical" href="https://www.leesunghyung.com/">
+<script>location.replace('./?lang=ko')</script>
+</head><body><a href="./?lang=ko">홈으로 이동</a></body></html>

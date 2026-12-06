@@ -4,8 +4,8 @@
    - 계산은 모두 브라우저 안의 알고리즘(Newmark 적분)이며, 외부 서버·AI를 쓰지 않습니다. */
 (function () {
   const $ = id => document.getElementById(id);
-  const KO = document.documentElement.lang === 'ko';
-  const T = KO ? {
+  let KO = document.documentElement.lang === 'ko', T, LISTS;
+  const TT = { ko: {
     steps: [['⇣', '입고'], ['⛟', '설치'], ['∿', 'Resonance search'], ['O', 'OBE'], ['S', 'SSE'], ['✓', '판정'], ['⇡', '반출']],
     now: ['화물차가 시험장에 들어옵니다', '', '고유진동수를 찾습니다 (sine sweep)', '운전기준지진(OBE), FRS의 ½', '안전정지지진(SSE), 목표 FRS', 'TRS와 FRS를 비교합니다', '화물차에 실어 내보냅니다'],
     fork: '지게차가 캐비닛을 내립니다', rig: '호이스트에 줄을 겁니다', hoist: '호이스트로 진동대에 올립니다',
@@ -13,7 +13,7 @@
     pts: '% 지점 만족', sofar: '현재 ', pass: '100% ✓ 합격', mx: ' 최대',
     thLive: '진동대 X · 캐비닛 상단 X · 최근 2.4 s', thAll: 'SSE 입력 전체 X',
     open: '열기 ↗', read: '보기 →', web: '<u>Web App</u> 브라우저에서 바로 계산', none: '찾는 페이지가 없습니다'
-  } : {
+  }, en: {
     steps: [['⇣', 'Receiving'], ['⛟', 'Installation'], ['∿', 'Resonance search'], ['O', 'OBE'], ['S', 'SSE'], ['✓', 'Evaluation'], ['⇡', 'Shipping']],
     now: ['Truck arriving at the lab', '', 'Finding natural frequencies (sine sweep)', 'Operating basis earthquake, ½ FRS', 'Safe shutdown earthquake, full FRS', 'Comparing TRS with FRS', 'Back on the truck'],
     fork: 'Forklift unloading the cabinet', rig: 'Rigging the cabinet to the hoist', hoist: 'Hoist lowering it onto the table',
@@ -21,10 +21,10 @@
     pts: '% of points', sofar: '', pass: '100% ✓ pass', mx: ' max',
     thLive: 'table X · cabinet top X · last 2.4 s', thAll: 'full SSE input X',
     open: 'Open ↗', read: 'Read →', web: '<u>Web App</u> runs in the browser', none: 'No matching page'
-  };
+  } };
   const P = (en, ko) => KO ? ko : en;
   /* 프로젝트 목록 (홈 오른쪽 아래 카드). 그림은 images/home/ */
-  const LISTS = {
+  const mkLists = () => ({
     projects: [
       { web: 1, name: P('Weld Moment of Inertia', '용접부 단면2차모멘트'), href: 'tools/weld-moi-calculator.html' },
       { ic: 'fft', name: P('FFT Analyzer', 'FFT 분석기'), sub: 'Spectrum · Python', href: P('FFT-Analyzer.html', 'KO-FFT-Analyzer.html') },
@@ -45,13 +45,14 @@
       { sym: '⇩', name: P('Download', '다운로드'), sub: P('Programs and example files', '프로그램과 예제 파일'), href: P('Download.html', 'KO-Download.html') },
       { sym: 'i', name: P('About', '소개'), sub: P('Who runs this site', '이 사이트를 만든 사람'), href: P('About.html', 'KO-About.html') }
     ]
-  };
+  });
   const row = t => t.web
     ? `<a class="trow web" href="${t.href}"><span class="wi">⌗</span><div><b>${t.name}</b><small>${T.web}</small></div><em>${T.open}</em></a>`
     : `<a class="trow" href="${t.href}">${t.ic ? `<img src="images/home/ic_${t.ic}.png" alt="">` : `<span class="wi sym">${t.sym}</span>`}<div><b>${t.name}</b><small>${t.sub}</small></div><em>${T.read}</em></a>`;
-  function showTab(k) { $('tl').innerHTML = LISTS[k].map(row).join(''); document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.k === k)) }
+  let showTab = function (k) { $('tl').innerHTML = LISTS[k].map(row).join(''); document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.k === k)) }
   document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => showTab(b.dataset.k));
-  showTab('projects');
+  let tab = 'projects';
+  const _show = showTab; showTab = k => { tab = k; _show(k) };
 
   /* 메뉴(☰) */
   $('mbtn').onclick = e => { e.stopPropagation(); document.body.classList.toggle('menu') };
@@ -59,11 +60,13 @@
   document.addEventListener('keydown', e => { if (e.key === 'Escape') { document.body.classList.remove('menu'); document.querySelectorAll('.sres').forEach(r => r.classList.remove('show')) } });
 
   /* 검색: 메뉴에 있는 페이지 이름으로 찾기 */
-  const PAGES = []; const seen = new Set();
-  document.querySelectorAll('.hnav a').forEach(a => { const h = a.getAttribute('href'); if (!h || seen.has(h)) return; seen.add(h); const g = a.closest('.dd'); PAGES.push({ name: a.textContent.trim(), grp: g ? g.querySelector('button').textContent.trim() : '', href: h }) });
-  LISTS.projects.filter(p => p.web).forEach(p => PAGES.push({ name: p.name + ' · Web App', grp: 'Web App', href: p.href }));
+  let PAGES = [];
+  function mkPages() { PAGES = []; const seen = new Set();
+  document.querySelectorAll('.hnav.l-' + (KO ? 'ko' : 'en') + ' a').forEach(a => { const h = a.getAttribute('href'); if (!h || seen.has(h)) return; seen.add(h); const g = a.closest('.dd'); PAGES.push({ name: a.textContent.trim(), grp: g ? g.querySelector('button').textContent.trim() : '', href: h }) });
+  LISTS.projects.filter(p => p.web).forEach(p => PAGES.push({ name: p.name + ' · Web App', grp: 'Web App', href: p.href })) }
   const norm = s => s.toLowerCase().replace(/[\s\-·()→]/g, '');
-  const ph = document.querySelector('.search input'); document.querySelector('.search').addEventListener('click', () => ph.focus()); document.querySelectorAll('.sheet input').forEach(i => i.placeholder = ph.placeholder);
+  const ph = document.querySelector('.search input');
+   document.querySelector('.search').addEventListener('click', () => ph.focus()); document.querySelectorAll('.sheet input').forEach(i => i.placeholder = ph.placeholder);
   document.querySelectorAll('.search input, .sheet input').forEach(inp => {
     const box = inp.parentElement.querySelector('.sres');
     const run = () => { const q = norm(inp.value); if (!q) { box.classList.remove('show'); return }
@@ -76,7 +79,16 @@
 
   /* 시험 단계 표시 */
   $('mSeg').innerHTML = '<i></i>'.repeat(7);
-  $('steps').insertAdjacentHTML('beforeend', T.steps.map((s, i) => `<div class="st" id="st${i}"><i>${s[0]}</i>${s[1]}</div>`).join(''));
+  function mkSteps() { $('steps').querySelectorAll('.st').forEach(e => e.remove()); $('steps').insertAdjacentHTML('beforeend', T.steps.map((s, i) => `<div class="st" id="st${i}"><i>${s[0]}</i>${s[1]}</div>`).join('')) }
+  /* 언어 바꾸기: 한 페이지 안에서 영어·한국어 (선택은 브라우저에 기억) */
+  function setLang(l) {
+    KO = l === 'ko'; T = TT[l]; LISTS = mkLists(); document.documentElement.lang = l;
+    try { localStorage.setItem('lang', l) } catch (e) {}
+    document.title = KO ? '이성형 · 원자력 기기 내진검증' : 'Lee Sunghyung · Nuclear Equipment Seismic Qualification';
+    document.querySelectorAll('.search input, .sheet input').forEach(i => i.placeholder = KO ? '페이지 찾기…' : 'Search pages…');
+    showTab(tab); mkPages(); mkSteps(); last = 0;
+  }
+  document.querySelectorAll('.lang button').forEach(b => b.onclick = () => setLang(b.dataset.l));
 
   /* 목표 FRS: 사이트 FRS 페이지 3층 건물 예제 Roof FRS (±15 % 확폭, 3 %), X·Y 같은 값. OBE 구간은 ½ */
   const RP = FRSREC.f.map((f, i) => [f, FRSREC.sa[i]]);
@@ -133,5 +145,6 @@
     } else { $('vd').textContent = '—'; $('sA').textContent = '0.00×' }
     drawR(S); drawT(S);
   };
+  setLang(KO ? 'ko' : 'en');
   try { Lab.mount($('v3d'), LO) } catch (e) { document.body.classList.add('no3d'); console.warn(e) }
 })();
