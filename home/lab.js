@@ -6,7 +6,7 @@
    응답: Newmark 평균가속도, Δt 1 ms, 5개 모드 (cabinet.js 엔진). 진동대와 캐비닛 바닥은 같은 변위로 움직임 */
 (function () {
   const CB = window.Cabinet, REC = window.FRSREC, DT = CB.DT, G = CB.G, H = CB.H, Y0 = CB.Y0, MODES = CB.MODES, FR = CB.FR, SH = CB.SH;
-  const LOOP = 62, T_RS = 24, T_OBE = 27, T_SSE = 31, T_END = 40, SPEED = 1, REC0 = 4, DEF = 20, TBL = 2, HOOK = 3.2;
+  const LOOP = 62, T_RS = 24, T_OBE = 27, T_SSE = 31, T_END = 40, SPEED = 0.5, REC0 = 4, DEF = 20, TBL = 2, HOOK = 3.2;
   const lerp = (a, b, u) => a + (b - a) * u, ss = u => u * u * (3 - 2 * u), PI = Math.PI;
   function key(K, t) { for (let i = 0; i < K.length - 1; i++) { const a = K[i], b = K[i + 1]; if (t >= a[0] && t <= b[0]) { const u = ss((t - a[0]) / (b[0] - a[0] || 1)); return a.map((v, j) => j ? lerp(v, b[j], u) : t) } } return K[K.length - 1] }
   /* 지게차: 실제 차처럼 경로(3차 베지어)를 따라 전진·후진, 방향은 경로 접선 */
@@ -314,7 +314,7 @@
       const recT = S.k * DT, bxd = shaking ? at(REC.dx, recT) * fac : 0, bzd = shaking ? at(REC.dy, recT) * fac : 0;
       S.base = [bxd, bzd]; S.sweepF = sweep ? Math.pow(50, (t - T_RS) / (T_OBE - T_RS)) : 0; S.shaking = shaking; S.sweep = sweep; S.recT = recT;
       /* 진동대: 기록 변위 ×TBL (X → 장면 x, Y → 장면 z), 캐비닛 바닥도 같은 위치 */
-      /* 실제 시험처럼: 기록을 실시간(1배속)으로 재생, 시작·끝 0.4 s 는 서서히 켜고 끔 */
+      /* 실제 시험처럼: 기록을 0.5배속으로 재생(보기 편하게), 시작·끝 0.4 s 는 서서히 켜고 끔 */
       const w0 = shaking ? (t < T_SSE ? T_OBE : T_SSE) : 0, w1 = shaking ? (t < T_SSE ? T_SSE : T_END) : 1, env = shaking ? ss(Math.min(1, Math.max(0, (t - w0) / .4))) * ss(Math.min(1, Math.max(0, (w1 - t) / .4))) : 0;
       let sx = bxd * TBL * env, sz = bzd * TBL * env, sy = 0, swA = 0, swPh = 0;
       if (sweep) {
