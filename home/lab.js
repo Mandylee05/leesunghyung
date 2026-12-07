@@ -80,8 +80,8 @@
     }
 
     /* 바닥·건물 */
-    bx(90, .1, 90, 0, -.1, 0, 0xe6ebe3, scene, { cast: false });
-    bx(90, .02, 30, 0, -.04, 25.2, 0xdbe6d4, scene, { cast: false });
+    bx(90, .1, 90, 0, -.1, 0, 0x9fa29d, scene, { cast: false });
+    bx(90, .02, 30, 0, -.04, 25.2, 0x979f92, scene, { cast: false });
     bx(19, .06, 13.4, -.5, 0, -.4, 0x9ca098, scene, { cast: false });
     for (let i = -9; i <= 9.5; i += 1.5) bx(.02, .005, 13.4, i, .06, -.4, 0x8d938a, scene, { cast: false });
     for (let k = -7; k <= 6; k += 1.5) bx(19, .005, .02, -.5, .06, k, 0x8d938a, scene, { cast: false });
