@@ -1,5 +1,5 @@
 /* 사이트 색상: A 세이지 (2026-12-07 선택). 아래 :root 변수만 바꾸면 전체 색이 바뀝니다. */
-:root{--bg:#e6ebe3;--grid:#dde4d9;--surface:#f5f7f1;--glass2:rgba(245,247,241,.88);--cardline:#ffffff99;--shadow:#3a4a3c40;--ink:#2e3a31;--body:#46524a;--mute:#707e73;--line:#d4ddd0;--soft:#ebf0e7;--pri:#5e7a64;--pri-ink:#f5f7f1;--acc:#4c6652;--frame:#fbfcf8;--led:#6fdc8c;--led-ink:#163020;--led-ring:#4cb86a66;--led-glow:#6fdc8c88}
+:root{color-scheme:only light;--bg:#e6ebe3;--grid:#dde4d9;--surface:#f5f7f1;--glass2:rgba(245,247,241,.88);--cardline:#ffffff99;--shadow:#3a4a3c40;--ink:#2e3a31;--body:#46524a;--mute:#707e73;--line:#d4ddd0;--soft:#ebf0e7;--pri:#5e7a64;--pri-ink:#f5f7f1;--acc:#4c6652;--frame:#fbfcf8;--led:#6fdc8c;--led-ink:#163020;--led-ring:#4cb86a66;--led-glow:#6fdc8c88}
 body,body.pg{background-color:var(--bg)!important;color:var(--ink)}
 body.pg{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px)!important}
 :root{--glass:var(--glass2)!important}
