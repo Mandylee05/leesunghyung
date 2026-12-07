@@ -7,20 +7,20 @@
   let KO = document.documentElement.lang === 'ko', T, LISTS;
   const TT = { ko: {
     steps: [['⇣', '입고'], ['⛟', '설치'], ['∿', 'Resonance search'], ['O', 'OBE'], ['S', 'SSE'], ['✓', '판정'], ['⇡', '반출']],
-    now: ['화물차가 시험장에 들어옵니다', '', '고유진동수를 찾습니다 (sine sweep)', '운전기준지진(OBE), FRS의 ½ · 실제 시험은 5회', '안전정지지진(SSE), 목표 FRS', '', '화물차에 실어 내보냅니다'],
+    now: ['시료 입고', '', '고유진동수 확인 (sine sweep)', '운전기준지진(OBE), FRS의 ½ · 실제 시험은 5회', '안전정지지진(SSE), 목표 FRS', '', '시료 반출'],
     ev: ['TRS가 FRS를 감싸는지 확인합니다 (시험 입력 조건)', '기능 확인: 시험 전·중·후 신호 이상·채터링이 없었는지 봅니다', '시험 후 육안검사: 볼트 풀림·손상을 확인합니다', '기능 정상 · 구조 건전성 이상 없음 → 합격'],
-    fork: '지게차가 캐비닛을 내립니다', rig: '호이스트에 줄을 겁니다', hoist: '호이스트로 진동대에 올립니다',
-    bolt: '3명이 토크렌치로 앵커 볼트를 조입니다', wire: '운전자가 센서 배선을 데스크로 연결합니다', unwire: '배선을 감아 들이고 볼트를 풀러 갑니다', unbolt: '3명이 토크렌치로 앵커 볼트를 풉니다',
+    fork: '시료 하역', spec: '시료 검사: 도면 대조, 볼트 수·크기 확인', rig: '인양 준비 (슬링 체결)', weigh: '인양 중 무게 측정', hoist: '내진테이블에 설치',
+    bolt: '앵커 볼트 체결 (규정 토크)', wire: '계측 준비: 가속도계·기능 감시 신호 연결', unwire: '계측 장비 분리', unbolt: '앵커 볼트 해체',
     wait: '● 대기', inst: '● 설치 중', rs: '● Resonance search', shake: '● 가진 중 · ', done: '● 시험 완료',
     now1: '현재 ', env: '✓ 포락', mon: '모니터링 중', chk: '확인 중', fnOk: '✓ 정상', next: '시험 후', insp: '검사 중', inOk: '✓ 이상 없음', testing: '시험 중', evaluating: '판정 중', pass: '합격', mx: ' 최대',
-    thLive: '진동대 X · 캐비닛 상단 X · 최근 2.4 s', thAll: 'SSE 입력 전체 X',
+    thLive: '내진테이블 X · 캐비닛 상단 X · 최근 2.4 s', thAll: 'SSE 입력 전체 X',
     open: '열기 ↗', read: '보기 →', web: '<u>Web App</u> 브라우저에서 바로 계산', none: '찾는 페이지가 없습니다'
   }, en: {
     steps: [['⇣', 'Receiving'], ['⛟', 'Installation'], ['∿', 'Resonance search'], ['O', 'OBE'], ['S', 'SSE'], ['✓', 'Evaluation'], ['⇡', 'Shipping']],
-    now: ['Truck arriving at the lab', '', 'Finding natural frequencies (sine sweep)', 'Operating basis earthquake, ½ FRS · 5 runs in a real test', 'Safe shutdown earthquake, full FRS', '', 'Back on the truck'],
+    now: ['Specimen receiving', '', 'Natural frequency search (sine sweep)', 'Operating basis earthquake, ½ FRS · 5 runs in a real test', 'Safe shutdown earthquake, full FRS', '', 'Specimen shipping'],
     ev: ['Checking that TRS envelops FRS (input requirement)', 'Function check: no signal faults or chatter before, during, after', 'Post-test visual inspection: loose bolts, damage', 'Function normal, structure intact → pass'],
-    fork: 'Forklift unloading the cabinet', rig: 'Rigging the cabinet to the hoist', hoist: 'Hoist lowering it onto the table',
-    bolt: 'Three people torque the anchor bolts', wire: 'Operator runs the sensor cables to the control desk', unwire: 'Cables unplugged and reeled in', unbolt: 'Three people loosen the anchor bolts',
+    fork: 'Unloading the specimen', spec: 'Specimen inspection (drawing, bolts)', rig: 'Rigging (slings)', weigh: 'Weighing during lift', hoist: 'Installing on the shake table',
+    bolt: 'Anchor bolt torquing', wire: 'Instrumentation hookup', unwire: 'Removing instrumentation', unbolt: 'Removing anchor bolts',
     wait: '● Waiting', inst: '● Installing', rs: '● Resonance search', shake: '● Shaking · ', done: '● Test complete',
     now1: '', env: '✓ enveloped', mon: 'monitoring', chk: 'checking', fnOk: '✓ normal', next: 'after test', insp: 'inspecting', inOk: '✓ no damage', testing: 'testing', evaluating: 'evaluating', pass: 'Pass', mx: ' max',
     thLive: 'table X · cabinet top X · last 2.4 s', thAll: 'full SSE input X',
@@ -140,7 +140,7 @@
     const pc = 'pill' + (shaking || sweep ? ' run' : ''), pt = shaking ? T.shake + S.lvl.toUpperCase() : sweep ? T.rs : st < 2 ? T.inst : T.done;
     for (const id of ['pill', 'pill2']) { $(id).className = pc; $(id).textContent = pt }
     $('sD').textContent = (shaking ? S.dTop : S.final ? S.peakD : 0).toFixed(2) + ' mm' + (S.final ? T.mx : '');
-    const TE = S.TE, tt = S.t, now = st === 1 ? (tt >= S.BOLT[0] ? (tt >= 31 ? T.wire : T.bolt) : S.where === 'fork' || tt < 9.6 ? T.fork : S.where === 'ground' ? T.rig : T.hoist) : st === 6 && tt < S.UNB[1] ? (tt < S.UNB[0] + 5.4 ? T.unwire : T.unbolt) : st === 5 ? T.ev[tt < TE + 2 ? 0 : tt < TE + 5 ? 1 : tt < TE + 9.6 ? 2 : 3] : T.now[st];
+    const TE = S.TE, tt = S.t, now = st === 0 ? (tt < 5 ? T.now[0] : S.insp ? T.spec : T.fork) : st === 1 ? (tt >= S.BOLT[0] ? (tt >= 31 ? T.wire : T.bolt) : S.where === 'ground' ? T.rig : tt < 20.5 ? T.weigh : T.hoist) : st === 6 && tt < S.UNB[1] ? (tt < S.UNB[0] + 5.4 ? T.unwire : T.unbolt) : st === 5 ? T.ev[tt < TE + 2 ? 0 : tt < TE + 5 ? 1 : tt < TE + 9.6 ? 2 : 3] : T.now[st];
     $('tNow').textContent = now; $('mNow').textContent = now;
     /* 판정: TRS ≥ FRS 는 시험 입력 조건, 합격은 DBE 전·중·후 기능 정상 + 시험 후 육안검사 이상 없음 */
     const t = S.t, ok = (id, v, on) => { $(id).textContent = v; $(id).parentNode.classList.toggle('on', !!on) };
