@@ -68,13 +68,25 @@
       if (I >= 5) { x.fillStyle = big ? '#c8553d' : '#9aa3ab'; x.beginPath(); x.arc(X(f), Y(sa(f)), big ? 3.4 : 2.4, 0, 7); x.fill() } });
   }
   /* 크기 맞추기: 프로그램 화면을 가상 크기로 그리고 줄여서 보여 줌 */
+  /* 크기 맞추기: 프로그램 창을 가상 크기(VW x VH)로 그대로 그리고, 칸에 맞게 줄여서 가운데에 둠 (창 안 요소는 빼지 않음) */
+  const VW = 1280, VH = 780, fr = $('vfr');
   function fit() {
-    const pc = innerWidth > 1024, v = $('vana');
-    if (pc) { const h = document.querySelector('.hello').getBoundingClientRect(), t = $('atrack').getBoundingClientRect(); const a = (v.offsetParent || document.body).getBoundingClientRect(); v.style.top = Math.round(h.bottom - a.top + 12) + 'px'; v.style.bottom = Math.round(a.bottom - t.top + 12) + 'px' } else { v.style.top = v.style.bottom = '' }
-    const f = $('vfr'), cw = f.clientWidth, ch = f.clientHeight; if (!cw || !ch) return;
-    const s = pc ? Math.max(0.62, Math.min(1, cw / 1340)) : cw < 700 ? 0.64 : 0.74;
+    const pc = innerWidth > 1024, v = $('vana'), full = fr.classList.contains('vmax') || document.fullscreenElement === fr || document.webkitFullscreenElement === fr;
+    if (pc) { const h = document.querySelector('.hello').getBoundingClientRect(), t = $('atrack').getBoundingClientRect(), a = (v.offsetParent || document.body).getBoundingClientRect(); v.style.top = Math.round(h.bottom - a.top + 12) + 'px'; v.style.bottom = Math.round(a.bottom - t.top + 12) + 'px' } else { v.style.top = v.style.bottom = '' }
+    const cw = fr.clientWidth, ch = fr.clientHeight; if (!cw || !ch) return;
+    const s = Math.min(full ? 1.2 : 1, cw / VW, ch / VH);   // 창이 최소 VW x VH 는 되게, 남는 쪽은 창을 넓혀 채움
     ifr.style.width = Math.round(cw / s) + 'px'; ifr.style.height = Math.round(ch / s) + 'px'; ifr.style.transform = `scale(${s})`;
   }
+  /* 크게 보기: 전체 화면(되면 가로로), 안 되면 화면 가득 */
+  const fsb = document.createElement('button'); fsb.type = 'button'; fsb.className = 'vfs'; fsb.setAttribute('aria-label', 'Full screen'); fsb.textContent = '⛶'; fr.appendChild(fsb);
+  fsb.onclick = () => {
+    const on = document.fullscreenElement === fr || document.webkitFullscreenElement === fr || fr.classList.contains('vmax');
+    if (on) { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); else if (document.webkitFullscreenElement) document.webkitExitFullscreen(); fr.classList.remove('vmax'); B.classList.remove('vmaxon'); setTimeout(fit, 120); return }
+    const rq = fr.requestFullscreen || fr.webkitRequestFullscreen;
+    if (rq) { Promise.resolve(rq.call(fr)).then(() => { try { screen.orientation.lock('landscape').catch(() => {}) } catch (e) {} setTimeout(fit, 150) }).catch(() => { fr.classList.add('vmax'); B.classList.add('vmaxon'); fit() }) }
+    else { fr.classList.add('vmax'); B.classList.add('vmaxon'); fit() }
+  };
+  ['fullscreenchange', 'webkitfullscreenchange'].forEach(ev => document.addEventListener(ev, () => setTimeout(fit, 120)));
   /* 전환 */
   function setMode(m, push) {
     const ana = m === 'ana'; B.classList.toggle('ana', ana);
