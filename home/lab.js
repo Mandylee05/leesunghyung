@@ -82,9 +82,9 @@
     /* 바닥·건물 */
     bx(90, .1, 90, 0, -.1, 0, 0xe6ebe3, scene, { cast: false });
     bx(90, .02, 30, 0, -.04, 25.2, 0xdbe6d4, scene, { cast: false });
-    bx(19, .06, 13.4, -.5, 0, -.4, 0xf3f5ef, scene, { cast: false });
-    for (let i = -9; i <= 9.5; i += 1.5) bx(.02, .005, 13.4, i, .06, -.4, 0xe2e8de, scene, { cast: false });
-    for (let k = -7; k <= 6; k += 1.5) bx(19, .005, .02, -.5, .06, k, 0xe2e8de, scene, { cast: false });
+    bx(19, .06, 13.4, -.5, 0, -.4, 0x9ca098, scene, { cast: false });
+    for (let i = -9; i <= 9.5; i += 1.5) bx(.02, .005, 13.4, i, .06, -.4, 0x8d938a, scene, { cast: false });
+    for (let k = -7; k <= 6; k += 1.5) bx(19, .005, .02, -.5, .06, k, 0x8d938a, scene, { cast: false });
     bx(.4, 3.4, 13.4, -10.2, 0, -.4, 0xf6f7f1); bx(19.4, 3.4, .4, -.5, 0, -7.3, 0xf6f7f1);
     bx(.44, .25, 13.44, -10.2, 3.4, -.4, 0x3b4148); bx(19.44, .25, .44, -.5, 3.4, -7.3, 0x3b4148);
     for (const z of [-4.6, -1.2, 2.2]) { bx(.5, 2.8, .18, -10.0, 0, z - 1.15, 0x3b4148); bx(.5, 2.8, .18, -10.0, 0, z + 1.15, 0x3b4148); bx(.5, .22, 2.5, -10.0, 2.8, z, 0x3b4148); for (let s = 0; s < 9; s++) bx(.04, .26, 2.1, -9.97, .05 + s * .29, z, s % 2 ? 0xd9dee5 : 0xe6eaef, scene, { cast: false }) }
@@ -319,10 +319,10 @@
       let sx = bxd * TBL * env, sz = bzd * TBL * env, sy = 0, swA = 0, swPh = 0;
       if (sweep) {
         /* Resonance search: 0.2 g 정현파, 1 → 50 Hz 지수 스윕. 변위 = a/(2πf)² 라 낮은 주파수에서만 크게 보임 */
-        const f = S.sweepF, D = T_OBE - T_RS, u = (t - T_RS) / D; swPh = 2 * PI * D / Math.log(50) * (Math.pow(50, u) - 1);
+        const f = S.sweepF, D = T_OBE - T_RS, u = (t - T_RS) / D; swPh = SPEED * 2 * PI * D / Math.log(50) * (Math.pow(50, u) - 1);   // 가진과 같은 0.5배속
         swA = Math.min(8, 1 / Math.sqrt((1 - (f / 11.8) ** 2) ** 2 + (.06 * f / 11.8) ** 2));
         const e2 = ss(Math.min(1, u / .08)) * ss(Math.min(1, (1 - u) / .05));
-        sx = .2 * G / (2 * PI * f) ** 2 * TBL * Math.sin(swPh) * e2
+        sx = Math.min(.025, .2 * G / (2 * PI * f) ** 2 * .35) * TBL * Math.sin(swPh) * e2   // 화면 표시용으로 줄임(최대 ±5 cm)
       }
       table.position.set(sx, sy, sz);
       const tx = truckX(t); truck.position.x = tx; wheels.forEach(w => w.rotation.z = -tx / w.userData.r);
