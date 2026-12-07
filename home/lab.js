@@ -6,7 +6,8 @@
    응답: Newmark 평균가속도, Δt 1 ms, 5개 모드 (cabinet.js 엔진). 진동대와 캐비닛 바닥은 같은 변위로 움직임 */
 (function () {
   const CB = window.Cabinet, REC = window.FRSREC, DT = CB.DT, G = CB.G, H = CB.H, Y0 = CB.Y0, MODES = CB.MODES, FR = CB.FR, SH = CB.SH;
-  const XD = 9, LOOP = 62 + XD, T_RS = 24, T_OBE = 27, T_SSE = 31, T_END = 40, SPEED = 0.5, REC0 = 4, DEF = 20, TBL = 2, HOOK = 3.2;
+  const B0 = 23.6, B1 = 13, XD = 24, LOOP = 62 + B1 + XD, T_RS = 24 + B1, T_OBE = 27 + B1, T_SSE = 31 + B1, T_END = 40 + B1,
+    T_EV = T_END + 9.8, T_UB = T_END + XD, SPEED = 0.5, REC0 = 4, DEF = 20, TBL = 2, HOOK = 3.2;
   const lerp = (a, b, u) => a + (b - a) * u, ss = u => u * u * (3 - 2 * u), PI = Math.PI;
   function key(K, t) { for (let i = 0; i < K.length - 1; i++) { const a = K[i], b = K[i + 1]; if (t >= a[0] && t <= b[0]) { const u = ss((t - a[0]) / (b[0] - a[0] || 1)); return a.map((v, j) => j ? lerp(v, b[j], u) : t) } } return K[K.length - 1] }
   /* 지게차: 실제 차처럼 경로(3차 베지어)를 따라 전진·후진, 방향은 경로 접선 */
@@ -32,7 +33,7 @@
   const HK = [[0, 3.2, 4.35], [15.5, 3.2, 4.35], [17, 3.2, 3.26], [18.5, 3.2, 4.1], [21, 0, 4.1], [22.5, 0, 3.58], [23.5, 0, 4.35],
     [41.5, 0, 4.35], [42.5, 0, 3.58], [44, 0, 4.1], [46.5, 3.2, 4.1], [48, 3.2, 3.26], [49, 3.2, 4.35], [62, 3.2, 4.35]];
   function truckX(t) { if (t < 5) return lerp(-32, -.5, 1 - (1 - t / 5) ** 2); if (t < 57) return -.5; return lerp(-.5, 34, Math.min(1, ((t - 57) / 4.5) ** 2)) }
-  function stage(t) { return t < 5 ? 0 : t < T_RS ? 1 : t < T_OBE ? 2 : t < T_SSE ? 3 : t < T_END ? 4 : t < 41.5 + XD ? 5 : 6 }
+  function stage(t) { return t < 5 ? 0 : t < T_RS ? 1 : t < T_OBE ? 2 : t < T_SSE ? 3 : t < T_END ? 4 : t < T_EV ? 5 : 6 }
   function where(t) { return t < 9.6 || t >= 55.5 ? 'truck' : t < 14.6 || (t >= 50.5 && t < 55.5) ? 'fork' : t < 17 || (t >= 48 && t < 50.5) ? 'ground' : t < 22.5 || (t >= 42.5 && t < 48) ? 'hook' : 'table' }
 
   function mount(box, opt = {}) {
@@ -144,57 +145,149 @@
        운전자 = 제어 데스크에서 키보드·마우스 조작, 가진 중엔 모니터(DAQ)를 보면서 비상정지 버튼에 손, 가끔 진동대 확인
        신호수 = 호이스트 동작에 맞춘 크레인 수신호 (권상: 팔 들고 손가락 원 / 권하: 팔 내리고 원 / 주행: 팔 뻗어 방향 / 정지: 팔 수평)
        점검원 = 바닥에 내린 시편 하부 확인 → 안전선 밖에서 대기·기록 → 가진 후 진동대에 올라가 앵커 점검 → 다시 기록 */
-    const IK = [ // [시각, x, z, 동작]  (실제 시각 t 기준. 40 s 이후 = 판정 9 s 포함)  같은 위치 사이 = 그 자리 동작, 다른 위치 사이 = 걷기
+    /* 앵커 볼트 (캐비닛 바닥 네 모서리, 장면 좌표)와 작업 위치: 토크렌치 길이만큼 떨어져 쪼그려 앉음 */
+    const BA = [.3, .4], BB = [-.3, -.4], BC = [.3, -.4], BD = [-.3, .4];
+    const pA = [1.25, .4], pB = [-1.15, -.3], pC = [1.2, -.45], pD = [-.3, 1.32], DESK = [-5.6, -.75], LANE = [-4.9, 0], SIGH = [6.4, 1.2];
+    const W = (t, p, act, b) => [t, p[0], p[1], act, b];
+    const TE = T_END, U = T_EV;   // 판정 시작, 볼트 해체 시작
+    const IK = [ // 점검원: 하부 확인 → 볼트 D 체결 → 안전선 밖 관찰 → 판정(기록·육안검사) → 볼트 C 해체 → 기록
       [0, 5.4, -3.3, 'write'], [5.5, 5.4, -3.3, 'write'], [7.5, 2.8, -2.9, 'walk'], [13.4, 2.8, -2.9, 'watch'], [14.8, 4.25, .15, 'walk'], [16.1, 4.25, .15, 'crouch'],
-      [16.9, 5.3, -1.0, 'walk'], [23.6, 5.3, -1.0, 'watch'], [24.6, 2.85, -2.9, 'walk'], [40, 2.85, -2.9, 'watch'],
-      [42, 2.85, -2.9, 'write'],                                   // 판정 ① TRS ≥ FRS 기록
-      [44.4, .95, 1.0, 'walk'], [45, .95, 1.0, 'watch'],            // 판정 ② 기능 확인 동안 진동대로 이동
-      [47, .95, 1.0, 'crouch'], [48.2, .95, -1.0, 'walk'], [49.6, .95, -1.0, 'crouch'], [50.3, .95, -1.0, 'write'], // ③ 육안검사: 앵커 볼트 풀림·손상
-      [51.8, 2.85, -2.9, 'walk'], [53.4, 5.3, -1.0, 'walk'], [59, 5.3, -1.0, 'write'], [60.6, 5.4, -3.3, 'walk'], [LOOP, 5.4, -3.3, 'write']];
-    const insAt = t => { for (let i = 0; i < IK.length - 1; i++) { const a = IK[i], b = IK[i + 1]; if (t >= a[0] && t <= b[0]) { const u = (t - a[0]) / (b[0] - a[0] || 1), mv = Math.hypot(b[1] - a[1], b[2] - a[2]); return { x: lerp(a[1], b[1], mv ? ss(u) * .15 + u * .85 : 0), z: lerp(a[2], b[2], mv ? ss(u) * .15 + u * .85 : 0), act: mv ? 'walk' : b[3], dx: b[1] - a[1], dz: b[2] - a[2], s: u * mv } } } return { x: 4.4, z: -3.2, act: 'write', dx: 0, dz: 0, s: 0 } };
+      [16.9, 5.3, -1.0, 'walk'], [23.6, 5.3, -1.0, 'watch'],
+      [25.4, 2.2, 1.75, 'walk'], W(27.0, pD, 'walk'), W(30.4, pD, 'wrench', BD), W(33.0, pD, 'write'),   // 체결 후 체결 기록
+      [34.4, 2.2, 1.75, 'walk'], [36.6, 2.85, -2.9, 'walk'], [TE, 2.85, -2.9, 'watch'],
+      [TE + 2, 2.85, -2.9, 'write'],                                   // 판정 ① TRS ≥ FRS 기록
+      [TE + 4.4, .95, 1.0, 'walk'], [TE + 5, .95, 1.0, 'watch'],      // 판정 ② 기능 확인 동안 진동대로 이동
+      [TE + 7, .95, 1.0, 'crouch'], [TE + 8.2, .95, -1.0, 'walk'], [TE + 9.6, .95, -1.0, 'crouch'], [U, .95, -1.0, 'write'], // ③ 육안검사
+      W(U + .6, pC, 'walk'), W(U + 3.4, pC, 'wrench', BC),                                          // 해체
+      [U + 5.4, 2.85, -2.9, 'walk'], [U + 7, 5.3, -1.0, 'walk'], [50 + B1 + XD, 5.3, -1.0, 'write'], [51.6 + B1 + XD, 5.4, -3.3, 'walk'], [LOOP, 5.4, -3.3, 'write']];
+    const SK = [ // 신호수: 호이스트 신호 자리 ↔ 볼트 (체결 A·C, 해체 A·D)
+      W(0, SIGH, 'home'), W(B0, SIGH, 'home'), W(26.8, pA, 'walk'), W(29.6, pA, 'wrench', BA), W(30.2, pC, 'walk'), W(32.8, pC, 'wrench', BC), W(36.0, SIGH, 'walk'),
+      W(U, SIGH, 'home'), W(U + 3.2, pA, 'walk'), W(U + 5.8, pA, 'wrench', BA), [U + 6.6, 1.3, 1.5, 'walk'], W(U + 7.6, pD, 'walk'), W(U + 10.0, pD, 'wrench', BD),
+      [U + 11.4, 2.0, 1.8, 'walk'], W(U + 14.0, SIGH, 'walk'), W(LOOP, SIGH, 'home')];
+    const CBL = [31.0, 34.6, 35.6, U + .8, U + 5.4];   // 배선: 끌어오기 시작·데스크 도착·연결 끝 / 해체: 감기 시작·캐비닛 도착
+    const OK = [ // 운전자: 볼트 B 체결 → 캐비닛 센서 배선을 데스크로 끌어와 연결 → (시험) → 배선 분리·회수 → 볼트 B 해체 → 데스크
+      W(0, DESK, 'home'), W(B0, DESK, 'home'), W(24.4, LANE, 'walk'), W(26.8, pB, 'walk'), W(29.8, pB, 'wrench', BB), W(CBL[0], pB, 'cable'),
+      W(33.8, LANE, 'walk'), W(CBL[1], DESK, 'walk'), W(CBL[2], DESK, 'cable'), W(B0 + B1, DESK, 'home'),
+      W(U, DESK, 'home'), W(CBL[3], DESK, 'cable'), W(U + 2.0, LANE, 'walk'), W(U + 4.4, pB, 'walk'), W(CBL[4], pB, 'cable'), W(U + 8.4, pB, 'wrench', BB),
+      W(U + 10.8, LANE, 'walk'), W(U + 11.6, DESK, 'walk'), W(LOOP, DESK, 'home')];
+    const pathAt = (K, t) => { for (let i = 0; i < K.length - 1; i++) { const a = K[i], b = K[i + 1]; if (t >= a[0] && t <= b[0]) { const u = (t - a[0]) / (b[0] - a[0] || 1), mv = Math.hypot(b[1] - a[1], b[2] - a[2]), e = mv ? ss(u) * .15 + u * .85 : 0; return { x: lerp(a[1], b[1], e), z: lerp(a[2], b[2], e), act: mv ? 'walk' : b[3], bolt: b[4], dx: b[1] - a[1], dz: b[2] - a[2], s: u * mv } } } const z = K[K.length - 1]; return { x: z[1], z: z[2], act: z[3], dx: 0, dz: 0, s: 0 } };
+    const insAt = t => pathAt(IK, t);
     const hkV = t => { const a = key(HK, t - .06), b = key(HK, t + .06); return [(b[1] - a[1]) / .12, (b[2] - a[2]) / .12] };
-    let insYaw = PI / 2;
+    /* 토크렌치 (팔뚝 길이 0.6 m): 소켓을 볼트에 끼우고 손잡이를 당김 → 래칫처럼 천천히 당기고 빠르게 되돌림 */
+    function wrench() {
+      const g = new THREE.Group(); scene.add(g); g.visible = false;
+      const so = new THREE.Mesh(new THREE.CylinderGeometry(.035, .035, .09, 10), M(0x9aa1a8, { metalness: .6 })); so.position.y = -.03; g.add(so);
+      const hd = new THREE.Mesh(new THREE.BoxGeometry(.09, .05, .07), M(0x9aa1a8, { metalness: .6 })); g.add(hd);
+      const bar = new THREE.Mesh(new THREE.BoxGeometry(.5, .028, .028), M(0xb9bec2, { metalness: .6 })); bar.position.x = .3; bar.castShadow = true; g.add(bar);
+      const grip = new THREE.Mesh(new THREE.CylinderGeometry(.022, .022, .16, 8), M(0x2c3238)); grip.rotation.z = PI / 2; grip.position.x = .6; g.add(grip);
+      return g
+    }
+    /* 의자 (입회자용) */
+    function chair(x, z, ry) {
+      const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; scene.add(g);
+      bx(.46, .05, .44, 0, .43, .02, 0x4d5552, g); bx(.46, .42, .04, 0, .48, -.2, 0x4d5552, g);
+      for (const sx of [-1, 1]) for (const sz of [-1, 1]) bx(.03, .43, .03, sx * .2, 0, .02 + sz * .19, 0x7b838b, g, { cast: false });
+    }
+    /* 입회자 2명: 구석 의자에 앉아 체크 시트를 들고 관찰 (발주처·공급사, 조끼 색으로만 구분) */
+    const WT = [[-5.9, 2.55, 0xe6e4da, 0x8aa09f], [-5.15, 3.25, 0xe6e4da, 0xc9ad84]].map(([x, z, hat, vest], i) => {
+      const ry = Math.atan2(0 - x, 0 - z) + (i ? .15 : -.1); chair(x, z, ry);
+      const P = person(x, z, ry, vest, { hat, shirt: i ? 0x5b636b : 0x46524a, clip: 1 }); P.ph = i * 2.3; return P });
+    /* 센서 배선 3가닥: 캐비닛 → 진동대 → 바닥 (액추에이터 사이 통로) → 제어 데스크 */
+    const CAB_C = [0x2a2e33, 0x5b636b, 0xd9783f], cables = CAB_C.map(c => Array.from({ length: 9 }, () => { const m = new THREE.Mesh(new THREE.CylinderGeometry(.012, .012, 1, 5), M(c)); m.visible = false; scene.add(m); return m }));
+    const segTo = (m, a, b) => { const d = tmpC.subVectors(b, a), L = d.length(); m.visible = L > 1e-3; if (!m.visible) return; m.position.copy(a).addScaledVector(d, .5); m.scale.set(1, L, 1); m.quaternion.setFromUnitVectors(UPV, d.normalize()) };
+    const UPV = new THREE.Vector3(0, 1, 0), tmpC = new THREE.Vector3();
+    function cableRoute(k) {   // 가닥 k 의 경로 점 (진동대·캐비닛을 따라 움직이는 앞쪽 3점 + 바닥 고정점)
+      const o = (k - 1) * .045, c = cab.position, tb = table.position;
+      return [new THREE.Vector3(c.x - .37, c.y + .75 + o, c.z + o), new THREE.Vector3(c.x - .4, .41, c.z + o), new THREE.Vector3(tb.x - 1.5, .41, tb.z + o),
+        new THREE.Vector3(-2.5, .33, o), new THREE.Vector3(-2.65, .07, o), new THREE.Vector3(-4.9, .07, o), new THREE.Vector3(-5.05, .07, -1.15 + o), new THREE.Vector3(-5.05, .77, -1.42 + o)]
+    }
+    function drawCables(t, hand) {
+      // 깔린 길이 비율 q (0 = 캐비닛, 1 = 데스크까지), hand = 끝을 손에 쥐고 있으면 손 위치
+      let q = 0, show = true;
+      if (t < CBL[0] || t >= CBL[4]) show = false;
+      else if (t < CBL[1]) q = (t - CBL[0]) / (CBL[1] - CBL[0]) * .94;
+      else if (t < CBL[3]) { q = 1; hand = null }
+      else q = (1 - (t - CBL[3]) / (CBL[4] - CBL[3])) * .94;
+      if (t >= CBL[1] && t < CBL[2]) { q = .94 + .06 * (t - CBL[1]) / (CBL[2] - CBL[1]); hand = null }
+      cables.forEach((segs, k) => {
+        if (!show) { segs.forEach(m => m.visible = false); return }
+        const R = cableRoute(k), L = []; let tot = 0; for (let i = 1; i < R.length; i++) { L.push(R[i].distanceTo(R[i - 1])); tot += L[L.length - 1] }
+        let rem = q * tot, n = 0, last = R[0];
+        for (let i = 1; i < R.length; i++) {
+          if (rem <= 0) break; const f = Math.min(1, rem / L[i - 1]), e = R[i - 1].clone().lerp(R[i], f);
+          segTo(segs[n++], R[i - 1], e); last = e; rem -= L[i - 1]
+        }
+        if (hand && q < 1) segTo(segs[n++], last, tmpB2.set(hand.x + (k - 1) * .03, hand.y, hand.z + (k - 1) * .03));
+        while (n < segs.length) segs[n++].visible = false
+      })
+    }
+    const tmpB2 = new THREE.Vector3();
+    const WR = [wrench(), wrench(), wrench()];
+    const yawOf = [PI, -PI * .62, PI / 2];
+    /* 공통: 경로 위치·방향·자세. 'home' 은 각자 자리 동작(호출한 쪽에서 처리) */
+    function drive(P, K, t, i, br) {
+      const I = pathAt(K, t), onT = Math.abs(I.x) < 2.42 && Math.abs(I.z) < 2.42, cp = cab.position;
+      P.g.position.set(I.x, onT ? .3 : 0, I.z);
+      const want = I.act === 'walk' ? Math.atan2(I.dx, I.dz) : I.act === 'home' ? yawOf[i] : I.bolt ? Math.atan2(I.bolt[0] - I.x, I.bolt[1] - I.z) : I.act === 'cable' && P === opr && Math.abs(I.x) > 3 ? PI : Math.atan2(cp.x - I.x, cp.z - I.z);
+      let dy = want - P.yaw; while (dy > PI) dy -= 2 * PI; while (dy < -PI) dy += 2 * PI; P.yaw += dy * .18; P.g.rotation.y = P.yaw;
+      const w = WR[i]; w.visible = I.act === 'wrench';
+      if (I.act === 'walk') { const ph = I.s / .62 * PI, s2 = Math.sin(ph), carry = P === opr && t >= CBL[0] && t < CBL[4];
+        pose(P, { legs: [[.45 * s2, Math.max(0, -.7 * Math.cos(ph))], [-.45 * s2, Math.max(0, .7 * Math.cos(ph))]], arms: carry ? [[-.35 * s2, .02, -.2], [-.75, .1, -.6]] : P.clip ? [[-.35 * s2, .02, -.2], [-.35, .02, -1.2]] : [[-.35 * s2, .02, -.2], [.35 * s2, .02, -.2]], bob: .025 * Math.abs(Math.cos(ph)), head: 0 }) }
+      else if (I.act === 'wrench') {   // 쪼그려 앉아 양손으로 렌치 손잡이를 당김
+        const ph = ((t + i * .53) * .62) % 1, pull = ph < .72 ? ph / .72 : 1 - (ph - .72) / .28, a = (pull - .5) * .6;
+        const b = I.bolt, d = Math.atan2(-(I.z - b[1]), I.x - b[0]); w.position.set(b[0] + cp.x, .55, b[1] + cp.z); w.rotation.y = d + a;
+        pose(P, { legs: [[-1.35, 1.95], [-.55, 1.45]], arms: [[-.95 - .25 * pull, -.05, -.35], [-.95 - .25 * pull, .05, -.35]], lean: .5 + .12 * pull, nod: .5, head: 0, bob: -.42 }) }
+      else if (I.act === 'crouch') {
+        pose(P, { legs: [[-1.45, 2.05], [-1.1, 1.75]], arms: [[-1.0 + .15 * Math.sin(t * 1.6), -.05 + .1 * Math.sin(t * 1.1), -.3], [-.45, .05, -1.3]], lean: .55, nod: .55, head: .3 * Math.sin(t * .8), bob: -.47 }) }
+      else if (I.act === 'cable') {    // 커넥터 꽂기·빼기
+        pose(P, { legs: [[-.6, 1.0], [-.3, .6]], arms: [[-1.1 + .1 * Math.sin(t * 7), .05, -.5], [-1.0, -.05, -.6 + .1 * Math.sin(t * 6)]], lean: .45, nod: .45, bob: -.12 }) }
+      else if (I.act === 'write') {
+        pose(P, { arms: [[-.62 + .03 * Math.sin(t * 9), -.32 + .05 * Math.sin(t * 7), -1.05], [-.45, .02, -1.3]], nod: .5, head: .1, bob: br }) }
+      else if (I.act === 'watch') {
+        const note = t >= T_RS && t < T_END && (t % 5) > 3.6;
+        pose(P, { arms: note ? [[-.62 + .03 * Math.sin(t * 9), -.32, -1.05], [-.45, .02, -1.3]] : [[.05 + .02 * Math.sin(t), .03, -.1], [-.35, .02, -1.25]], head: note ? .1 : .25 * Math.sin(t * .5), nod: note ? .5 : .15, bob: br }) }
+      return I
+    }
+    opr.yaw = PI; sig.yaw = -PI * .62; ins.yaw = PI / 2; ins.clip = 1;
     function people(t, tp) {
       const br = .006 * Math.sin(t * 2.1), shake = t >= T_RS && t < T_END;
       /* 운전자 */
-      if (shake) {
-        const glance = Math.sin(t * .9) > .75;                               // 가끔 진동대 쪽 확인
-        pose(opr, { arms: [[-.72 + .03 * Math.sin(t * 1.3), .05, -.6], [-1.05, -.05, -.25]], head: glance ? -1.0 : -.15, nod: glance ? .05 : .3, lean: .2, bob: br })
-      } else if (t >= T_END && t < 45) {                                  // 판정 ②: DAQ 모니터로 기능 신호·채터링 기록 확인
-        const sc = .05 * Math.sin(t * 2.3);
-        pose(opr, { arms: [[-.78, .06, -.55], [-.8 + sc, .17, -.5]], head: -.05 + .25 * Math.sin(t * .7), nod: .3, lean: .2, bob: br })
-      } else {
-        const c = t % 9, typing = c < 4.2, mouse = c >= 4.2 && c < 7.4;
-        const k1 = typing ? .07 * Math.sin(t * 23) : 0, k2 = typing ? .07 * Math.sin(t * 19 + 2) : 0;
-        const mx = mouse ? .05 * Math.sin(t * 2.3) : 0, mz = mouse ? .04 * Math.sin(t * 1.7 + 1) : 0;
-        pose(opr, { arms: [[-.78 + k1 * .3, .06 - (typing ? 0 : .06), -.55 + k1], [-.8 + mx + k2 * .3, .05 + mz + (mouse ? .12 : 0), -.5 + k2]],
-          head: mouse ? -.08 : c >= 7.4 ? -.85 : -.2, nod: c >= 7.4 ? 0 : .28, lean: .14, bob: br })
+      const O = drive(opr, OK, t, 0, br);
+      if (O.act === 'home') {
+        if (shake) {
+          const glance = Math.sin(t * .9) > .75;                               // 가끔 진동대 쪽 확인
+          pose(opr, { arms: [[-.72 + .03 * Math.sin(t * 1.3), .05, -.6], [-1.05, -.05, -.25]], head: glance ? -1.0 : -.15, nod: glance ? .05 : .3, lean: .2, bob: br })
+        } else if (t >= T_END && t < T_END + 5) {                         // 판정 ②: DAQ 모니터로 기능 신호·채터링 기록 확인
+          const sc = .05 * Math.sin(t * 2.3);
+          pose(opr, { arms: [[-.78, .06, -.55], [-.8 + sc, .17, -.5]], head: -.05 + .25 * Math.sin(t * .7), nod: .3, lean: .2, bob: br })
+        } else {
+          const c = t % 9, typing = c < 4.2, mouse = c >= 4.2 && c < 7.4;
+          const k1 = typing ? .07 * Math.sin(t * 23) : 0, k2 = typing ? .07 * Math.sin(t * 19 + 2) : 0;
+          const mx = mouse ? .05 * Math.sin(t * 2.3) : 0, mz = mouse ? .04 * Math.sin(t * 1.7 + 1) : 0;
+          pose(opr, { arms: [[-.78 + k1 * .3, .06 - (typing ? 0 : .06), -.55 + k1], [-.8 + mx + k2 * .3, .05 + mz + (mouse ? .12 : 0), -.5 + k2]],
+            head: mouse ? -.08 : c >= 7.4 ? -.85 : -.2, nod: c >= 7.4 ? 0 : .28, lean: .14, bob: br })
+        }
       }
+      /* 배선: 운전자 손에 끝을 쥐고 끌거나 감음 */
+      const hp = opr.g.position, hy = opr.yaw; drawCables(t, new THREE.Vector3(hp.x + .32 * Math.sin(hy), hp.y + .95, hp.z + .32 * Math.cos(hy)));
       /* 신호수 */
-      const [vx, vy] = hkV(tp), hoistOn = (tp > 15.3 && tp < 23.7) || (tp > 41.3 && tp < 49.2), w = t * 6.5;
-      if (hoistOn) {
-        let R;
-        if (vy > .15) R = [-2.75 + .1 * Math.sin(w), .2 + .1 * Math.cos(w), -1.2];          // 권상: 전완 세우고 작은 원
-        else if (vy < -.15) R = [-.25 + .08 * Math.sin(w), .3 + .08 * Math.cos(w), -.05];   // 권하: 팔 내리고 작은 원
-        else if (Math.abs(vx) > .15) R = [-.35, 1.45, -.25 - .3 * (.5 + .5 * Math.sin(t * 5))]; // 주행: 팔 뻗어 미는 동작
-        else R = [-.2 + .25 * Math.sin(t * 4), 1.45, 0];                                   // 정지: 팔 수평으로 좌우
-        pose(sig, { arms: [[.05, .05, -.2], R], head: Math.abs(vx) > .15 ? .55 : .35, nod: -.45, bob: br })
-      } else pose(sig, { arms: [[.08, .02, -.15], [.08, .02, -.15]], head: shake ? .45 : .25 * Math.sin(t * .3), nod: shake ? .05 : 0, bob: br });
+      const Sg = drive(sig, SK, t, 1, br);
+      if (Sg.act === 'home') {
+        const [vx, vy] = hkV(tp), hoistOn = (tp > 15.3 && tp < 23.5) || (tp > 41.3 && tp < 49.2), w = t * 6.5;
+        if (hoistOn) {
+          let R;
+          if (vy > .15) R = [-2.75 + .1 * Math.sin(w), .2 + .1 * Math.cos(w), -1.2];          // 권상: 전완 세우고 작은 원
+          else if (vy < -.15) R = [-.25 + .08 * Math.sin(w), .3 + .08 * Math.cos(w), -.05];   // 권하: 팔 내리고 작은 원
+          else if (Math.abs(vx) > .15) R = [-.35, 1.45, -.25 - .3 * (.5 + .5 * Math.sin(t * 5))]; // 주행: 팔 뻗어 미는 동작
+          else R = [-.2 + .25 * Math.sin(t * 4), 1.45, 0];                                   // 정지: 팔 수평으로 좌우
+          pose(sig, { arms: [[.05, .05, -.2], R], head: Math.abs(vx) > .15 ? .55 : .35, nod: -.45, bob: br })
+        } else pose(sig, { arms: [[.08, .02, -.15], [.08, .02, -.15]], head: shake ? .45 : .25 * Math.sin(t * .3), nod: shake ? .05 : 0, bob: br });
+      }
       /* 점검원 */
-      const I = insAt(t), onT = Math.abs(I.x) < 2.42 && Math.abs(I.z) < 2.42;
-      ins.g.position.set(I.x, onT ? .3 : 0, I.z);
-      const cp = cab.position;
-      const want = I.act === 'walk' ? Math.atan2(I.dx, I.dz) : Math.atan2(cp.x - I.x, cp.z - I.z);
-      let dy = want - insYaw; while (dy > PI) dy -= 2 * PI; while (dy < -PI) dy += 2 * PI; insYaw += dy * .18; ins.g.rotation.y = insYaw;
-      if (I.act === 'walk') { const ph = I.s / .62 * PI, s2 = Math.sin(ph);
-        pose(ins, { legs: [[.45 * s2, Math.max(0, -.7 * Math.cos(ph))], [-.45 * s2, Math.max(0, .7 * Math.cos(ph))]], arms: [[-.35 * s2, .02, -.2], [-.35, .02, -1.2]], bob: .025 * Math.abs(Math.cos(ph)), head: 0 }) }
-      else if (I.act === 'crouch') {   // 쪼그려 앉아 하부 앵커 확인, 손전등 비추듯 왼손 이동
-        pose(ins, { legs: [[-1.45, 2.05], [-1.1, 1.75]], arms: [[-1.0 + .15 * Math.sin(t * 1.6), -.05 + .1 * Math.sin(t * 1.1), -.3], [-.45, .05, -1.3]], lean: .55, nod: .55, head: .3 * Math.sin(t * .8), bob: -.47 }) }
-      else if (I.act === 'write') {    // 클립보드에 기록
-        pose(ins, { arms: [[-.62 + .03 * Math.sin(t * 9), -.32 + .05 * Math.sin(t * 7), -1.05], [-.45, .02, -1.3]], nod: .5, head: .1, bob: br }) }
-      else {                           // 대기·관찰 (가진 중엔 진동대를 보면서 가끔 기록)
-        const note = shake && (t % 5) > 3.6;
-        pose(ins, { arms: note ? [[-.62 + .03 * Math.sin(t * 9), -.32, -1.05], [-.45, .02, -1.3]] : [[.05 + .02 * Math.sin(t), .03, -.1], [-.35, .02, -1.25]], head: note ? .1 : .25 * Math.sin(t * .5), nod: note ? .5 : .15, bob: br }) }
+      drive(ins, IK, t, 2, br);
+      /* 입회자: 앉아서 관찰, 가끔 체크 시트에 기록, 고개는 진동대·작업 쪽 */
+      WT.forEach(P => { const c = (t + P.ph) % 7, wr = c > 5.2;
+        pose(P, { legs: [[-1.5, 1.5], [-1.45, 1.55]], arms: [[-.55, .05, -.9], wr ? [-.7 + .03 * Math.sin(t * 9), -.3, -1.1] : [-.6, -.25, -1.0]], nod: wr ? .55 : .1, head: wr ? 0 : .18 * Math.sin(t * .4 + P.ph), lean: -.05, bob: -.43 }) });
     }
     function pallet(x, z, c, n) { bx(1, .14, 1, x, .06, z, 0xae8a5f); for (let i = 0; i < n; i++) { bx(.9, .42, .9, x, .2 + i * .44, z, c); bx(.92, .05, .2, x, .2 + i * .44 + .2, z, 0xdcd8ca, scene, { cast: false }) } }
     pallet(-8.1, .8, 0xb7beba, 3); pallet(-6.9, .8, 0xb7beba, 2); pallet(-8.1, 2.1, 0xc9ad84, 2); pallet(6.4, -5.3, 0xb7beba, 3); pallet(5.2, -5.3, 0xc9ad84, 2); pallet(7.6, -5.3, 0xb7beba, 1);
@@ -291,9 +384,9 @@
     /* 카메라 */
     let VW = 1, VH = 1; const fit = () => { const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return; R.setSize(w, h, false); VW = w; VH = h };
     new ResizeObserver(fit).observe(box); fit();
-    const CK = [[0, -4, 4.5, 34], [5, -2.5, 4, 26], [9, -.5, 3, 18], [14.5, 1.6, 1.2, 15], [23, .5, .5, 11], [T_END, .4, .4, 10.5], [42, .8, 1, 14], [50, 1.5, 2.5, 18], [56, -1.5, 4, 24], [62, -4, 4.5, 34]];
+    const CK = [[0, -4, 4.5, 34], [5, -2.5, 4, 26], [9, -.5, 3, 18], [14.5, 1.6, 1.2, 15], [23, .5, .5, 11], [40, .4, .4, 10.5], [42, .8, 1, 14], [50, 1.5, 2.5, 18], [56, -1.5, 4, 24], [62, -4, 4.5, 34]];
     function camAt(t) {
-      const ofs = opt.offset || [0, 0], asp0 = VW / VH, [, x, z, vh0] = key(CK, t), vh = vh0 * (opt.zoom || 1) * (opt.uz || 1) * Math.max(1, (opt.minAsp || 0) / asp0), az = PI / 4 + .22 * Math.sin(2 * PI * t / (LOOP - XD)), el = .72, asp = VW / VH;
+      const ofs = opt.offset || [0, 0], asp0 = VW / VH, [, x, z, vh0] = key(CK, t), vh = vh0 * (opt.zoom || 1) * (opt.uz || 1) * Math.max(1, (opt.minAsp || 0) / asp0), az = PI / 4 + .22 * Math.sin(2 * PI * t / 62), el = .72, asp = VW / VH;
       cam.top = vh / 2 + ofs[1] * vh; cam.bottom = -vh / 2 + ofs[1] * vh; cam.left = -vh * asp / 2 - ofs[0] * vh * asp; cam.right = vh * asp / 2 - ofs[0] * vh * asp; cam.updateProjectionMatrix();
       cam.position.set(x + 40 * Math.cos(el) * Math.sin(az), 40 * Math.sin(el), z + 40 * Math.cos(el) * Math.cos(az)); cam.lookAt(x, 0, z)
     }
@@ -304,10 +397,11 @@
     S.restart = () => { t0 = performance.now() };
     const UP = new THREE.Vector3(0, 1, 0), tmpA = new THREE.Vector3(), tmpB = new THREE.Vector3();
     S.stage = 0;
+    if (/[?&]dbg\b/.test(location.search)) window.__labDbg = { scene, people: [opr, sig, ins, ...WT], skip: [...WR, ...cables.flat()], table, cab, LOOP };   // 충돌 검사용
     function frame(now) {
       if (!vis && window.__LT === undefined) { requestAnimationFrame(frame); return }
       const t = window.__LT !== undefined ? window.__LT : fixed !== null ? fixed : ((now - t0) / 1000) % LOOP;
-      const tp = t < T_END ? t : t < T_END + XD ? T_END : t - XD;   // 시험 후 장면 시각 (판정 9 s 동안 멈춤)
+      const tp = t < B0 ? t : t < B0 + B1 ? B0 : t < T_END ? t - B1 : t < T_UB ? 40 : t - B1 - XD;   // 장면 시각 (볼트 체결·판정·해체 동안 멈춤)
       const shaking = t >= T_OBE && t < T_END, sweep = t >= T_RS && t < T_OBE;
       if (shaking) {
         const want = t < T_SSE ? 'obe' : 'sse', st0 = t < T_SSE ? T_OBE : T_SSE;
@@ -351,7 +445,7 @@
       if (shaking) { const u = MODES.map((m, i) => m.p * MB.u[i]); deform([-u[1], u[0], u[2], -u[4], u[3]], DEF, S.runMax, true) }
       else if (sweep) { const a = swA * .002 * Math.sin(swPh); deform([0, a, 0, 0, 0], DEF, Math.max(.4, Math.abs(a) * 1000), true) }
       else deform([0, 0, 0, 0, 0], 0, 1, false);
-      people(t, tp); S.stage = stage(t); S.t = t; S.where = st;
+      people(t, tp); S.stage = stage(t); S.t = t; S.TE = T_END; S.BOLT = [B0, B0 + B1]; S.UNB = [T_EV, T_UB]; S.WIRE = [CBL[2], CBL[3]]; S.where = st;
       camAt(tp); R.render(scene, cam); opt.onTick && opt.onTick(S);
       requestAnimationFrame(frame)
     }

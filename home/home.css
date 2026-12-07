@@ -174,7 +174,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 html[lang=ko] .l-en,html:not([lang=ko]) .l-ko{display:none!important}
 @media(min-width:1025px){html[lang=ko] .hello{max-width:520px}}
 .lang button{color:var(--mute)}html:not([lang=ko]) .lang button[data-l=en],html[lang=ko] .lang button[data-l=ko]{color:var(--ink);font-weight:600}.lang button:hover{color:var(--ink)}
-#v3d{background:#eef0f3 url(../images/home/lab-still.jpg?v=04773da6) center/cover no-repeat}
+#v3d{background:#eef0f3 url(../images/home/lab-still.jpg?v=8dca6336) center/cover no-repeat}
 html[lang=ko] body{word-break:keep-all}html[lang=ko] .hello h1{letter-spacing:-.035em;line-height:1.18}html[lang=ko] .hello p{line-height:1.65}
 .list{max-height:none}@media(min-width:1025px){.list{max-height:min(208px,calc(100vh - 640px));min-height:104px;overflow-y:auto;scrollbar-width:thin}}
 /* 로고: 초록 LED 사각형 안에 이름 */
