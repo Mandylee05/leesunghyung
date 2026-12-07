@@ -97,3 +97,37 @@ html[lang=ko] .sec p,html[lang=ko] .lead,html[lang=ko] ol.howto li{word-break:ke
 .mtoc a{flex:none}
 .cta a span{color:inherit;display:inline}
 .pg .steps::before{display:none}.pg .steps{position:static}
+
+/* ── 예전 홈페이지 배치 (2026-12-07): 가운데 정렬 한 줄, 왼쪽 목차 없음. 색상·카드·버튼은 E안 ───────── */
+.wrap{max-width:1120px}
+.crumb{text-align:center}
+.hero3{text-align:center;padding:6px 0 4px}
+.hero3 .ht{max-width:820px;margin:0 auto}
+.hero3 small{color:var(--acc);font-weight:600;letter-spacing:.06em;font-size:12px}
+.hero3 h1{font-size:42px;line-height:1.1;margin:8px 0 14px}
+.hero3 .lead{margin:0 auto;max-width:760px}
+.hero3 .shot{max-width:620px;margin:22px auto 0;padding:10px}
+.hero3 .hbtn{justify-content:center;margin-top:18px}
+.grid.one{display:block;margin-top:22px}
+.sec{text-align:center;padding:28px 34px}
+.sec h2{font-size:28px;margin:6px 0 16px}
+.sec>p,.sec>h3{max-width:820px;margin-left:auto;margin-right:auto}
+.sec p.where{display:table;text-align:left;max-width:820px;margin:14px auto}
+.sec figure{max-width:900px;margin-left:auto;margin-right:auto}
+.sec .figs{max-width:980px;margin:0 auto}
+.eqs{max-width:900px;margin:12px auto 14px}
+.eqs figure{text-align:center}
+.steps{text-align:center}
+.step .sh{flex-direction:column;gap:10px;align-items:center}
+.step .sh img{width:56px;height:56px}
+.step .more{align-self:center}
+.howwrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:26px;align-items:center;text-align:left;margin-top:6px}
+.howwrap figure{margin:0;max-width:none}
+.howwrap ol.howto{margin:0}
+.steplinks{max-width:900px;margin:12px auto 16px;text-align:left}
+.tline{max-width:640px;margin:6px auto 0;text-align:left}
+.tw{max-width:100%}
+.cta{max-width:none}
+.btns{justify-content:center}
+@media(max-width:1024px){.howwrap{grid-template-columns:1fr}}
+@media(max-width:700px){.hero3 h1{font-size:30px}.sec{padding:20px 16px}.sec h2{font-size:22px}.hero3 .lead{font-size:15px}html[lang=ko] .hero3 .lead,html[lang=ko] .sec p{text-align:left}.sec>p{text-align:left}.sec p.where{display:block}}

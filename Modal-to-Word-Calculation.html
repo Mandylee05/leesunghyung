@@ -11,7 +11,7 @@
 <meta property="og:description" content="where block( d ) : text block of direction d d : excitation direction (X, Y, Z) n fields : number of fields in a row t 0 … t 7 : fields of a mode row n , f">
 <meta property="og:type" content="article">
 <meta property="og:image" content="https://www.leesunghyung.com/images/home/lab-still.jpg">
-<meta name="theme-color" content="#eef0f3">
+<meta name="theme-color" content="#e6ebe3">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%233dff7a%22/%3E%3Ctext x=%2216%22 y=%2221%22 font-family=%22Arial%22 font-weight=%22700%22 font-size=%2211%22 fill=%22%230b2414%22 text-anchor=%22middle%22%3ELSH%3C/text%3E%3C/svg%3E">
 <link rel="canonical" href="https://www.leesunghyung.com/Modal-to-Word-Calculation.html">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,6 +19,7 @@
 <!-- 모양: home/home.css(공통) + home/page.css(내부 페이지). 영어·한국어 글이 한 파일에 같이 있고 class l-en / l-ko 로 하나만 보입니다 -->
 <link rel="stylesheet" href="home/home.css">
 <link rel="stylesheet" href="home/page.css">
+<link rel="stylesheet" href="home/theme.css">
 </head>
 <body class="pg">
 <header class="card top">
@@ -35,10 +36,8 @@
 <main class="wrap">
 <!-- 본문 시작 -->
 <div class="crumb"><a href="./"><span class="l-en">Home</span><span class="l-ko">홈</span></a> › <span class="l-en">ANSYS Tools</span><span class="l-ko">ANSYS 도구</span> › <a href="Modal-to-Word.html"><span class="l-en">Modal to Word</span><span class="l-ko">Modal 결과 Word 변환</span></a> › <b><span class="l-en">Calculation</span><span class="l-ko">계산과정</span></b></div>
-<section class="hero2 noside"><div class="ht"><small><span class="l-en">CALCULATION</span><span class="l-ko">계산과정</span></small><h1><span class="l-en">Modal to Word Calculation</span><span class="l-ko">Modal 결과 Word 변환 계산과정</span></h1><div class="hbtn"><a class="btn" href="Modal-to-Word.html"><span class="l-en">← Modal to Word</span><span class="l-ko">← Modal 결과 Word 변환</span></a></div></div></section>
-<nav class="mtoc"><a href="#sec-c0df"><span class="l-en">1. Text Parsing</span><span class="l-ko">1. 텍스트 읽기</span></a><a href="#sec-bb3c"><span class="l-en">2. Governing Mode</span><span class="l-ko">2. 지배 모드</span></a><a href="#sec-f563"><span class="l-en">3. Mode Selection</span><span class="l-ko">3. 모드 선택</span></a><a href="#sec-8e77"><span class="l-en">4. Word Table</span><span class="l-ko">4. Word 표</span></a><a href="#block-4"><span class="l-en">Heavy Payload Example</span><span class="l-ko">무거운 탑재물 예제</span></a></nav>
-<div class="grid">
-<nav class="card toc"><b><span class="l-en">ON THIS PAGE</span><span class="l-ko">이 페이지</span></b><a href="#sec-c0df"><span class="l-en">1. Text Parsing</span><span class="l-ko">1. 텍스트 읽기</span></a><a href="#sec-bb3c"><span class="l-en">2. Governing Mode</span><span class="l-ko">2. 지배 모드</span></a><a href="#sec-f563"><span class="l-en">3. Mode Selection</span><span class="l-ko">3. 모드 선택</span></a><a href="#sec-8e77"><span class="l-en">4. Word Table</span><span class="l-ko">4. Word 표</span></a><a href="#block-4"><span class="l-en">Heavy Payload Example</span><span class="l-ko">무거운 탑재물 예제</span></a></nav>
+<section class="hero3"><div class="ht"><small><span class="l-en">CALCULATION</span><span class="l-ko">계산과정</span></small><h1><span class="l-en">Modal to Word Calculation</span><span class="l-ko">Modal 결과 Word 변환 계산과정</span></h1></div><div class="hbtn"><a class="btn" href="Modal-to-Word.html"><span class="l-en">← Modal to Word</span><span class="l-ko">← Modal 결과 Word 변환</span></a></div></section>
+<div class="grid one">
 <article>
 <section class="card sec" id="sec-c0df">
 <h2><span class="l-en">1. Text Parsing</span><span class="l-ko">1. 텍스트 읽기</span></h2><div class="eqs">

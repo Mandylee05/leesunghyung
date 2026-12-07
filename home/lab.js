@@ -1,3 +1,4 @@
+
 /* E안 v2: 위에서 내려다보는 내진시험장 (Three.js 0.128, 로컬 vendor)
    순서: 화물차 입고 → 지게차가 진동대 옆 바닥에 내려놓음 → 천장 호이스트가 진동대에 올림
          → Resonance search → OBE → SSE → 판정 → 호이스트·지게차·화물차 역순 반출 (62초 반복)
@@ -61,7 +62,7 @@
     const R = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
     R.setPixelRatio(Math.min(devicePixelRatio, 2)); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
     R.domElement.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block'; box.prepend(R.domElement);
-    const scene = new THREE.Scene(); scene.background = new THREE.Color(0xeef0f3);
+    const scene = new THREE.Scene(); scene.background = new THREE.Color(0xe6ebe3);
     const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, -100, 200);
     scene.add(new THREE.HemisphereLight(0xffffff, 0xb4bcc6, .78));
     const sun = new THREE.DirectionalLight(0xffffff, .82); sun.position.set(-12, 22, 10); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
@@ -79,12 +80,12 @@
     }
 
     /* 바닥·건물 */
-    bx(90, .1, 90, 0, -.1, 0, 0xeef0f3, scene, { cast: false });
-    bx(90, .02, 30, 0, -.04, 25.2, 0xe2eadf, scene, { cast: false });
-    bx(19, .06, 13.4, -.5, 0, -.4, 0xfafbfc, scene, { cast: false });
-    for (let i = -9; i <= 9.5; i += 1.5) bx(.02, .005, 13.4, i, .06, -.4, 0xe9ecf0, scene, { cast: false });
-    for (let k = -7; k <= 6; k += 1.5) bx(19, .005, .02, -.5, .06, k, 0xe9ecf0, scene, { cast: false });
-    bx(.4, 3.4, 13.4, -10.2, 0, -.4, 0xfbfbf9); bx(19.4, 3.4, .4, -.5, 0, -7.3, 0xfbfbf9);
+    bx(90, .1, 90, 0, -.1, 0, 0xe6ebe3, scene, { cast: false });
+    bx(90, .02, 30, 0, -.04, 25.2, 0xdbe6d4, scene, { cast: false });
+    bx(19, .06, 13.4, -.5, 0, -.4, 0xf3f5ef, scene, { cast: false });
+    for (let i = -9; i <= 9.5; i += 1.5) bx(.02, .005, 13.4, i, .06, -.4, 0xe2e8de, scene, { cast: false });
+    for (let k = -7; k <= 6; k += 1.5) bx(19, .005, .02, -.5, .06, k, 0xe2e8de, scene, { cast: false });
+    bx(.4, 3.4, 13.4, -10.2, 0, -.4, 0xf6f7f1); bx(19.4, 3.4, .4, -.5, 0, -7.3, 0xf6f7f1);
     bx(.44, .25, 13.44, -10.2, 3.4, -.4, 0x3b4148); bx(19.44, .25, .44, -.5, 3.4, -7.3, 0x3b4148);
     for (const z of [-4.6, -1.2, 2.2]) { bx(.5, 2.8, .18, -10.0, 0, z - 1.15, 0x3b4148); bx(.5, 2.8, .18, -10.0, 0, z + 1.15, 0x3b4148); bx(.5, .22, 2.5, -10.0, 2.8, z, 0x3b4148); for (let s = 0; s < 9; s++) bx(.04, .26, 2.1, -9.97, .05 + s * .29, z, s % 2 ? 0xd9dee5 : 0xe6eaef, scene, { cast: false }) }
     for (const x of [2.8, 6.8]) { bx(.18, 2.8, .5, x - 1.15, 0, -7.1, 0x3b4148); bx(.18, 2.8, .5, x + 1.15, 0, -7.1, 0x3b4148); bx(2.5, .22, .5, x, 2.8, -7.1, 0x3b4148); bx(2.1, 2.6, .05, x, 0, -7.07, 0xdfe4ea) }
@@ -100,10 +101,10 @@
     for (let x = -34; x <= 34; x += 3.4) { cy(.09, .8, x, .4, 10.8, 0x8a6a4a); const c = new THREE.Mesh(new THREE.IcosahedronGeometry(.62, 0), M(0x8cc17a)); c.position.set(x, 1.3, 10.8); c.castShadow = true; scene.add(c) }
     for (let x = -34; x <= 34; x += 1.2) bx(.05, .6, .05, x, 0, 10.2, 0xb9c2cc, scene, { cast: false });
     bx(68, .04, .04, 0, .55, 10.2, 0xb9c2cc, scene, { cast: false }); bx(68, .04, .04, 0, .3, 10.2, 0xb9c2cc, scene, { cast: false });
-    bx(7, 3.8, 6, 14.6, 0, -3.5, 0xffffff); bx(7.04, .25, 6.04, 14.6, 3.8, -3.5, 0xc9ced4);
+    bx(7, 3.8, 6, 14.6, 0, -3.5, 0xf7f8f3); bx(7.04, .25, 6.04, 14.6, 3.8, -3.5, 0xc9ced4);
     for (const y of [.9, 2.3]) { bx(7.02, .55, .1, 14.6, y, -.45, 0x9fb4d8, scene, { cast: false }); bx(.1, .55, 6.02, 11.05, y, -3.5, 0x9fb4d8, scene, { cast: false }) }
     for (let i = 0; i < 4; i++) bx(.8, .35, .6, 12.5 + i * 1.3, 4.05, -4.5, 0xd6dbe1);
-    bx(3.4, 2.6, 2.6, -7.4, 0, -4.8, 0xffffff); bx(3.42, .8, 2.62, -7.4, 1.35, -4.8, 0x4a5058, scene, { cast: false }); bx(3.44, .12, 2.64, -7.4, 2.6, -4.8, 0xd6dbe1);
+    bx(3.4, 2.6, 2.6, -7.4, 0, -4.8, 0xf7f8f3); bx(3.42, .8, 2.62, -7.4, 1.35, -4.8, 0x4a5058, scene, { cast: false }); bx(3.44, .12, 2.64, -7.4, 2.6, -4.8, 0xd6dbe1);
     bx(1.8, .75, .6, -5.6, 0, -1.6, 0xd7dbe0); bx(.55, .38, .05, -5.95, .78, -1.8, 0x16181b); bx(.55, .38, .05, -5.3, .78, -1.8, 0x16181b); bx(.5, .02, .3, -5.6, .76, -1.45, 0x9aa1a8);
     /* 사람: 관절(엉덩이·어깨·팔꿈치) 있는 작업자, 부드러운 음영, 안전모·형광 조끼 */
     const SM = (c) => M(c, { flatShading: false, roughness: .7 });

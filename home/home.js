@@ -97,16 +97,16 @@
   function drawR(S) {
     const [x, r] = cv('cR'), k = S.lvl === 'obe' ? .5 : 1, L = 30, Tp = 6, B = 16, W = r.width - L - 4, H = r.height - Tp - B, m = k < 1 ? 2.4 : 4.8;
     const X = f => L + Math.log(f / 0.5) / Math.log(100) * W, Y = v => Tp + H - Math.min(v, m) / m * H;
-    x.font = '10px Inter'; x.fillStyle = '#8a929a'; x.strokeStyle = '#e3e6ea'; x.lineWidth = 1; x.textAlign = 'right'; x.textBaseline = 'middle';
+    x.font = '10px Inter'; x.fillStyle = (getComputedStyle(document.body).getPropertyValue('--mute').trim()||'#8a929a'); x.strokeStyle = (getComputedStyle(document.body).getPropertyValue('--line').trim()||'#e3e6ea'); x.lineWidth = 1; x.textAlign = 'right'; x.textBaseline = 'middle';
     for (let v = 0; v <= m + 1e-9; v += m / 3) { x.beginPath(); x.moveTo(L, Y(v)); x.lineTo(L + W, Y(v)); x.stroke(); x.fillText(v ? (+v.toFixed(1)) + ' g' : '0', L - 4, Y(v)) }
     x.textAlign = 'center'; x.textBaseline = 'top'; for (const f of [0.5, 1, 5, 10, 50]) x.fillText(f + (f == 50 ? ' Hz' : ''), Math.min(X(f), L + W - 12), Tp + H + 3);
-    x.setLineDash([4, 3]); x.strokeStyle = '#16181b'; x.lineWidth = 1.4; x.beginPath(); for (let i = 0; i <= 80; i++) { const f = 0.5 * Math.pow(100, i / 80); i ? x.lineTo(X(f), Y(frs(f) * k)) : x.moveTo(X(f), Y(frs(f) * k)) } x.stroke(); x.setLineDash([]);
+    x.setLineDash([4, 3]); x.strokeStyle = (getComputedStyle(document.body).getPropertyValue('--ink').trim()||'#16181b'); x.lineWidth = 1.4; x.beginPath(); for (let i = 0; i <= 80; i++) { const f = 0.5 * Math.pow(100, i / 80); i ? x.lineTo(X(f), Y(frs(f) * k)) : x.moveTo(X(f), Y(frs(f) * k)) } x.stroke(); x.setLineDash([]);
     if (!S.shaking && !S.final) return; const FR = Cabinet.FR, G = S.G;
     for (const [a, col] of [[S.SY.mx, '#2f6fe0'], [S.SX.mx, '#e0442f']]) { x.strokeStyle = col; x.lineWidth = 1.8; x.beginPath(); FR.forEach((f, j) => { j ? x.lineTo(X(f), Y(a[j] / G)) : x.moveTo(X(f), Y(a[j] / G)) }); x.stroke() }
   }
   function drawT(S) {
     const [x, r] = cv('cT'), L = 30, W = r.width - L - 4, H = r.height - 14, mid = 7 + H / 2;
-    x.font = '10px Inter'; x.fillStyle = '#8a929a'; x.strokeStyle = '#e3e6ea'; x.lineWidth = 1; x.textAlign = 'right'; x.textBaseline = 'middle';
+    x.font = '10px Inter'; x.fillStyle = (getComputedStyle(document.body).getPropertyValue('--mute').trim()||'#8a929a'); x.strokeStyle = (getComputedStyle(document.body).getPropertyValue('--line').trim()||'#e3e6ea'); x.lineWidth = 1; x.textAlign = 'right'; x.textBaseline = 'middle';
     let A, B, m = .5;
     if (S.final) { const X = FRSREC.x, pk = Math.max(...X.map(Math.abs)); let e = X.length - 1; while (e > 0 && Math.abs(X[e]) < .03 * pk) e--; A = X.slice(0, e + 1).filter((_, i) => i % 4 === 0); B = null; $('thL').textContent = T.thAll }
     else { const n = 240; A = []; B = []; for (let i = 0; i < n; i++) { const j = (S.hI - n + i + S.HN) % S.HN; A.push(S.shaking ? S.hG[j] : 0); B.push(S.shaking ? S.hT[j] : 0) } $('thL').textContent = T.thLive }
@@ -140,7 +140,7 @@
     $('tNow').textContent = now; $('mNow').textContent = now;
     if (shaking || S.final) {
       const k = S.lvl === 'obe' ? .5 : 1; let ok = 0; Cabinet.FR.forEach((f, j) => { if (Math.min(S.SX.mx[j], S.SY.mx[j]) / G >= frs(f) * k) ok++ });
-      const p = Math.round(ok / Cabinet.FR.length * 100); $('vd').textContent = S.final ? p + T.pts : T.sofar + p + (KO ? '% (진행 중)' : '% so far'); $('vd').style.color = p === 100 ? '#16a34a' : '#16181b';
+      const p = Math.round(ok / Cabinet.FR.length * 100); $('vd').textContent = S.final ? p + T.pts : T.sofar + p + (KO ? '% (진행 중)' : '% so far'); $('vd').style.color = p === 100 ? '#16a34a' : (getComputedStyle(document.body).getPropertyValue('--ink').trim()||'#16181b');
       $('sA').textContent = (S.peakG > 0.01 ? S.peakT / S.peakG : 0).toFixed(2) + '×'; if (S.final && p === 100) $('vd').textContent = T.pass;
     } else { $('vd').textContent = '—'; $('sA').textContent = '0.00×' }
     drawR(S); drawT(S);

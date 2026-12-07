@@ -1,0 +1,32 @@
+/* 사이트 색상: A 세이지 (2026-12-07 선택). 아래 :root 변수만 바꾸면 전체 색이 바뀝니다. */
+:root{--bg:#e6ebe3;--grid:#dde4d9;--surface:#f5f7f1;--glass2:rgba(245,247,241,.88);--cardline:#ffffff99;--shadow:#3a4a3c40;--ink:#2e3a31;--body:#46524a;--mute:#707e73;--line:#d4ddd0;--soft:#ebf0e7;--pri:#5e7a64;--pri-ink:#f5f7f1;--acc:#4c6652;--frame:#fbfcf8;--led:#6fdc8c;--led-ink:#163020;--led-ring:#4cb86a66;--led-glow:#6fdc8c88}
+body,body.pg{background-color:var(--bg)!important;color:var(--ink)}
+body.pg{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px)!important}
+:root{--glass:var(--glass2)!important}
+.card{background:var(--glass2)!important;border-color:var(--cardline)!important;box-shadow:0 10px 34px -16px var(--shadow)!important}
+.pg .card.sec{background:var(--surface)!important}
+.search,.lang,.mbtn,.sheet,.sheet .sr,.dd .pop,.sres,.tabs button.on,.tabs span.on,.btn,.steps .step,.steplinks a,.tline div,.chips span,.ctl button,.zoom button:hover,.st.now i,.st i{background:var(--surface)!important;border-color:var(--line)!important;color:var(--ink)}
+.search input,.sheet input{background:transparent;color:var(--ink)}
+.dd .pop a{color:var(--ink)}.dd .pop a:hover,.sres a:hover,.sres a.hi{background:var(--soft)!important}
+.hnav>a,.hnav .dd>button,.lang button{color:var(--mute)}
+.hnav>a:hover,.hnav .dd>button:hover,.hnav>a.on,.hnav .dd.cur>button,.lang button[data-l]:hover{color:var(--ink)!important;background:transparent}
+html:not([lang=ko]) .lang button[data-l=en],html[lang=ko] .lang button[data-l=ko]{color:var(--ink)!important}
+.btn.pri,.cta a,a.tb,.trow.web .wi,.st.done i{background:var(--pri)!important;color:var(--pri-ink)!important;border-color:var(--pri)!important}
+.cta{background:var(--soft)!important;color:var(--ink)!important;border:1px solid var(--line)}.cta span{color:var(--mute)!important}
+.sec p,.lead,ol.howto li,.tline span,.hello p,.side,.trow small{color:var(--body)!important}
+small,.mute,.crumb,.k,.sub,.lbl2 em,figcaption,.step .sh i,ol.howto li::before,.steplinks i,.foot{color:var(--mute)!important}
+.hero3 small,.sec small.ey,.hello small{color:var(--acc)!important}
+.sec p.where,.appnote,ol.howto li::before,.kv div{background:var(--soft)!important}
+figure{background:var(--frame)!important;border-color:var(--line)!important}
+.dt th{background:var(--soft)!important;color:var(--ink)}.dt td{border-color:var(--line)!important}
+h1,h2,h3,b,.brand{color:var(--ink)}
+.trow{border-color:var(--line)!important}.trow em{color:var(--ink)}
+.sov-top .pill{background:var(--surface)!important}
+.st i{border-color:var(--line)!important;color:var(--mute)!important}
+.steps::before{background:var(--line)!important}.steps .prog{background:var(--pri)!important}
+.brand i{background:var(--led)!important;color:var(--led-ink)!important;box-shadow:0 0 0 1px var(--led-ring),0 0 10px var(--led-glow)!important}
+.leds span.on i,.toc a.on::before,.hnav .dd.cur>button::before{background:var(--led)!important;box-shadow:0 0 6px var(--led-glow)!important}
+.verdict{background:var(--soft)!important}
+.foot a{color:var(--ink)!important}
+.lbx{background:var(--bg)}
+#v3d{background-color:var(--bg)!important}

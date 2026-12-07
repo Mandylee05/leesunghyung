@@ -11,7 +11,7 @@
 <meta property="og:description" content="A Mathcad Prime style calculation sheet written in Python with PyQt5 and pint.Math regions carry units, user functions, vectors and if checks, and the shee">
 <meta property="og:type" content="article">
 <meta property="og:image" content="https://www.leesunghyung.com/images/home/lab-still.jpg">
-<meta name="theme-color" content="#eef0f3">
+<meta name="theme-color" content="#e6ebe3">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%233dff7a%22/%3E%3Ctext x=%2216%22 y=%2221%22 font-family=%22Arial%22 font-weight=%22700%22 font-size=%2211%22 fill=%22%230b2414%22 text-anchor=%22middle%22%3ELSH%3C/text%3E%3C/svg%3E">
 <link rel="canonical" href="https://www.leesunghyung.com/PyMathcad-Worksheet.html">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,6 +19,7 @@
 <!-- 모양: home/home.css(공통) + home/page.css(내부 페이지). 영어·한국어 글이 한 파일에 같이 있고 class l-en / l-ko 로 하나만 보입니다 -->
 <link rel="stylesheet" href="home/home.css">
 <link rel="stylesheet" href="home/page.css">
+<link rel="stylesheet" href="home/theme.css">
 </head>
 <body class="pg">
 <header class="card top">
@@ -35,12 +36,10 @@
 <main class="wrap">
 <!-- 본문 시작 -->
 <div class="crumb"><a href="./"><span class="l-en">Home</span><span class="l-ko">홈</span></a> › <span class="l-en">Calculation Tools</span><span class="l-ko">계산 도구</span> › <b>PyMathcad Worksheet</b></div>
-<section class="hero2"><div class="ht"><small><span class="l-en">CALCULATION TOOLS</span><span class="l-ko">계산 도구</span></small><h1>PyMathcad Worksheet</h1>
-<p class="lead"><span class="l-en">A Mathcad Prime style calculation sheet written in Python with PyQt5 and pint.Math regions carry units, user functions, vectors and if checks, and the sheet recalculates as you type. It opens Mathcad Prime .mcdx files, embeds Excel tables and prints the sheet to an A4 PDF for the report.</span><span class="l-ko">PyQt5와 pint로 만든, Mathcad Prime 방식의 Python 계산서 프로그램입니다.<br>수식 영역에서 단위, 사용자 함수, Vector, if 판정을 쓸 수 있고, 값을 입력하는 즉시 다시 계산됩니다.<br>그리고 Mathcad Prime .mcdx 파일을 열거나 Excel 표를 넣을 수 있고, 보고서용 A4 PDF로 출력할 수도 있습니다.</span></p><div class="hbtn"><a class="btn pri" href="Download.html"><span class="l-en">Download</span><span class="l-ko">다운로드</span></a><a class="btn" href="PyMathcad-Calculation.html"><span class="l-en">Calculation steps</span><span class="l-ko">계산과정 보기</span></a></div></div>
-<figure class="card shot"><img src="images/c_gui_ex1.png" alt="PyMathcad Worksheet" loading="lazy"></figure></section>
-<nav class="mtoc"><a href="#block-3"><span class="l-en">Calculation Steps</span><span class="l-ko">계산 단계</span></a><a href="#sec-9280"><span class="l-en">How to Use it?</span><span class="l-ko">사용 방법</span></a></nav>
-<div class="grid">
-<nav class="card toc"><b><span class="l-en">ON THIS PAGE</span><span class="l-ko">이 페이지</span></b><a href="#block-3"><span class="l-en">Calculation Steps</span><span class="l-ko">계산 단계</span></a><a href="#sec-9280"><span class="l-en">How to Use it?</span><span class="l-ko">사용 방법</span></a></nav>
+<section class="hero3"><div class="ht"><small><span class="l-en">CALCULATION TOOLS</span><span class="l-ko">계산 도구</span></small><h1>PyMathcad Worksheet</h1>
+<p class="lead"><span class="l-en">A Mathcad Prime style calculation sheet written in Python with PyQt5 and pint.Math regions carry units, user functions, vectors and if checks, and the sheet recalculates as you type. It opens Mathcad Prime .mcdx files, embeds Excel tables and prints the sheet to an A4 PDF for the report.</span><span class="l-ko">PyQt5와 pint로 만든, Mathcad Prime 방식의 Python 계산서 프로그램입니다.<br>수식 영역에서 단위, 사용자 함수, Vector, if 판정을 쓸 수 있고, 값을 입력하는 즉시 다시 계산됩니다.<br>그리고 Mathcad Prime .mcdx 파일을 열거나 Excel 표를 넣을 수 있고, 보고서용 A4 PDF로 출력할 수도 있습니다.</span></p></div>
+<figure class="card shot"><img src="images/c_gui_ex1.png" alt="PyMathcad Worksheet" loading="lazy"></figure><div class="hbtn"><a class="btn pri" href="Download.html"><span class="l-en">Download</span><span class="l-ko">다운로드</span></a><a class="btn" href="PyMathcad-Calculation.html"><span class="l-en">Calculation steps</span><span class="l-ko">계산과정 보기</span></a></div></section>
+<div class="grid one">
 <article>
 <section class="card sec" id="block-3">
 <h2><span class="l-en">Calculation Steps</span><span class="l-ko">계산 단계</span></h2><div class="steps"><div class="card step"><div class="sh"><i>01</i><img src="images/c_icon_units.png" alt="" loading="lazy" width="362" height="362"></div>
@@ -53,7 +52,7 @@
 <h3><span class="l-en">PDF Output(A4 Worksheet)</span><span class="l-ko">PDF 출력<br>(A4 Worksheet)</span></h3>
 <p><span class="l-en">Places regions on a 0.5 cm grid on A4 pages and exports the finished sheet as a high-resolution PDF.</span><span class="l-ko">A4 페이지의 0.5 cm 격자에 영역을 배치하고, 완성된 계산서를 고해상도 PDF로 내보냅니다.</span></p><a class="more" href="PyMathcad-Calculation.html#sec-8e77"><span class="l-en">Details →</span><span class="l-ko">자세히 보기 →</span></a></div></div></section>
 <section class="card sec" id="sec-9280">
-<h2><span class="l-en">How to Use it?</span><span class="l-ko">사용 방법</span></h2>
+<h2><span class="l-en">How to Use it?</span><span class="l-ko">사용 방법</span></h2><div class="howwrap">
 <figure><img src="images/c_howto.png" alt="" loading="lazy" width="2156" height="980"></figure>
 <ol class="howto">
 <li><span class="l-en">Click the sheet where the region should go and press Math, then type a definition such as m := 412 kg.</span><span class="l-ko">우선, 영역을 넣을 위치를 클릭하고 Math를 누른 뒤 m := 412 kg 같은 정의를 입력합니다.</span></li>
@@ -61,7 +60,7 @@
 <li><span class="l-en">Pick a unit from the Units menu. Type a name followed by = and a unit, such as F = kN, to show the result in that unit.</span><span class="l-ko">단위는 Units 메뉴에서 고릅니다. F = kN처럼 이름 뒤에 = 와 단위를 쓰면, 결과가 그 단위로 표시됩니다.</span></li>
 <li><span class="l-en">Arrange regions on the grid. Global definitions with ≡ are solved first and the rest from top to bottom, so every change recalculates at once.</span><span class="l-ko">격자 위에 영역을 배치합니다. ≡로 쓴 전역 정의가 먼저 계산되고 나머지는 위에서 아래로 계산되기 때문에, 무엇을 바꾸든 바로 다시 계산됩니다.</span></li>
 <li><span class="l-en">Save the sheet as .mcalc, open it again later, or open a Mathcad Prime .mcdx file and paste regions copied from Mathcad.</span><span class="l-ko">계산서는 .mcalc로 저장해서 나중에 다시 열 수 있습니다. Mathcad Prime .mcdx 파일을 열거나, Mathcad에서 복사한 영역을 붙여넣을 수도 있습니다.</span></li>
-<li><span class="l-en">Press PDF Output to print every page to an A4 PDF that matches the screen, ready to attach to the report.</span><span class="l-ko">PDF Output을 누르면 모든 페이지가 화면과 같은 A4 PDF로 출력됩니다. 보고서에 바로 첨부하면 됩니다.</span></li></ol></section></article></div>
+<li><span class="l-en">Press PDF Output to print every page to an A4 PDF that matches the screen, ready to attach to the report.</span><span class="l-ko">PDF Output을 누르면 모든 페이지가 화면과 같은 A4 PDF로 출력됩니다. 보고서에 바로 첨부하면 됩니다.</span></li></ol></div></section></article></div>
 <!-- 본문 끝 -->
 </main>
 <footer class="foot"><span><span class="l-en">© 2025 Lee Sung-hyung</span><span class="l-ko">© 2025 이성형</span></span><a href="mailto:mguklee0505@naver.com">mguklee0505@naver.com</a></footer>

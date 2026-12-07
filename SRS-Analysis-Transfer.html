@@ -11,7 +11,7 @@
 <meta property="og:description" content="A means to analyze the maximum response of a structure subjected to impact load in the frequency domain. Assuming the structure as a Single Degree of Freed">
 <meta property="og:type" content="article">
 <meta property="og:image" content="https://www.leesunghyung.com/images/home/lab-still.jpg">
-<meta name="theme-color" content="#eef0f3">
+<meta name="theme-color" content="#e6ebe3">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%233dff7a%22/%3E%3Ctext x=%2216%22 y=%2221%22 font-family=%22Arial%22 font-weight=%22700%22 font-size=%2211%22 fill=%22%230b2414%22 text-anchor=%22middle%22%3ELSH%3C/text%3E%3C/svg%3E">
 <link rel="canonical" href="https://www.leesunghyung.com/SRS-Analysis-Transfer.html">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,6 +19,7 @@
 <!-- 모양: home/home.css(공통) + home/page.css(내부 페이지). 영어·한국어 글이 한 파일에 같이 있고 class l-en / l-ko 로 하나만 보입니다 -->
 <link rel="stylesheet" href="home/home.css">
 <link rel="stylesheet" href="home/page.css">
+<link rel="stylesheet" href="home/theme.css">
 </head>
 <body class="pg">
 <header class="card top">
@@ -35,12 +36,10 @@
 <main class="wrap">
 <!-- 본문 시작 -->
 <div class="crumb"><a href="./"><span class="l-en">Home</span><span class="l-ko">홈</span></a> › <span class="l-en">Spectrum Tools</span><span class="l-ko">Spectrum 도구</span> › <b><span class="l-en">SRS Analysis Transfer</span><span class="l-ko">SRS 분석</span></b></div>
-<section class="hero2"><div class="ht"><small><span class="l-en">SPECTRUM TOOLS</span><span class="l-ko">Spectrum 도구</span></small><h1><span class="l-en">SRS Analysis Transfer</span><span class="l-ko">SRS 분석 전송</span></h1>
-<p class="lead"><span class="l-en">A means to analyze the maximum response of a structure subjected to impact load in the frequency domain. Assuming the structure as a Single Degree of Freedom (SDOF) system with each of its natural frequencies. Outputting the maximum response in the time domain for each SDOF system defined by its respective natural frequency.</span><span class="l-ko">충격 하중을 받는 구조물의 최대 응답을 주파수 영역에서 분석하는 방법입니다.<br>구조물을 각 고유진동수를 갖는 단자유도(SDOF) 시스템으로 가정합니다.<br>그리고 고유진동수별로 정의한 SDOF 시스템마다 시간 영역의 최대 응답을 구합니다.</span></p><div class="hbtn"><a class="btn pri" href="Download.html"><span class="l-en">Download</span><span class="l-ko">다운로드</span></a><a class="btn" href="SRS-Analysis-Calculation.html"><span class="l-en">Calculation steps</span><span class="l-ko">계산과정 보기</span></a></div></div>
-<figure class="card shot"><img src="images/SRSAnalysisTransfer.png" alt="SRS Analysis Transfer" loading="lazy" width="2204" height="1518"></figure></section>
-<nav class="mtoc"><a href="#block-3"><span class="l-en">Calculation Methods</span><span class="l-ko">계산방법</span></a><a href="#sec-9280"><span class="l-en">How to Use it?</span><span class="l-ko">사용 방법</span></a></nav>
-<div class="grid">
-<nav class="card toc"><b><span class="l-en">ON THIS PAGE</span><span class="l-ko">이 페이지</span></b><a href="#block-3"><span class="l-en">Calculation Methods</span><span class="l-ko">계산방법</span></a><a href="#sec-9280"><span class="l-en">How to Use it?</span><span class="l-ko">사용 방법</span></a></nav>
+<section class="hero3"><div class="ht"><small><span class="l-en">SPECTRUM TOOLS</span><span class="l-ko">Spectrum 도구</span></small><h1><span class="l-en">SRS Analysis Transfer</span><span class="l-ko">SRS 분석 전송</span></h1>
+<p class="lead"><span class="l-en">A means to analyze the maximum response of a structure subjected to impact load in the frequency domain. Assuming the structure as a Single Degree of Freedom (SDOF) system with each of its natural frequencies. Outputting the maximum response in the time domain for each SDOF system defined by its respective natural frequency.</span><span class="l-ko">충격 하중을 받는 구조물의 최대 응답을 주파수 영역에서 분석하는 방법입니다.<br>구조물을 각 고유진동수를 갖는 단자유도(SDOF) 시스템으로 가정합니다.<br>그리고 고유진동수별로 정의한 SDOF 시스템마다 시간 영역의 최대 응답을 구합니다.</span></p></div>
+<figure class="card shot"><img src="images/SRSAnalysisTransfer.png" alt="SRS Analysis Transfer" loading="lazy" width="2204" height="1518"></figure><div class="hbtn"><a class="btn pri" href="Download.html"><span class="l-en">Download</span><span class="l-ko">다운로드</span></a><a class="btn" href="SRS-Analysis-Calculation.html"><span class="l-en">Calculation steps</span><span class="l-ko">계산과정 보기</span></a></div></section>
+<div class="grid one">
 <article>
 <section class="card sec" id="block-3">
 <h2><span class="l-en">Calculation Methods</span><span class="l-ko">계산방법</span></h2><div class="steps"><div class="card step"><div class="sh"><i>01</i><img src="images/Integration.png" alt="" loading="lazy" width="379" height="397"></div>
@@ -49,7 +48,7 @@
 <h3><span class="l-en">Transfer Function Method</span><span class="l-ko">전달함수법</span></h3>
 <p><span class="l-en">Assume SDOF Equation of Motion (Standardized by Mass)<br>Derive Transfer Function (Absolute Acceleration) using Laplace Transform<br>Substitute Angular Frequency, SDOF Natural Frequency, and Damping into the Transfer Function<br>Perform FFT on Input Acceleration Signal and Multiply by Transfer Function<br>Perform Inverse FFT to Extract Maximum Time-Domain Response<br>Record Maximum Time-Domain Response for Each SDOF Natural Frequency</span><span class="l-ko">SDOF 운동방정식 가정 (질량으로 표준화)<br>라플라스 변환으로 전달함수(절대가속도) 유도<br>전달함수에 각진동수, SDOF 고유진동수, Damping 대입<br>입력 가속도 신호를 FFT한 뒤 전달함수를 곱함<br>역 FFT로 시간 영역 최대 응답 추출<br>SDOF 고유진동수별 시간 영역 최대 응답 기록</span></p><a class="more" href="SRS-Analysis-Calculation.html#sec-6532"><span class="l-en">Details →</span><span class="l-ko">자세히 보기 →</span></a></div></div></section>
 <section class="card sec" id="sec-9280">
-<h2><span class="l-en">How to Use it?</span><span class="l-ko">사용 방법</span></h2>
+<h2><span class="l-en">How to Use it?</span><span class="l-ko">사용 방법</span></h2><div class="howwrap">
 <figure><img src="images/Howtouseit-1.png" alt="" loading="lazy" width="2144" height="1564"></figure>
 <ol class="howto">
 <li><span class="l-en">Select the damping value.</span><span class="l-ko">감쇠값을 선택합니다.</span></li>
@@ -59,7 +58,7 @@
 <li><span class="l-en">Paste the IERS data. The program will recognize and display the number of IERS data sets, Time step interval, and number of Time steps.</span><span class="l-ko">IERS 데이터를 붙여넣습니다. 프로그램이 IERS 데이터 개수, 시간 간격, 시간 스텝 수를 인식해 보여줍니다.</span></li>
 <li><span class="l-en">Click the “Run” button to perform the SRS analysis.</span><span class="l-ko">“Run” 버튼을 눌러 SRS 분석을 수행합니다.</span></li>
 <li><span class="l-en">Click the “Copy to Clipboard” button to copy the calculated values, which can then be pasted into Excel.</span><span class="l-ko">“Copy to Clipboard” 버튼을 누르면 계산값이 복사되고, Excel에 붙여넣을 수 있습니다.</span></li>
-<li><span class="l-en">Click the “Initialize” button to return the program to its initial state.</span><span class="l-ko">“Initialize” 버튼을 누르면 프로그램이 처음 상태로 돌아갑니다.</span></li></ol></section></article></div>
+<li><span class="l-en">Click the “Initialize” button to return the program to its initial state.</span><span class="l-ko">“Initialize” 버튼을 누르면 프로그램이 처음 상태로 돌아갑니다.</span></li></ol></div></section></article></div>
 <!-- 본문 끝 -->
 </main>
 <footer class="foot"><span><span class="l-en">© 2025 Lee Sung-hyung</span><span class="l-ko">© 2025 이성형</span></span><a href="mailto:mguklee0505@naver.com">mguklee0505@naver.com</a></footer>

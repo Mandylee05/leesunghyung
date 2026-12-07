@@ -11,7 +11,7 @@
 <meta property="og:description" content="where t : throat thickness s : leg length of the fillet weld I , Z : moment of inertia and section modulus of the weld I u , Z u : values for the weld trea">
 <meta property="og:type" content="article">
 <meta property="og:image" content="https://www.leesunghyung.com/images/home/lab-still.jpg">
-<meta name="theme-color" content="#eef0f3">
+<meta name="theme-color" content="#e6ebe3">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%233dff7a%22/%3E%3Ctext x=%2216%22 y=%2221%22 font-family=%22Arial%22 font-weight=%22700%22 font-size=%2211%22 fill=%22%230b2414%22 text-anchor=%22middle%22%3ELSH%3C/text%3E%3C/svg%3E">
 <link rel="canonical" href="https://www.leesunghyung.com/Weld-Inertia-Calculation.html">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,6 +19,7 @@
 <!-- 모양: home/home.css(공통) + home/page.css(내부 페이지). 영어·한국어 글이 한 파일에 같이 있고 class l-en / l-ko 로 하나만 보입니다 -->
 <link rel="stylesheet" href="home/home.css">
 <link rel="stylesheet" href="home/page.css">
+<link rel="stylesheet" href="home/theme.css">
 </head>
 <body class="pg">
 <header class="card top">
@@ -35,10 +36,8 @@
 <main class="wrap">
 <!-- 본문 시작 -->
 <div class="crumb"><a href="./"><span class="l-en">Home</span><span class="l-ko">홈</span></a> › <span class="l-en">Calculation Tools</span><span class="l-ko">계산 도구</span> › <a href="Weld-Moment-of-Inertia.html"><span class="l-en">Weld Moment of Inertia</span><span class="l-ko">용접부 단면2차모멘트</span></a> › <b><span class="l-en">Calculation</span><span class="l-ko">계산과정</span></b></div>
-<section class="hero2 noside"><div class="ht"><small><span class="l-en">CALCULATION</span><span class="l-ko">계산과정</span></small><h1><span class="l-en">Weld Moment of Inertia Calculation</span><span class="l-ko">용접부 단면2차모멘트 계산과정</span></h1><div class="hbtn"><a class="btn" href="Weld-Moment-of-Inertia.html"><span class="l-en">← Weld Moment of Inertia</span><span class="l-ko">← 용접부 단면2차모멘트</span></a></div></div></section>
-<nav class="mtoc"><a href="#sec-c0df"><span class="l-en">1. Throat Thickness</span><span class="l-ko">1. 목두께</span></a><a href="#sec-bb3c"><span class="l-en">2. Line Properties</span><span class="l-ko">2. 선 특성</span></a><a href="#sec-f563"><span class="l-en">3. Intermittent Welds</span><span class="l-ko">3. 단속 용접</span></a><a href="#sec-8e77"><span class="l-en">4. Section Properties</span><span class="l-ko">4. 단면 특성</span></a><a href="#block-4"><span class="l-en">Pump Support Frame Example</span><span class="l-ko">펌프 지지 프레임 예제</span></a></nav>
-<div class="grid">
-<nav class="card toc"><b><span class="l-en">ON THIS PAGE</span><span class="l-ko">이 페이지</span></b><a href="#sec-c0df"><span class="l-en">1. Throat Thickness</span><span class="l-ko">1. 목두께</span></a><a href="#sec-bb3c"><span class="l-en">2. Line Properties</span><span class="l-ko">2. 선 특성</span></a><a href="#sec-f563"><span class="l-en">3. Intermittent Welds</span><span class="l-ko">3. 단속 용접</span></a><a href="#sec-8e77"><span class="l-en">4. Section Properties</span><span class="l-ko">4. 단면 특성</span></a><a href="#block-4"><span class="l-en">Pump Support Frame Example</span><span class="l-ko">펌프 지지 프레임 예제</span></a></nav>
+<section class="hero3"><div class="ht"><small><span class="l-en">CALCULATION</span><span class="l-ko">계산과정</span></small><h1><span class="l-en">Weld Moment of Inertia Calculation</span><span class="l-ko">용접부 단면2차모멘트 계산과정</span></h1></div><div class="hbtn"><a class="btn" href="Weld-Moment-of-Inertia.html"><span class="l-en">← Weld Moment of Inertia</span><span class="l-ko">← 용접부 단면2차모멘트</span></a></div></section>
+<div class="grid one">
 <article>
 <section class="card sec" id="sec-c0df">
 <h2><span class="l-en">1. Throat Thickness</span><span class="l-ko">1. 목두께</span></h2><div class="eqs">
