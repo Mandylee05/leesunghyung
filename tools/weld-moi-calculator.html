@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="only light">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>용접 단면2차모멘트 계산기</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,8 +13,8 @@
    PICTURE: 왼쪽 평면도(XZ)에 단속 비드를 실제 위치대로 그림
    COLOUR and TYPE: 회색 창 배경, 남색 제목 #1F4E79, 용접 빨강 #E53935, 결과칸 노랑 / 맑은 고딕(없으면 Noto Sans KR), 수식 Times New Roman
    LAYOUT: 왼쪽 입력+그림(410px), 오른쪽 결과표+계산서. 900px 아래는 한 줄로 쌓기 */
-:root{color-scheme:light;--bg:light-dark(#DCDAD5,#1d1f23);--card:light-dark(#E8E6E2,#26292e);--ink:light-dark(#111,#ececec);--sub:light-dark(#555,#aab);--line:light-dark(#b9b5ae,#3a3e45);--head:light-dark(#1F4E79,#8cc0f0);--weld:#E53935;--paper:light-dark(#fff,#16181b);--grid:light-dark(#EDF4FA,#1f242a);--res:light-dark(#FFF8DC,#3a3320);--resb:#D4A017;--resi:light-dark(#0B3D91,#ffd77a);--thbg:light-dark(#e3e1dc,#2d3440)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:light}
+:root{color-scheme:only light;--bg:light-dark(#DCDAD5,#1d1f23);--card:light-dark(#E8E6E2,#26292e);--ink:light-dark(#111,#ececec);--sub:light-dark(#555,#aab);--line:light-dark(#b9b5ae,#3a3e45);--head:light-dark(#1F4E79,#8cc0f0);--weld:#E53935;--paper:light-dark(#fff,#16181b);--grid:light-dark(#EDF4FA,#1f242a);--res:light-dark(#FFF8DC,#3a3320);--resb:#D4A017;--resi:light-dark(#0B3D91,#ffd77a);--thbg:light-dark(#e3e1dc,#2d3440)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:only light}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 "Malgun Gothic","Noto Sans KR",sans-serif;overflow-x:clip}
 .wrap{display:grid;grid-template-columns:410px minmax(0,1fr);gap:10px;padding:10px;max-width:1600px;margin:auto}
