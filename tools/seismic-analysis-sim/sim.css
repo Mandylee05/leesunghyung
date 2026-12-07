@@ -1,0 +1,58 @@
+/* 내진해석 애니메이션 화면 (프로그램 창 모양은 그대로, 바깥 틀만 바꿈) */
+html,body{height:100%;margin:0}
+body.sim{overflow:hidden;background:#e9ecef;display:flex;flex-direction:column}
+body.sim #pdatw{flex:1;min-height:0;display:flex}
+body.sim .mech{margin:0!important;height:auto!important;flex:1;min-height:0;border:0}
+body.sim .mbody{display:grid!important}
+body.sim .mbody>.pn{height:auto}
+/* 안 만든 버튼의 빨간 X 는 애니메이션에서는 숨김 (회색 아이콘만) */
+body.sim .nx::after{display:none}
+body.sim .nx{cursor:default}
+/* 위 단계 막대 (따로 열었을 때만) */
+#simbar{flex:none;display:flex;align-items:center;gap:14px;padding:8px 14px;background:#f6f8f5;border-bottom:1px solid #d6dbd3;font:13px/1.4 Inter,"Noto Sans KR",system-ui,sans-serif;color:#16181b}
+#simbar b{font-weight:600;white-space:nowrap}
+#simbar .stp{display:flex;gap:4px;flex:none}
+#simbar .stp i{width:22px;height:6px;border-radius:3px;background:#d5dad2}
+#simbar .stp i.done{background:#7fbf8f}
+#simbar .stp i.now{background:#22c55e;box-shadow:0 0 6px #22c55e}
+#simbar .cap{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#3c444c}
+#simbar button{font:inherit;border:1px solid #c9cfc6;background:#fff;border-radius:8px;padding:3px 10px;cursor:pointer;color:#16181b}
+body.embed #simbar{display:none}
+/* 아래 오른쪽: 개인 학습용 표시 */
+#simbadge{position:absolute;left:8px;bottom:6px;z-index:60;font:11.5px/1.3 "Segoe UI","Noto Sans KR",sans-serif;background:#fffbe8;border:1px solid #c9a227;color:#6b5200;padding:3px 9px;border-radius:4px;pointer-events:none;max-width:70vw}
+/* 3D 화면 위: 도면, 합격 도장, 설명 */
+#simdraw{position:absolute;inset:0;z-index:4;background:#fff;opacity:0;transition:opacity .6s;pointer-events:none}
+#simdraw.on{opacity:1}
+#simdraw svg{width:100%;height:100%;display:block}
+#simdraw .ln{fill:none;stroke:#1d2733;stroke-width:1.6;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.1s ease}
+#simdraw .th{stroke-width:.9}
+#simdraw .dm{stroke:#3f6fb5;stroke-width:.9}
+#simdraw .hid{stroke-dasharray:6 4}
+#simdraw.go .ln{stroke-dashoffset:0}
+#simdraw text{font:13px "Segoe UI",Arial,sans-serif;fill:#1d2733;opacity:0;transition:opacity .5s}
+#simdraw text.dm{fill:#3f6fb5}
+#simdraw.go text{opacity:1}
+#simdraw .tb text{font-size:12px}
+#simstamp{position:absolute;right:22px;top:18px;z-index:5;transform:scale(.6) rotate(-8deg);opacity:0;transition:all .45s cubic-bezier(.2,1.6,.4,1);pointer-events:none;border:3px solid #16a34a;color:#16a34a;border-radius:12px;padding:6px 16px 8px;text-align:center;background:#ffffffe8;font:700 28px/1.1 Inter,"Noto Sans KR",sans-serif}
+#simstamp small{display:block;font:600 12px/1.3 Inter,"Noto Sans KR",sans-serif;color:#15803d;margin-top:3px}
+#simstamp.on{opacity:1;transform:scale(1) rotate(-8deg)}
+#simcap{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);z-index:5;max-width:calc(100% - 140px);background:#16181bd9;color:#fff;font:13px/1.4 "Segoe UI","Noto Sans KR",sans-serif;padding:5px 12px;border-radius:8px;pointer-events:none;opacity:0;transition:opacity .3s;text-align:center}
+#simcap.on{opacity:1}
+body.embed #simcap{display:none}
+/* 가짜 마우스 */
+#simcur{position:fixed;left:0;top:0;z-index:80;width:20px;height:24px;pointer-events:none;transform:translate(-100px,-100px);filter:drop-shadow(0 1px 2px #0006)}
+#simcur i{position:absolute;left:-12px;top:-12px;width:24px;height:24px;border-radius:50%;border:2px solid #1979ca;opacity:0;transform:scale(.3)}
+#simcur.clk i{animation:clk .45s ease-out}
+@keyframes clk{0%{opacity:.9;transform:scale(.3)}100%{opacity:0;transform:scale(1.6)}}
+/* 휴대폰처럼 좁을 때: 3D 화면과 그래프만 */
+body.compact .mrib{display:none}
+body.compact .mtitle .ctx{margin-left:8px;padding:3px 8px}
+body.compact .mtabs span:nth-child(n+5){display:none}
+body.compact #mtb{overflow:hidden}
+body.compact #mleg{transform:scale(.82);transform-origin:0 0;left:8px;top:6px}
+body.compact .mstat .r{display:none}
+body.compact #simbadge{font-size:10px;left:4px;bottom:4px}
+body.compact #simstamp{right:10px;top:10px;font-size:22px}
+@media(prefers-reduced-motion:reduce){#simdraw .ln{transition:none}}
+body:not(.compact) #simbadge{left:auto;right:8px;bottom:auto;top:6px;max-width:215px;text-align:right}
+body:not(.compact) #simstamp{top:62px}

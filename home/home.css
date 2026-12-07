@@ -238,3 +238,38 @@ html[dir=rtl] .lbl2 em,html[dir=rtl] .sub,html[dir=rtl] .grid2 b{unicode-bidi:pl
 
 html[dir=rtl] .l-en.fb{direction:ltr;unicode-bidi:isolate}
 html[dir=rtl] .track .steps .prog{left:auto;right:7%}
+/* 내진시험 | 내진해석 전환 (home/ana.js). 내진해석 = tools/seismic-analysis-sim/ 화면을 iframe 으로 */
+.modesw{display:inline-flex;gap:4px;margin-top:12px;padding:4px;border-radius:12px;background:#ffffffa6;border:1px solid #fff;box-shadow:inset 0 1px 2px #0000000d}
+.modesw button{font:600 13.5px Inter,"Noto Sans KR",system-ui,sans-serif;color:var(--mute);background:none;border:0;border-radius:9px;padding:7px 14px;cursor:pointer;display:flex;gap:7px;align-items:center}
+.modesw button i{font-style:normal;width:18px;height:18px;border-radius:5px;display:grid;place-items:center;font-size:11px;background:#e3e8e0;color:var(--mute)}
+.modesw button.on{background:#fff;color:var(--ink);box-shadow:0 1px 4px #0000001f}
+.modesw button.on i{background:#3dff7a;box-shadow:0 0 6px #22c55e99;color:#0b2414}
+.modesw button:not(.on):hover{color:var(--ink)}
+.vana,.aside,.atrack{display:none}
+body.ana #v3d,body.ana .side:not(.aside),body.ana .track:not(.atrack),body.ana .zoom button:not(:nth-child(3)){display:none}
+body.ana .vana,body.ana .aside,body.ana .atrack{display:block}
+.vana{left:16px;right:388px;top:262px;bottom:178px;padding:6px;overflow:hidden}
+.vfr{position:relative;width:100%;height:100%;border-radius:11px;overflow:hidden;background:#e9ecef}
+.vfr iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#f0f0f0}
+.vhd{display:none}
+.vhd .r1{display:flex;align-items:baseline;gap:8px}.vhd .r1 b{font:600 15px "Inter Tight";font-variant-numeric:tabular-nums}.vhd .r1 span{font-weight:600;font-size:13.5px}
+.vhd em{display:block;font-style:normal;font-size:12px;color:var(--mute);margin-top:6px;min-height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.steps.s9{grid-template-columns:repeat(9,minmax(0,1fr))}
+.steps.s9::before{left:5.5%;right:5.5%}.steps.s9 .prog{left:5.5%}
+.steps.s9 .st{font-size:11.5px;line-height:1.25}
+.seg.s9{grid-template-columns:repeat(9,1fr)}
+.aside .hd i{font-size:16px}
+.aside .anote{font-size:11px;color:var(--mute);margin:8px 2px 0;line-height:1.45}
+@media(max-width:1024px){
+ .vana{position:relative;inset:auto;height:auto;min-height:0;padding:10px;flex-direction:column;gap:8px}
+ body.ana .vana{display:flex}
+ .vhd{display:block;padding:0 4px}
+ .vfr{flex:none;height:auto;aspect-ratio:1280/780;min-height:0}
+ body.ana .atrack{display:none}
+}
+@media(max-width:700px){.modesw{display:flex;width:100%}.modesw button{flex:1;justify-content:center;padding:8px 6px}}
+.vfs{position:absolute;right:8px;bottom:26px;z-index:3;width:34px;height:34px;border-radius:9px;border:1px solid #fff;background:#ffffffe0;box-shadow:0 2px 8px #0000002e;font-size:17px;line-height:1;cursor:pointer;color:var(--ink)}
+.vfr:fullscreen{background:#e9ecef;border-radius:0}.vfr:-webkit-full-screen{background:#e9ecef;border-radius:0}
+.vfr.vmax{position:fixed!important;inset:0;z-index:2000;border-radius:0;width:100vw;height:100vh;height:100dvh;aspect-ratio:auto}
+body.vmaxon{overflow:hidden}
+@media(min-width:1025px){body.ana .hello small,body.ana .hello p{display:none}body.ana .hello h1{font-size:22px;margin:0}body.ana .hello .modesw{margin-top:8px}}
