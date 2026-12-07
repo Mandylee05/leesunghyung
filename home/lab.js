@@ -1,12 +1,12 @@
 
 /* E안 v2: 위에서 내려다보는 내진시험장 (Three.js 0.128, 로컬 vendor)
-   순서: 화물차 입고 → 지게차가 진동대 옆 바닥에 내려놓음 → 천장 호이스트가 진동대에 올림
+   순서: 화물차 입고 → 지게차가 내진테이블 옆 바닥에 내려놓음 → 천장 호이스트가 내진테이블에 올림
          → Resonance search → OBE → SSE → 판정 → 호이스트·지게차·화물차 역순 반출 (62초 반복)
    입력: frs_record.js (Cabinet FRS X·Y에 맞춘 인공지진파 30 s, 200 Hz + 이중적분 변위)
-   응답: Newmark 평균가속도, Δt 1 ms, 5개 모드 (cabinet.js 엔진). 진동대와 캐비닛 바닥은 같은 변위로 움직임 */
+   응답: Newmark 평균가속도, Δt 1 ms, 5개 모드 (cabinet.js 엔진). 내진테이블와 캐비닛 바닥은 같은 변위로 움직임 */
 (function () {
   const CB = window.Cabinet, REC = window.FRSREC, DT = CB.DT, G = CB.G, H = CB.H, Y0 = CB.Y0, MODES = CB.MODES, FR = CB.FR, SH = CB.SH;
-  const B0 = 23.6, B1 = 13, XD = 24, LOOP = 62 + B1 + XD, T_RS = 24 + B1, T_OBE = 27 + B1, T_SSE = 31 + B1, T_END = 40 + B1,
+  const IA = 16.6, IN = 8, B0 = 23.6, B1 = 13, XD = 24, LOOP = 62 + B1 + XD + IN, T_RS = 24 + B1, T_OBE = 27 + B1, T_SSE = 31 + B1, T_END = 40 + B1,
     T_EV = T_END + 9.8, T_UB = T_END + XD, SPEED = 0.5, REC0 = 4, DEF = 20, TBL = 2, HOOK = 3.2;
   const lerp = (a, b, u) => a + (b - a) * u, ss = u => u * u * (3 - 2 * u), PI = Math.PI;
   function key(K, t) { for (let i = 0; i < K.length - 1; i++) { const a = K[i], b = K[i + 1]; if (t >= a[0] && t <= b[0]) { const u = ss((t - a[0]) / (b[0] - a[0] || 1)); return a.map((v, j) => j ? lerp(v, b[j], u) : t) } } return K[K.length - 1] }
@@ -30,11 +30,11 @@
     return [t, b(0, u), b(1, u), yaw, lift, sg]
   }
   /* 호이스트 [t, 브리지 x, 훅 높이] — 훅 = 캐비닛 바닥 + HOOK */
-  const HK = [[0, 3.2, 4.35], [15.5, 3.2, 4.35], [17, 3.2, 3.26], [18.5, 3.2, 4.1], [21, 0, 4.1], [22.5, 0, 3.58], [23.5, 0, 4.35],
+  const HK = [[0, 3.2, 4.35], [IA, 3.2, 4.35], [17.5, 3.2, 3.26], [18, 3.2, 3.26], [19, 3.2, 4.1], [21, 0, 4.1], [22.5, 0, 3.58], [23.5, 0, 4.35],
     [41.5, 0, 4.35], [42.5, 0, 3.58], [44, 0, 4.1], [46.5, 3.2, 4.1], [48, 3.2, 3.26], [49, 3.2, 4.35], [62, 3.2, 4.35]];
   function truckX(t) { if (t < 5) return lerp(-32, -.5, 1 - (1 - t / 5) ** 2); if (t < 57) return -.5; return lerp(-.5, 34, Math.min(1, ((t - 57) / 4.5) ** 2)) }
-  function stage(t) { return t < 5 ? 0 : t < T_RS ? 1 : t < T_OBE ? 2 : t < T_SSE ? 3 : t < T_END ? 4 : t < T_EV ? 5 : 6 }
-  function where(t) { return t < 9.6 || t >= 55.5 ? 'truck' : t < 14.6 || (t >= 50.5 && t < 55.5) ? 'fork' : t < 17 || (t >= 48 && t < 50.5) ? 'ground' : t < 22.5 || (t >= 42.5 && t < 48) ? 'hook' : 'table' }
+  function stage(t) { return t < IA ? 0 : t < T_RS ? 1 : t < T_OBE ? 2 : t < T_SSE ? 3 : t < T_END ? 4 : t < T_EV ? 5 : 6 }
+  function where(t) { return t < 9.6 || t >= 55.5 ? 'truck' : t < 14.6 || (t >= 50.5 && t < 55.5) ? 'fork' : t < 18 || (t >= 48 && t < 50.5) ? 'ground' : t < 22.5 || (t >= 42.5 && t < 48) ? 'hook' : 'table' }
 
   function mount(box, opt = {}) {
     /* ---------- 응답 계산 ---------- */
@@ -142,24 +142,27 @@
     const sig = person(6.4, 1.2, -PI * .62, 0xd9783f, { pants: 0x3a3f46 });         // 호이스트 신호수
     const ins = person(1.6, -3.1, PI / 2, 0xbcd25a, { shirt: 0x4a5058, hat: 0xe6e4da, clip: 1 }); // 점검원(걸어다님)
     /* 작업자 동작: 실제 시험장 순서대로
-       운전자 = 제어 데스크에서 키보드·마우스 조작, 가진 중엔 모니터(DAQ)를 보면서 비상정지 버튼에 손, 가끔 진동대 확인
+       운전자 = 제어 데스크에서 키보드·마우스 조작, 가진 중엔 모니터(DAQ)를 보면서 비상정지 버튼에 손, 가끔 내진테이블 확인
        신호수 = 호이스트 동작에 맞춘 크레인 수신호 (권상: 팔 들고 손가락 원 / 권하: 팔 내리고 원 / 주행: 팔 뻗어 방향 / 정지: 팔 수평)
-       점검원 = 바닥에 내린 시편 하부 확인 → 안전선 밖에서 대기·기록 → 가진 후 진동대에 올라가 앵커 점검 → 다시 기록 */
+       점검원 = 바닥에 내린 시편 하부 확인 → 안전선 밖에서 대기·기록 → 가진 후 내진테이블에 올라가 앵커 점검 → 다시 기록 */
     /* 앵커 볼트 (캐비닛 바닥 네 모서리, 장면 좌표)와 작업 위치: 토크렌치 길이만큼 떨어져 쪼그려 앉음 */
     const BA = [.3, .4], BB = [-.3, -.4], BC = [.3, -.4], BD = [-.3, .4];
     const pA = [1.25, .4], pB = [-1.15, -.3], pC = [1.2, -.45], pD = [-.3, 1.32], DESK = [-5.6, -.75], LANE = [-4.9, 0], SIGH = [6.4, 1.2];
     const W = (t, p, act, b) => [t, p[0], p[1], act, b];
     const TE = T_END, U = T_EV;   // 판정 시작, 볼트 해체 시작
     const IK = [ // 점검원: 하부 확인 → 볼트 D 체결 → 안전선 밖 관찰 → 판정(기록·육안검사) → 볼트 C 해체 → 기록
-      [0, 5.4, -3.3, 'write'], [5.5, 5.4, -3.3, 'write'], [7.5, 2.8, -2.9, 'walk'], [15.4, 2.8, -2.9, 'watch'], [16.4, 4.25, .15, 'walk'], [17.2, 4.25, .15, 'crouch'],   // 지게차가 빠진 뒤 하부 확인
+      [0, 5.4, -3.3, 'write'], [5.5, 5.4, -3.3, 'write'], [7.5, 2.8, -2.9, 'walk'], [IA, 2.8, -2.9, 'watch'], [IA, 4.6, -1.4, 'watch'],   // 지게차가 빠질 때까지 대기 → (시료 검사 IQ) → 호이스트 작업 동안 떨어져 관찰
       [17.9, 5.3, -1.0, 'walk'], [23.6, 5.3, -1.0, 'watch'],
       [25.4, 2.2, 1.75, 'walk'], W(27.0, pD, 'walk'), W(30.4, pD, 'wrench', BD), W(33.0, pD, 'write'),   // 체결 후 체결 기록
       [34.4, 2.2, 1.75, 'walk'], [36.6, 2.85, -2.9, 'walk'], [TE, 2.85, -2.9, 'watch'],
       [TE + 2, 2.85, -2.9, 'write'],                                   // 판정 ① TRS ≥ FRS 기록
-      [TE + 4.4, .95, 1.0, 'walk'], [TE + 5, .95, 1.0, 'watch'],      // 판정 ② 기능 확인 동안 진동대로 이동
+      [TE + 4.4, .95, 1.0, 'walk'], [TE + 5, .95, 1.0, 'watch'],      // 판정 ② 기능 확인 동안 내진테이블로 이동
       [TE + 7, .95, 1.0, 'crouch'], [TE + 8.2, .95, -1.0, 'walk'], [TE + 9.6, .95, -1.0, 'crouch'], [U, .95, -1.0, 'write'], // ③ 육안검사
       W(U + .6, pC, 'walk'), W(U + 3.4, pC, 'wrench', BC),                                          // 해체
       [U + 5.4, 2.85, -2.9, 'walk'], [U + 7, 5.3, -1.0, 'walk'], [50 + B1 + XD, 5.3, -1.0, 'write'], [51.6 + B1 + XD, 5.4, -3.3, 'walk'], [LOOP, 5.4, -3.3, 'write']];
+    /* 시료 검사 (원래 시각 IA 에서 장면을 IN 초 멈추고 실제 시각 r 기준): 도면 대조 → 하부 볼트 구멍 수·크기 → 반대편 확인 → 기록 */
+    const IQ = [[0, 2.8, -2.9, 'watch'], [1.6, 3.2, -1.15, 'walk'], [3.0, 3.2, -1.15, 'write'], [3.9, 2.25, -.6, 'walk'], [5.3, 2.25, -.6, 'crouch'],
+      [6.2, 3.7, -1.15, 'walk'], [7.0, 3.7, -1.15, 'write'], [IN, 4.6, -1.4, 'walk']].map(k => [k[0] + IA, ...k.slice(1)]);
     const SK = [ // 신호수: 호이스트 신호 자리 ↔ 볼트 (체결 A·C, 해체 A·D)
       W(0, SIGH, 'home'), W(B0, SIGH, 'home'), W(26.8, pA, 'walk'), W(29.6, pA, 'wrench', BA), W(30.2, pC, 'walk'), W(32.8, pC, 'wrench', BC), W(36.0, SIGH, 'walk'),
       W(U, SIGH, 'home'), W(U + 3.2, pA, 'walk'), W(U + 5.8, pA, 'wrench', BA), [U + 6.6, 1.3, 1.5, 'walk'], W(U + 7.6, pD, 'walk'), W(U + 10.0, pD, 'wrench', BD),
@@ -194,11 +197,11 @@
     const WT = [[-7.55, -1.05, 0xe6e4da, 0x8aa09f], [-8.5, -1.95, 0xe6e4da, 0xc9ad84]].map(([x, z, hat, vest], i) => {
       const ry = Math.atan2(0 - x, 0 - z) + (i ? .05 : -.05); chair(x, z, ry);
       const P = person(x, z, ry, vest, { hat, shirt: i ? 0x5b636b : 0x46524a, clip: 1 }); P.ph = i * 2.3; return P });
-    /* 센서 배선 3가닥: 캐비닛 → 진동대 → 바닥 (액추에이터 사이 통로) → 제어 데스크 */
+    /* 센서 배선 3가닥: 캐비닛 → 내진테이블 → 바닥 (액추에이터 사이 통로) → 제어 데스크 */
     const CAB_C = [0x2a2e33, 0x5b636b, 0xd9783f], cables = CAB_C.map(c => Array.from({ length: 9 }, () => { const m = new THREE.Mesh(new THREE.CylinderGeometry(.012, .012, 1, 5), M(c)); m.visible = false; scene.add(m); return m }));
     const segTo = (m, a, b) => { const d = tmpC.subVectors(b, a), L = d.length(); m.visible = L > 1e-3; if (!m.visible) return; m.position.copy(a).addScaledVector(d, .5); m.scale.set(1, L, 1); m.quaternion.setFromUnitVectors(UPV, d.normalize()) };
     const UPV = new THREE.Vector3(0, 1, 0), tmpC = new THREE.Vector3();
-    function cableRoute(k) {   // 가닥 k 의 경로 점 (진동대·캐비닛을 따라 움직이는 앞쪽 3점 + 바닥 고정점)
+    function cableRoute(k) {   // 가닥 k 의 경로 점 (내진테이블·캐비닛을 따라 움직이는 앞쪽 3점 + 바닥 고정점)
       const o = (k - 1) * .045, c = cab.position, tb = table.position;
       return [new THREE.Vector3(c.x - .37, c.y + .75 + o, c.z + o), new THREE.Vector3(c.x - .4, .41, c.z + o), new THREE.Vector3(tb.x - 1.5, .41, tb.z + o),
         new THREE.Vector3(-2.5, .33, o), new THREE.Vector3(-2.65, .07, o), new THREE.Vector3(-4.9, .07, o), new THREE.Vector3(-5.05, .07, -1.15 + o), new THREE.Vector3(-5.05, .77, -1.42 + o)]
@@ -251,21 +254,21 @@
       return I
     }
     opr.yaw = PI; sig.yaw = -PI * .62; ins.yaw = PI / 2; ins.clip = 1;
-    function people(t, tp) {
-      const br = .006 * Math.sin(t * 2.1), shake = t >= T_RS && t < T_END;
+    function people(t, tp, a, insp) {
+      const br = .006 * Math.sin(a * 2.1), shake = t >= T_RS && t < T_END;
       /* 운전자 */
       const O = drive(opr, OK, t, 0, br);
       if (O.act === 'home') {
         if (shake) {
-          const glance = Math.sin(t * .9) > .75;                               // 가끔 진동대 쪽 확인
-          pose(opr, { arms: [[-.72 + .03 * Math.sin(t * 1.3), .05, -.6], [-1.05, -.05, -.25]], head: glance ? -1.0 : -.15, nod: glance ? .05 : .3, lean: .2, bob: br })
+          const glance = Math.sin(a * .9) > .75;                               // 가끔 내진테이블 쪽 확인
+          pose(opr, { arms: [[-.72 + .03 * Math.sin(a * 1.3), .05, -.6], [-1.05, -.05, -.25]], head: glance ? -1.0 : -.15, nod: glance ? .05 : .3, lean: .2, bob: br })
         } else if (t >= T_END && t < T_END + 5) {                         // 판정 ②: DAQ 모니터로 기능 신호·채터링 기록 확인
-          const sc = .05 * Math.sin(t * 2.3);
-          pose(opr, { arms: [[-.78, .06, -.55], [-.8 + sc, .17, -.5]], head: -.05 + .25 * Math.sin(t * .7), nod: .3, lean: .2, bob: br })
+          const sc = .05 * Math.sin(a * 2.3);
+          pose(opr, { arms: [[-.78, .06, -.55], [-.8 + sc, .17, -.5]], head: -.05 + .25 * Math.sin(a * .7), nod: .3, lean: .2, bob: br })
         } else {
-          const c = t % 9, typing = c < 4.2, mouse = c >= 4.2 && c < 7.4;
-          const k1 = typing ? .07 * Math.sin(t * 23) : 0, k2 = typing ? .07 * Math.sin(t * 19 + 2) : 0;
-          const mx = mouse ? .05 * Math.sin(t * 2.3) : 0, mz = mouse ? .04 * Math.sin(t * 1.7 + 1) : 0;
+          const c = a % 9, typing = c < 4.2, mouse = c >= 4.2 && c < 7.4;
+          const k1 = typing ? .07 * Math.sin(a * 23) : 0, k2 = typing ? .07 * Math.sin(a * 19 + 2) : 0;
+          const mx = mouse ? .05 * Math.sin(a * 2.3) : 0, mz = mouse ? .04 * Math.sin(a * 1.7 + 1) : 0;
           pose(opr, { arms: [[-.78 + k1 * .3, .06 - (typing ? 0 : .06), -.55 + k1], [-.8 + mx + k2 * .3, .05 + mz + (mouse ? .12 : 0), -.5 + k2]],
             head: mouse ? -.08 : c >= 7.4 ? -.85 : -.2, nod: c >= 7.4 ? 0 : .28, lean: .14, bob: br })
         }
@@ -275,27 +278,27 @@
       /* 신호수 */
       const Sg = drive(sig, SK, t, 1, br);
       if (Sg.act === 'home') {
-        const [vx, vy] = hkV(tp), hoistOn = (tp > 15.3 && tp < 23.5) || (tp > 41.3 && tp < 49.2), w = t * 6.5;
+        const [vx, vy] = hkV(tp), hoistOn = !insp && (tp > IA - .05 && tp < 23.5) || (tp > 41.3 && tp < 49.2), w = a * 6.5;
         if (hoistOn) {
           let R;
           if (vy > .15) R = [-2.75 + .1 * Math.sin(w), .2 + .1 * Math.cos(w), -1.2];          // 권상: 전완 세우고 작은 원
           else if (vy < -.15) R = [-.25 + .08 * Math.sin(w), .3 + .08 * Math.cos(w), -.05];   // 권하: 팔 내리고 작은 원
-          else if (Math.abs(vx) > .15) R = [-.35, 1.45, -.25 - .3 * (.5 + .5 * Math.sin(t * 5))]; // 주행: 팔 뻗어 미는 동작
-          else R = [-.2 + .25 * Math.sin(t * 4), 1.45, 0];                                   // 정지: 팔 수평으로 좌우
+          else if (Math.abs(vx) > .15) R = [-.35, 1.45, -.25 - .3 * (.5 + .5 * Math.sin(a * 5))]; // 주행: 팔 뻗어 미는 동작
+          else R = [-.2 + .25 * Math.sin(a * 4), 1.45, 0];                                   // 정지: 팔 수평으로 좌우
           pose(sig, { arms: [[.05, .05, -.2], R], head: Math.abs(vx) > .15 ? .55 : .35, nod: -.45, bob: br })
-        } else pose(sig, { arms: [[.08, .02, -.15], [.08, .02, -.15]], head: shake ? .45 : .25 * Math.sin(t * .3), nod: shake ? .05 : 0, bob: br });
+        } else pose(sig, { arms: [[.08, .02, -.15], [.08, .02, -.15]], head: shake ? .45 : .25 * Math.sin(a * .3), nod: shake ? .05 : 0, bob: br });
       }
       /* 점검원 */
-      drive(ins, IK, t, 2, br);
-      /* 입회자: 앉아서 관찰, 가끔 체크 시트에 기록, 고개는 진동대·작업 쪽 */
-      WT.forEach(P => { const c = (t + P.ph) % 7, wr = c > 5.2;
-        pose(P, { legs: [[-1.5, 1.5], [-1.45, 1.55]], arms: [[-.55, .05, -.9], wr ? [-.7 + .03 * Math.sin(t * 9), -.3, -1.1] : [-.6, -.25, -1.0]], nod: wr ? .55 : .1, head: wr ? 0 : .18 * Math.sin(t * .4 + P.ph), lean: -.05, bob: -.43 }) });
+      if (insp) drive(ins, IQ, a, 2, br); else drive(ins, IK, t, 2, br);
+      /* 입회자: 앉아서 관찰, 가끔 체크 시트에 기록, 고개는 내진테이블·작업 쪽 */
+      WT.forEach(P => { const c = (a + P.ph) % 7, wr = c > 5.2;
+        pose(P, { legs: [[-1.5, 1.5], [-1.45, 1.55]], arms: [[-.55, .05, -.9], wr ? [-.7 + .03 * Math.sin(a * 9), -.3, -1.1] : [-.6, -.25, -1.0]], nod: wr ? .55 : .1, head: wr ? 0 : .18 * Math.sin(a * .4 + P.ph), lean: -.05, bob: -.43 }) });
     }
     function pallet(x, z, c, n) { bx(1, .14, 1, x, .06, z, 0xae8a5f); for (let i = 0; i < n; i++) { bx(.9, .42, .9, x, .2 + i * .44, z, c); bx(.92, .05, .2, x, .2 + i * .44 + .2, z, 0xdcd8ca, scene, { cast: false }) } }
     pallet(-8.1, .8, 0xb7beba, 3); pallet(-6.9, .8, 0xb7beba, 2); pallet(-8.1, 2.1, 0xc9ad84, 2); pallet(6.4, -5.3, 0xb7beba, 3); pallet(5.2, -5.3, 0xc9ad84, 2); pallet(7.6, -5.3, 0xb7beba, 1);
     for (let x = -8; x <= 8; x += 4) { const c = new THREE.Mesh(new THREE.ConeGeometry(.18, .5, 10), M(0xd9783f)); c.position.set(x, .37, 6.15); c.castShadow = true; scene.add(c); bx(.32, .03, .32, x, .12, 6.15, 0x16181b) }
 
-    /* 진동대: 반력 블록 + 테이블 + X·Y 액추에이터 */
+    /* 내진테이블: 반력 블록 + 테이블 + X·Y 액추에이터 */
     bx(4.8, .3, 4.8, 0, 0, 0, 0xb0b4ad); bx(4.4, .02, 4.4, 0, .3, 0, 0x6e757c, scene, { cast: false });
     for (const [x, z, w, d] of [[0, 2.45, 5, .14], [0, -2.45, 5, .14], [2.45, 0, .14, 5], [-2.45, 0, .14, 5]]) bx(w, .02, d, x, .3, z, 0xcfa53e, scene, { cast: false });
     const table = new THREE.Group(); scene.add(table);
@@ -318,7 +321,17 @@
     bx(.6, .45, .55, 0, HY - .25, 0, 0x2c3238, bridge); bx(.3, .2, .6, .4, HY - .2, 0, 0xd9783f, bridge);
     const cable = cy(.022, 1, 0, 0, 0, 0x2c3238, bridge); const hook = new THREE.Group(); bridge.add(hook);
     bx(.32, .3, .2, 0, -.05, 0, 0xd2a83a, hook); const hk = new THREE.Mesh(new THREE.TorusGeometry(.09, .025, 6, 12, PI * 1.4), M(0x5b636b)); hk.position.set(0, -.12, 0); hk.castShadow = true; hook.add(hk);
-    const slings = [[-.32, -.24], [.32, -.24], [-.32, .24], [.32, .24]].map(([x, z]) => { const s = cy(.012, 1, 0, 0, 0, 0x16181b, scene); s.userData = { x, z }; return s });
+    /* 호이스트 회전 경고등: 거더 위 빨간 등 + 바닥을 쓸고 도는 붉은 빛 (움직일 때만) */
+    const bcn = new THREE.Mesh(new THREE.CylinderGeometry(.09, .1, .16, 14), new THREE.MeshStandardMaterial({ color: 0x8a1f1a, emissive: 0xff2a1a, emissiveIntensity: 0, transparent: true, opacity: .92 }));
+    bcn.position.set(0, HY + .45, .32); bridge.add(bcn); bx(.24, .04, .24, 0, HY + .37, .32, 0x16181b, bridge, { cast: false });
+    const bPiv = new THREE.Group(); bPiv.position.copy(bcn.position); bridge.add(bPiv);
+    const bSpot = new THREE.SpotLight(0xff2a1a, 0, 14, .32, .55, 1); bSpot.castShadow = false; bPiv.add(bSpot); bPiv.add(bSpot.target); bSpot.target.position.set(3.2, -HY, 0);
+    const bSpot2 = new THREE.SpotLight(0xff2a1a, 0, 14, .32, .55, 1); bSpot2.castShadow = false; bPiv.add(bSpot2); bPiv.add(bSpot2.target); bSpot2.target.position.set(-3.2, -HY, 0);
+    /* 로드셀 표시창: 훅 블록 옆 작은 창, 들어 올릴 때 무게 표시 */
+    const lcC = document.createElement('canvas'); lcC.width = 128; lcC.height = 48; const lcX = lcC.getContext('2d'), lcT = new THREE.CanvasTexture(lcC); let lcLast = '';
+    const lcd = new THREE.Sprite(new THREE.SpriteMaterial({ map: lcT, depthTest: true })); lcd.scale.set(.42, .16, 1); lcd.position.set(.3, .12, 0); hook.add(lcd); lcd.visible = false;
+    function lcShow(v) { const s = v.toLocaleString('en-US') + ' kg'; if (s === lcLast) return; lcLast = s; lcX.fillStyle = '#1d2226'; lcX.fillRect(0, 0, 128, 48); lcX.strokeStyle = '#d2a83a'; lcX.lineWidth = 4; lcX.strokeRect(2, 2, 124, 44); lcX.fillStyle = '#8fe39a'; lcX.font = 'bold 26px monospace'; lcX.textAlign = 'center'; lcX.textBaseline = 'middle'; lcX.fillText(s, 64, 25); lcT.needsUpdate = true }
+    const slings = [[-.32, -.24], [.32, -.24], [-.32, .24], [.32, .24]].map(([x, z]) => { const s = new THREE.Mesh(new THREE.BoxGeometry(.06, 1, .012), M(0x7fa05a)); s.castShadow = true; scene.add(s); s.userData = { x, z }; return s });   // 슬링: 납작한 섬유 벨트(2 t급 녹색)
 
     /* 화물차 (+x 방향) */
     const truck = new THREE.Group(); scene.add(truck); truck.position.z = 8;
@@ -363,7 +376,13 @@
     }
     /* 캐비닛 안 기기 LED: 센서·전원 배선이 연결된 동안만 켜짐 */
     const LEDS = []; let ledOn = null;
-    function setLeds(on) { if (on === ledOn) return; ledOn = on; LEDS.forEach(L => { L.m.material.emissive.copy(on ? L.em : new THREE.Color(0)); L.m.material.color.setScalar(on ? 1 : .22) }) }
+    const BLK = new THREE.Color(0);
+    function setLeds(on, a) {
+      LEDS.forEach((L, i) => {
+        if (L.k === undefined) { L.k = i % 3; L.ph = (i * 1.37) % 1; L.f = [0, .55 + .2 * (i % 4), 6 + 3 * (i % 5)][L.k] }
+        const lit = on && (L.k === 0 || (L.k === 1 ? (a * L.f + L.ph) % 1 < .5 : Math.sin(a * L.f + i * 2.1) + Math.sin(a * L.f * .37 + i) > .2));
+        if (lit === L.lit) return; L.lit = lit; L.m.material.emissive.copy(lit ? L.em : BLK); L.m.material.color.setScalar(lit ? 1 : .22) })
+    }
     cp(.9, .1, .7, 0, .05, 0, 0x2b3136); for (const sx of [-1, 1]) for (const sz of [-1, 1]) cp(.06, .04, .06, sx * .4, .1, sz * .3, 0xb8a060);
     for (const sx of [-1, 1]) for (const sz of [-1, 1]) cp(.05, H, .05, sx * .375, Y0 + H / 2, sz * .275, 0xbfc6c2, { hs: 14, st: 1 });
     for (const sx of [-1, 1]) cp(.012, H, .55, sx * .394, Y0 + H / 2, 0, 0xc9cfca, { hs: 14, st: 1, op: .5 });
@@ -406,7 +425,7 @@
     if (/[?&]dbg\b/.test(location.search)) window.__labDbg = { fork, truck, scene, people: [opr, sig, ins, ...WT], skip: [...WR, ...cables.flat()], table, cab, LOOP };   // 충돌 검사용
     function frame(now) {
       if (!vis && window.__LT === undefined) { requestAnimationFrame(frame); return }
-      const t = window.__LT !== undefined ? window.__LT : fixed !== null ? fixed : ((now - t0) / 1000) % LOOP;
+      const r = window.__LT !== undefined ? window.__LT : fixed !== null ? fixed : ((now - t0) / 1000) % LOOP, insp = r >= IA && r <= IA + IN, t = r < IA ? r : insp ? IA : r - IN;   // 시료 검사 동안 장면 정지
       const tp = t < B0 ? t : t < B0 + B1 ? B0 : t < T_END ? t - B1 : t < T_UB ? 40 : t - B1 - XD;   // 장면 시각 (볼트 체결·판정·해체 동안 멈춤)
       const shaking = t >= T_OBE && t < T_END, sweep = t >= T_RS && t < T_OBE;
       if (shaking) {
@@ -420,7 +439,7 @@
       lastT = t;
       const recT = S.k * DT, bxd = shaking ? at(REC.dx, recT) * fac : 0, bzd = shaking ? at(REC.dy, recT) * fac : 0;
       S.base = [bxd, bzd]; S.sweepF = sweep ? Math.pow(50, (t - T_RS) / (T_OBE - T_RS)) : 0; S.shaking = shaking; S.sweep = sweep; S.recT = recT;
-      /* 진동대: 기록 변위 ×TBL (X → 장면 x, Y → 장면 z), 캐비닛 바닥도 같은 위치 */
+      /* 내진테이블: 기록 변위 ×TBL (X → 장면 x, Y → 장면 z), 캐비닛 바닥도 같은 위치 */
       /* 실제 시험처럼: 기록을 0.5배속으로 재생(보기 편하게), 시작·끝 0.4 s 는 서서히 켜고 끔 */
       const w0 = shaking ? (t < T_SSE ? T_OBE : T_SSE) : 0, w1 = shaking ? (t < T_SSE ? T_SSE : T_END) : 1, env = shaking ? ss(Math.min(1, Math.max(0, (t - w0) / .4))) * ss(Math.min(1, Math.max(0, (w1 - t) / .4))) : 0;
       let sx = bxd * TBL * env, sz = bzd * TBL * env, sy = 0, swA = 0, swPh = 0;
@@ -436,8 +455,13 @@
       const st = where(tp);
       const [, fx, fz, fy, lift, fdir] = fk(tp); fork.position.set(fx, 0, fz); fork.rotation.y = fy; carr.position.y = lift;
       if (lastF) { const dd = Math.hypot(fx - lastF[0], fz - lastF[1]); if (dd < 1) fw.forEach(w => w.rotation.x += (fdir || 1) * dd / w.userData.r) } lastF = [fx, fz];
-      bea.material.emissiveIntensity = .3 + .7 * Math.abs(Math.sin(t * 6));
+      bea.material.emissiveIntensity = .3 + .7 * Math.abs(Math.sin(r * 6));
       const [, hx, hy] = key(HK, tp); bridge.position.x = hx; const len = HY - .45 - hy; cable.scale.y = Math.max(.01, len); cable.position.set(0, HY - .45 - len / 2, 0); hook.position.set(0, hy, 0);
+      { const [vx, vy] = hkV(tp), mv = !insp && Math.hypot(vx, vy) > .05, k = mv ? 1 : 0;   // 경고등: 호이스트가 움직이는 동안만 회전
+        bPiv.rotation.y = r * 7; bSpot.intensity = bSpot2.intensity = 2.2 * k; bcn.material.emissiveIntensity = k * (.7 + .5 * Math.abs(Math.sin(r * 7))) }
+      /* 로드셀: 슬링 걸고 들어 올릴 때 무게 (약 1,000 kg) */
+      { const on = tp >= 17.5 && tp < 23.5, ld = tp < 18 ? 0 : tp < 18.5 ? (tp - 18) / .5 : tp < 22.5 ? 1 : 0;
+        lcd.visible = on; if (on) lcShow(ld >= 1 ? 1000 + Math.round(2 * Math.sin(r * 3.1) + Math.sin(r * 7.3)) : Math.round(ld * 1000 / 10) * 10) }
       /* 캐비닛 위치 */
       if (st === 'truck') { cab.position.set(tx - 1.5, 1.17, 7.6); cab.rotation.y = -PI / 2 }
       else if (st === 'fork') { const p = new THREE.Vector3(0, lift + .05, 1.95).applyAxisAngle(UP, fy); cab.position.set(fx + p.x, p.y, fz + p.z); cab.rotation.y = fy - PI / 2 }
@@ -451,7 +475,7 @@
       if (shaking) { const u = MODES.map((m, i) => m.p * MB.u[i]); deform([-u[1], u[0], u[2], -u[4], u[3]], DEF, S.runMax, true) }
       else if (sweep) { const a = swA * .002 * Math.sin(swPh); deform([0, a, 0, 0, 0], DEF, Math.max(.4, Math.abs(a) * 1000), true) }
       else deform([0, 0, 0, 0, 0], 0, 1, false);
-      people(t, tp); setLeds(t >= CBL[2] && t < CBL[3]); S.stage = stage(t); S.t = t; S.TE = T_END; S.BOLT = [B0, B0 + B1]; S.UNB = [T_EV, T_UB]; S.WIRE = [CBL[2], CBL[3]]; S.where = st;
+      people(t, tp, r, insp); setLeds(t >= CBL[2] && t < CBL[3], r); S.insp = insp; S.r = r; S.stage = insp ? 0 : stage(t); S.t = t; S.TE = T_END; S.BOLT = [B0, B0 + B1]; S.UNB = [T_EV, T_UB]; S.WIRE = [CBL[2], CBL[3]]; S.where = st;
       camAt(tp); R.render(scene, cam); opt.onTick && opt.onTick(S);
       requestAnimationFrame(frame)
     }

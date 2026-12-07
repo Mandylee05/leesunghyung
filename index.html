@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>/* 언어: 주소 ?lang=ko → 지난번 선택 → 브라우저 언어 순 */(function(){var l=null;try{l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('lang')}catch(e){}if(l!=='ko'&&l!=='en')l=(navigator.language||'').toLowerCase().indexOf('ko')===0?'ko':'en';document.documentElement.lang=l})();</script>
 <title>Lee Sunghyung · Nuclear Equipment Seismic Qualification</title>
-<meta name="description" content="Seismic qualification of nuclear equipment: floor response spectra, analysis and shake-table testing, with Python and ANSYS tools. / 원자력 기기 내진검증: 층응답스펙트럼, 해석, 진동대 시험과 Python·ANSYS 도구를 정리했습니다.">
+<meta name="description" content="Seismic qualification of nuclear equipment: floor response spectra, analysis and shake-table testing, with Python and ANSYS tools. / 원자력 기기 내진검증: 층응답스펙트럼, 해석, 내진테이블 시험과 Python·ANSYS 도구를 정리했습니다.">
 <meta property="og:title" content="Lee Sunghyung · Nuclear Equipment Seismic Qualification">
 <meta property="og:description" content="Seismic qualification of nuclear equipment: floor response spectra, analysis and shake-table testing, with Python and ANSYS tools.">
 <meta property="og:type" content="website">
@@ -45,7 +45,7 @@
     </div>
     <div class="lbl2 thl"><span><span class="l-en">Time history</span><span class="l-ko">시간이력</span></span><em id="thL"></em></div><div class="fig th"><canvas id="cT"></canvas></div>
     <div class="lbl2"><span><span class="l-en">Response spectrum</span><span class="l-ko">응답스펙트럼</span></span><em><span class="l-en">target: <a href="Floor-Response-Spectrum.html">roof FRS, 3-story example</a></span><span class="l-ko">목표: <a href="Floor-Response-Spectrum.html">3층 건물 예제 Roof FRS</a></span></em></div><div class="fig"><canvas id="cR"></canvas></div>
-    <div class="leg"><span><i style="background:#9aa3ab"></i><span class="l-en">Table</span><span class="l-ko">진동대</span></span><span><i style="background:var(--x)"></i><span class="l-en">Top / TRS X</span><span class="l-ko">상단 / TRS X</span></span><span><i style="background:var(--y)"></i>TRS Y</span><span><i style="border-top:2px dashed #16181b"></i><span class="l-en">FRS target</span><span class="l-ko">FRS 목표</span></span></div>
+    <div class="leg"><span><i style="background:#9aa3ab"></i><span class="l-en">Table</span><span class="l-ko">내진테이블</span></span><span><i style="background:var(--x)"></i><span class="l-en">Top / TRS X</span><span class="l-ko">상단 / TRS X</span></span><span><i style="background:var(--y)"></i>TRS Y</span><span><i style="border-top:2px dashed #16181b"></i><span class="l-en">FRS target</span><span class="l-ko">FRS 목표</span></span></div>
     <div class="verdict vlist">
       <div class="vr"><i></i><span>TRS ≥ FRS<small><span class="l-en">input requirement, 0.5–50 Hz</span><span class="l-ko">시험 입력 조건, 0.5–50 Hz</span></small></span><b id="v1">—</b></div>
       <div class="vr"><i></i><span><span class="l-en">Function</span><span class="l-ko">기능 확인</span><small><span class="l-en">signals, chatter · before, during, after</span><span class="l-ko">신호·채터링 · 시험 전·중·후</span></small></span><b id="v2">—</b></div>
@@ -64,7 +64,7 @@
 </div>
 <footer class="foot"><span><span class="l-en">© 2025 Lee Sung-hyung · The test above is a simulation with an example spectrum, not a real test record.</span><span class="l-ko">© 2025 이성형 · 위 시험은 예제 스펙트럼으로 계산한 시뮬레이션이며, 실제 시험 기록이 아닙니다.</span></span><a href="mailto:mguklee0505@naver.com">mguklee0505@naver.com</a></footer>
 <script src="home/three.min.js?v=7a7802bf"></script>
-<script src="home/cabinet.js?v=bcbb72a0"></script><script src="home/frs_record.js?v=a87acc4d"></script><script src="home/lab.js?v=c9cae55d"></script>
-<script src="home/home.js?v=3bded34c"></script>
+<script src="home/cabinet.js?v=bcbb72a0"></script><script src="home/frs_record.js?v=a87acc4d"></script><script src="home/lab.js?v=ee3b0774"></script>
+<script src="home/home.js?v=41497fe5"></script>
 </body>
 </html>
