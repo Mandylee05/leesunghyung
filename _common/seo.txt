@@ -1,0 +1,123 @@
+# 검색·공유 정보 (구글·네이버 검색 결과와 카카오톡·LinkedIn 공유 미리보기에 쓰입니다)
+# 쓰는 법
+#   [파일이름.html]       → 페이지 하나
+#   en = 영어 설명 한두 문장 (150자 안팎)
+#   ko = 한국어 설명 한두 문장 (100자 안팎, '~합니다' 설명체)
+#   페이지 제목은 각 페이지 맨 위 <html data-title-en="…" data-title-ko="…"> 에서 가져옵니다.
+#   공유 미리보기 그림은 images/og/파일이름.jpg (없으면 images/og/index.jpg)
+# 고친 뒤 저장소 폴더에서  python build.py  를 실행하면 모든 페이지 <head>와 sitemap.xml 에 반영됩니다.
+
+[사이트]
+# 검색 등록 확인 코드. Google Search Console·네이버 서치어드바이저에서 'HTML 태그' 방식으로 받은 content="…" 안의 값만 넣습니다.
+google =
+naver =
+
+[index.html]
+title-en = Nuclear Equipment Seismic Qualification
+title-ko = 원자력 기기 내진검증
+en = How nuclear equipment is seismically qualified under IEEE 344 (KEPIC END 2000): floor response spectra, analysis, shake table testing, and Python and ANSYS tools.
+ko = KEPIC END 2000(IEEE 344)에 따른 원자력 기기 내진검증 과정을 소개합니다. 층응답스펙트럼, 내진해석, 내진테이블 시험과 Python·ANSYS 도구를 정리했습니다.
+
+[About.html]
+en = Personal projects and portfolio of Lee Sunghyung, an engineer in seismic qualification of nuclear equipment, with the apps made along the way.
+ko = 원자력 기기 내진검증 엔지니어 이성형의 개인 프로젝트와 포트폴리오입니다. 업무를 하면서 만든 프로그램과 배경 이론을 공유합니다.
+
+[Seismic-Analysis.html]
+en = Seismic qualification of nuclear safety-related equipment under IEEE 344, and the Modal and Response Spectrum analysis procedure in ANSYS Mechanical.
+ko = IEEE 344에 따른 원자력 안전성 관련 기기의 내진검증과, ANSYS Mechanical에서 Modal 해석·Response Spectrum 해석을 하는 순서를 정리했습니다.
+
+[Floor-Response-Spectrum.html]
+en = How a floor response spectrum (FRS) is made from a Newmark-β time history analysis of the building and broadened ±15% per RG 1.122, with a 3-story building example.
+ko = 건물의 Newmark-β 시간이력해석으로 층응답스펙트럼(FRS)을 만들고, RG 1.122에 따라 피크를 ±15 % 확장하는 과정을 3층 건물 예제로 정리했습니다.
+
+[Coherence.html]
+en = A Python app that calculates the coherence between two signals through FFT, PSD and CSD, with the theory, calculation steps and how to use it.
+ko = 두 신호의 Coherence를 FFT, PSD, CSD로 계산하는 Python 프로그램입니다. 배경 이론과 계산과정, 사용 방법을 정리했습니다.
+
+[Coherence-Calculation.html]
+en = The calculation behind the Coherence app step by step: FFT, PSD, CSD and coherence equations, checked with a three-directional seismic input example.
+ko = Coherence 프로그램의 계산과정입니다. FFT, PSD, CSD, Coherence 수식을 단계별로 설명하고, 3방향 지진 입력 예제로 확인합니다.
+
+[SRS-Analysis-Transfer.html]
+en = A Python app that calculates the shock response spectrum (SRS) of an acceleration time history by direct integration and by the transfer function method.
+ko = 가속도 시간이력의 SRS(Shock Response Spectrum)를 직접적분법과 전달함수법으로 계산하는 Python 프로그램입니다. 계산방법과 사용 방법을 정리했습니다.
+
+[SRS-Analysis-Calculation.html]
+en = The calculation behind the SRS app: direct integration of the SDOF equation of motion and the FFT transfer function method, checked with a seismic input example.
+ko = SRS 분석 프로그램의 계산과정입니다. SDOF 운동방정식의 직접적분법과 FFT를 이용한 전달함수법을 설명하고, 지진 입력 예제로 확인합니다.
+
+[FFT-Analyzer.html]
+en = A tool that converts an acceleration time history into a single-sided amplitude spectrum with the FFT and finds the dominant frequencies automatically.
+ko = 가속도 시간이력을 FFT로 단측 Amplitude Spectrum으로 바꾸고, 지배 주파수를 자동으로 찾아주는 도구입니다.
+
+[FFT-Analyzer-Calculation.html]
+en = The calculation behind the FFT Analyzer: sampling check, Nyquist frequency, FFT and peak detection, checked with a floor acceleration spectrum example.
+ko = FFT 분석기의 계산과정입니다. Sampling 확인, Nyquist 주파수, FFT 계산, Peak 검출을 단계별로 설명하고, 층 가속도 Spectrum 예제로 확인합니다.
+
+[RRS-Verification.html]
+en = A tool that overlays the required response spectrum (RRS) of a qualification test on FRS graph images, reading the direction by OCR and finding the log-log grid.
+ko = 검증시험의 RRS를 FRS 그래프 이미지 위에 겹쳐 그리는 프로그램입니다. Direction 표기를 OCR로 읽고, 격자를 자동으로 찾아 Log-Log 축에 그립니다.
+
+[RRS-Verification-Calculation.html]
+en = The calculation behind RRS Verification: direction recognition by OCR, grid detection, log mapping and overlay check, with an instrument rack retest example.
+ko = RRS 검증 프로그램의 계산과정입니다. OCR 방향 인식, 격자 인식, Log 변환, 겹침 확인을 단계별로 설명하고, 계측기 랙 재시험 예제로 확인합니다.
+
+[Ansys-Scripts.html]
+en = Smart Imprint, an ANSYS script that automates imprinting for hexa and rectangle meshing in one click to reduce the computational weight of FE models.
+ko = Hexa/Rectangle Mesh를 위한 Imprint를 One-Click으로 자동화하는 ANSYS 스크립트(Smart Imprint)입니다. FE 모델의 계산량을 줄이는 데에 씁니다.
+
+[APDL-Seismic-Analysis.html]
+en = A tool that writes ANSYS APDL input for equipment seismic analysis from a Workbench .dat file, runs Modal and Response Spectrum analysis in batch and combines X, Y, Z by SRSS.
+ko = Workbench 모델 파일(.dat)로 기기 내진해석용 APDL Input file을 만들고, Modal·Response Spectrum 해석을 Batch로 실행해 X, Y, Z 결과를 SRSS로 조합하는 프로그램입니다.
+
+[APDL-Seismic-Calculation.html]
+en = The calculation behind APDL Seismic Analysis: model loading, Modal analysis, response spectrum and load combination, with a top payload change example.
+ko = APDL 내진해석 프로그램의 계산과정입니다. 모델 읽기, Modal 해석, Response Spectrum, Load Combination을 단계별로 설명하고, 상부 탑재물 변경 예제로 확인합니다.
+
+[Extract-Nodal-Load.html]
+en = A tool that collects reaction forces from ANSYS APDL PRRSOL listings into formatted Excel sheets, ready for anchor and support load checks.
+ko = ANSYS APDL 해석의 반력(PRRSOL 출력)을 서식이 적용된 Excel 시트로 정리하는 프로그램입니다. Anchor·지지부 하중 검토에 바로 쓸 수 있습니다.
+
+[Extract-Nodal-Load-Calculation.html]
+en = The calculation behind Extract Nodal Load: file reading, total values, node results and Excel output, with an anchor load example.
+ko = Nodal Load 추출 프로그램의 계산과정입니다. 파일 읽기, 합계값, Node 결과, Excel 출력을 단계별로 설명하고, Anchor 하중 예제로 확인합니다.
+
+[Modal-to-Word.html]
+en = A tool that turns ANSYS modal participation factor output into a report-ready Word table and finds the governing mode in each direction.
+ko = ANSYS의 Modal Participation Factor 출력을 보고서용 Word 표로 바꾸고, 방향마다 지배 모드를 찾아주는 도구입니다.
+
+[Modal-to-Word-Calculation.html]
+en = The calculation behind Modal to Word: text parsing, governing mode, mode selection and the Word table, with a heavy payload example.
+ko = Modal 결과 Word 변환 프로그램의 계산과정입니다. 텍스트 읽기, 지배 모드, 모드 선택, Word 표 작성을 단계별로 설명하고, 무거운 탑재물 예제로 확인합니다.
+
+[Weld-Moment-of-Inertia.html]
+en = A web calculator for the moment of inertia and section modulus of fillet weld groups by the Line Method, for continuous and intermittent welds.
+ko = 필릿 용접군의 단면2차모멘트와 단면계수를 선 방법(Line Method)으로 계산하는 웹 계산기입니다. 연속·단속 용접과 2줄, 3면, 4면 배치를 다룹니다.
+
+[Weld-Inertia-Calculation.html]
+en = The calculation behind the weld calculator: throat thickness, line properties, intermittent welds and section properties, with a pump support frame example.
+ko = 용접부 단면2차모멘트 계산과정입니다. 목두께, 선 특성, 단속 용접, 단면 특성을 단계별로 설명하고, 펌프 지지 프레임 예제로 확인합니다.
+
+[AutoPlot-Excel-to-Word.html]
+en = A tool that turns seismic results in Excel into report-ready Word charts, overlaying the RRS and test IERS and building a New RRS from the exceedance ratios.
+ko = Excel에 정리한 내진해석 결과를 보고서용 Word 그래프로 만드는 프로그램입니다. RRS와 시험 IERS를 겹쳐 그리고, 초과 비율로 New RRS를 만듭니다.
+
+[AutoPlot-Excel-Calculation.html]
+en = The calculation behind AutoPlot Excel to Word: data check, analysis IERS and test versus analysis comparison, with a test prediction example.
+ko = AutoPlot Excel→Word 프로그램의 계산과정입니다. 데이터 확인, 해석 IERS, 시험 vs 해석 비교를 단계별로 설명하고, 시험 예측 예제로 확인합니다.
+
+[PyMathcad-Worksheet.html]
+en = A Mathcad Prime style calculation sheet in Python (PyQt5, pint) with units, functions and if checks that opens .mcdx files and prints A4 PDF reports.
+ko = PyQt5와 pint로 만든 Mathcad Prime 방식의 Python 계산서 프로그램입니다. 단위, 함수, if 판정을 쓸 수 있고, .mcdx 파일을 열어 A4 PDF로 출력합니다.
+
+[PyMathcad-Calculation.html]
+en = The calculation behind PyMathcad Worksheet: units and evaluation, functions and logic, arrays and sums, and PDF output, with an anchor bolt check example.
+ko = PyMathcad Worksheet의 계산과정입니다. Unit과 계산, Function과 논리, Array와 합계, PDF 출력을 단계별로 설명하고, Anchor Bolt 검토 예제로 확인합니다.
+
+[Modern-Portfolio-Theory.html]
+en = Why hold stocks and bonds at 60:40? Modern portfolio theory worked through in Excel: expected return, covariance, the efficient frontier and the Sharpe ratio.
+ko = 왜 주식과 채권을 6:4로 보유해야 할까요? 기대수익률, 공분산, 효율적 프론티어, 샤프지수를 Excel로 계산하며 현대 포트폴리오 이론을 정리했습니다.
+
+[Download.html]
+en = Download the Windows apps Coherence Function, SRS Analysis Transfer and FFT Analyzer, in English and Korean versions.
+ko = Coherence Function, SRS Analysis Transfer, FFT Analyzer 프로그램을 영어판·한국어판으로 다운로드할 수 있습니다.

@@ -1,0 +1,5 @@
+# 검색 사이트 로봇 안내: 모든 페이지를 읽어도 되고, 페이지 목록은 sitemap.xml 에 있습니다
+User-agent: *
+Allow: /
+
+Sitemap: https://www.leesunghyung.com/sitemap.xml

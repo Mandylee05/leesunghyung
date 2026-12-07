@@ -19,6 +19,8 @@
 | FRS 페이지의 3층 건물 예제 그래프 | `home/frs-chart.js` | 바로 반영 |
 | 그림 파일 | `images/` 폴더에 넣고 `.html`에서 `images/파일이름` 으로 연결 | 바로 반영 |
 | 용접 계산기 웹앱 | `tools/weld-moi-calculator.html` | 바로 반영 |
+| 검색 결과·공유 미리보기에 나오는 페이지 설명 | `_common/seo.txt` | `python build.py` |
+| 공유 미리보기 그림 (카카오톡·LinkedIn 썸네일) | `images/og/페이지이름.jpg` (1200×630) | `python build.py` |
 
 ## build.py 쓰는 법
 
@@ -30,11 +32,18 @@ python build.py
 
 - 메뉴 파일 두 개로 모든 페이지의 상단 메뉴(PC 드롭다운, 휴대폰 ☰ 메뉴)를 똑같이 넣어줍니다.
 - 지금 보고 있는 페이지가 들어 있는 메뉴 그룹에 초록 LED가 켜집니다.
+- `_common/seo.txt` 의 설명으로 페이지마다 제목·설명·공유 미리보기 태그를 넣고, `sitemap.xml`(검색 사이트용 페이지 목록)을 새로 만듭니다.
 - 끝나면 깨진 링크나 없는 그림이 있는지 검사해서 알려줍니다.
 - 파이썬 기본 기능만 씁니다. 따로 설치할 것은 없습니다.
 
-각 페이지 안의 `<!-- [홈 메뉴 시작] -->` ~ `<!-- [홈 메뉴 끝] -->` 사이는 build.py가 덮어쓰는 자리입니다.
-이 사이를 페이지에서 직접 고치면 다음 실행 때 지워지니, 꼭 메뉴 파일 쪽을 고칩니다.
+각 페이지 안의 `<!-- [홈 메뉴 시작] -->` ~ `<!-- [홈 메뉴 끝] -->`, `<!-- [검색·공유 시작] -->` ~ `<!-- [검색·공유 끝] -->` 사이는 build.py가 덮어쓰는 자리입니다.
+이 사이를 페이지에서 직접 고치면 다음 실행 때 지워지니, 꼭 메뉴 파일·`seo.txt` 쪽을 고칩니다.
+
+## 검색 등록 (구글·네이버)
+
+- `robots.txt` 와 `sitemap.xml` 이 있어서, 검색 사이트에 `https://www.leesunghyung.com/sitemap.xml` 만 제출하면 됩니다.
+- 소유권 확인 코드는 `_common/seo.txt` 맨 위 `[사이트]` 의 `google =`, `naver =` 뒤에 넣고 `python build.py` 를 실행하면 홈(index.html)에 들어갑니다.
+- 페이지 제목은 검색 로봇용으로 영어·한국어를 같이 적어 두고(예: `Seismic Analysis · 내진해석 | Lee Sunghyung 이성형`), 화면에서는 고른 언어로 바뀝니다.
 
 ## 한국어·영어
 
@@ -46,7 +55,7 @@ python build.py
 ## 새 페이지 만들기
 
 1. 모양이 비슷한 기존 페이지 `.html` 을 복사해서 새 이름으로 저장합니다. (예: `New-Tool.html`)
-2. 맨 위 `<title>`, `data-title-en`, `data-title-ko`, `<meta name="menu-here">`, `canonical` 의 이름을 새 페이지에 맞게 바꿉니다.
+2. 맨 위 `data-title-en`, `data-title-ko`, `<meta name="menu-here">` 를 새 페이지에 맞게 바꾸고, `_common/seo.txt` 에 `[New-Tool.html]` 설명을 추가합니다. (제목·canonical·공유 태그는 build.py가 채웁니다)
 3. `<!-- 본문 시작 -->` ~ `<!-- 본문 끝 -->` 사이의 글·그림을 바꿉니다. 카드 하나는 `<section class="card sec" id="이름">` 이고, 왼쪽 목차(`.toc`, 휴대폰은 `.mtoc`)에 `#이름` 링크를 넣습니다.
 4. 메뉴에 넣으려면 `_common/menu-en.txt`, `menu-ko.txt` 에 한 줄씩 추가하고 `python build.py` 를 실행합니다.
 
