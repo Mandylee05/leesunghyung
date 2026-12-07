@@ -1,353 +1,68 @@
 <!DOCTYPE html>
-<html style="font-size: 16px;" lang="en"><head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- 이 페이지 정보 -->
-    <title>SRS Analysis Transfer</title>
-    <meta name="keywords" content="Coherence Function">
-    <meta name="description" content="">
-    <meta property="og:title" content="SRS Analysis Transfer">
-    <meta property="og:description" content="">
-    <meta property="og:type" content="website">
-    <!-- [공통 HEAD 시작] 이 사이는 _common/head.html 내용으로 build.py 가 자동으로 채웁니다. 직접 고치지 마세요 -->
-    <meta name="theme-color" content="#478ac9">
-    <link rel="stylesheet" href="nicepage.css" media="screen">
-    <link rel="stylesheet" href="site.css" media="screen">
-    <link id="u-page-google-font" rel="stylesheet" href="https://fonts.googleapis.com/css2?display=swap&amp;family=Roboto:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900">
-    <script class="u-script" type="text/javascript" src="jquery.js" defer=""></script>
-    <script class="u-script" type="text/javascript" src="nicepage.js" defer=""></script>
-    <script type="text/javascript" src="site.js" defer=""></script>
-    <!-- [공통 HEAD 끝] -->
-    <!-- 이 페이지 전용 CSS -->
-    <link rel="stylesheet" href="SRS-Analysis-Transfer.css" media="screen">
+<html lang="en" data-title-en="SRS Analysis Transfer · Lee Sunghyung" data-title-ko="SRS 분석 · 이성형">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* 언어: 주소 ?lang=ko → 지난번 선택 → 브라우저 언어 순 */(function(){var l=null;try{l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('lang')}catch(e){}if(l!=='ko'&&l!=='en')l=(navigator.language||'').toLowerCase().indexOf('ko')===0?'ko':'en';document.documentElement.lang=l;try{localStorage.setItem('lang',l)}catch(e){};if(l==='ko')document.title=document.documentElement.getAttribute('data-title-ko')})();</script>
+<title>SRS Analysis Transfer · Lee Sunghyung</title>
+<meta name="description" content="A means to analyze the maximum response of a structure subjected to impact load in the frequency domain. Assuming the structure as a Single Degree of Freed">
+<meta name="menu-here" content="SRS-Analysis-Transfer.html">
+<meta property="og:title" content="SRS Analysis Transfer · Lee Sunghyung">
+<meta property="og:description" content="A means to analyze the maximum response of a structure subjected to impact load in the frequency domain. Assuming the structure as a Single Degree of Freed">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://www.leesunghyung.com/images/home/lab-still.jpg">
+<meta name="theme-color" content="#eef0f3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%233dff7a%22/%3E%3Ctext x=%2216%22 y=%2221%22 font-family=%22Arial%22 font-weight=%22700%22 font-size=%2211%22 fill=%22%230b2414%22 text-anchor=%22middle%22%3ELSH%3C/text%3E%3C/svg%3E">
+<link rel="canonical" href="https://www.leesunghyung.com/SRS-Analysis-Transfer.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<!-- 모양: home/home.css(공통) + home/page.css(내부 페이지). 영어·한국어 글이 한 파일에 같이 있고 class l-en / l-ko 로 하나만 보입니다 -->
+<link rel="stylesheet" href="home/home.css">
+<link rel="stylesheet" href="home/page.css">
 </head>
-  <body data-path-to-root="./" data-include-products="false" class="u-body u-clearfix u-xl-mode" data-lang="en"><!-- [공통 머리글 시작] 이 사이는 _common/header.html, menu-en.txt, menu-ko.txt 로 build.py 가 자동으로 채웁니다 -->
-<header class="u-box-shadow u-clearfix u-gradient u-header u-header" id="header" data-animation-name="" data-animation-duration="0" data-animation-delay="0" data-animation-direction=""><div class="u-clearfix u-sheet u-sheet-1">
-        <nav class="u-align-right u-dropdown-icon u-menu u-menu-hamburger u-menu-open-right u-offcanvas u-menu-1" role="navigation" data-responsive-from="XL">
-          <div class="menu-collapse">
-            <a class="u-button-style u-custom-text-color u-custom-text-hover-color u-hamburger-link u-nav-link" aria-label="Open menu" aria-controls="bb96" href="#">
-              <svg class="u-svg-link" viewBox="0 0 24 24"><use xlink:href="#svg-8176"></use></svg>
-              <svg class="u-svg-content" version="1.1" id="svg-8176" viewBox="0 0 16 16" x="0px" y="0px" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg"><g><rect y="1" width="16" height="2"></rect><rect y="7" width="16" height="2"></rect><rect y="13" width="16" height="2"></rect>
-</g></svg>
-            </a>
-          </div>
-          <div class="u-custom-menu u-nav-container">
-            <ul role="menubar" class="u-nav u-unstyled"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-custom-color-1 u-text-hover-custom-color-3" href="./">Home</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-custom-color-1 u-text-hover-custom-color-3" href="About.html">About</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-custom-color-1 u-text-hover-custom-color-3" href="#">Background</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="Background menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Seismic-Analysis.html">Seismic Analysis</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Floor-Response-Spectrum.html">Floor Response Spectrum</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-custom-color-1 u-text-hover-custom-color-3" href="#">Spectrum Tools</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="Spectrum Tools menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Coherence.html">Coherence</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="SRS-Analysis-Transfer.html">SRS Analysis Transfer</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="FFT-Analyzer.html">FFT Analyzer</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="RRS-Verification.html">RRS Verification</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-custom-color-1 u-text-hover-custom-color-3" href="#">ANSYS Tools</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="ANSYS Tools menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Ansys-Scripts.html">Ansys Scripts</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="APDL-Seismic-Analysis.html">APDL Seismic Analysis</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Extract-Nodal-Load.html">Extract Nodal Load</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Modal-to-Word.html">Modal to Word</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-custom-color-1 u-text-hover-custom-color-3" href="#">Calculation Tools</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="Calculation Tools menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Weld-Moment-of-Inertia.html">Weld Moment of Inertia</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="AutoPlot-Excel-to-Word.html">AutoPlot Excel to Word</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="PyMathcad-Worksheet.html">PyMathcad Worksheet</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="MPT-English.html">Modern Portfolio Theory</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-custom-color-1 u-text-hover-custom-color-3" href="Download.html">Download</a>
-</li></ul>
-          </div>
-          <div id="bb96" role="region" aria-label="Menu panel" class="u-custom-menu u-nav-container-collapse">
-            <div class="u-container-style u-custom-color-1 u-inner-container-layout u-opacity u-opacity-95 u-sidenav">
-              <div class="u-inner-container-layout u-sidenav-overflow">
-                <div class="u-menu-close" tabindex="-1" aria-controls="bb96" aria-label="Close menu"></div>
-                <ul role="menubar" class="u-align-center u-nav u-popupmenu-items u-text-active-custom-color-3 u-text-custom-color-2 u-text-hover-palette-1-base u-unstyled u-nav-6"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="./">Home</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="About.html">About</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="#">Background</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="Background menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Seismic-Analysis.html">Seismic Analysis</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Floor-Response-Spectrum.html">Floor Response Spectrum</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="#">Spectrum Tools</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="Spectrum Tools menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Coherence.html">Coherence</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="SRS-Analysis-Transfer.html">SRS Analysis Transfer</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="FFT-Analyzer.html">FFT Analyzer</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="RRS-Verification.html">RRS Verification</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="#">ANSYS Tools</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="ANSYS Tools menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Ansys-Scripts.html">Ansys Scripts</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="APDL-Seismic-Analysis.html">APDL Seismic Analysis</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Extract-Nodal-Load.html">Extract Nodal Load</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Modal-to-Word.html">Modal to Word</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="#">Calculation Tools</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="Calculation Tools menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Weld-Moment-of-Inertia.html">Weld Moment of Inertia</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="AutoPlot-Excel-to-Word.html">AutoPlot Excel to Word</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="PyMathcad-Worksheet.html">PyMathcad Worksheet</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="MPT-English.html">Modern Portfolio Theory</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Download.html">Download</a>
-</li></ul>
-              </div>
-            </div>
-            <div class="u-custom-color-2 u-menu-overlay u-opacity u-opacity-70"></div>
-          </div>
-          <style class="menu-style">@media (max-width: 1199px) {
-                    [data-responsive-from="LG"] .u-nav-container {
-                        display: none;
-                    }
-                    [data-responsive-from="LG"] .menu-collapse {
-                        display: block;
-                    }
-                }</style>
-        </nav>
-        <img class="u-align-left u-image u-image-contain u-image-default u-preserve-proportions u-image-1" src="images/ae8ee035-170c-245c-ffb7-a8663eb57a17.png" alt="" data-image-width="1024" data-image-height="1024" data-href="./" data-page-id="77279015" title="Home">
-        <nav class="u-align-right u-dropdown-icon u-menu u-menu-hamburger u-menu-open-right u-offcanvas u-menu-2" role="navigation" data-responsive-from="XL">
-          <div class="menu-collapse">
-            <a class="u-button-style u-custom-text-color u-custom-text-hover-color u-hamburger-link u-nav-link" aria-label="Open menu" aria-controls="bb96" href="#">
-              <svg class="u-svg-link" viewBox="0 0 24 24"><use xlink:href="#svg-6881"></use></svg>
-              <svg class="u-svg-content" version="1.1" id="svg-6881" viewBox="0 0 16 16" x="0px" y="0px" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg"><g><rect y="1" width="16" height="2"></rect><rect y="7" width="16" height="2"></rect><rect y="13" width="16" height="2"></rect>
-</g></svg>
-            </a>
-          </div>
-          <div class="u-custom-menu u-nav-container">
-            <ul role="menubar" class="menu-ko u-nav u-unstyled"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-custom-color-1 u-text-hover-custom-color-3" href="KO-Home.html">홈</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-custom-color-1 u-text-hover-custom-color-3" href="KO-About.html">소개</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-custom-color-1 u-text-hover-custom-color-3" href="#">배경 이론</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="배경 이론 menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Seismic-Analysis.html">지진해석</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Floor-Response-Spectrum.html">층응답스펙트럼(FRS)</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-custom-color-1 u-text-hover-custom-color-3" href="#">Spectrum 도구</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="Spectrum 도구 menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Coherence.html">Coherence</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-SRS-Analysis-Transfer.html">SRS 분석</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-FFT-Analyzer.html">FFT 분석기</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-RRS-Verification.html">RRS 검증</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-custom-color-1 u-text-hover-custom-color-3" href="#">ANSYS 도구</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="ANSYS 도구 menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Ansys-Scripts.html">Ansys Scripts</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-APDL-Seismic-Analysis.html">APDL 지진해석</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Extract-Nodal-Load.html">Nodal Load 추출</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Modal-to-Word.html">Modal 결과 Word 변환</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-custom-color-1 u-text-hover-custom-color-3" href="#">계산 도구</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="계산 도구 menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Weld-Moment-of-Inertia.html">용접부 단면2차모멘트</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-AutoPlot-Excel-to-Word.html">AutoPlot Excel→Word</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-PyMathcad-Worksheet.html">PyMathcad Worksheet</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Modern-Portfolio-Theory.html">현대 포트폴리오 이론</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-custom-color-1 u-text-hover-custom-color-3" href="KO-Download.html">다운로드</a>
-</li></ul>
-          </div>
-          <div id="bb96" role="region" aria-label="Menu panel" class="u-custom-menu u-nav-container-collapse">
-            <div class="u-container-style u-custom-color-1 u-inner-container-layout u-opacity u-opacity-95 u-sidenav">
-              <div class="u-inner-container-layout u-sidenav-overflow">
-                <div class="u-menu-close" tabindex="-1" aria-controls="bb96" aria-label="Close menu"></div>
-                <ul role="menubar" class="u-align-center u-nav u-popupmenu-items u-text-active-custom-color-3 u-text-custom-color-2 u-text-hover-palette-1-base u-unstyled u-nav-16"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Home.html">홈</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-About.html">소개</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="#">배경 이론</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="배경 이론 menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Seismic-Analysis.html">지진해석</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Floor-Response-Spectrum.html">층응답스펙트럼(FRS)</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="#">Spectrum 도구</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="Spectrum 도구 menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Coherence.html">Coherence</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-SRS-Analysis-Transfer.html">SRS 분석</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-FFT-Analyzer.html">FFT 분석기</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-RRS-Verification.html">RRS 검증</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="#">ANSYS 도구</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="ANSYS 도구 menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Ansys-Scripts.html">Ansys Scripts</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-APDL-Seismic-Analysis.html">APDL 지진해석</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Extract-Nodal-Load.html">Nodal Load 추출</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Modal-to-Word.html">Modal 결과 Word 변환</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="#">계산 도구</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="계산 도구 menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Weld-Moment-of-Inertia.html">용접부 단면2차모멘트</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-AutoPlot-Excel-to-Word.html">AutoPlot Excel→Word</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-PyMathcad-Worksheet.html">PyMathcad Worksheet</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Modern-Portfolio-Theory.html">현대 포트폴리오 이론</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Download.html">다운로드</a>
-</li></ul>
-              </div>
-            </div>
-            <div class="u-custom-color-2 u-menu-overlay u-opacity u-opacity-70"></div>
-          </div>
-          <style class="menu-style">@media (max-width: 1199px) {
-                    [data-responsive-from="LG"] .u-nav-container {
-                        display: none;
-                    }
-                    [data-responsive-from="LG"] .menu-collapse {
-                        display: block;
-                    }
-                }</style>
-        </nav>
-        <p class="u-text u-text-1">
-          <a href="./" data-page-id="77279015" class="u-active-none u-border-none u-btn u-button-link u-button-style u-hover-none u-none u-text-palette-1-base">EN</a> | <a href="KO-Home.html" data-page-id="99432168" class="u-active-none u-border-none u-btn u-button-link u-button-style u-hover-none u-none u-text-palette-1-base">한국어</a>
-        </p>
-      </div></header>
-<!-- [공통 머리글 끝] -->
-    <section class="u-align-center u-clearfix u-container-align-center u-custom-color-2 u-section-1" id="sec-7b0e">
-      <div class="u-clearfix u-sheet u-valign-middle-lg u-valign-middle-md u-valign-middle-sm u-valign-middle-xs u-sheet-1">
-        <a href="./" data-page-id="77279015" class="u-active-custom-color-3 u-align-center u-btn u-button-style u-custom-color-1 u-hover-custom-color-1 u-btn-1" title="Home">Return to the Home Page</a>
-        <h2 class="u-align-center u-text u-text-default u-text-1"> SRS Analysis Transfer</h2>
-        <h4 class="u-align-center u-text u-text-2"> A means to analyze the maximum response of a structure subjected to impact load in the frequency domain. Assuming the structure as a Single Degree of Freedom (SDOF) system with each of its natural frequencies. Outputting the maximum response in the time domain for each SDOF system defined by its respective natural frequency.</h4>
-        <div class="u-expanded-width u-layout-horizontal u-list u-list-1">
-          <div class="u-repeater u-repeater-1">
-            <div class="u-align-left u-container-align-left u-container-style u-list-item u-repeater-item">
-              <div class="u-container-layout u-similar-container u-valign-top-md u-container-layout-1">
-                <img class="u-align-center u-image u-image-contain u-image-round u-radius u-image-1" alt="" data-image-width="2204" data-image-height="1518" src="images/SRSAnalysisTransfer.png">
-                <a href="Download.html" data-page-id="316103400" class="u-active-custom-color-3 u-align-center u-btn u-button-style u-custom-color-1 u-hover-custom-color-1 u-btn-2" title="Download">Download </a>
-              </div>
-            </div>
-          </div>
-          <a class="u-absolute-vcenter u-gallery-nav u-gallery-nav-prev u-grey-70 u-icon-circle u-opacity u-opacity-70 u-spacing-10 u-text-white u-gallery-nav-1" href="#" role="button"><span aria-hidden="true">
-              <svg viewBox="0 0 451.847 451.847"><path d="M97.141,225.92c0-8.095,3.091-16.192,9.259-22.366L300.689,9.27c12.359-12.359,32.397-12.359,44.751,0
-c12.354,12.354,12.354,32.388,0,44.748L173.525,225.92l171.903,171.909c12.354,12.354,12.354,32.391,0,44.744
-c-12.354,12.365-32.386,12.365-44.745,0l-194.29-194.281C100.226,242.115,97.141,234.018,97.141,225.92z"></path></svg></span><span class="sr-only">
-              <svg viewBox="0 0 451.847 451.847"><path d="M97.141,225.92c0-8.095,3.091-16.192,9.259-22.366L300.689,9.27c12.359-12.359,32.397-12.359,44.751,0
-c12.354,12.354,12.354,32.388,0,44.748L173.525,225.92l171.903,171.909c12.354,12.354,12.354,32.391,0,44.744
-c-12.354,12.365-32.386,12.365-44.745,0l-194.29-194.281C100.226,242.115,97.141,234.018,97.141,225.92z"></path></svg></span>
-          </a>
-          <a class="u-absolute-vcenter u-gallery-nav u-gallery-nav-next u-grey-70 u-icon-circle u-opacity u-opacity-70 u-spacing-10 u-text-white u-gallery-nav-2" href="#" role="button"><span aria-hidden="true">
-              <svg viewBox="0 0 451.846 451.847"><path d="M345.441,248.292L151.154,442.573c-12.359,12.365-32.397,12.365-44.75,0c-12.354-12.354-12.354-32.391,0-44.744
-L278.318,225.92L106.409,54.017c-12.354-12.359-12.354-32.394,0-44.748c12.354-12.359,32.391-12.359,44.75,0l194.287,194.284
-c6.177,6.18,9.262,14.271,9.262,22.366C354.708,234.018,351.617,242.115,345.441,248.292z"></path></svg></span><span class="sr-only">
-              <svg viewBox="0 0 451.846 451.847"><path d="M345.441,248.292L151.154,442.573c-12.359,12.365-32.397,12.365-44.75,0c-12.354-12.354-12.354-32.391,0-44.744
-L278.318,225.92L106.409,54.017c-12.354-12.359-12.354-32.394,0-44.748c12.354-12.359,32.391-12.359,44.75,0l194.287,194.284
-c6.177,6.18,9.262,14.271,9.262,22.366C354.708,234.018,351.617,242.115,345.441,248.292z"></path></svg></span>
-          </a>
-        </div>
-      </div>
-    </section>
-    <section class="u-align-center u-clearfix u-container-align-center u-custom-color-2 u-section-2" id="block-3">
-      <div class="u-clearfix u-sheet u-valign-middle-lg u-valign-middle-md u-valign-middle-sm u-valign-middle-xs u-sheet-1">
-        <h2 class="u-align-center u-text u-text-default u-text-1">Calculation Methods</h2>
-        <div class="u-expanded-width u-list u-list-1">
-          <div class="u-repeater u-repeater-1">
-            <div class="u-list-item u-repeater-item u-list-item-1">
-              <div class="u-container-layout u-similar-container u-valign-top-lg u-valign-top-md u-valign-top-sm u-valign-top-xs u-container-layout-1">
-                <p class="u-align-center u-text u-text-default u-text-2">01</p>
-                <img alt="" class="u-expanded-width u-image u-image-contain u-image-default u-image-1" data-image-width="379" data-image-height="397" src="images/Integration.png" data-animation-name="fadeIn" data-animation-duration="1000" data-animation-delay="0">
-                <a href="SRS-Analysis-Calculation.html#block-3" data-page-id="55925618" class="u-active-custom-color-3 u-align-center u-btn u-button-style u-custom-color-1 u-hover-custom-color-1 u-btn-1">See Details </a>
-                <h2 class="u-align-center u-text u-text-default u-text-3"> Direct Integration Method</h2>
-                <p class="u-align-center u-text u-text-default u-text-4" data-animation-name="" data-animation-duration="0" data-animation-delay="0" data-animation-direction=""> Assume SDOF Equation of Motion (Standardized by Mass)<br>Transform Standardized Equation of Motion into a System of First-Order Equations<br>Substitute SDOF Natural Frequency and Damping<br>Perform Numerical Integration<br>Calculate Relative Displacement, Relative Velocity, Relative Acceleration, and Absolute Acceleration<br>Record Maximum Time-Domain Response for Each SDOF Natural Frequency
-                </p>
-              </div>
-            </div>
-            <div class="u-container-align-left u-list-item u-repeater-item u-list-item-2">
-              <div class="u-container-layout u-similar-container u-valign-top-lg u-valign-top-md u-valign-top-sm u-valign-top-xs u-container-layout-2">
-                <p class="u-align-center u-text u-text-default u-text-5">02</p>
-                <img alt="" class="u-expanded-width u-image u-image-contain u-image-default u-image-2" data-image-width="379" data-image-height="397" src="images/Transfer.png" data-animation-name="fadeIn" data-animation-duration="1000" data-animation-delay="0">
-                <a href="SRS-Analysis-Calculation.html#sec-6532" data-page-id="55925618" class="u-active-custom-color-3 u-align-center u-btn u-button-style u-custom-color-1 u-hover-custom-color-1 u-btn-2"> See Details </a>
-                <h2 class="u-align-center u-text u-text-default u-text-6"> Transfer Function Method</h2>
-                <p class="u-align-center u-text u-text-default u-text-7"> Assume SDOF Equation of Motion (Standardized by Mass)<br>Derive Transfer Function (Absolute Acceleration) using Laplace Transform<br>Substitute Angular Frequency, SDOF Natural Frequency, and Damping into the Transfer Function<br>Perform FFT on Input Acceleration Signal and Multiply by Transfer Function<br>Perform Inverse FFT to Extract Maximum Time-Domain Response<br>Record Maximum Time-Domain Response for Each SDOF Natural Frequency
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-    <section class="u-clearfix u-custom-color-2 u-section-3" id="sec-9280">
-      <div class="u-clearfix u-sheet u-valign-bottom-lg u-valign-bottom-md u-valign-middle-sm u-valign-middle-xs u-sheet-1">
-        <div class="data-layout-selected u-clearfix u-expanded-width u-layout-wrap u-layout-wrap-1">
-          <div class="u-layout">
-            <div class="u-layout-row">
-              <div class="u-container-style u-layout-cell u-size-30 u-layout-cell-1">
-                <div class="u-container-layout u-valign-bottom-lg u-container-layout-1">
-                  <h2 class="u-text u-text-custom-color-1 u-text-1" data-animation-name="customAnimationIn" data-animation-duration="1000" data-animation-delay="0">How to Use it?<br>
-                  </h2>
-                  <img class="u-align-center u-image u-image-contain u-image-default u-image-1" src="images/Howtouseit-1.png" alt="" data-image-width="2144" data-image-height="1564">
-                </div>
-              </div>
-              <div class="u-container-style u-layout-cell u-size-30 u-layout-cell-2">
-                <div class="u-container-layout u-valign-middle-lg u-valign-middle-sm u-valign-middle-xs u-valign-top-xl u-container-layout-2">
-                  <div class="u-expanded-width-md u-expanded-width-sm u-expanded-width-xs u-list u-list-1">
-                    <div class="u-repeater u-repeater-1">
-                      <div class="u-container-style u-list-item u-repeater-item u-list-item-1">
-                        <div class="u-container-layout u-similar-container u-valign-bottom-md u-valign-bottom-xs u-valign-middle-xl u-container-layout-3">
-                          <h3 class="u-text u-text-custom-color-3 u-text-default u-text-2" data-animation-out="1">01</h3>
-                          <p class="u-align-justify u-text u-text-default u-text-3" data-animation-name="" data-animation-duration="0" data-animation-delay="0" data-animation-direction=""> Select the damping value.</p>
-                        </div>
-                      </div>
-                      <div class="u-container-style u-list-item u-repeater-item u-list-item-2">
-                        <div class="u-container-layout u-similar-container u-valign-bottom-md u-valign-bottom-xs u-valign-middle-xl u-container-layout-4">
-                          <h3 class="u-text u-text-custom-color-3 u-text-default u-text-4" data-animation-out="1">02</h3>
-                          <p class="u-align-justify u-text u-text-default u-text-5"> Select the Octave.</p>
-                        </div>
-                      </div>
-                      <div class="u-container-style u-list-item u-repeater-item u-list-item-3">
-                        <div class="u-container-layout u-similar-container u-valign-bottom-md u-valign-bottom-xs u-valign-middle-xl u-container-layout-5">
-                          <h3 class="u-text u-text-custom-color-3 u-text-default u-text-6" data-animation-out="1">03</h3>
-                          <p class="u-align-justify u-text u-text-default u-text-7"> Select the pasting method based on the arrangement of time columns in your IERS data organized in Excel.&nbsp;<br>Example : [Time] [IERS 1] [IERS 2] [IERS 3] ...<br>Example : [Time] [IERS 1] [Time] [IERS 2] [Time] [IERS 3] ...<br>(Perform SRS analysis on multiple IERS datasets simultaneously)
-                          </p>
-                        </div>
-                      </div>
-                      <div class="u-container-style u-list-item u-repeater-item u-list-item-4">
-                        <div class="u-container-layout u-similar-container u-valign-bottom-md u-valign-bottom-xs u-valign-middle-xl u-container-layout-6">
-                          <h3 class="u-text u-text-custom-color-3 u-text-default u-text-8" data-animation-out="1">04</h3>
-                          <p class="u-align-justify u-text u-text-default u-text-9"> Paste the RRS data. (Optional) RRS will be displayed on the graph as a red dotted line.</p>
-                        </div>
-                      </div>
-                      <div class="u-container-style u-list-item u-repeater-item u-list-item-5">
-                        <div class="u-container-layout u-similar-container u-valign-bottom-md u-valign-bottom-xs u-valign-middle-xl u-container-layout-7">
-                          <h3 class="u-text u-text-custom-color-3 u-text-default u-text-10" data-animation-out="1">05</h3>
-                          <p class="u-align-justify u-text u-text-default u-text-11"> Paste the IERS data. The program will recognize and display the number of IERS data sets, Time step interval, and number of Time steps.</p>
-                        </div>
-                      </div>
-                      <div class="u-container-style u-list-item u-repeater-item u-list-item-6">
-                        <div class="u-container-layout u-similar-container u-valign-bottom-md u-valign-bottom-xs u-valign-middle-xl u-container-layout-8">
-                          <h3 class="u-text u-text-custom-color-3 u-text-default u-text-12" data-animation-out="1">06</h3>
-                          <p class="u-align-justify u-text u-text-default u-text-13"> Click the “Run” button to perform the SRS analysis.</p>
-                        </div>
-                      </div>
-                      <div class="u-container-style u-list-item u-repeater-item u-list-item-7">
-                        <div class="u-container-layout u-similar-container u-valign-bottom-md u-valign-bottom-xs u-valign-middle-xl u-container-layout-9">
-                          <h3 class="u-text u-text-custom-color-3 u-text-default u-text-14" data-animation-out="1">07</h3>
-                          <p class="u-align-justify u-text u-text-default u-text-15"> Click the “Copy to Clipboard” button to copy the calculated values, which can then be pasted into Excel.</p>
-                        </div>
-                      </div>
-                      <div class="u-container-style u-list-item u-repeater-item u-list-item-8">
-                        <div class="u-container-layout u-similar-container u-valign-bottom-md u-valign-bottom-xs u-valign-middle-xl u-container-layout-10">
-                          <h3 class="u-text u-text-custom-color-3 u-text-default u-text-16" data-animation-out="1">08</h3>
-                          <p class="u-align-justify u-text u-text-default u-text-17"> Click the “Initialize” button to return the program to its initial state.</p>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-    
-    
-    
-    <!-- [공통 바닥글 시작] 이 사이는 _common/footer.html 로 build.py 가 자동으로 채웁니다 -->
-<footer class="u-clearfix u-footer u-gradient u-footer" id="footer"><div class="u-clearfix u-sheet u-valign-middle u-sheet-1">
-        <div class="data-layout-selected u-clearfix u-expanded-width u-gutter-30 u-layout-wrap u-layout-wrap-1">
-          <div class="u-gutter-0 u-layout">
-            <div class="u-layout-row">
-              <div class="u-align-left u-container-align-left u-container-style u-layout-cell u-left-cell u-size-30 u-layout-cell-1">
-                <div class="u-container-layout u-valign-top-lg u-valign-top-md u-valign-top-sm u-valign-top-xs u-container-layout-1">
-                  <h6 class="u-text u-text-1">Infomation</h6>
-                  <div class="u-clearfix u-custom-html u-custom-html-1"><!-- 프로젝트 카드 휠 스크립트는 site.js 로 옮겼습니다 -->
-                  </div>
-                </div>
-              </div>
-              <div class="u-align-left u-container-align-left u-container-align-right u-container-style u-layout-cell u-right-cell u-size-30 u-layout-cell-2">
-                <div class="u-container-layout u-valign-top u-container-layout-2">
-                  <h6 class="u-align-right u-text u-text-2"> mguklee0505@naver.com</h6>
-                  <p class="u-align-right u-small-text u-text u-text-variant u-text-3"> © 2025 by Lee Sung-hyung's website.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div></footer>
-<!-- [공통 바닥글 끝] -->
-  
-</body></html>
+<body class="pg">
+<header class="card top">
+  <a class="brand" href="./"><i><span class="l-en">Lee Sunghyung</span><span class="l-ko">이성형</span></i></a>
+  <!-- [홈 메뉴 시작] 이 사이는 _common/menu-en.txt 로 build.py 가 자동으로 채웁니다. 직접 고치지 마세요 -->
+    <nav class="hnav l-en"><a href="./">Home</a><a href="About.html">About</a><div class="dd"><button type="button">Background</button><div class="pop"><a href="Seismic-Analysis.html">Seismic Analysis</a><a href="Floor-Response-Spectrum.html">Floor Response Spectrum</a></div></div><div class="dd cur"><button type="button">Spectrum Tools</button><div class="pop"><a href="Coherence.html">Coherence</a><a href="SRS-Analysis-Transfer.html" class="on">SRS Analysis Transfer</a><a href="FFT-Analyzer.html">FFT Analyzer</a><a href="RRS-Verification.html">RRS Verification</a></div></div><div class="dd"><button type="button">ANSYS Tools</button><div class="pop"><a href="Ansys-Scripts.html">Ansys Scripts</a><a href="APDL-Seismic-Analysis.html">APDL Seismic Analysis</a><a href="Extract-Nodal-Load.html">Extract Nodal Load</a><a href="Modal-to-Word.html">Modal to Word</a></div></div><div class="dd"><button type="button">Calculation Tools</button><div class="pop"><a href="Weld-Moment-of-Inertia.html">Weld Moment of Inertia</a><a href="AutoPlot-Excel-to-Word.html">AutoPlot Excel to Word</a><a href="PyMathcad-Worksheet.html">PyMathcad Worksheet</a><a href="Modern-Portfolio-Theory.html">Modern Portfolio Theory</a></div></div><a href="Download.html">Download</a></nav>
+    <nav class="hnav l-ko"><a href="./">홈</a><a href="About.html">소개</a><div class="dd"><button type="button">배경 이론</button><div class="pop"><a href="Seismic-Analysis.html">내진해석</a><a href="Floor-Response-Spectrum.html">층응답스펙트럼(FRS)</a></div></div><div class="dd cur"><button type="button">Spectrum 도구</button><div class="pop"><a href="Coherence.html">Coherence</a><a href="SRS-Analysis-Transfer.html" class="on">SRS 분석</a><a href="FFT-Analyzer.html">FFT 분석기</a><a href="RRS-Verification.html">RRS 검증</a></div></div><div class="dd"><button type="button">ANSYS 도구</button><div class="pop"><a href="Ansys-Scripts.html">Ansys Scripts</a><a href="APDL-Seismic-Analysis.html">APDL 내진해석</a><a href="Extract-Nodal-Load.html">Nodal Load 추출</a><a href="Modal-to-Word.html">Modal 결과 Word 변환</a></div></div><div class="dd"><button type="button">계산 도구</button><div class="pop"><a href="Weld-Moment-of-Inertia.html">용접부 단면2차모멘트</a><a href="AutoPlot-Excel-to-Word.html">AutoPlot Excel→Word</a><a href="PyMathcad-Worksheet.html">PyMathcad Worksheet</a><a href="Modern-Portfolio-Theory.html">현대 포트폴리오 이론</a></div></div><a href="Download.html">다운로드</a></nav>
+    <div class="sheet" id="sheet"><div class="srbox"><input class="sr" type="search" aria-label="search"><div class="sres"></div></div><div class="l-en"><a href="./">Home</a><a href="About.html">About</a><div class="grp"><b>Background</b><a href="Seismic-Analysis.html">Seismic Analysis</a><a href="Floor-Response-Spectrum.html">Floor Response Spectrum</a></div><div class="grp cur"><b>Spectrum Tools</b><a href="Coherence.html">Coherence</a><a href="SRS-Analysis-Transfer.html" class="on">SRS Analysis Transfer</a><a href="FFT-Analyzer.html">FFT Analyzer</a><a href="RRS-Verification.html">RRS Verification</a></div><div class="grp"><b>ANSYS Tools</b><a href="Ansys-Scripts.html">Ansys Scripts</a><a href="APDL-Seismic-Analysis.html">APDL Seismic Analysis</a><a href="Extract-Nodal-Load.html">Extract Nodal Load</a><a href="Modal-to-Word.html">Modal to Word</a></div><div class="grp"><b>Calculation Tools</b><a href="Weld-Moment-of-Inertia.html">Weld Moment of Inertia</a><a href="AutoPlot-Excel-to-Word.html">AutoPlot Excel to Word</a><a href="PyMathcad-Worksheet.html">PyMathcad Worksheet</a><a href="Modern-Portfolio-Theory.html">Modern Portfolio Theory</a></div><a href="Download.html">Download</a></div><div class="l-ko"><a href="./">홈</a><a href="About.html">소개</a><div class="grp"><b>배경 이론</b><a href="Seismic-Analysis.html">내진해석</a><a href="Floor-Response-Spectrum.html">층응답스펙트럼(FRS)</a></div><div class="grp cur"><b>Spectrum 도구</b><a href="Coherence.html">Coherence</a><a href="SRS-Analysis-Transfer.html" class="on">SRS 분석</a><a href="FFT-Analyzer.html">FFT 분석기</a><a href="RRS-Verification.html">RRS 검증</a></div><div class="grp"><b>ANSYS 도구</b><a href="Ansys-Scripts.html">Ansys Scripts</a><a href="APDL-Seismic-Analysis.html">APDL 내진해석</a><a href="Extract-Nodal-Load.html">Nodal Load 추출</a><a href="Modal-to-Word.html">Modal 결과 Word 변환</a></div><div class="grp"><b>계산 도구</b><a href="Weld-Moment-of-Inertia.html">용접부 단면2차모멘트</a><a href="AutoPlot-Excel-to-Word.html">AutoPlot Excel→Word</a><a href="PyMathcad-Worksheet.html">PyMathcad Worksheet</a><a href="Modern-Portfolio-Theory.html">현대 포트폴리오 이론</a></div><a href="Download.html">다운로드</a></div></div>
+    <!-- [홈 메뉴 끝] -->
+  <div class="search"><span>⌕</span><input type="search" placeholder="Search pages…" aria-label="Search"><div class="sres"></div></div>
+  <span class="lang"><button data-l="en">EN</button> · <button data-l="ko">한국어</button></span>
+  <button class="mbtn" id="mbtn" aria-label="Menu">☰</button>
+</header>
+<main class="wrap">
+<!-- 본문 시작 -->
+<div class="crumb"><a href="./"><span class="l-en">Home</span><span class="l-ko">홈</span></a> › <span class="l-en">Spectrum Tools</span><span class="l-ko">Spectrum 도구</span> › <b><span class="l-en">SRS Analysis Transfer</span><span class="l-ko">SRS 분석</span></b></div>
+<section class="hero2"><div class="ht"><small><span class="l-en">SPECTRUM TOOLS</span><span class="l-ko">Spectrum 도구</span></small><h1><span class="l-en">SRS Analysis Transfer</span><span class="l-ko">SRS 분석 전송</span></h1>
+<p class="lead"><span class="l-en">A means to analyze the maximum response of a structure subjected to impact load in the frequency domain. Assuming the structure as a Single Degree of Freedom (SDOF) system with each of its natural frequencies. Outputting the maximum response in the time domain for each SDOF system defined by its respective natural frequency.</span><span class="l-ko">충격 하중을 받는 구조물의 최대 응답을 주파수 영역에서 분석하는 방법입니다.<br>구조물을 각 고유진동수를 갖는 단자유도(SDOF) 시스템으로 가정합니다.<br>그리고 고유진동수별로 정의한 SDOF 시스템마다 시간 영역의 최대 응답을 구합니다.</span></p><div class="hbtn"><a class="btn pri" href="Download.html"><span class="l-en">Download</span><span class="l-ko">다운로드</span></a><a class="btn" href="SRS-Analysis-Calculation.html"><span class="l-en">Calculation steps</span><span class="l-ko">계산과정 보기</span></a></div></div>
+<figure class="card shot"><img src="images/SRSAnalysisTransfer.png" alt="SRS Analysis Transfer" loading="lazy" width="2204" height="1518"></figure></section>
+<nav class="mtoc"><a href="#block-3"><span class="l-en">Calculation Methods</span><span class="l-ko">계산방법</span></a><a href="#sec-9280"><span class="l-en">How to Use it?</span><span class="l-ko">사용 방법</span></a></nav>
+<div class="grid">
+<nav class="card toc"><b><span class="l-en">ON THIS PAGE</span><span class="l-ko">이 페이지</span></b><a href="#block-3"><span class="l-en">Calculation Methods</span><span class="l-ko">계산방법</span></a><a href="#sec-9280"><span class="l-en">How to Use it?</span><span class="l-ko">사용 방법</span></a></nav>
+<article>
+<section class="card sec" id="block-3">
+<h2><span class="l-en">Calculation Methods</span><span class="l-ko">계산방법</span></h2><div class="steps"><div class="card step"><div class="sh"><i>01</i><img src="images/Integration.png" alt="" loading="lazy" width="379" height="397"></div>
+<h3><span class="l-en">Direct Integration Method</span><span class="l-ko">직접적분법</span></h3>
+<p><span class="l-en">Assume SDOF Equation of Motion (Standardized by Mass)<br>Transform Standardized Equation of Motion into a System of First-Order Equations<br>Substitute SDOF Natural Frequency and Damping<br>Perform Numerical Integration<br>Calculate Relative Displacement, Relative Velocity, Relative Acceleration, and Absolute Acceleration<br>Record Maximum Time-Domain Response for Each SDOF Natural Frequency</span><span class="l-ko">SDOF 운동방정식 가정 (질량으로 표준화)<br>표준화한 운동방정식을 1계 연립방정식으로 변환<br>SDOF 고유진동수와 Damping 대입<br>수치적분 수행<br>상대변위, 상대속도, 상대가속도, 절대가속도 계산<br>SDOF 고유진동수별 시간 영역 최대 응답 기록</span></p><a class="more" href="SRS-Analysis-Calculation.html#block-3"><span class="l-en">Details →</span><span class="l-ko">자세히 보기 →</span></a></div><div class="card step"><div class="sh"><i>02</i><img src="images/Transfer.png" alt="" loading="lazy" width="379" height="397"></div>
+<h3><span class="l-en">Transfer Function Method</span><span class="l-ko">전달함수법</span></h3>
+<p><span class="l-en">Assume SDOF Equation of Motion (Standardized by Mass)<br>Derive Transfer Function (Absolute Acceleration) using Laplace Transform<br>Substitute Angular Frequency, SDOF Natural Frequency, and Damping into the Transfer Function<br>Perform FFT on Input Acceleration Signal and Multiply by Transfer Function<br>Perform Inverse FFT to Extract Maximum Time-Domain Response<br>Record Maximum Time-Domain Response for Each SDOF Natural Frequency</span><span class="l-ko">SDOF 운동방정식 가정 (질량으로 표준화)<br>라플라스 변환으로 전달함수(절대가속도) 유도<br>전달함수에 각진동수, SDOF 고유진동수, Damping 대입<br>입력 가속도 신호를 FFT한 뒤 전달함수를 곱함<br>역 FFT로 시간 영역 최대 응답 추출<br>SDOF 고유진동수별 시간 영역 최대 응답 기록</span></p><a class="more" href="SRS-Analysis-Calculation.html#sec-6532"><span class="l-en">Details →</span><span class="l-ko">자세히 보기 →</span></a></div></div></section>
+<section class="card sec" id="sec-9280">
+<h2><span class="l-en">How to Use it?</span><span class="l-ko">사용 방법</span></h2>
+<figure><img src="images/Howtouseit-1.png" alt="" loading="lazy" width="2144" height="1564"></figure>
+<ol class="howto">
+<li><span class="l-en">Select the damping value.</span><span class="l-ko">감쇠값을 선택합니다.</span></li>
+<li><span class="l-en">Select the Octave.</span><span class="l-ko">Octave를 선택합니다.</span></li>
+<li><span class="l-en">Select the pasting method based on the arrangement of time columns in your IERS data organized in Excel.<br>Example : [Time] [IERS 1] [IERS 2] [IERS 3] ...<br>Example : [Time] [IERS 1] [Time] [IERS 2] [Time] [IERS 3] ...<br>(Perform SRS analysis on multiple IERS datasets simultaneously)</span><span class="l-ko">Excel에 정리한 IERS 데이터의 시간 열 배치에 맞춰 붙여넣기 방식을 선택합니다.<br>예) [Time] [IERS 1] [IERS 2] [IERS 3] ...<br>예) [Time] [IERS 1] [Time] [IERS 2] [Time] [IERS 3] ...<br>(여러 IERS 데이터를 한 번에 SRS 분석할 수 있습니다.)</span></li>
+<li><span class="l-en">Paste the RRS data. (Optional) RRS will be displayed on the graph as a red dotted line.</span><span class="l-ko">RRS 데이터를 붙여넣습니다. (선택) RRS는 그래프에 빨간 점선으로 표시됩니다.</span></li>
+<li><span class="l-en">Paste the IERS data. The program will recognize and display the number of IERS data sets, Time step interval, and number of Time steps.</span><span class="l-ko">IERS 데이터를 붙여넣습니다. 프로그램이 IERS 데이터 개수, 시간 간격, 시간 스텝 수를 인식해 보여줍니다.</span></li>
+<li><span class="l-en">Click the “Run” button to perform the SRS analysis.</span><span class="l-ko">“Run” 버튼을 눌러 SRS 분석을 수행합니다.</span></li>
+<li><span class="l-en">Click the “Copy to Clipboard” button to copy the calculated values, which can then be pasted into Excel.</span><span class="l-ko">“Copy to Clipboard” 버튼을 누르면 계산값이 복사되고, Excel에 붙여넣을 수 있습니다.</span></li>
+<li><span class="l-en">Click the “Initialize” button to return the program to its initial state.</span><span class="l-ko">“Initialize” 버튼을 누르면 프로그램이 처음 상태로 돌아갑니다.</span></li></ol></section></article></div>
+<!-- 본문 끝 -->
+</main>
+<footer class="foot"><span><span class="l-en">© 2025 Lee Sung-hyung</span><span class="l-ko">© 2025 이성형</span></span><a href="mailto:mguklee0505@naver.com">mguklee0505@naver.com</a></footer>
+<script src="home/page.js"></script>
+</body>
+</html>

@@ -1,429 +1,73 @@
 <!DOCTYPE html>
-<html style="font-size: 16px;" lang="en"><head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- 이 페이지 정보 -->
-    <title>Extract Nodal Load Calculation</title>
-    <meta name="keywords" content="Coherence Function">
-    <meta name="description" content="">
-    <meta property="og:title" content="Extract Nodal Load Calculation">
-    <meta property="og:description" content="">
-    <meta property="og:type" content="website">
-    <!-- [공통 HEAD 시작] 이 사이는 _common/head.html 내용으로 build.py 가 자동으로 채웁니다. 직접 고치지 마세요 -->
-    <meta name="theme-color" content="#478ac9">
-    <link rel="stylesheet" href="nicepage.css" media="screen">
-    <link rel="stylesheet" href="site.css" media="screen">
-    <link id="u-page-google-font" rel="stylesheet" href="https://fonts.googleapis.com/css2?display=swap&amp;family=Roboto:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900">
-    <script class="u-script" type="text/javascript" src="jquery.js" defer=""></script>
-    <script class="u-script" type="text/javascript" src="nicepage.js" defer=""></script>
-    <script type="text/javascript" src="site.js" defer=""></script>
-    <!-- [공통 HEAD 끝] -->
-    <!-- 이 페이지 전용 CSS -->
-    <link rel="stylesheet" href="Extract-Nodal-Load-Calculation.css" media="screen">
+<html lang="en" data-title-en="Extract Nodal Load Calculation · Lee Sunghyung" data-title-ko="Nodal Load 추출 계산과정 · 이성형">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* 언어: 주소 ?lang=ko → 지난번 선택 → 브라우저 언어 순 */(function(){var l=null;try{l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('lang')}catch(e){}if(l!=='ko'&&l!=='en')l=(navigator.language||'').toLowerCase().indexOf('ko')===0?'ko':'en';document.documentElement.lang=l;try{localStorage.setItem('lang',l)}catch(e){};if(l==='ko')document.title=document.documentElement.getAttribute('data-title-ko')})();</script>
+<title>Extract Nodal Load Calculation · Lee Sunghyung</title>
+<meta name="description" content="where num : pattern of a numeric token d + : one or more digits [±] : optional sign E : exponent mark ANSYS output files differ in encoding and line format">
+<meta name="menu-here" content="Extract-Nodal-Load.html">
+<meta property="og:title" content="Extract Nodal Load Calculation · Lee Sunghyung">
+<meta property="og:description" content="where num : pattern of a numeric token d + : one or more digits [±] : optional sign E : exponent mark ANSYS output files differ in encoding and line format">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://www.leesunghyung.com/images/home/lab-still.jpg">
+<meta name="theme-color" content="#eef0f3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%233dff7a%22/%3E%3Ctext x=%2216%22 y=%2221%22 font-family=%22Arial%22 font-weight=%22700%22 font-size=%2211%22 fill=%22%230b2414%22 text-anchor=%22middle%22%3ELSH%3C/text%3E%3C/svg%3E">
+<link rel="canonical" href="https://www.leesunghyung.com/Extract-Nodal-Load-Calculation.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<!-- 모양: home/home.css(공통) + home/page.css(내부 페이지). 영어·한국어 글이 한 파일에 같이 있고 class l-en / l-ko 로 하나만 보입니다 -->
+<link rel="stylesheet" href="home/home.css">
+<link rel="stylesheet" href="home/page.css">
 </head>
-  <body data-path-to-root="./" data-include-products="false" class="u-body u-clearfix u-xl-mode" data-lang="en"><!-- [공통 머리글 시작] 이 사이는 _common/header.html, menu-en.txt, menu-ko.txt 로 build.py 가 자동으로 채웁니다 -->
-<header class="u-box-shadow u-clearfix u-gradient u-header u-header" id="header" data-animation-name="" data-animation-duration="0" data-animation-delay="0" data-animation-direction=""><div class="u-clearfix u-sheet u-sheet-1">
-        <nav class="u-align-right u-dropdown-icon u-menu u-menu-hamburger u-menu-open-right u-offcanvas u-menu-1" role="navigation" data-responsive-from="XL">
-          <div class="menu-collapse">
-            <a class="u-button-style u-custom-text-color u-custom-text-hover-color u-hamburger-link u-nav-link" aria-label="Open menu" aria-controls="bb96" href="#">
-              <svg class="u-svg-link" viewBox="0 0 24 24"><use xlink:href="#svg-8176"></use></svg>
-              <svg class="u-svg-content" version="1.1" id="svg-8176" viewBox="0 0 16 16" x="0px" y="0px" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg"><g><rect y="1" width="16" height="2"></rect><rect y="7" width="16" height="2"></rect><rect y="13" width="16" height="2"></rect>
-</g></svg>
-            </a>
-          </div>
-          <div class="u-custom-menu u-nav-container">
-            <ul role="menubar" class="u-nav u-unstyled"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-custom-color-1 u-text-hover-custom-color-3" href="./">Home</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-custom-color-1 u-text-hover-custom-color-3" href="About.html">About</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-custom-color-1 u-text-hover-custom-color-3" href="#">Background</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="Background menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Seismic-Analysis.html">Seismic Analysis</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Floor-Response-Spectrum.html">Floor Response Spectrum</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-custom-color-1 u-text-hover-custom-color-3" href="#">Spectrum Tools</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="Spectrum Tools menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Coherence.html">Coherence</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="SRS-Analysis-Transfer.html">SRS Analysis Transfer</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="FFT-Analyzer.html">FFT Analyzer</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="RRS-Verification.html">RRS Verification</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-custom-color-1 u-text-hover-custom-color-3" href="#">ANSYS Tools</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="ANSYS Tools menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Ansys-Scripts.html">Ansys Scripts</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="APDL-Seismic-Analysis.html">APDL Seismic Analysis</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Extract-Nodal-Load.html">Extract Nodal Load</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Modal-to-Word.html">Modal to Word</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-custom-color-1 u-text-hover-custom-color-3" href="#">Calculation Tools</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="Calculation Tools menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Weld-Moment-of-Inertia.html">Weld Moment of Inertia</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="AutoPlot-Excel-to-Word.html">AutoPlot Excel to Word</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="PyMathcad-Worksheet.html">PyMathcad Worksheet</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="MPT-English.html">Modern Portfolio Theory</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-custom-color-1 u-text-hover-custom-color-3" href="Download.html">Download</a>
-</li></ul>
-          </div>
-          <div id="bb96" role="region" aria-label="Menu panel" class="u-custom-menu u-nav-container-collapse">
-            <div class="u-container-style u-custom-color-1 u-inner-container-layout u-opacity u-opacity-95 u-sidenav">
-              <div class="u-inner-container-layout u-sidenav-overflow">
-                <div class="u-menu-close" tabindex="-1" aria-controls="bb96" aria-label="Close menu"></div>
-                <ul role="menubar" class="u-align-center u-nav u-popupmenu-items u-text-active-custom-color-3 u-text-custom-color-2 u-text-hover-palette-1-base u-unstyled u-nav-6"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="./">Home</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="About.html">About</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="#">Background</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="Background menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Seismic-Analysis.html">Seismic Analysis</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Floor-Response-Spectrum.html">Floor Response Spectrum</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="#">Spectrum Tools</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="Spectrum Tools menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Coherence.html">Coherence</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="SRS-Analysis-Transfer.html">SRS Analysis Transfer</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="FFT-Analyzer.html">FFT Analyzer</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="RRS-Verification.html">RRS Verification</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="#">ANSYS Tools</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="ANSYS Tools menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Ansys-Scripts.html">Ansys Scripts</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="APDL-Seismic-Analysis.html">APDL Seismic Analysis</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Extract-Nodal-Load.html">Extract Nodal Load</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Modal-to-Word.html">Modal to Word</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="#">Calculation Tools</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="Calculation Tools menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Weld-Moment-of-Inertia.html">Weld Moment of Inertia</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="AutoPlot-Excel-to-Word.html">AutoPlot Excel to Word</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="PyMathcad-Worksheet.html">PyMathcad Worksheet</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="MPT-English.html">Modern Portfolio Theory</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Download.html">Download</a>
-</li></ul>
-              </div>
-            </div>
-            <div class="u-custom-color-2 u-menu-overlay u-opacity u-opacity-70"></div>
-          </div>
-          <style class="menu-style">@media (max-width: 1199px) {
-                    [data-responsive-from="LG"] .u-nav-container {
-                        display: none;
-                    }
-                    [data-responsive-from="LG"] .menu-collapse {
-                        display: block;
-                    }
-                }</style>
-        </nav>
-        <img class="u-align-left u-image u-image-contain u-image-default u-preserve-proportions u-image-1" src="images/ae8ee035-170c-245c-ffb7-a8663eb57a17.png" alt="" data-image-width="1024" data-image-height="1024" data-href="./" data-page-id="77279015" title="Home">
-        <nav class="u-align-right u-dropdown-icon u-menu u-menu-hamburger u-menu-open-right u-offcanvas u-menu-2" role="navigation" data-responsive-from="XL">
-          <div class="menu-collapse">
-            <a class="u-button-style u-custom-text-color u-custom-text-hover-color u-hamburger-link u-nav-link" aria-label="Open menu" aria-controls="bb96" href="#">
-              <svg class="u-svg-link" viewBox="0 0 24 24"><use xlink:href="#svg-6881"></use></svg>
-              <svg class="u-svg-content" version="1.1" id="svg-6881" viewBox="0 0 16 16" x="0px" y="0px" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg"><g><rect y="1" width="16" height="2"></rect><rect y="7" width="16" height="2"></rect><rect y="13" width="16" height="2"></rect>
-</g></svg>
-            </a>
-          </div>
-          <div class="u-custom-menu u-nav-container">
-            <ul role="menubar" class="menu-ko u-nav u-unstyled"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-custom-color-1 u-text-hover-custom-color-3" href="KO-Home.html">홈</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-custom-color-1 u-text-hover-custom-color-3" href="KO-About.html">소개</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-custom-color-1 u-text-hover-custom-color-3" href="#">배경 이론</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="배경 이론 menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Seismic-Analysis.html">지진해석</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Floor-Response-Spectrum.html">층응답스펙트럼(FRS)</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-custom-color-1 u-text-hover-custom-color-3" href="#">Spectrum 도구</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="Spectrum 도구 menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Coherence.html">Coherence</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-SRS-Analysis-Transfer.html">SRS 분석</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-FFT-Analyzer.html">FFT 분석기</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-RRS-Verification.html">RRS 검증</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-custom-color-1 u-text-hover-custom-color-3" href="#">ANSYS 도구</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="ANSYS 도구 menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Ansys-Scripts.html">Ansys Scripts</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-APDL-Seismic-Analysis.html">APDL 지진해석</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Extract-Nodal-Load.html">Nodal Load 추출</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Modal-to-Word.html">Modal 결과 Word 변환</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-custom-color-1 u-text-hover-custom-color-3" href="#">계산 도구</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="계산 도구 menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Weld-Moment-of-Inertia.html">용접부 단면2차모멘트</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-AutoPlot-Excel-to-Word.html">AutoPlot Excel→Word</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-PyMathcad-Worksheet.html">PyMathcad Worksheet</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Modern-Portfolio-Theory.html">현대 포트폴리오 이론</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-custom-color-1 u-text-hover-custom-color-3" href="KO-Download.html">다운로드</a>
-</li></ul>
-          </div>
-          <div id="bb96" role="region" aria-label="Menu panel" class="u-custom-menu u-nav-container-collapse">
-            <div class="u-container-style u-custom-color-1 u-inner-container-layout u-opacity u-opacity-95 u-sidenav">
-              <div class="u-inner-container-layout u-sidenav-overflow">
-                <div class="u-menu-close" tabindex="-1" aria-controls="bb96" aria-label="Close menu"></div>
-                <ul role="menubar" class="u-align-center u-nav u-popupmenu-items u-text-active-custom-color-3 u-text-custom-color-2 u-text-hover-palette-1-base u-unstyled u-nav-16"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Home.html">홈</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-About.html">소개</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="#">배경 이론</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="배경 이론 menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Seismic-Analysis.html">지진해석</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Floor-Response-Spectrum.html">층응답스펙트럼(FRS)</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="#">Spectrum 도구</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="Spectrum 도구 menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Coherence.html">Coherence</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-SRS-Analysis-Transfer.html">SRS 분석</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-FFT-Analyzer.html">FFT 분석기</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-RRS-Verification.html">RRS 검증</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="#">ANSYS 도구</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="ANSYS 도구 menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Ansys-Scripts.html">Ansys Scripts</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-APDL-Seismic-Analysis.html">APDL 지진해석</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Extract-Nodal-Load.html">Nodal Load 추출</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Modal-to-Word.html">Modal 결과 Word 변환</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="#">계산 도구</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="계산 도구 menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Weld-Moment-of-Inertia.html">용접부 단면2차모멘트</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-AutoPlot-Excel-to-Word.html">AutoPlot Excel→Word</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-PyMathcad-Worksheet.html">PyMathcad Worksheet</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Modern-Portfolio-Theory.html">현대 포트폴리오 이론</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Download.html">다운로드</a>
-</li></ul>
-              </div>
-            </div>
-            <div class="u-custom-color-2 u-menu-overlay u-opacity u-opacity-70"></div>
-          </div>
-          <style class="menu-style">@media (max-width: 1199px) {
-                    [data-responsive-from="LG"] .u-nav-container {
-                        display: none;
-                    }
-                    [data-responsive-from="LG"] .menu-collapse {
-                        display: block;
-                    }
-                }</style>
-        </nav>
-        <p class="u-text u-text-1">
-          <a href="./" data-page-id="77279015" class="u-active-none u-border-none u-btn u-button-link u-button-style u-hover-none u-none u-text-palette-1-base">EN</a> | <a href="KO-Home.html" data-page-id="99432168" class="u-active-none u-border-none u-btn u-button-link u-button-style u-hover-none u-none u-text-palette-1-base">한국어</a>
-        </p>
-      </div></header>
-<!-- [공통 머리글 끝] -->
-    <section class="u-align-center u-clearfix u-container-align-center u-custom-color-2 u-section-1" id="sec-c0df">
-      <div class="u-clearfix u-sheet u-valign-middle-lg u-valign-middle-md u-valign-middle-sm u-valign-middle-xl u-sheet-1">
-        <a href="Extract-Nodal-Load.html" data-page-id="95282656" class="u-active-custom-color-3 u-btn u-button-style u-custom-color-1 u-hover-custom-color-1 u-btn-1" title="Extract Nodal Load">Return to the Extract Nodal Load Page</a>
-        <h2 class="u-align-center u-text u-text-default u-text-1">1. File Reading</h2>
-        <div class="custom-expanded u-expanded-width-lg u-expanded-width-md u-expanded-width-sm u-expanded-width-xl u-layout-horizontal u-list u-list-1">
-          <div class="u-repeater u-repeater-1">
-            <div class="u-align-left u-container-align-center u-container-align-left u-container-style u-custom-item u-list-item u-repeater-item u-list-item-1">
-              <div class="u-container-layout u-similar-container u-container-layout-1">
-                <h4 class="u-align-center u-text u-text-2">Encoding Fallback</h4>
-                <img class="u-expanded-width u-image u-image-contain u-image-round u-radius u-image-1" alt="" data-image-width="929" data-image-height="156" src="images/e_eq_read1.png">
-              </div>
-            </div>
-            <div class="u-align-left u-container-align-center u-container-align-left u-container-style u-custom-item u-list-item u-repeater-item u-list-item-2">
-              <div class="u-container-layout u-similar-container u-container-layout-2">
-                <h4 class="u-align-center u-text u-text-3">Number Tokens</h4>
-                <img class="u-expanded-width u-image u-image-contain u-image-round u-radius u-image-2" alt="" data-image-width="909" data-image-height="162" src="images/e_eq_read2.png">
-              </div>
-            </div>
-          </div>
-          <a class="u-absolute-vcenter u-gallery-nav u-gallery-nav-prev u-grey-70 u-icon-circle u-opacity u-opacity-70 u-spacing-10 u-text-white u-gallery-nav-1" href="#" role="button"><span aria-hidden="true">
-              <svg viewBox="0 0 451.847 451.847"><path d="M97.141,225.92c0-8.095,3.091-16.192,9.259-22.366L300.689,9.27c12.359-12.359,32.397-12.359,44.751,0
-c12.354,12.354,12.354,32.388,0,44.748L173.525,225.92l171.903,171.909c12.354,12.354,12.354,32.391,0,44.744
-c-12.354,12.365-32.386,12.365-44.745,0l-194.29-194.281C100.226,242.115,97.141,234.018,97.141,225.92z"></path></svg></span><span class="sr-only">
-              <svg viewBox="0 0 451.847 451.847"><path d="M97.141,225.92c0-8.095,3.091-16.192,9.259-22.366L300.689,9.27c12.359-12.359,32.397-12.359,44.751,0
-c12.354,12.354,12.354,32.388,0,44.748L173.525,225.92l171.903,171.909c12.354,12.354,12.354,32.391,0,44.744
-c-12.354,12.365-32.386,12.365-44.745,0l-194.29-194.281C100.226,242.115,97.141,234.018,97.141,225.92z"></path></svg></span>
-          </a>
-          <a class="u-absolute-vcenter u-gallery-nav u-gallery-nav-next u-grey-70 u-icon-circle u-opacity u-opacity-70 u-spacing-10 u-text-white u-gallery-nav-2" href="#" role="button"><span aria-hidden="true">
-              <svg viewBox="0 0 451.846 451.847"><path d="M345.441,248.292L151.154,442.573c-12.359,12.365-32.397,12.365-44.75,0c-12.354-12.354-12.354-32.391,0-44.744
-L278.318,225.92L106.409,54.017c-12.354-12.359-12.354-32.394,0-44.748c12.354-12.359,32.391-12.359,44.75,0l194.287,194.284
-c6.177,6.18,9.262,14.271,9.262,22.366C354.708,234.018,351.617,242.115,345.441,248.292z"></path></svg></span><span class="sr-only">
-              <svg viewBox="0 0 451.846 451.847"><path d="M345.441,248.292L151.154,442.573c-12.359,12.365-32.397,12.365-44.75,0c-12.354-12.354-12.354-32.391,0-44.744
-L278.318,225.92L106.409,54.017c-12.354-12.359-12.354-32.394,0-44.748c12.354-12.359,32.391-12.359,44.75,0l194.287,194.284
-c6.177,6.18,9.262,14.271,9.262,22.366C354.708,234.018,351.617,242.115,345.441,248.292z"></path></svg></span>
-          </a>
-        </div>
-      </div>
-    </section>
-    <section class="u-align-center u-clearfix u-container-align-center u-custom-color-2 u-section-2" id="block-5">
-      <div class="u-clearfix u-sheet u-sheet-1">
-        <p class="u-align-center u-text u-text-1"><span style="display:inline-block;text-align:left"><i>where</i>
-            <br>&nbsp;&nbsp;num : pattern of a numeric token<br>&nbsp;&nbsp;<i>d</i>
-            <sup>+</sup> : one or more digits<br>&nbsp;&nbsp;[±] : optional sign<br>&nbsp;&nbsp;<i>E</i> : exponent mark</span>
-          <br>
-          <br>ANSYS output files differ in encoding and line format depending on version and settings, so reading them reliably comes first.<br>The program tries several encodings in turn, splits each line on whitespace and keeps only the numeric tokens.<br>Values in exponent notation or with negative signs are not missed this way.
-        </p>
-      </div>
-    </section>
-    <section class="u-align-center u-clearfix u-container-align-center u-custom-color-2 u-section-3" id="sec-bb3c">
-      <div class="u-clearfix u-sheet u-sheet-1">
-        <h2 class="u-align-center u-text u-text-default u-text-1">2. Total Values</h2>
-        <div class="custom-expanded u-expanded-width-lg u-expanded-width-md u-expanded-width-sm u-expanded-width-xl u-layout-horizontal u-list u-list-1">
-          <div class="u-repeater u-repeater-1">
-            <div class="u-align-left u-container-align-left u-container-style u-list-item u-repeater-item">
-              <div class="u-container-layout u-similar-container u-valign-top u-container-layout-1">
-                <h4 class="u-align-center u-text u-text-2">Last TOTAL Block</h4>
-                <img class="u-image u-image-contain u-image-round u-radius u-image-1" alt="" data-image-width="810" data-image-height="135" src="images/e_eq_total1.png">
-              </div>
-            </div>
-            <div class="u-align-left u-container-align-left u-container-style u-list-item u-repeater-item">
-              <div class="u-container-layout u-similar-container u-valign-top u-container-layout-2">
-                <h4 class="u-align-center u-text u-text-3">VALUE Row Fallback</h4>
-                <img class="u-image u-image-contain u-image-round u-radius u-image-2" alt="" data-image-width="864" data-image-height="135" src="images/e_eq_total2.png">
-              </div>
-            </div>
-          </div>
-          <a class="u-absolute-vcenter u-gallery-nav u-gallery-nav-prev u-grey-70 u-icon-circle u-opacity u-opacity-70 u-spacing-10 u-text-white u-gallery-nav-1" href="#" role="button"><span aria-hidden="true">
-              <svg viewBox="0 0 451.847 451.847"><path d="M97.141,225.92c0-8.095,3.091-16.192,9.259-22.366L300.689,9.27c12.359-12.359,32.397-12.359,44.751,0
-c12.354,12.354,12.354,32.388,0,44.748L173.525,225.92l171.903,171.909c12.354,12.354,12.354,32.391,0,44.744
-c-12.354,12.365-32.386,12.365-44.745,0l-194.29-194.281C100.226,242.115,97.141,234.018,97.141,225.92z"></path></svg></span><span class="sr-only">
-              <svg viewBox="0 0 451.847 451.847"><path d="M97.141,225.92c0-8.095,3.091-16.192,9.259-22.366L300.689,9.27c12.359-12.359,32.397-12.359,44.751,0
-c12.354,12.354,12.354,32.388,0,44.748L173.525,225.92l171.903,171.909c12.354,12.354,12.354,32.391,0,44.744
-c-12.354,12.365-32.386,12.365-44.745,0l-194.29-194.281C100.226,242.115,97.141,234.018,97.141,225.92z"></path></svg></span>
-          </a>
-          <a class="u-absolute-vcenter u-gallery-nav u-gallery-nav-next u-grey-70 u-icon-circle u-opacity u-opacity-70 u-spacing-10 u-text-white u-gallery-nav-2" href="#" role="button"><span aria-hidden="true">
-              <svg viewBox="0 0 451.846 451.847"><path d="M345.441,248.292L151.154,442.573c-12.359,12.365-32.397,12.365-44.75,0c-12.354-12.354-12.354-32.391,0-44.744
-L278.318,225.92L106.409,54.017c-12.354-12.359-12.354-32.394,0-44.748c12.354-12.359,32.391-12.359,44.75,0l194.287,194.284
-c6.177,6.18,9.262,14.271,9.262,22.366C354.708,234.018,351.617,242.115,345.441,248.292z"></path></svg></span><span class="sr-only">
-              <svg viewBox="0 0 451.846 451.847"><path d="M345.441,248.292L151.154,442.573c-12.359,12.365-32.397,12.365-44.75,0c-12.354-12.354-12.354-32.391,0-44.744
-L278.318,225.92L106.409,54.017c-12.354-12.359-12.354-32.394,0-44.748c12.354-12.359,32.391-12.359,44.75,0l194.287,194.284
-c6.177,6.18,9.262,14.271,9.262,22.366C354.708,234.018,351.617,242.115,345.441,248.292z"></path></svg></span>
-          </a>
-        </div>
-      </div>
-    </section>
-    <section class="u-align-center u-clearfix u-container-align-center u-custom-color-2 u-section-4" id="block-6">
-      <div class="u-clearfix u-sheet u-sheet-1">
-        <p class="u-align-center u-text u-text-1"><span style="display:inline-block;text-align:left"><i>where</i>
-            <br>&nbsp;&nbsp;<b>T</b> : total reaction (sum of all supports)<br>&nbsp;&nbsp;VALUE<sub><i>last</i>
-            </sub> : last VALUE row in the file<br>&nbsp;&nbsp;<i>F</i>
-            <sub><i>X</i>
-            </sub>, <i>F</i>
-            <sub><i>Y</i>
-            </sub>, <i>F</i>
-            <sub><i>Z</i>
-            </sub> : reaction forces<br>&nbsp;&nbsp;<i>M</i>
-            <sub><i>X</i>
-            </sub>, <i>M</i>
-            <sub><i>Y</i>
-            </sub>, <i>M</i>
-            <sub><i>Z</i>
-            </sub> : reaction moments<br>&nbsp;&nbsp;<i>n</i>
-            <sub><i>num</i>
-            </sub> : number of numeric tokens in a row</span>
-          <br>
-          <br>The TOTAL value in the reaction output is the sum of all support reactions and should equal the seismic load applied to the whole model.<br>The program reads the last TOTAL block in the file and falls back to the VALUE row when the format differs.<br>This value serves as a check that every node result was read.
-        </p>
-      </div>
-    </section>
-    <section class="u-align-center u-clearfix u-container-align-center u-custom-color-2 u-section-5" id="sec-f563">
-      <div class="u-clearfix u-sheet u-valign-middle-lg u-valign-middle-md u-valign-middle-sm u-valign-middle-xl u-sheet-1">
-        <h2 class="u-align-center u-text u-text-default u-text-1">3. Node Results</h2>
-        <div class="custom-expanded u-expanded-width-lg u-expanded-width-md u-expanded-width-sm u-expanded-width-xl u-layout-horizontal u-list u-list-1">
-          <div class="u-repeater u-repeater-1">
-            <div class="u-align-left u-container-align-left u-container-style u-list-item u-repeater-item">
-              <div class="u-container-layout u-similar-container u-valign-top u-container-layout-1">
-                <h4 class="u-align-center u-text u-text-2">Row Filter</h4>
-                <img class="u-image u-image-contain u-image-round u-radius u-image-1" alt="" data-image-width="744" data-image-height="138" src="images/e_eq_node1.png">
-              </div>
-            </div>
-            <div class="u-align-left u-container-align-left u-container-align-left-lg u-container-align-left-md u-container-align-left-xl u-container-style u-list-item u-repeater-item">
-              <div class="u-container-layout u-similar-container u-valign-top u-container-layout-2">
-                <h4 class="u-align-center u-text u-text-3">Row Order</h4>
-                <img class="custom-expanded u-image u-image-contain u-image-round u-radius u-image-2" alt="" data-image-width="700" data-image-height="135" src="images/e_eq_node2.png">
-              </div>
-            </div>
-          </div>
-          <a class="u-absolute-vcenter u-gallery-nav u-gallery-nav-prev u-grey-70 u-icon-circle u-opacity u-opacity-70 u-spacing-10 u-text-white u-gallery-nav-1" href="#" role="button"><span aria-hidden="true">
-              <svg viewBox="0 0 451.847 451.847"><path d="M97.141,225.92c0-8.095,3.091-16.192,9.259-22.366L300.689,9.27c12.359-12.359,32.397-12.359,44.751,0
-c12.354,12.354,12.354,32.388,0,44.748L173.525,225.92l171.903,171.909c12.354,12.354,12.354,32.391,0,44.744
-c-12.354,12.365-32.386,12.365-44.745,0l-194.29-194.281C100.226,242.115,97.141,234.018,97.141,225.92z"></path></svg></span><span class="sr-only">
-              <svg viewBox="0 0 451.847 451.847"><path d="M97.141,225.92c0-8.095,3.091-16.192,9.259-22.366L300.689,9.27c12.359-12.359,32.397-12.359,44.751,0
-c12.354,12.354,12.354,32.388,0,44.748L173.525,225.92l171.903,171.909c12.354,12.354,12.354,32.391,0,44.744
-c-12.354,12.365-32.386,12.365-44.745,0l-194.29-194.281C100.226,242.115,97.141,234.018,97.141,225.92z"></path></svg></span>
-          </a>
-          <a class="u-absolute-vcenter u-gallery-nav u-gallery-nav-next u-grey-70 u-icon-circle u-opacity u-opacity-70 u-spacing-10 u-text-white u-gallery-nav-2" href="#" role="button"><span aria-hidden="true">
-              <svg viewBox="0 0 451.846 451.847"><path d="M345.441,248.292L151.154,442.573c-12.359,12.365-32.397,12.365-44.75,0c-12.354-12.354-12.354-32.391,0-44.744
-L278.318,225.92L106.409,54.017c-12.354-12.359-12.354-32.394,0-44.748c12.354-12.359,32.391-12.359,44.75,0l194.287,194.284
-c6.177,6.18,9.262,14.271,9.262,22.366C354.708,234.018,351.617,242.115,345.441,248.292z"></path></svg></span><span class="sr-only">
-              <svg viewBox="0 0 451.846 451.847"><path d="M345.441,248.292L151.154,442.573c-12.359,12.365-32.397,12.365-44.75,0c-12.354-12.354-12.354-32.391,0-44.744
-L278.318,225.92L106.409,54.017c-12.354-12.359-12.354-32.394,0-44.748c12.354-12.359,32.391-12.359,44.75,0l194.287,194.284
-c6.177,6.18,9.262,14.271,9.262,22.366C354.708,234.018,351.617,242.115,345.441,248.292z"></path></svg></span>
-          </a>
-        </div>
-      </div>
-    </section>
-    <section class="u-align-center u-clearfix u-container-align-center u-custom-color-2 u-section-6" id="block-7">
-      <div class="u-clearfix u-sheet u-sheet-1">
-        <p class="u-align-center u-text u-text-1"><span style="display:inline-block;text-align:left"><i>where</i>
-            <br>&nbsp;&nbsp;<i>N</i> : node number (positive integer)<br>&nbsp;&nbsp;<i>ℤ</i>
-            <sup>+</sup> : set of positive integers<br>&nbsp;&nbsp;<i>n</i>
-            <sub><i>num</i>
-            </sub> : number of numeric tokens in a row<br>&nbsp;&nbsp;<i>F</i>, <i>M</i> : reaction forces and moments<br>&nbsp;&nbsp;<i>k</i> : row index</span>
-          <br>
-          <br>The anchor check needs FX, FY and FZ at each support node.<br>The program keeps only the rows that start with a node number and preserves the output order so the values are easy to compare with the original table.<br>These values become the input for the bolt tension and shear check.
-        </p>
-      </div>
-    </section>
-    <section class="u-align-center u-clearfix u-container-align-center u-custom-color-2 u-section-7" id="sec-8e77">
-      <div class="u-clearfix u-sheet u-valign-middle-lg u-valign-middle-md u-valign-middle-sm u-valign-middle-xl u-sheet-1">
-        <h2 class="u-align-center u-text u-text-default u-text-1">4. Excel Output</h2>
-        <div class="custom-expanded u-expanded-width-lg u-expanded-width-md u-expanded-width-sm u-expanded-width-xl u-layout-horizontal u-list u-list-1">
-          <div class="u-repeater u-repeater-1">
-            <div class="u-align-left u-container-align-left u-container-align-left-lg u-container-align-left-md u-container-align-left-sm u-container-align-left-xl u-container-style u-list-item u-repeater-item">
-              <div class="u-container-layout u-similar-container u-valign-top-lg u-valign-top-md u-valign-top-sm u-valign-top-xl u-container-layout-1">
-                <h4 class="u-align-center u-text u-text-2">Sheet Naming</h4>
-                <img class="u-image u-image-contain u-image-round u-radius u-image-1" alt="" data-image-width="752" data-image-height="135" src="images/e_eq_excel1.png">
-              </div>
-            </div>
-            <div class="u-align-left u-container-align-left u-container-align-left-lg u-container-align-left-xl u-container-style u-list-item u-repeater-item">
-              <div class="u-container-layout u-similar-container u-valign-top-lg u-valign-top-md u-valign-top-sm u-valign-top-xl u-container-layout-2">
-                <h4 class="u-align-center u-text u-text-3">Block Write and Format</h4>
-                <img class="custom-expanded u-image u-image-contain u-image-round u-radius u-image-2" alt="" data-image-width="850" data-image-height="135" src="images/e_eq_excel2.png">
-              </div>
-            </div>
-          </div>
-          <a class="u-absolute-vcenter u-gallery-nav u-gallery-nav-prev u-grey-70 u-icon-circle u-opacity u-opacity-70 u-spacing-10 u-text-white u-gallery-nav-1" href="#" role="button"><span aria-hidden="true">
-              <svg viewBox="0 0 451.847 451.847"><path d="M97.141,225.92c0-8.095,3.091-16.192,9.259-22.366L300.689,9.27c12.359-12.359,32.397-12.359,44.751,0
-c12.354,12.354,12.354,32.388,0,44.748L173.525,225.92l171.903,171.909c12.354,12.354,12.354,32.391,0,44.744
-c-12.354,12.365-32.386,12.365-44.745,0l-194.29-194.281C100.226,242.115,97.141,234.018,97.141,225.92z"></path></svg></span><span class="sr-only">
-              <svg viewBox="0 0 451.847 451.847"><path d="M97.141,225.92c0-8.095,3.091-16.192,9.259-22.366L300.689,9.27c12.359-12.359,32.397-12.359,44.751,0
-c12.354,12.354,12.354,32.388,0,44.748L173.525,225.92l171.903,171.909c12.354,12.354,12.354,32.391,0,44.744
-c-12.354,12.365-32.386,12.365-44.745,0l-194.29-194.281C100.226,242.115,97.141,234.018,97.141,225.92z"></path></svg></span>
-          </a>
-          <a class="u-absolute-vcenter u-gallery-nav u-gallery-nav-next u-grey-70 u-icon-circle u-opacity u-opacity-70 u-spacing-10 u-text-white u-gallery-nav-2" href="#" role="button"><span aria-hidden="true">
-              <svg viewBox="0 0 451.846 451.847"><path d="M345.441,248.292L151.154,442.573c-12.359,12.365-32.397,12.365-44.75,0c-12.354-12.354-12.354-32.391,0-44.744
-L278.318,225.92L106.409,54.017c-12.354-12.359-12.354-32.394,0-44.748c12.354-12.359,32.391-12.359,44.75,0l194.287,194.284
-c6.177,6.18,9.262,14.271,9.262,22.366C354.708,234.018,351.617,242.115,345.441,248.292z"></path></svg></span><span class="sr-only">
-              <svg viewBox="0 0 451.846 451.847"><path d="M345.441,248.292L151.154,442.573c-12.359,12.365-32.397,12.365-44.75,0c-12.354-12.354-12.354-32.391,0-44.744
-L278.318,225.92L106.409,54.017c-12.354-12.359-12.354-32.394,0-44.748c12.354-12.359,32.391-12.359,44.75,0l194.287,194.284
-c6.177,6.18,9.262,14.271,9.262,22.366C354.708,234.018,351.617,242.115,345.441,248.292z"></path></svg></span>
-          </a>
-        </div>
-      </div>
-    </section>
-    <section class="u-align-center u-clearfix u-container-align-center u-custom-color-2 u-section-8" id="sec-cb67">
-      <div class="u-clearfix u-sheet u-valign-middle-lg u-valign-middle-md u-valign-middle-sm u-valign-middle-xs u-sheet-1">
-        <p class="u-align-center u-text u-text-1">When the results for each direction are in separate files, mistakes creep in while moving them into a calculation.<br>The program creates a sheet for each direction and writes the node values and totals in the same format.<br>With no manual copying, transfer errors are reduced as well.
-        </p>
-        <a href="Extract-Nodal-Load.html" data-page-id="95282656" class="u-active-custom-color-3 u-btn u-button-style u-custom-color-1 u-hover-custom-color-1 u-btn-1" title="Extract Nodal Load">Return to the Extract Nodal Load Page</a>
-      </div>
-    </section>
-    <section class="u-align-center u-clearfix u-color-var u-container-align-center u-section-9" id="block-4">
-      <div class="u-clearfix u-sheet u-valign-middle-lg u-valign-middle-md u-valign-middle-sm u-valign-middle-xs u-sheet-1">
-        <h5 class="u-align-center u-text u-text-default u-text-1">EXAMPLE 2</h5>
-        <h2 class="u-align-center u-text u-text-default u-text-2">Anchor Load Example</h2>
-        <p class="u-align-center u-text u-text-3">This example reads the three SSE reaction listings (X, Y and Z spectra, 3 % damping) of the synthetic 412 kg steel cabinet with All mode, so each of the four anchor nodes gets FX, FY and FZ in three sheets. The directions are then combined by SRSS per node: node 64 governs the shear with 5,443 N and node 43 governs the tension with 11,915 N, the seismic part to which dead load and bolt prying are added for the anchor check.</p>
-        <img class="u-image u-image-contain u-image-default u-image-1" src="images/e_ex2_input.png" alt="" data-image-width="1474" data-image-height="667">
-        <img class="u-image u-image-contain u-image-default u-image-2" src="images/e_ex2_result.png" alt="" data-image-width="1575" data-image-height="642">
-        <a href="Extract-Nodal-Load.html" data-page-id="95282656" class="u-active-custom-color-3 u-align-center u-btn u-button-style u-custom-color-1 u-hover-custom-color-1 u-btn-1" title="Extract Nodal Load">Return to the Extract Nodal Load Page</a>
-      </div>
-    </section>
-    
-    
-    
-    <!-- [공통 바닥글 시작] 이 사이는 _common/footer.html 로 build.py 가 자동으로 채웁니다 -->
-<footer class="u-clearfix u-footer u-gradient u-footer" id="footer"><div class="u-clearfix u-sheet u-valign-middle u-sheet-1">
-        <div class="data-layout-selected u-clearfix u-expanded-width u-gutter-30 u-layout-wrap u-layout-wrap-1">
-          <div class="u-gutter-0 u-layout">
-            <div class="u-layout-row">
-              <div class="u-align-left u-container-align-left u-container-style u-layout-cell u-left-cell u-size-30 u-layout-cell-1">
-                <div class="u-container-layout u-valign-top-lg u-valign-top-md u-valign-top-sm u-valign-top-xs u-container-layout-1">
-                  <h6 class="u-text u-text-1">Infomation</h6>
-                  <div class="u-clearfix u-custom-html u-custom-html-1"><!-- 프로젝트 카드 휠 스크립트는 site.js 로 옮겼습니다 -->
-                  </div>
-                </div>
-              </div>
-              <div class="u-align-left u-container-align-left u-container-align-right u-container-style u-layout-cell u-right-cell u-size-30 u-layout-cell-2">
-                <div class="u-container-layout u-valign-top u-container-layout-2">
-                  <h6 class="u-align-right u-text u-text-2"> mguklee0505@naver.com</h6>
-                  <p class="u-align-right u-small-text u-text u-text-variant u-text-3"> © 2025 by Lee Sung-hyung's website.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div></footer>
-<!-- [공통 바닥글 끝] -->
-  
-</body></html>
+<body class="pg">
+<header class="card top">
+  <a class="brand" href="./"><i><span class="l-en">Lee Sunghyung</span><span class="l-ko">이성형</span></i></a>
+  <!-- [홈 메뉴 시작] 이 사이는 _common/menu-en.txt 로 build.py 가 자동으로 채웁니다. 직접 고치지 마세요 -->
+    <nav class="hnav l-en"><a href="./">Home</a><a href="About.html">About</a><div class="dd"><button type="button">Background</button><div class="pop"><a href="Seismic-Analysis.html">Seismic Analysis</a><a href="Floor-Response-Spectrum.html">Floor Response Spectrum</a></div></div><div class="dd"><button type="button">Spectrum Tools</button><div class="pop"><a href="Coherence.html">Coherence</a><a href="SRS-Analysis-Transfer.html">SRS Analysis Transfer</a><a href="FFT-Analyzer.html">FFT Analyzer</a><a href="RRS-Verification.html">RRS Verification</a></div></div><div class="dd cur"><button type="button">ANSYS Tools</button><div class="pop"><a href="Ansys-Scripts.html">Ansys Scripts</a><a href="APDL-Seismic-Analysis.html">APDL Seismic Analysis</a><a href="Extract-Nodal-Load.html" class="on">Extract Nodal Load</a><a href="Modal-to-Word.html">Modal to Word</a></div></div><div class="dd"><button type="button">Calculation Tools</button><div class="pop"><a href="Weld-Moment-of-Inertia.html">Weld Moment of Inertia</a><a href="AutoPlot-Excel-to-Word.html">AutoPlot Excel to Word</a><a href="PyMathcad-Worksheet.html">PyMathcad Worksheet</a><a href="Modern-Portfolio-Theory.html">Modern Portfolio Theory</a></div></div><a href="Download.html">Download</a></nav>
+    <nav class="hnav l-ko"><a href="./">홈</a><a href="About.html">소개</a><div class="dd"><button type="button">배경 이론</button><div class="pop"><a href="Seismic-Analysis.html">내진해석</a><a href="Floor-Response-Spectrum.html">층응답스펙트럼(FRS)</a></div></div><div class="dd"><button type="button">Spectrum 도구</button><div class="pop"><a href="Coherence.html">Coherence</a><a href="SRS-Analysis-Transfer.html">SRS 분석</a><a href="FFT-Analyzer.html">FFT 분석기</a><a href="RRS-Verification.html">RRS 검증</a></div></div><div class="dd cur"><button type="button">ANSYS 도구</button><div class="pop"><a href="Ansys-Scripts.html">Ansys Scripts</a><a href="APDL-Seismic-Analysis.html">APDL 내진해석</a><a href="Extract-Nodal-Load.html" class="on">Nodal Load 추출</a><a href="Modal-to-Word.html">Modal 결과 Word 변환</a></div></div><div class="dd"><button type="button">계산 도구</button><div class="pop"><a href="Weld-Moment-of-Inertia.html">용접부 단면2차모멘트</a><a href="AutoPlot-Excel-to-Word.html">AutoPlot Excel→Word</a><a href="PyMathcad-Worksheet.html">PyMathcad Worksheet</a><a href="Modern-Portfolio-Theory.html">현대 포트폴리오 이론</a></div></div><a href="Download.html">다운로드</a></nav>
+    <div class="sheet" id="sheet"><div class="srbox"><input class="sr" type="search" aria-label="search"><div class="sres"></div></div><div class="l-en"><a href="./">Home</a><a href="About.html">About</a><div class="grp"><b>Background</b><a href="Seismic-Analysis.html">Seismic Analysis</a><a href="Floor-Response-Spectrum.html">Floor Response Spectrum</a></div><div class="grp"><b>Spectrum Tools</b><a href="Coherence.html">Coherence</a><a href="SRS-Analysis-Transfer.html">SRS Analysis Transfer</a><a href="FFT-Analyzer.html">FFT Analyzer</a><a href="RRS-Verification.html">RRS Verification</a></div><div class="grp cur"><b>ANSYS Tools</b><a href="Ansys-Scripts.html">Ansys Scripts</a><a href="APDL-Seismic-Analysis.html">APDL Seismic Analysis</a><a href="Extract-Nodal-Load.html" class="on">Extract Nodal Load</a><a href="Modal-to-Word.html">Modal to Word</a></div><div class="grp"><b>Calculation Tools</b><a href="Weld-Moment-of-Inertia.html">Weld Moment of Inertia</a><a href="AutoPlot-Excel-to-Word.html">AutoPlot Excel to Word</a><a href="PyMathcad-Worksheet.html">PyMathcad Worksheet</a><a href="Modern-Portfolio-Theory.html">Modern Portfolio Theory</a></div><a href="Download.html">Download</a></div><div class="l-ko"><a href="./">홈</a><a href="About.html">소개</a><div class="grp"><b>배경 이론</b><a href="Seismic-Analysis.html">내진해석</a><a href="Floor-Response-Spectrum.html">층응답스펙트럼(FRS)</a></div><div class="grp"><b>Spectrum 도구</b><a href="Coherence.html">Coherence</a><a href="SRS-Analysis-Transfer.html">SRS 분석</a><a href="FFT-Analyzer.html">FFT 분석기</a><a href="RRS-Verification.html">RRS 검증</a></div><div class="grp cur"><b>ANSYS 도구</b><a href="Ansys-Scripts.html">Ansys Scripts</a><a href="APDL-Seismic-Analysis.html">APDL 내진해석</a><a href="Extract-Nodal-Load.html" class="on">Nodal Load 추출</a><a href="Modal-to-Word.html">Modal 결과 Word 변환</a></div><div class="grp"><b>계산 도구</b><a href="Weld-Moment-of-Inertia.html">용접부 단면2차모멘트</a><a href="AutoPlot-Excel-to-Word.html">AutoPlot Excel→Word</a><a href="PyMathcad-Worksheet.html">PyMathcad Worksheet</a><a href="Modern-Portfolio-Theory.html">현대 포트폴리오 이론</a></div><a href="Download.html">다운로드</a></div></div>
+    <!-- [홈 메뉴 끝] -->
+  <div class="search"><span>⌕</span><input type="search" placeholder="Search pages…" aria-label="Search"><div class="sres"></div></div>
+  <span class="lang"><button data-l="en">EN</button> · <button data-l="ko">한국어</button></span>
+  <button class="mbtn" id="mbtn" aria-label="Menu">☰</button>
+</header>
+<main class="wrap">
+<!-- 본문 시작 -->
+<div class="crumb"><a href="./"><span class="l-en">Home</span><span class="l-ko">홈</span></a> › <span class="l-en">ANSYS Tools</span><span class="l-ko">ANSYS 도구</span> › <a href="Extract-Nodal-Load.html"><span class="l-en">Extract Nodal Load</span><span class="l-ko">Nodal Load 추출</span></a> › <b><span class="l-en">Calculation</span><span class="l-ko">계산과정</span></b></div>
+<section class="hero2 noside"><div class="ht"><small><span class="l-en">CALCULATION</span><span class="l-ko">계산과정</span></small><h1><span class="l-en">Extract Nodal Load Calculation</span><span class="l-ko">Nodal Load 추출 계산과정</span></h1><div class="hbtn"><a class="btn" href="Extract-Nodal-Load.html"><span class="l-en">← Extract Nodal Load</span><span class="l-ko">← Nodal Load 추출</span></a></div></div></section>
+<nav class="mtoc"><a href="#sec-c0df"><span class="l-en">1. File Reading</span><span class="l-ko">1. 파일 읽기</span></a><a href="#sec-bb3c"><span class="l-en">2. Total Values</span><span class="l-ko">2. 합계값</span></a><a href="#sec-f563"><span class="l-en">3. Node Results</span><span class="l-ko">3. Node 결과</span></a><a href="#sec-8e77"><span class="l-en">4. Excel Output</span><span class="l-ko">4. Excel 출력</span></a><a href="#block-4"><span class="l-en">Anchor Load Example</span><span class="l-ko">Anchor 하중 예제</span></a></nav>
+<div class="grid">
+<nav class="card toc"><b><span class="l-en">ON THIS PAGE</span><span class="l-ko">이 페이지</span></b><a href="#sec-c0df"><span class="l-en">1. File Reading</span><span class="l-ko">1. 파일 읽기</span></a><a href="#sec-bb3c"><span class="l-en">2. Total Values</span><span class="l-ko">2. 합계값</span></a><a href="#sec-f563"><span class="l-en">3. Node Results</span><span class="l-ko">3. Node 결과</span></a><a href="#sec-8e77"><span class="l-en">4. Excel Output</span><span class="l-ko">4. Excel 출력</span></a><a href="#block-4"><span class="l-en">Anchor Load Example</span><span class="l-ko">Anchor 하중 예제</span></a></nav>
+<article>
+<section class="card sec" id="sec-c0df">
+<h2><span class="l-en">1. File Reading</span><span class="l-ko">1. 파일 읽기</span></h2><div class="eqs">
+<figure class="eq"><figcaption><span class="l-en">Encoding Fallback</span><span class="l-ko">인코딩 순차 적용</span></figcaption><img src="images/e_eq_read1.png" alt="Encoding Fallback" loading="lazy" width="929" height="156"></figure>
+<figure class="eq"><figcaption><span class="l-en">Number Tokens</span><span class="l-ko">숫자 토큰 분리</span></figcaption><img src="images/e_eq_read2.png" alt="Number Tokens" loading="lazy" width="909" height="162"></figure></div>
+<p class="where"><span class="l-en"><i>where</i><br>num : pattern of a numeric token<br><i>d</i><sup>+</sup> : one or more digits<br>[±] : optional sign<br><i>E</i> : exponent mark<br><br>ANSYS output files differ in encoding and line format depending on version and settings, so reading them reliably comes first.<br>The program tries several encodings in turn, splits each line on whitespace and keeps only the numeric tokens.<br>Values in exponent notation or with negative signs are not missed this way.</span><span class="l-ko">여기서<br>num : 숫자 토큰의 형식<br><i>d</i><sup>+</sup> : 한 자리 이상의 숫자<br>[±] : 부호(있을 수도 없을 수도 있음)<br><i>E</i> : 지수 표기<br><br>ANSYS 출력 파일은 버전과 설정에 따라 인코딩과 줄 형식이 다르기 때문에, 우선 파일을 안정적으로 읽는 것이 중요합니다.<br>프로그램은 여러 인코딩을 차례로 시도하고, 각 줄을 공백 기준으로 나눈 뒤 숫자 토큰만 골라 냅니다.<br>이렇게 하면 지수 표기나 음수가 섞인 값도 놓치지 않습니다.</span></p></section>
+<section class="card sec" id="sec-bb3c">
+<h2><span class="l-en">2. Total Values</span><span class="l-ko">2. 합계값</span></h2><div class="eqs">
+<figure class="eq"><figcaption><span class="l-en">Last TOTAL Block</span><span class="l-ko">마지막 TOTAL 블록</span></figcaption><img src="images/e_eq_total1.png" alt="Last TOTAL Block" loading="lazy" width="810" height="135"></figure>
+<figure class="eq"><figcaption><span class="l-en">VALUE Row Fallback</span><span class="l-ko">VALUE 행 대체</span></figcaption><img src="images/e_eq_total2.png" alt="VALUE Row Fallback" loading="lazy" width="864" height="135"></figure></div>
+<p class="where"><span class="l-en"><i>where</i><br><b>T</b> : total reaction (sum of all supports)<br>VALUE<sub><i>last</i></sub> : last VALUE row in the file<br><i>F</i><sub><i>X</i></sub>, <i>F</i><sub><i>Y</i></sub>, <i>F</i><sub><i>Z</i></sub> : reaction forces<br><i>M</i><sub><i>X</i></sub>, <i>M</i><sub><i>Y</i></sub>, <i>M</i><sub><i>Z</i></sub> : reaction moments<br><i>n</i><sub><i>num</i></sub> : number of numeric tokens in a row<br><br>The TOTAL value in the reaction output is the sum of all support reactions and should equal the seismic load applied to the whole model.<br>The program reads the last TOTAL block in the file and falls back to the VALUE row when the format differs.<br>This value serves as a check that every node result was read.</span><span class="l-ko">여기서<br><b>T</b> : 전체 반력(모든 지지점의 합)<br>VALUE<sub><i>last</i></sub> : 파일의 마지막 VALUE 행<br><i>F</i><sub><i>X</i></sub>, <i>F</i><sub><i>Y</i></sub>, <i>F</i><sub><i>Z</i></sub> : 반력<br><i>M</i><sub><i>X</i></sub>, <i>M</i><sub><i>Y</i></sub>, <i>M</i><sub><i>Z</i></sub> : 반력 모멘트<br><i>n</i><sub><i>num</i></sub> : 한 행의 숫자 토큰 수<br><br>반력 출력의 TOTAL 값은 모든 지지점 반력의 합으로, 모델 전체에 작용한 지진 하중과 같아야 합니다.<br>프로그램은 파일의 마지막 TOTAL 블록을 읽고, 형식이 다를 때는 VALUE 행으로 대체합니다.<br>그래서 이 값으로 Node별 결과가 빠짐없이 읽혔는지 검산할 수 있습니다.</span></p></section>
+<section class="card sec" id="sec-f563">
+<h2><span class="l-en">3. Node Results</span><span class="l-ko">3. Node 결과</span></h2><div class="eqs">
+<figure class="eq"><figcaption><span class="l-en">Row Filter</span><span class="l-ko">행 필터</span></figcaption><img src="images/e_eq_node1.png" alt="Row Filter" loading="lazy" width="744" height="138"></figure>
+<figure class="eq"><figcaption><span class="l-en">Row Order</span><span class="l-ko">행 순서</span></figcaption><img src="images/e_eq_node2.png" alt="Row Order" loading="lazy" width="700" height="135"></figure></div>
+<p class="where"><span class="l-en"><i>where</i><br><i>N</i> : node number (positive integer)<br><i>ℤ</i><sup>+</sup> : set of positive integers<br><i>n</i><sub><i>num</i></sub> : number of numeric tokens in a row<br><i>F</i>, <i>M</i> : reaction forces and moments<br><i>k</i> : row index<br><br>The anchor check needs FX, FY and FZ at each support node.<br>The program keeps only the rows that start with a node number and preserves the output order so the values are easy to compare with the original table.<br>These values become the input for the bolt tension and shear check.</span><span class="l-ko">여기서<br><i>N</i> : Node 번호(양의 정수)<br><i>ℤ</i><sup>+</sup> : 양의 정수 집합<br><i>n</i><sub><i>num</i></sub> : 한 행의 숫자 토큰 수<br><i>F</i>, <i>M</i> : 반력과 반력 모멘트<br><i>k</i> : 행 번호<br><br>Anchor 검토에는 각 지지 Node의 FX, FY, FZ가 필요합니다.<br>프로그램은 Node 번호로 시작하는 행만 골라 내고, 출력 순서를 유지해서 원래 표와 쉽게 대조할 수 있게 합니다.<br>이렇게 정리한 값이 이후 Bolt 인장·전단 검토의 입력이 됩니다.</span></p></section>
+<section class="card sec" id="sec-8e77">
+<h2><span class="l-en">4. Excel Output</span><span class="l-ko">4. Excel 출력</span></h2><div class="eqs">
+<figure class="eq"><figcaption><span class="l-en">Sheet Naming</span><span class="l-ko">시트 이름</span></figcaption><img src="images/e_eq_excel1.png" alt="Sheet Naming" loading="lazy" width="752" height="135"></figure>
+<figure class="eq"><figcaption><span class="l-en">Block Write and Format</span><span class="l-ko">블록 쓰기와 서식</span></figcaption><img src="images/e_eq_excel2.png" alt="Block Write and Format" loading="lazy" width="850" height="135"></figure></div>
+<p><span class="l-en">When the results for each direction are in separate files, mistakes creep in while moving them into a calculation.<br>The program creates a sheet for each direction and writes the node values and totals in the same format.<br>With no manual copying, transfer errors are reduced as well.</span><span class="l-ko">방향별 결과가 서로 다른 파일에 있으면, 계산서로 옮길 때 실수가 생기기 쉽습니다.<br>프로그램은 방향마다 시트를 만들고, Node별 값과 합계를 같은 서식으로 씁니다.<br>손으로 복사하는 과정이 없어지므로 전달 오류도 줄어듭니다.</span></p></section>
+<section class="card sec" id="block-4"><small class="ey"><span class="l-en">EXAMPLE 2</span><span class="l-ko">예제문제 2</span></small>
+<h2><span class="l-en">Anchor Load Example</span><span class="l-ko">Anchor 하중 예제</span></h2>
+<p><span class="l-en">This example reads the three SSE reaction listings (X, Y and Z spectra, 3 % damping) of the synthetic 412 kg steel cabinet with All mode, so each of the four anchor nodes gets FX, FY and FZ in three sheets. The directions are then combined by SRSS per node: node 64 governs the shear with 5,443 N and node 43 governs the tension with 11,915 N, the seismic part to which dead load and bolt prying are added for the anchor check.</span><span class="l-ko">이번 예제에서는 합성 모델인 412 kg 강재 캐비닛의 SSE 반력 출력 3개(X, Y, Z Spectrum, Damping 3 %)를 All 모드로 읽습니다.<br>Anchor Node 4개마다 FX, FY, FZ가 시트 3장에 정리됩니다.<br>Node별로 세 방향을 SRSS로 조합하면, 전단은 Node 64(5,443 N), 인장은 Node 43(11,915 N)이 지배합니다.<br>한마디로, 이 값은 지진 하중분이라는 뜻입니다. 실제 Anchor 검토에서는 여기에 자중과 Bolt Prying을 더합니다.</span></p><div class="figs">
+<figure><img src="images/e_ex2_input.png" alt="" loading="lazy" width="1474" height="667"></figure>
+<figure><img src="images/e_ex2_result.png" alt="" loading="lazy" width="1575" height="642"></figure></div></section></article></div>
+<!-- 본문 끝 -->
+</main>
+<footer class="foot"><span><span class="l-en">© 2025 Lee Sung-hyung</span><span class="l-ko">© 2025 이성형</span></span><a href="mailto:mguklee0505@naver.com">mguklee0505@naver.com</a></footer>
+<script src="home/page.js"></script>
+</body>
+</html>

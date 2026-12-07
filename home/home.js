@@ -1,0 +1,150 @@
+/* leesunghyung.com 홈 화면 동작 (index.html·KO-Home.html 공용)
+   - 3D 시험장(lab.js) 상태를 받아 단계·LED·그래프를 갱신합니다.
+   - 메뉴(☰)·검색·탭·확대 버튼을 처리합니다.
+   - 계산은 모두 브라우저 안의 알고리즘(Newmark 적분)이며, 외부 서버·AI를 쓰지 않습니다. */
+(function () {
+  const $ = id => document.getElementById(id);
+  let KO = document.documentElement.lang === 'ko', T, LISTS;
+  const TT = { ko: {
+    steps: [['⇣', '입고'], ['⛟', '설치'], ['∿', 'Resonance search'], ['O', 'OBE'], ['S', 'SSE'], ['✓', '판정'], ['⇡', '반출']],
+    now: ['화물차가 시험장에 들어옵니다', '', '고유진동수를 찾습니다 (sine sweep)', '운전기준지진(OBE), FRS의 ½', '안전정지지진(SSE), 목표 FRS', 'TRS와 FRS를 비교합니다', '화물차에 실어 내보냅니다'],
+    fork: '지게차가 캐비닛을 내립니다', rig: '호이스트에 줄을 겁니다', hoist: '호이스트로 진동대에 올립니다',
+    wait: '● 대기', inst: '● 설치 중', rs: '● Resonance search', shake: '● 가진 중 · ', done: '● 시험 완료',
+    pts: '% 지점 만족', sofar: '현재 ', pass: '100% ✓ 합격', mx: ' 최대',
+    thLive: '진동대 X · 캐비닛 상단 X · 최근 2.4 s', thAll: 'SSE 입력 전체 X',
+    open: '열기 ↗', read: '보기 →', web: '<u>Web App</u> 브라우저에서 바로 계산', none: '찾는 페이지가 없습니다'
+  }, en: {
+    steps: [['⇣', 'Receiving'], ['⛟', 'Installation'], ['∿', 'Resonance search'], ['O', 'OBE'], ['S', 'SSE'], ['✓', 'Evaluation'], ['⇡', 'Shipping']],
+    now: ['Truck arriving at the lab', '', 'Finding natural frequencies (sine sweep)', 'Operating basis earthquake, ½ FRS', 'Safe shutdown earthquake, full FRS', 'Comparing TRS with FRS', 'Back on the truck'],
+    fork: 'Forklift unloading the cabinet', rig: 'Rigging the cabinet to the hoist', hoist: 'Hoist lowering it onto the table',
+    wait: '● Waiting', inst: '● Installing', rs: '● Resonance search', shake: '● Shaking · ', done: '● Test complete',
+    pts: '% of points', sofar: '', pass: '100% ✓ pass', mx: ' max',
+    thLive: 'table X · cabinet top X · last 2.4 s', thAll: 'full SSE input X',
+    open: 'Open ↗', read: 'Read →', web: '<u>Web App</u> runs in the browser', none: 'No matching page'
+  } };
+  const P = (en, ko) => KO ? ko : en;
+  /* 프로젝트 목록 (홈 오른쪽 아래 카드). 그림은 images/home/ */
+  const mkLists = () => ({
+    projects: [
+      { web: 1, name: P('Weld Moment of Inertia', '용접부 단면2차모멘트'), href: 'tools/weld-moi-calculator.html' },
+      { ic: 'fft', name: P('FFT Analyzer', 'FFT 분석기'), sub: 'Spectrum · Python', href: 'FFT-Analyzer.html' },
+      { ic: 'rrs', name: P('RRS Verification', 'RRS 검증'), sub: 'Spectrum · Python', href: 'RRS-Verification.html' },
+      { ic: 'apdl', name: P('APDL Seismic Analysis', 'APDL 내진해석'), sub: 'ANSYS · APDL', href: 'APDL-Seismic-Analysis.html' },
+      { ic: 'nodal', name: P('Extract Nodal Load', 'Nodal Load 추출'), sub: 'ANSYS · Python', href: 'Extract-Nodal-Load.html' },
+      { ic: 'modal', name: P('Modal to Word', 'Modal 결과 Word 변환'), sub: 'ANSYS · Python', href: 'Modal-to-Word.html' },
+      { ic: 'autoplot', name: P('AutoPlot Excel to Word', 'AutoPlot Excel→Word'), sub: 'Calculation · Python', href: 'AutoPlot-Excel-to-Word.html' },
+      { ic: 'mathcad', name: P('PyMathcad Worksheet', 'PyMathcad Worksheet'), sub: 'Calculation · Python', href: 'PyMathcad-Worksheet.html' }
+    ],
+    background: [
+      { sym: '∿', name: P('Seismic Analysis', '내진해석'), sub: P('Response spectrum and time history', 'Response spectrum과 Time history'), href: 'Seismic-Analysis.html' },
+      { sym: '▤', name: P('Floor Response Spectrum', '층응답스펙트럼(FRS)'), sub: P('3-story building example', '3층 건물 예제'), href: 'Floor-Response-Spectrum.html' },
+      { sym: '≈', name: 'Coherence', sub: P('Statistical independence of input motions', '입력 지진파의 통계적 독립성'), href: 'Coherence.html' },
+      { sym: '◎', name: P('SRS Analysis Transfer', 'SRS 분석'), sub: P('Shock response spectrum', 'Shock response spectrum'), href: 'SRS-Analysis-Transfer.html' }
+    ],
+    download: [
+      { sym: '⇩', name: P('Download', '다운로드'), sub: P('Programs and example files', '프로그램과 예제 파일'), href: 'Download.html' },
+      { sym: 'i', name: P('About', '소개'), sub: P('Who runs this site', '이 사이트를 만든 사람'), href: 'About.html' }
+    ]
+  });
+  const row = t => t.web
+    ? `<a class="trow web" href="${t.href}"><span class="wi">⌗</span><div><b>${t.name}</b><small>${T.web}</small></div><em>${T.open}</em></a>`
+    : `<a class="trow" href="${t.href}">${t.ic ? `<img src="images/home/ic_${t.ic}.png" alt="">` : `<span class="wi sym">${t.sym}</span>`}<div><b>${t.name}</b><small>${t.sub}</small></div><em>${T.read}</em></a>`;
+  let showTab = function (k) { $('tl').innerHTML = LISTS[k].map(row).join(''); document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.k === k)) }
+  document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => showTab(b.dataset.k));
+  let tab = 'projects';
+  const _show = showTab; showTab = k => { tab = k; _show(k) };
+
+  /* 메뉴(☰) */
+  $('mbtn').onclick = e => { e.stopPropagation(); document.body.classList.toggle('menu') };
+  document.addEventListener('click', e => { if (!e.target.closest('.top')) document.body.classList.remove('menu') });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { document.body.classList.remove('menu'); document.querySelectorAll('.sres').forEach(r => r.classList.remove('show')) } });
+
+  /* 검색: 메뉴에 있는 페이지 이름으로 찾기 */
+  let PAGES = [];
+  function mkPages() { PAGES = []; const seen = new Set();
+  document.querySelectorAll('.hnav.l-' + (KO ? 'ko' : 'en') + ' a').forEach(a => { const h = a.getAttribute('href'); if (!h || seen.has(h)) return; seen.add(h); const g = a.closest('.dd'); PAGES.push({ name: a.textContent.trim(), grp: g ? g.querySelector('button').textContent.trim() : '', href: h }) });
+  LISTS.projects.filter(p => p.web).forEach(p => PAGES.push({ name: p.name + ' · Web App', grp: 'Web App', href: p.href })) }
+  const norm = s => s.toLowerCase().replace(/[\s\-·()→]/g, '');
+  const ph = document.querySelector('.search input');
+   document.querySelector('.search').addEventListener('click', () => ph.focus()); document.querySelectorAll('.sheet input').forEach(i => i.placeholder = ph.placeholder);
+  document.querySelectorAll('.search input, .sheet input').forEach(inp => {
+    const box = inp.parentElement.querySelector('.sres');
+    const run = () => { const q = norm(inp.value); if (!q) { box.classList.remove('show'); return }
+      const hit = PAGES.filter(p => norm(p.name + p.grp).includes(q)).slice(0, 8);
+      box.innerHTML = hit.length ? hit.map((p, i) => `<a href="${p.href}"${i ? '' : ' class="hi"'}>${p.name}<small>${p.grp}</small></a>`).join('') : `<p>${T.none}</p>`; box.classList.add('show') };
+    inp.addEventListener('input', run); inp.addEventListener('focus', run);
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter') { const a = box.querySelector('a'); if (a) location.href = a.getAttribute('href') } });
+    inp.addEventListener('blur', () => setTimeout(() => box.classList.remove('show'), 200));
+  });
+
+  /* 시험 단계 표시 */
+  $('mSeg').innerHTML = '<i></i>'.repeat(7);
+  function mkSteps() { $('steps').querySelectorAll('.st').forEach(e => e.remove()); $('steps').insertAdjacentHTML('beforeend', T.steps.map((s, i) => `<div class="st" id="st${i}"><i>${s[0]}</i>${s[1]}</div>`).join('')) }
+  /* 언어 바꾸기: 한 페이지 안에서 영어·한국어 (선택은 브라우저에 기억) */
+  function setLang(l) {
+    KO = l === 'ko'; T = TT[l]; LISTS = mkLists(); document.documentElement.lang = l;
+    try { localStorage.setItem('lang', l) } catch (e) {}
+    document.title = KO ? '이성형 · 원자력 기기 내진검증' : 'Lee Sunghyung · Nuclear Equipment Seismic Qualification';
+    document.querySelectorAll('.search input, .sheet input').forEach(i => i.placeholder = KO ? '페이지 찾기…' : 'Search pages…');
+    showTab(tab); mkPages(); mkSteps(); last = 0;
+  }
+  document.querySelectorAll('.lang button').forEach(b => b.onclick = () => setLang(b.dataset.l));
+
+  /* 목표 FRS: 사이트 FRS 페이지 3층 건물 예제 Roof FRS (±15 % 확폭, 3 %), X·Y 같은 값. OBE 구간은 ½ */
+  const RP = FRSREC.f.map((f, i) => [f, FRSREC.sa[i]]);
+  const frs = f => { for (let i = 0; i < RP.length - 1; i++) { const [a, b] = [RP[i], RP[i + 1]]; if (f <= b[0]) { const u = Math.log(f / a[0]) / Math.log(b[0] / a[0]); return Math.exp(Math.log(a[1]) + u * (Math.log(b[1]) - Math.log(a[1]))) } } return RP[RP.length - 1][1] };
+  function cv(id) { const c = $(id), r = c.getBoundingClientRect(), d = Math.min(devicePixelRatio, 2); c.width = r.width * d; c.height = r.height * d; const x = c.getContext('2d'); x.setTransform(d, 0, 0, d, 0, 0); return [x, r] }
+  function drawR(S) {
+    const [x, r] = cv('cR'), k = S.lvl === 'obe' ? .5 : 1, L = 30, Tp = 6, B = 16, W = r.width - L - 4, H = r.height - Tp - B, m = k < 1 ? 2.4 : 4.8;
+    const X = f => L + Math.log(f / 0.5) / Math.log(100) * W, Y = v => Tp + H - Math.min(v, m) / m * H;
+    x.font = '10px Inter'; x.fillStyle = '#8a929a'; x.strokeStyle = '#e3e6ea'; x.lineWidth = 1; x.textAlign = 'right'; x.textBaseline = 'middle';
+    for (let v = 0; v <= m + 1e-9; v += m / 3) { x.beginPath(); x.moveTo(L, Y(v)); x.lineTo(L + W, Y(v)); x.stroke(); x.fillText(v ? (+v.toFixed(1)) + ' g' : '0', L - 4, Y(v)) }
+    x.textAlign = 'center'; x.textBaseline = 'top'; for (const f of [0.5, 1, 5, 10, 50]) x.fillText(f + (f == 50 ? ' Hz' : ''), Math.min(X(f), L + W - 12), Tp + H + 3);
+    x.setLineDash([4, 3]); x.strokeStyle = '#16181b'; x.lineWidth = 1.4; x.beginPath(); for (let i = 0; i <= 80; i++) { const f = 0.5 * Math.pow(100, i / 80); i ? x.lineTo(X(f), Y(frs(f) * k)) : x.moveTo(X(f), Y(frs(f) * k)) } x.stroke(); x.setLineDash([]);
+    if (!S.shaking && !S.final) return; const FR = Cabinet.FR, G = S.G;
+    for (const [a, col] of [[S.SY.mx, '#2f6fe0'], [S.SX.mx, '#e0442f']]) { x.strokeStyle = col; x.lineWidth = 1.8; x.beginPath(); FR.forEach((f, j) => { j ? x.lineTo(X(f), Y(a[j] / G)) : x.moveTo(X(f), Y(a[j] / G)) }); x.stroke() }
+  }
+  function drawT(S) {
+    const [x, r] = cv('cT'), L = 30, W = r.width - L - 4, H = r.height - 14, mid = 7 + H / 2;
+    x.font = '10px Inter'; x.fillStyle = '#8a929a'; x.strokeStyle = '#e3e6ea'; x.lineWidth = 1; x.textAlign = 'right'; x.textBaseline = 'middle';
+    let A, B, m = .5;
+    if (S.final) { const X = FRSREC.x, pk = Math.max(...X.map(Math.abs)); let e = X.length - 1; while (e > 0 && Math.abs(X[e]) < .03 * pk) e--; A = X.slice(0, e + 1).filter((_, i) => i % 4 === 0); B = null; $('thL').textContent = T.thAll }
+    else { const n = 240; A = []; B = []; for (let i = 0; i < n; i++) { const j = (S.hI - n + i + S.HN) % S.HN; A.push(S.shaking ? S.hG[j] : 0); B.push(S.shaking ? S.hT[j] : 0) } $('thL').textContent = T.thLive }
+    for (const v of A) m = Math.max(m, Math.abs(v)); if (B) for (const v of B) m = Math.max(m, Math.abs(v)); m = Math.ceil(m);
+    for (const v of [-m, 0, m]) { const y = mid - v / m * H / 2; x.beginPath(); x.moveTo(L, y); x.lineTo(L + W, y); x.stroke(); x.fillText(v ? v + ' g' : '0', L - 4, y) }
+    const line = (a, col, lw) => { x.strokeStyle = col; x.lineWidth = lw; x.beginPath(); a.forEach((v, i) => { const px = L + i / (a.length - 1) * W, py = mid - v / m * H / 2; i ? x.lineTo(px, py) : x.moveTo(px, py) }); x.stroke() };
+    line(A, '#9aa3ab', 1.1); if (B) line(B, '#e0442f', 1.4);
+  }
+
+  /* 3D 장면: 화면 폭에 따라 카메라 위치·확대 */
+  let last = 0, S0 = null;
+  const LO = { offset: [-0.08, 0.16], minAsp: 0, uz: 1, onTick: null };
+  const lay = () => { const m = innerWidth <= 1024; LO.offset = m ? [0, innerWidth <= 700 ? 0.06 : 0.02] : [-0.08, 0.16]; LO.minAsp = m ? 1.25 : 0; LO.zoom = m ? (innerWidth <= 700 ? .72 : .88) : 1 };
+  lay(); addEventListener('resize', lay);
+  const Z = document.querySelectorAll('.zoom button');
+  Z[0].onclick = () => LO.uz = Math.max(.55, LO.uz / 1.2); Z[1].onclick = () => LO.uz = Math.min(1.7, LO.uz * 1.2);
+  Z[2].onclick = () => S0 && S0.restart(); Z[3].onclick = () => LO.uz = 1;
+  LO.onTick = S => {
+    S0 = S; const n = performance.now(); if (n - last < 120 && window.__LT === undefined) return; last = n;
+    const st = S.stage, G = S.G, shaking = S.shaking, sweep = st === 2;
+    T.steps.forEach((_, i) => { $('st' + i).className = 'st' + (i < st ? ' done' : i === st ? ' now' : '') });
+    $('prog').style.width = (86 * st / 6) + '%';
+    [...$('mSeg').children].forEach((e, i) => e.className = i < st ? 'done' : i === st ? 'now' : '');
+    $('mStep').textContent = (st + 1) + '/7'; $('mName').textContent = T.steps[st][1];
+    const L = { pwr: 1, hyd: st >= 2 && st <= 4, daq: st >= 2 && st <= 5, run: shaking || sweep };
+    document.querySelectorAll('.leds span').forEach(e => { const k = e.dataset.k; e.className = (L[k] ? 'on' : '') + (k === 'run' && L[k] ? ' blink' : '') });
+    const pc = 'pill' + (shaking || sweep ? ' run' : ''), pt = shaking ? T.shake + S.lvl.toUpperCase() : sweep ? T.rs : st < 2 ? T.inst : T.done;
+    for (const id of ['pill', 'pill2']) { $(id).className = pc; $(id).textContent = pt }
+    $('sD').textContent = (shaking ? S.dTop : S.final ? S.peakD : 0).toFixed(2) + ' mm' + (S.final ? T.mx : '');
+    const now = st === 1 ? (S.where === 'fork' || S.t < 9.6 ? T.fork : S.where === 'ground' ? T.rig : T.hoist) : T.now[st];
+    $('tNow').textContent = now; $('mNow').textContent = now;
+    if (shaking || S.final) {
+      const k = S.lvl === 'obe' ? .5 : 1; let ok = 0; Cabinet.FR.forEach((f, j) => { if (Math.min(S.SX.mx[j], S.SY.mx[j]) / G >= frs(f) * k) ok++ });
+      const p = Math.round(ok / Cabinet.FR.length * 100); $('vd').textContent = S.final ? p + T.pts : T.sofar + p + (KO ? '% (진행 중)' : '% so far'); $('vd').style.color = p === 100 ? '#16a34a' : '#16181b';
+      $('sA').textContent = (S.peakG > 0.01 ? S.peakT / S.peakG : 0).toFixed(2) + '×'; if (S.final && p === 100) $('vd').textContent = T.pass;
+    } else { $('vd').textContent = '—'; $('sA').textContent = '0.00×' }
+    drawR(S); drawT(S);
+  };
+  setLang(KO ? 'ko' : 'en');
+  try { Lab.mount($('v3d'), LO) } catch (e) { document.body.classList.add('no3d'); console.warn(e) }
+})();

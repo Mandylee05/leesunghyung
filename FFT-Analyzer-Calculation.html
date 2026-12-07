@@ -1,431 +1,73 @@
 <!DOCTYPE html>
-<html style="font-size: 16px;" lang="en"><head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- 이 페이지 정보 -->
-    <title>FFT Analyzer Calculation</title>
-    <meta name="keywords" content="Coherence Function">
-    <meta name="description" content="">
-    <meta property="og:title" content="FFT Analyzer Calculation">
-    <meta property="og:description" content="">
-    <meta property="og:type" content="website">
-    <!-- [공통 HEAD 시작] 이 사이는 _common/head.html 내용으로 build.py 가 자동으로 채웁니다. 직접 고치지 마세요 -->
-    <meta name="theme-color" content="#478ac9">
-    <link rel="stylesheet" href="nicepage.css" media="screen">
-    <link rel="stylesheet" href="site.css" media="screen">
-    <link id="u-page-google-font" rel="stylesheet" href="https://fonts.googleapis.com/css2?display=swap&amp;family=Roboto:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900">
-    <script class="u-script" type="text/javascript" src="jquery.js" defer=""></script>
-    <script class="u-script" type="text/javascript" src="nicepage.js" defer=""></script>
-    <script type="text/javascript" src="site.js" defer=""></script>
-    <!-- [공통 HEAD 끝] -->
-    <!-- 이 페이지 전용 CSS -->
-    <link rel="stylesheet" href="FFT-Analyzer-Calculation.css" media="screen">
+<html lang="en" data-title-en="FFT Analyzer Calculation · Lee Sunghyung" data-title-ko="FFT 분석기 계산과정 · 이성형">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* 언어: 주소 ?lang=ko → 지난번 선택 → 브라우저 언어 순 */(function(){var l=null;try{l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('lang')}catch(e){}if(l!=='ko'&&l!=='en')l=(navigator.language||'').toLowerCase().indexOf('ko')===0?'ko':'en';document.documentElement.lang=l;try{localStorage.setItem('lang',l)}catch(e){};if(l==='ko')document.title=document.documentElement.getAttribute('data-title-ko')})();</script>
+<title>FFT Analyzer Calculation · Lee Sunghyung</title>
+<meta name="description" content="where dt : time step between samples t 0 , t N −1 : time of the first and last sample N : number of data points F s : sampling frequency Δ f : frequency re">
+<meta name="menu-here" content="FFT-Analyzer.html">
+<meta property="og:title" content="FFT Analyzer Calculation · Lee Sunghyung">
+<meta property="og:description" content="where dt : time step between samples t 0 , t N −1 : time of the first and last sample N : number of data points F s : sampling frequency Δ f : frequency re">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://www.leesunghyung.com/images/home/lab-still.jpg">
+<meta name="theme-color" content="#eef0f3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%233dff7a%22/%3E%3Ctext x=%2216%22 y=%2221%22 font-family=%22Arial%22 font-weight=%22700%22 font-size=%2211%22 fill=%22%230b2414%22 text-anchor=%22middle%22%3ELSH%3C/text%3E%3C/svg%3E">
+<link rel="canonical" href="https://www.leesunghyung.com/FFT-Analyzer-Calculation.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<!-- 모양: home/home.css(공통) + home/page.css(내부 페이지). 영어·한국어 글이 한 파일에 같이 있고 class l-en / l-ko 로 하나만 보입니다 -->
+<link rel="stylesheet" href="home/home.css">
+<link rel="stylesheet" href="home/page.css">
 </head>
-  <body data-path-to-root="./" data-include-products="false" class="u-body u-clearfix u-xl-mode" data-lang="en"><!-- [공통 머리글 시작] 이 사이는 _common/header.html, menu-en.txt, menu-ko.txt 로 build.py 가 자동으로 채웁니다 -->
-<header class="u-box-shadow u-clearfix u-gradient u-header u-header" id="header" data-animation-name="" data-animation-duration="0" data-animation-delay="0" data-animation-direction=""><div class="u-clearfix u-sheet u-sheet-1">
-        <nav class="u-align-right u-dropdown-icon u-menu u-menu-hamburger u-menu-open-right u-offcanvas u-menu-1" role="navigation" data-responsive-from="XL">
-          <div class="menu-collapse">
-            <a class="u-button-style u-custom-text-color u-custom-text-hover-color u-hamburger-link u-nav-link" aria-label="Open menu" aria-controls="bb96" href="#">
-              <svg class="u-svg-link" viewBox="0 0 24 24"><use xlink:href="#svg-8176"></use></svg>
-              <svg class="u-svg-content" version="1.1" id="svg-8176" viewBox="0 0 16 16" x="0px" y="0px" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg"><g><rect y="1" width="16" height="2"></rect><rect y="7" width="16" height="2"></rect><rect y="13" width="16" height="2"></rect>
-</g></svg>
-            </a>
-          </div>
-          <div class="u-custom-menu u-nav-container">
-            <ul role="menubar" class="u-nav u-unstyled"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-custom-color-1 u-text-hover-custom-color-3" href="./">Home</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-custom-color-1 u-text-hover-custom-color-3" href="About.html">About</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-custom-color-1 u-text-hover-custom-color-3" href="#">Background</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="Background menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Seismic-Analysis.html">Seismic Analysis</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Floor-Response-Spectrum.html">Floor Response Spectrum</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-custom-color-1 u-text-hover-custom-color-3" href="#">Spectrum Tools</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="Spectrum Tools menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Coherence.html">Coherence</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="SRS-Analysis-Transfer.html">SRS Analysis Transfer</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="FFT-Analyzer.html">FFT Analyzer</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="RRS-Verification.html">RRS Verification</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-custom-color-1 u-text-hover-custom-color-3" href="#">ANSYS Tools</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="ANSYS Tools menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Ansys-Scripts.html">Ansys Scripts</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="APDL-Seismic-Analysis.html">APDL Seismic Analysis</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Extract-Nodal-Load.html">Extract Nodal Load</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Modal-to-Word.html">Modal to Word</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-custom-color-1 u-text-hover-custom-color-3" href="#">Calculation Tools</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="Calculation Tools menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Weld-Moment-of-Inertia.html">Weld Moment of Inertia</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="AutoPlot-Excel-to-Word.html">AutoPlot Excel to Word</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="PyMathcad-Worksheet.html">PyMathcad Worksheet</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="MPT-English.html">Modern Portfolio Theory</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-custom-color-1 u-text-hover-custom-color-3" href="Download.html">Download</a>
-</li></ul>
-          </div>
-          <div id="bb96" role="region" aria-label="Menu panel" class="u-custom-menu u-nav-container-collapse">
-            <div class="u-container-style u-custom-color-1 u-inner-container-layout u-opacity u-opacity-95 u-sidenav">
-              <div class="u-inner-container-layout u-sidenav-overflow">
-                <div class="u-menu-close" tabindex="-1" aria-controls="bb96" aria-label="Close menu"></div>
-                <ul role="menubar" class="u-align-center u-nav u-popupmenu-items u-text-active-custom-color-3 u-text-custom-color-2 u-text-hover-palette-1-base u-unstyled u-nav-6"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="./">Home</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="About.html">About</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="#">Background</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="Background menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Seismic-Analysis.html">Seismic Analysis</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Floor-Response-Spectrum.html">Floor Response Spectrum</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="#">Spectrum Tools</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="Spectrum Tools menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Coherence.html">Coherence</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="SRS-Analysis-Transfer.html">SRS Analysis Transfer</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="FFT-Analyzer.html">FFT Analyzer</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="RRS-Verification.html">RRS Verification</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="#">ANSYS Tools</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="ANSYS Tools menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Ansys-Scripts.html">Ansys Scripts</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="APDL-Seismic-Analysis.html">APDL Seismic Analysis</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Extract-Nodal-Load.html">Extract Nodal Load</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Modal-to-Word.html">Modal to Word</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="#">Calculation Tools</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="Calculation Tools menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Weld-Moment-of-Inertia.html">Weld Moment of Inertia</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="AutoPlot-Excel-to-Word.html">AutoPlot Excel to Word</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="PyMathcad-Worksheet.html">PyMathcad Worksheet</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="MPT-English.html">Modern Portfolio Theory</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Download.html">Download</a>
-</li></ul>
-              </div>
-            </div>
-            <div class="u-custom-color-2 u-menu-overlay u-opacity u-opacity-70"></div>
-          </div>
-          <style class="menu-style">@media (max-width: 1199px) {
-                    [data-responsive-from="LG"] .u-nav-container {
-                        display: none;
-                    }
-                    [data-responsive-from="LG"] .menu-collapse {
-                        display: block;
-                    }
-                }</style>
-        </nav>
-        <img class="u-align-left u-image u-image-contain u-image-default u-preserve-proportions u-image-1" src="images/ae8ee035-170c-245c-ffb7-a8663eb57a17.png" alt="" data-image-width="1024" data-image-height="1024" data-href="./" data-page-id="77279015" title="Home">
-        <nav class="u-align-right u-dropdown-icon u-menu u-menu-hamburger u-menu-open-right u-offcanvas u-menu-2" role="navigation" data-responsive-from="XL">
-          <div class="menu-collapse">
-            <a class="u-button-style u-custom-text-color u-custom-text-hover-color u-hamburger-link u-nav-link" aria-label="Open menu" aria-controls="bb96" href="#">
-              <svg class="u-svg-link" viewBox="0 0 24 24"><use xlink:href="#svg-6881"></use></svg>
-              <svg class="u-svg-content" version="1.1" id="svg-6881" viewBox="0 0 16 16" x="0px" y="0px" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg"><g><rect y="1" width="16" height="2"></rect><rect y="7" width="16" height="2"></rect><rect y="13" width="16" height="2"></rect>
-</g></svg>
-            </a>
-          </div>
-          <div class="u-custom-menu u-nav-container">
-            <ul role="menubar" class="menu-ko u-nav u-unstyled"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-custom-color-1 u-text-hover-custom-color-3" href="KO-Home.html">홈</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-custom-color-1 u-text-hover-custom-color-3" href="KO-About.html">소개</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-custom-color-1 u-text-hover-custom-color-3" href="#">배경 이론</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="배경 이론 menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Seismic-Analysis.html">지진해석</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Floor-Response-Spectrum.html">층응답스펙트럼(FRS)</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-custom-color-1 u-text-hover-custom-color-3" href="#">Spectrum 도구</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="Spectrum 도구 menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Coherence.html">Coherence</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-SRS-Analysis-Transfer.html">SRS 분석</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-FFT-Analyzer.html">FFT 분석기</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-RRS-Verification.html">RRS 검증</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-custom-color-1 u-text-hover-custom-color-3" href="#">ANSYS 도구</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="ANSYS 도구 menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Ansys-Scripts.html">Ansys Scripts</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-APDL-Seismic-Analysis.html">APDL 지진해석</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Extract-Nodal-Load.html">Nodal Load 추출</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Modal-to-Word.html">Modal 결과 Word 변환</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-custom-color-1 u-text-hover-custom-color-3" href="#">계산 도구</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="계산 도구 menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Weld-Moment-of-Inertia.html">용접부 단면2차모멘트</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-AutoPlot-Excel-to-Word.html">AutoPlot Excel→Word</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-PyMathcad-Worksheet.html">PyMathcad Worksheet</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Modern-Portfolio-Theory.html">현대 포트폴리오 이론</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-custom-color-1 u-text-hover-custom-color-3" href="KO-Download.html">다운로드</a>
-</li></ul>
-          </div>
-          <div id="bb96" role="region" aria-label="Menu panel" class="u-custom-menu u-nav-container-collapse">
-            <div class="u-container-style u-custom-color-1 u-inner-container-layout u-opacity u-opacity-95 u-sidenav">
-              <div class="u-inner-container-layout u-sidenav-overflow">
-                <div class="u-menu-close" tabindex="-1" aria-controls="bb96" aria-label="Close menu"></div>
-                <ul role="menubar" class="u-align-center u-nav u-popupmenu-items u-text-active-custom-color-3 u-text-custom-color-2 u-text-hover-palette-1-base u-unstyled u-nav-16"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Home.html">홈</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-About.html">소개</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="#">배경 이론</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="배경 이론 menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Seismic-Analysis.html">지진해석</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Floor-Response-Spectrum.html">층응답스펙트럼(FRS)</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="#">Spectrum 도구</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="Spectrum 도구 menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Coherence.html">Coherence</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-SRS-Analysis-Transfer.html">SRS 분석</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-FFT-Analyzer.html">FFT 분석기</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-RRS-Verification.html">RRS 검증</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="#">ANSYS 도구</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="ANSYS 도구 menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Ansys-Scripts.html">Ansys Scripts</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-APDL-Seismic-Analysis.html">APDL 지진해석</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Extract-Nodal-Load.html">Nodal Load 추출</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Modal-to-Word.html">Modal 결과 Word 변환</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="#">계산 도구</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="계산 도구 menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Weld-Moment-of-Inertia.html">용접부 단면2차모멘트</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-AutoPlot-Excel-to-Word.html">AutoPlot Excel→Word</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-PyMathcad-Worksheet.html">PyMathcad Worksheet</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Modern-Portfolio-Theory.html">현대 포트폴리오 이론</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Download.html">다운로드</a>
-</li></ul>
-              </div>
-            </div>
-            <div class="u-custom-color-2 u-menu-overlay u-opacity u-opacity-70"></div>
-          </div>
-          <style class="menu-style">@media (max-width: 1199px) {
-                    [data-responsive-from="LG"] .u-nav-container {
-                        display: none;
-                    }
-                    [data-responsive-from="LG"] .menu-collapse {
-                        display: block;
-                    }
-                }</style>
-        </nav>
-        <p class="u-text u-text-1">
-          <a href="./" data-page-id="77279015" class="u-active-none u-border-none u-btn u-button-link u-button-style u-hover-none u-none u-text-palette-1-base">EN</a> | <a href="KO-Home.html" data-page-id="99432168" class="u-active-none u-border-none u-btn u-button-link u-button-style u-hover-none u-none u-text-palette-1-base">한국어</a>
-        </p>
-      </div></header>
-<!-- [공통 머리글 끝] -->
-    <section class="u-align-center u-clearfix u-container-align-center u-custom-color-2 u-section-1" id="sec-c0df">
-      <div class="u-clearfix u-sheet u-sheet-1">
-        <a href="FFT-Analyzer.html" data-page-id="249915627" class="u-active-custom-color-3 u-btn u-button-style u-custom-color-1 u-hover-custom-color-1 u-btn-1" title="FFT Analyzer">Return to the FFT Analyzer Page</a>
-        <h2 class="u-align-center u-text u-text-default u-text-1">1. Sampling Check</h2>
-        <div class="custom-expanded u-expanded-width-lg u-expanded-width-md u-expanded-width-sm u-expanded-width-xl u-layout-horizontal u-list u-list-1">
-          <div class="u-repeater u-repeater-1">
-            <div class="u-align-left u-container-align-center u-container-align-left u-container-style u-custom-item u-list-item u-repeater-item u-list-item-1">
-              <div class="u-container-layout u-similar-container u-container-layout-1">
-                <h4 class="u-align-center u-text u-text-2">Time Step &amp; Sampling Frequency</h4>
-                <img class="u-expanded-width u-image u-image-contain u-image-round u-radius u-image-1" alt="" data-image-width="377" data-image-height="319" src="images/fft_eq_sampling1.png">
-              </div>
-            </div>
-            <div class="u-align-left u-container-align-center u-container-align-left u-container-style u-custom-item u-list-item u-repeater-item u-list-item-2">
-              <div class="u-container-layout u-similar-container u-container-layout-2">
-                <h4 class="u-align-center u-text u-text-3">Frequency Resolution &amp; Nyquist</h4>
-                <img class="u-expanded-width u-image u-image-contain u-image-round u-radius u-image-2" alt="" data-image-width="249" data-image-height="324" src="images/fft_eq_sampling2.png">
-              </div>
-            </div>
-          </div>
-          <a class="u-absolute-vcenter u-gallery-nav u-gallery-nav-prev u-grey-70 u-icon-circle u-opacity u-opacity-70 u-spacing-10 u-text-white u-gallery-nav-1" href="#" role="button"><span aria-hidden="true">
-              <svg viewBox="0 0 451.847 451.847"><path d="M97.141,225.92c0-8.095,3.091-16.192,9.259-22.366L300.689,9.27c12.359-12.359,32.397-12.359,44.751,0
-c12.354,12.354,12.354,32.388,0,44.748L173.525,225.92l171.903,171.909c12.354,12.354,12.354,32.391,0,44.744
-c-12.354,12.365-32.386,12.365-44.745,0l-194.29-194.281C100.226,242.115,97.141,234.018,97.141,225.92z"></path></svg></span><span class="sr-only">
-              <svg viewBox="0 0 451.847 451.847"><path d="M97.141,225.92c0-8.095,3.091-16.192,9.259-22.366L300.689,9.27c12.359-12.359,32.397-12.359,44.751,0
-c12.354,12.354,12.354,32.388,0,44.748L173.525,225.92l171.903,171.909c12.354,12.354,12.354,32.391,0,44.744
-c-12.354,12.365-32.386,12.365-44.745,0l-194.29-194.281C100.226,242.115,97.141,234.018,97.141,225.92z"></path></svg></span>
-          </a>
-          <a class="u-absolute-vcenter u-gallery-nav u-gallery-nav-next u-grey-70 u-icon-circle u-opacity u-opacity-70 u-spacing-10 u-text-white u-gallery-nav-2" href="#" role="button"><span aria-hidden="true">
-              <svg viewBox="0 0 451.846 451.847"><path d="M345.441,248.292L151.154,442.573c-12.359,12.365-32.397,12.365-44.75,0c-12.354-12.354-12.354-32.391,0-44.744
-L278.318,225.92L106.409,54.017c-12.354-12.359-12.354-32.394,0-44.748c12.354-12.359,32.391-12.359,44.75,0l194.287,194.284
-c6.177,6.18,9.262,14.271,9.262,22.366C354.708,234.018,351.617,242.115,345.441,248.292z"></path></svg></span><span class="sr-only">
-              <svg viewBox="0 0 451.846 451.847"><path d="M345.441,248.292L151.154,442.573c-12.359,12.365-32.397,12.365-44.75,0c-12.354-12.354-12.354-32.391,0-44.744
-L278.318,225.92L106.409,54.017c-12.354-12.359-12.354-32.394,0-44.748c12.354-12.359,32.391-12.359,44.75,0l194.287,194.284
-c6.177,6.18,9.262,14.271,9.262,22.366C354.708,234.018,351.617,242.115,345.441,248.292z"></path></svg></span>
-          </a>
-        </div>
-      </div>
-    </section>
-    <section class="u-align-center u-clearfix u-container-align-center u-custom-color-2 u-section-2" id="block-5">
-      <div class="u-clearfix u-sheet u-sheet-1">
-        <p class="u-align-center u-text u-text-1"><span style="display:inline-block;text-align:left"><i>where</i>
-            <br>&nbsp;&nbsp;<i>dt</i> : time step between samples<br>&nbsp;&nbsp;<i>t</i>
-            <sub>0</sub>, <i>t</i>
-            <sub><i>N</i>−1
-            </sub> : time of the first and last sample<br>&nbsp;&nbsp;<i>N</i> : number of data points<br>&nbsp;&nbsp;<i>F</i>
-            <sub><i>s</i>
-            </sub> : sampling frequency<br>&nbsp;&nbsp;Δ<i>f</i> : frequency resolution<br>&nbsp;&nbsp;<i>f</i>
-            <sub><i>Nyq</i>
-            </sub> : Nyquist frequency</span>
-          <br>
-          <br>FFT results depend on the sampling conditions, so the time step (dt) and the number of points (N) are checked first.<br>Components above the Nyquist frequency, half of the sampling frequency Fs = 1/dt, are distorted by aliasing, and the frequency resolution is Fs/N.<br>Since the range of interest in seismic qualification is 0.5–50 Hz, the Nyquist frequency should be well above 50 Hz.
-        </p>
-      </div>
-    </section>
-    <section class="u-align-center u-clearfix u-container-align-center u-custom-color-2 u-section-3" id="sec-bb3c">
-      <div class="u-clearfix u-sheet u-sheet-1">
-        <h2 class="u-align-center u-text u-text-default u-text-1">2. FFT Calculation</h2>
-        <div class="custom-expanded u-expanded-width-lg u-expanded-width-md u-expanded-width-sm u-expanded-width-xl u-layout-horizontal u-list u-list-1">
-          <div class="u-repeater u-repeater-1">
-            <div class="u-align-left u-container-align-left u-container-style u-list-item u-repeater-item">
-              <div class="u-container-layout u-similar-container u-valign-top u-container-layout-1">
-                <h4 class="u-align-center u-text u-text-2">Discrete Fourier Transform</h4>
-                <img class="u-image u-image-contain u-image-round u-radius u-image-1" alt="" data-image-width="551" data-image-height="263" src="images/fft_eq_fft1.png">
-              </div>
-            </div>
-            <div class="u-align-left u-container-align-left u-container-style u-list-item u-repeater-item">
-              <div class="u-container-layout u-similar-container u-valign-top u-container-layout-2">
-                <h4 class="u-align-center u-text u-text-3">Frequency of Each Bin</h4>
-                <img class="u-image u-image-contain u-image-round u-radius u-image-2" alt="" data-image-width="379" data-image-height="324" src="images/fft_eq_fft2.png">
-              </div>
-            </div>
-          </div>
-          <a class="u-absolute-vcenter u-gallery-nav u-gallery-nav-prev u-grey-70 u-icon-circle u-opacity u-opacity-70 u-spacing-10 u-text-white u-gallery-nav-1" href="#" role="button"><span aria-hidden="true">
-              <svg viewBox="0 0 451.847 451.847"><path d="M97.141,225.92c0-8.095,3.091-16.192,9.259-22.366L300.689,9.27c12.359-12.359,32.397-12.359,44.751,0
-c12.354,12.354,12.354,32.388,0,44.748L173.525,225.92l171.903,171.909c12.354,12.354,12.354,32.391,0,44.744
-c-12.354,12.365-32.386,12.365-44.745,0l-194.29-194.281C100.226,242.115,97.141,234.018,97.141,225.92z"></path></svg></span><span class="sr-only">
-              <svg viewBox="0 0 451.847 451.847"><path d="M97.141,225.92c0-8.095,3.091-16.192,9.259-22.366L300.689,9.27c12.359-12.359,32.397-12.359,44.751,0
-c12.354,12.354,12.354,32.388,0,44.748L173.525,225.92l171.903,171.909c12.354,12.354,12.354,32.391,0,44.744
-c-12.354,12.365-32.386,12.365-44.745,0l-194.29-194.281C100.226,242.115,97.141,234.018,97.141,225.92z"></path></svg></span>
-          </a>
-          <a class="u-absolute-vcenter u-gallery-nav u-gallery-nav-next u-grey-70 u-icon-circle u-opacity u-opacity-70 u-spacing-10 u-text-white u-gallery-nav-2" href="#" role="button"><span aria-hidden="true">
-              <svg viewBox="0 0 451.846 451.847"><path d="M345.441,248.292L151.154,442.573c-12.359,12.365-32.397,12.365-44.75,0c-12.354-12.354-12.354-32.391,0-44.744
-L278.318,225.92L106.409,54.017c-12.354-12.359-12.354-32.394,0-44.748c12.354-12.359,32.391-12.359,44.75,0l194.287,194.284
-c6.177,6.18,9.262,14.271,9.262,22.366C354.708,234.018,351.617,242.115,345.441,248.292z"></path></svg></span><span class="sr-only">
-              <svg viewBox="0 0 451.846 451.847"><path d="M345.441,248.292L151.154,442.573c-12.359,12.365-32.397,12.365-44.75,0c-12.354-12.354-12.354-32.391,0-44.744
-L278.318,225.92L106.409,54.017c-12.354-12.359-12.354-32.394,0-44.748c12.354-12.359,32.391-12.359,44.75,0l194.287,194.284
-c6.177,6.18,9.262,14.271,9.262,22.366C354.708,234.018,351.617,242.115,345.441,248.292z"></path></svg></span>
-          </a>
-        </div>
-      </div>
-    </section>
-    <section class="u-align-center u-clearfix u-container-align-center u-custom-color-2 u-section-4" id="sec-0901">
-      <div class="u-clearfix u-sheet u-sheet-1">
-        <p class="u-align-center u-text u-text-1"><span style="display:inline-block;text-align:left"><i>where</i>
-            <br>&nbsp;&nbsp;<i>X</i>[<i>k</i>] : FFT result at frequency bin k (complex)<br>&nbsp;&nbsp;<i>x</i>[<i>n</i>] : n-th sample of the time history<br>&nbsp;&nbsp;<i>k</i>, <i>n</i> : frequency bin index and sample index<br>&nbsp;&nbsp;<i>N</i> : number of data points<br>&nbsp;&nbsp;<i>j</i> : imaginary unit<br>&nbsp;&nbsp;<i>f</i>
-            <sub><i>k</i>
-            </sub> : frequency of bin k<br>&nbsp;&nbsp;<i>F</i>
-            <sub><i>s</i>
-            </sub> : sampling frequency</span>
-          <br>
-          <br>FFT is a fast way to compute the DFT, which breaks a time history into a sum of sine waves at different frequencies.<br>Each frequency bin corresponds to k·Fs/N, and the result is a complex number holding the magnitude and phase of that component.<br>This step reveals which frequencies are contained in the time signal.
-        </p>
-      </div>
-    </section>
-    <section class="u-align-center u-clearfix u-container-align-center u-custom-color-2 u-section-5" id="sec-f563">
-      <div class="u-clearfix u-sheet u-valign-middle-lg u-valign-middle-md u-valign-middle-sm u-valign-middle-xl u-sheet-1">
-        <h2 class="u-align-center u-text u-text-default u-text-1">3. Amplitude Spectrum</h2>
-        <div class="custom-expanded u-expanded-width-lg u-expanded-width-md u-expanded-width-sm u-expanded-width-xl u-layout-horizontal u-list u-list-1">
-          <div class="u-repeater u-repeater-1">
-            <div class="u-align-left u-container-align-left u-container-style u-list-item u-repeater-item">
-              <div class="u-container-layout u-similar-container u-valign-top u-container-layout-1">
-                <h4 class="u-align-center u-text u-text-2">Two-Sided Amplitude</h4>
-                <img class="u-image u-image-contain u-image-round u-radius u-image-1" alt="" data-image-width="370" data-image-height="163" src="images/fft_eq_amp1.png">
-              </div>
-            </div>
-            <div class="u-align-left u-container-align-left u-container-align-left-lg u-container-align-left-md u-container-align-left-xl u-container-style u-list-item u-repeater-item">
-              <div class="u-container-layout u-similar-container u-valign-top u-container-layout-2">
-                <h4 class="u-align-center u-text u-text-3">Single-Sided Amplitude</h4>
-                <img class="custom-expanded u-image u-image-contain u-image-round u-radius u-image-2" alt="" data-image-width="640" data-image-height="230" src="images/fft_eq_amp2.png">
-              </div>
-            </div>
-          </div>
-          <a class="u-absolute-vcenter u-gallery-nav u-gallery-nav-prev u-grey-70 u-icon-circle u-opacity u-opacity-70 u-spacing-10 u-text-white u-gallery-nav-1" href="#" role="button"><span aria-hidden="true">
-              <svg viewBox="0 0 451.847 451.847"><path d="M97.141,225.92c0-8.095,3.091-16.192,9.259-22.366L300.689,9.27c12.359-12.359,32.397-12.359,44.751,0
-c12.354,12.354,12.354,32.388,0,44.748L173.525,225.92l171.903,171.909c12.354,12.354,12.354,32.391,0,44.744
-c-12.354,12.365-32.386,12.365-44.745,0l-194.29-194.281C100.226,242.115,97.141,234.018,97.141,225.92z"></path></svg></span><span class="sr-only">
-              <svg viewBox="0 0 451.847 451.847"><path d="M97.141,225.92c0-8.095,3.091-16.192,9.259-22.366L300.689,9.27c12.359-12.359,32.397-12.359,44.751,0
-c12.354,12.354,12.354,32.388,0,44.748L173.525,225.92l171.903,171.909c12.354,12.354,12.354,32.391,0,44.744
-c-12.354,12.365-32.386,12.365-44.745,0l-194.29-194.281C100.226,242.115,97.141,234.018,97.141,225.92z"></path></svg></span>
-          </a>
-          <a class="u-absolute-vcenter u-gallery-nav u-gallery-nav-next u-grey-70 u-icon-circle u-opacity u-opacity-70 u-spacing-10 u-text-white u-gallery-nav-2" href="#" role="button"><span aria-hidden="true">
-              <svg viewBox="0 0 451.846 451.847"><path d="M345.441,248.292L151.154,442.573c-12.359,12.365-32.397,12.365-44.75,0c-12.354-12.354-12.354-32.391,0-44.744
-L278.318,225.92L106.409,54.017c-12.354-12.359-12.354-32.394,0-44.748c12.354-12.359,32.391-12.359,44.75,0l194.287,194.284
-c6.177,6.18,9.262,14.271,9.262,22.366C354.708,234.018,351.617,242.115,345.441,248.292z"></path></svg></span><span class="sr-only">
-              <svg viewBox="0 0 451.846 451.847"><path d="M345.441,248.292L151.154,442.573c-12.359,12.365-32.397,12.365-44.75,0c-12.354-12.354-12.354-32.391,0-44.744
-L278.318,225.92L106.409,54.017c-12.354-12.359-12.354-32.394,0-44.748c12.354-12.359,32.391-12.359,44.75,0l194.287,194.284
-c6.177,6.18,9.262,14.271,9.262,22.366C354.708,234.018,351.617,242.115,345.441,248.292z"></path></svg></span>
-          </a>
-        </div>
-      </div>
-    </section>
-    <section class="u-align-center u-clearfix u-container-align-center u-custom-color-2 u-section-6" id="block-6">
-      <div class="u-clearfix u-sheet u-sheet-1">
-        <p class="u-align-center u-text u-text-1"><span style="display:inline-block;text-align:left"><i>where</i>
-            <br>&nbsp;&nbsp;<i>P</i>
-            <sub>2</sub>[<i>k</i>] : two-sided amplitude<br>&nbsp;&nbsp;<i>P</i>
-            <sub>1</sub>[<i>k</i>] : single-sided amplitude<br>&nbsp;&nbsp;|<i>X</i>[<i>k</i>]| : magnitude of the FFT result<br>&nbsp;&nbsp;<i>N</i> : number of data points</span>
-          <br>
-          <br>The FFT magnitude grows with the number of points, so it is divided by N to recover the actual amplitude.<br>For a real signal the positive and negative frequencies are symmetric, so only one side is kept and doubled to get the single-sided amplitude.<br>This lets the spectrum be read in the original acceleration unit (G).
-        </p>
-      </div>
-    </section>
-    <section class="u-align-center u-clearfix u-container-align-center u-custom-color-2 u-section-7" id="sec-8e77">
-      <div class="u-clearfix u-sheet u-valign-middle-lg u-valign-middle-md u-valign-middle-sm u-valign-middle-xl u-sheet-1">
-        <h2 class="u-align-center u-text u-text-default u-text-1">4. Peak Detection</h2>
-        <div class="custom-expanded u-expanded-width-lg u-expanded-width-md u-expanded-width-sm u-expanded-width-xl u-layout-horizontal u-list u-list-1">
-          <div class="u-repeater u-repeater-1">
-            <div class="u-align-left u-container-align-left u-container-align-left-lg u-container-align-left-md u-container-align-left-sm u-container-align-left-xl u-container-style u-list-item u-repeater-item">
-              <div class="u-container-layout u-similar-container u-valign-top-lg u-valign-top-md u-valign-top-sm u-valign-top-xl u-container-layout-1">
-                <h4 class="u-align-center u-text u-text-2">Peak Conditions</h4>
-                <img class="u-image u-image-contain u-image-round u-radius u-image-1" alt="" data-image-width="478" data-image-height="222" src="images/fft_eq_peak1.png">
-              </div>
-            </div>
-            <div class="u-align-left u-container-align-left u-container-align-left-lg u-container-align-left-xl u-container-style u-list-item u-repeater-item">
-              <div class="u-container-layout u-similar-container u-valign-top-lg u-valign-top-md u-valign-top-sm u-valign-top-xl u-container-layout-2">
-                <h4 class="u-align-center u-text u-text-3">Minimum Peak Distance</h4>
-                <img class="custom-expanded u-image u-image-contain u-image-round u-radius u-image-2" alt="" data-image-width="409" data-image-height="158" src="images/fft_eq_peak2.png">
-              </div>
-            </div>
-          </div>
-          <a class="u-absolute-vcenter u-gallery-nav u-gallery-nav-prev u-grey-70 u-icon-circle u-opacity u-opacity-70 u-spacing-10 u-text-white u-gallery-nav-1" href="#" role="button"><span aria-hidden="true">
-              <svg viewBox="0 0 451.847 451.847"><path d="M97.141,225.92c0-8.095,3.091-16.192,9.259-22.366L300.689,9.27c12.359-12.359,32.397-12.359,44.751,0
-c12.354,12.354,12.354,32.388,0,44.748L173.525,225.92l171.903,171.909c12.354,12.354,12.354,32.391,0,44.744
-c-12.354,12.365-32.386,12.365-44.745,0l-194.29-194.281C100.226,242.115,97.141,234.018,97.141,225.92z"></path></svg></span><span class="sr-only">
-              <svg viewBox="0 0 451.847 451.847"><path d="M97.141,225.92c0-8.095,3.091-16.192,9.259-22.366L300.689,9.27c12.359-12.359,32.397-12.359,44.751,0
-c12.354,12.354,12.354,32.388,0,44.748L173.525,225.92l171.903,171.909c12.354,12.354,12.354,32.391,0,44.744
-c-12.354,12.365-32.386,12.365-44.745,0l-194.29-194.281C100.226,242.115,97.141,234.018,97.141,225.92z"></path></svg></span>
-          </a>
-          <a class="u-absolute-vcenter u-gallery-nav u-gallery-nav-next u-grey-70 u-icon-circle u-opacity u-opacity-70 u-spacing-10 u-text-white u-gallery-nav-2" href="#" role="button"><span aria-hidden="true">
-              <svg viewBox="0 0 451.846 451.847"><path d="M345.441,248.292L151.154,442.573c-12.359,12.365-32.397,12.365-44.75,0c-12.354-12.354-12.354-32.391,0-44.744
-L278.318,225.92L106.409,54.017c-12.354-12.359-12.354-32.394,0-44.748c12.354-12.359,32.391-12.359,44.75,0l194.287,194.284
-c6.177,6.18,9.262,14.271,9.262,22.366C354.708,234.018,351.617,242.115,345.441,248.292z"></path></svg></span><span class="sr-only">
-              <svg viewBox="0 0 451.846 451.847"><path d="M345.441,248.292L151.154,442.573c-12.359,12.365-32.397,12.365-44.75,0c-12.354-12.354-12.354-32.391,0-44.744
-L278.318,225.92L106.409,54.017c-12.354-12.359-12.354-32.394,0-44.748c12.354-12.359,32.391-12.359,44.75,0l194.287,194.284
-c6.177,6.18,9.262,14.271,9.262,22.366C354.708,234.018,351.617,242.115,345.441,248.292z"></path></svg></span>
-          </a>
-        </div>
-      </div>
-    </section>
-    <section class="u-align-center u-clearfix u-container-align-center u-custom-color-2 u-section-8" id="sec-cb67">
-      <div class="u-clearfix u-sheet u-valign-middle-lg u-valign-middle-md u-valign-middle-sm u-valign-middle-xs u-sheet-1">
-        <p class="u-align-center u-text u-text-1"><span style="display:inline-block;text-align:left"><i>where</i>
-            <br>&nbsp;&nbsp;<i>P</i>
-            <sub>1</sub>[<i>k</i>] : single-sided amplitude at bin k<br>&nbsp;&nbsp;<i>h</i> : minimum peak amplitude (0.05 G)<br>&nbsp;&nbsp;<i>k</i>
-            <sub><i>i</i>
-            </sub>, <i>k</i>
-            <sub><i>j</i>
-            </sub> : bin indices of two neighboring peaks<br>&nbsp;&nbsp;Δ<i>f</i> : frequency resolution<br>&nbsp;&nbsp;<i>G</i> : acceleration in units of gravity</span>
-          <br>
-          <br>Frequencies where peaks appear in the spectrum are the dominant frequencies of the structure or the input.<br>The program marks a point as a peak when it is larger than its neighbors and above the minimum amplitude, and keeps a minimum spacing between peaks to filter out small peaks caused by noise.<br>The main frequencies to check in a seismic analysis are picked automatically this way.
-        </p>
-        <a href="FFT-Analyzer.html" data-page-id="249915627" class="u-active-custom-color-3 u-btn u-button-style u-custom-color-1 u-hover-custom-color-1 u-btn-1" title="FFT Analyzer">Return to the FFT Analyzer Page</a>
-      </div>
-    </section>
-    <section class="u-align-center u-clearfix u-color-var u-container-align-center u-section-9" id="block-4">
-      <div class="u-clearfix u-sheet u-valign-middle-lg u-valign-middle-md u-valign-middle-sm u-valign-middle-xs u-sheet-1">
-        <h5 class="u-align-center u-text u-text-default u-text-1">EXAMPLE 2</h5>
-        <h2 class="u-align-center u-text u-text-default u-text-2">Floor Acceleration Spectrum Example</h2>
-        <p class="u-align-center u-text u-text-3">This example analyzes a synthetic floor acceleration time history of a nuclear building (N = 4000, dt = 0.005 s, Fs = 200 Hz, PGA 1.20 G). The record was band-limited to 0.5-50 Hz and passed through three structural modes with 3 % damping. FFT Analyzer gives a frequency resolution of 0.05 Hz and finds the dominant peaks at 3.20 Hz (0.123 G), 8.35 Hz (0.104 G) and 14.20 Hz (0.099 G) above the minimum amplitude of 0.05 G.</p>
-        <img class="u-image u-image-contain u-image-default u-image-1" src="images/fft_ex2_input.png" alt="" data-image-width="2100" data-image-height="630">
-        <img class="u-image u-image-contain u-image-default u-image-2" src="images/fft_ex2_result.png" alt="" data-image-width="1638" data-image-height="756">
-        <a href="FFT-Analyzer.html" data-page-id="249915627" class="u-active-custom-color-3 u-align-center u-btn u-button-style u-custom-color-1 u-hover-custom-color-1 u-btn-1" title="FFT Analyzer">Return to the FFT Analyzer Page</a>
-      </div>
-    </section>
-    
-    
-    
-    <!-- [공통 바닥글 시작] 이 사이는 _common/footer.html 로 build.py 가 자동으로 채웁니다 -->
-<footer class="u-clearfix u-footer u-gradient u-footer" id="footer"><div class="u-clearfix u-sheet u-valign-middle u-sheet-1">
-        <div class="data-layout-selected u-clearfix u-expanded-width u-gutter-30 u-layout-wrap u-layout-wrap-1">
-          <div class="u-gutter-0 u-layout">
-            <div class="u-layout-row">
-              <div class="u-align-left u-container-align-left u-container-style u-layout-cell u-left-cell u-size-30 u-layout-cell-1">
-                <div class="u-container-layout u-valign-top-lg u-valign-top-md u-valign-top-sm u-valign-top-xs u-container-layout-1">
-                  <h6 class="u-text u-text-1">Infomation</h6>
-                  <div class="u-clearfix u-custom-html u-custom-html-1"><!-- 프로젝트 카드 휠 스크립트는 site.js 로 옮겼습니다 -->
-                  </div>
-                </div>
-              </div>
-              <div class="u-align-left u-container-align-left u-container-align-right u-container-style u-layout-cell u-right-cell u-size-30 u-layout-cell-2">
-                <div class="u-container-layout u-valign-top u-container-layout-2">
-                  <h6 class="u-align-right u-text u-text-2"> mguklee0505@naver.com</h6>
-                  <p class="u-align-right u-small-text u-text u-text-variant u-text-3"> © 2025 by Lee Sung-hyung's website.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div></footer>
-<!-- [공통 바닥글 끝] -->
-  
-</body></html>
+<body class="pg">
+<header class="card top">
+  <a class="brand" href="./"><i><span class="l-en">Lee Sunghyung</span><span class="l-ko">이성형</span></i></a>
+  <!-- [홈 메뉴 시작] 이 사이는 _common/menu-en.txt 로 build.py 가 자동으로 채웁니다. 직접 고치지 마세요 -->
+    <nav class="hnav l-en"><a href="./">Home</a><a href="About.html">About</a><div class="dd"><button type="button">Background</button><div class="pop"><a href="Seismic-Analysis.html">Seismic Analysis</a><a href="Floor-Response-Spectrum.html">Floor Response Spectrum</a></div></div><div class="dd cur"><button type="button">Spectrum Tools</button><div class="pop"><a href="Coherence.html">Coherence</a><a href="SRS-Analysis-Transfer.html">SRS Analysis Transfer</a><a href="FFT-Analyzer.html" class="on">FFT Analyzer</a><a href="RRS-Verification.html">RRS Verification</a></div></div><div class="dd"><button type="button">ANSYS Tools</button><div class="pop"><a href="Ansys-Scripts.html">Ansys Scripts</a><a href="APDL-Seismic-Analysis.html">APDL Seismic Analysis</a><a href="Extract-Nodal-Load.html">Extract Nodal Load</a><a href="Modal-to-Word.html">Modal to Word</a></div></div><div class="dd"><button type="button">Calculation Tools</button><div class="pop"><a href="Weld-Moment-of-Inertia.html">Weld Moment of Inertia</a><a href="AutoPlot-Excel-to-Word.html">AutoPlot Excel to Word</a><a href="PyMathcad-Worksheet.html">PyMathcad Worksheet</a><a href="Modern-Portfolio-Theory.html">Modern Portfolio Theory</a></div></div><a href="Download.html">Download</a></nav>
+    <nav class="hnav l-ko"><a href="./">홈</a><a href="About.html">소개</a><div class="dd"><button type="button">배경 이론</button><div class="pop"><a href="Seismic-Analysis.html">내진해석</a><a href="Floor-Response-Spectrum.html">층응답스펙트럼(FRS)</a></div></div><div class="dd cur"><button type="button">Spectrum 도구</button><div class="pop"><a href="Coherence.html">Coherence</a><a href="SRS-Analysis-Transfer.html">SRS 분석</a><a href="FFT-Analyzer.html" class="on">FFT 분석기</a><a href="RRS-Verification.html">RRS 검증</a></div></div><div class="dd"><button type="button">ANSYS 도구</button><div class="pop"><a href="Ansys-Scripts.html">Ansys Scripts</a><a href="APDL-Seismic-Analysis.html">APDL 내진해석</a><a href="Extract-Nodal-Load.html">Nodal Load 추출</a><a href="Modal-to-Word.html">Modal 결과 Word 변환</a></div></div><div class="dd"><button type="button">계산 도구</button><div class="pop"><a href="Weld-Moment-of-Inertia.html">용접부 단면2차모멘트</a><a href="AutoPlot-Excel-to-Word.html">AutoPlot Excel→Word</a><a href="PyMathcad-Worksheet.html">PyMathcad Worksheet</a><a href="Modern-Portfolio-Theory.html">현대 포트폴리오 이론</a></div></div><a href="Download.html">다운로드</a></nav>
+    <div class="sheet" id="sheet"><div class="srbox"><input class="sr" type="search" aria-label="search"><div class="sres"></div></div><div class="l-en"><a href="./">Home</a><a href="About.html">About</a><div class="grp"><b>Background</b><a href="Seismic-Analysis.html">Seismic Analysis</a><a href="Floor-Response-Spectrum.html">Floor Response Spectrum</a></div><div class="grp cur"><b>Spectrum Tools</b><a href="Coherence.html">Coherence</a><a href="SRS-Analysis-Transfer.html">SRS Analysis Transfer</a><a href="FFT-Analyzer.html" class="on">FFT Analyzer</a><a href="RRS-Verification.html">RRS Verification</a></div><div class="grp"><b>ANSYS Tools</b><a href="Ansys-Scripts.html">Ansys Scripts</a><a href="APDL-Seismic-Analysis.html">APDL Seismic Analysis</a><a href="Extract-Nodal-Load.html">Extract Nodal Load</a><a href="Modal-to-Word.html">Modal to Word</a></div><div class="grp"><b>Calculation Tools</b><a href="Weld-Moment-of-Inertia.html">Weld Moment of Inertia</a><a href="AutoPlot-Excel-to-Word.html">AutoPlot Excel to Word</a><a href="PyMathcad-Worksheet.html">PyMathcad Worksheet</a><a href="Modern-Portfolio-Theory.html">Modern Portfolio Theory</a></div><a href="Download.html">Download</a></div><div class="l-ko"><a href="./">홈</a><a href="About.html">소개</a><div class="grp"><b>배경 이론</b><a href="Seismic-Analysis.html">내진해석</a><a href="Floor-Response-Spectrum.html">층응답스펙트럼(FRS)</a></div><div class="grp cur"><b>Spectrum 도구</b><a href="Coherence.html">Coherence</a><a href="SRS-Analysis-Transfer.html">SRS 분석</a><a href="FFT-Analyzer.html" class="on">FFT 분석기</a><a href="RRS-Verification.html">RRS 검증</a></div><div class="grp"><b>ANSYS 도구</b><a href="Ansys-Scripts.html">Ansys Scripts</a><a href="APDL-Seismic-Analysis.html">APDL 내진해석</a><a href="Extract-Nodal-Load.html">Nodal Load 추출</a><a href="Modal-to-Word.html">Modal 결과 Word 변환</a></div><div class="grp"><b>계산 도구</b><a href="Weld-Moment-of-Inertia.html">용접부 단면2차모멘트</a><a href="AutoPlot-Excel-to-Word.html">AutoPlot Excel→Word</a><a href="PyMathcad-Worksheet.html">PyMathcad Worksheet</a><a href="Modern-Portfolio-Theory.html">현대 포트폴리오 이론</a></div><a href="Download.html">다운로드</a></div></div>
+    <!-- [홈 메뉴 끝] -->
+  <div class="search"><span>⌕</span><input type="search" placeholder="Search pages…" aria-label="Search"><div class="sres"></div></div>
+  <span class="lang"><button data-l="en">EN</button> · <button data-l="ko">한국어</button></span>
+  <button class="mbtn" id="mbtn" aria-label="Menu">☰</button>
+</header>
+<main class="wrap">
+<!-- 본문 시작 -->
+<div class="crumb"><a href="./"><span class="l-en">Home</span><span class="l-ko">홈</span></a> › <span class="l-en">Spectrum Tools</span><span class="l-ko">Spectrum 도구</span> › <a href="FFT-Analyzer.html"><span class="l-en">FFT Analyzer</span><span class="l-ko">FFT 분석기</span></a> › <b><span class="l-en">Calculation</span><span class="l-ko">계산과정</span></b></div>
+<section class="hero2 noside"><div class="ht"><small><span class="l-en">CALCULATION</span><span class="l-ko">계산과정</span></small><h1><span class="l-en">FFT Analyzer Calculation</span><span class="l-ko">FFT 분석기 계산과정</span></h1><div class="hbtn"><a class="btn" href="FFT-Analyzer.html"><span class="l-en">← FFT Analyzer</span><span class="l-ko">← FFT 분석기</span></a></div></div></section>
+<nav class="mtoc"><a href="#sec-c0df"><span class="l-en">1. Sampling Check</span><span class="l-ko">1. Sampling 확인</span></a><a href="#sec-bb3c"><span class="l-en">2. FFT Calculation</span><span class="l-ko">2. FFT 계산</span></a><a href="#sec-f563">3. Amplitude Spectrum</a><a href="#sec-8e77"><span class="l-en">4. Peak Detection</span><span class="l-ko">4. Peak 검출</span></a><a href="#block-4"><span class="l-en">Floor Acceleration Spectrum Example</span><span class="l-ko">층 가속도 Spectrum 예제</span></a></nav>
+<div class="grid">
+<nav class="card toc"><b><span class="l-en">ON THIS PAGE</span><span class="l-ko">이 페이지</span></b><a href="#sec-c0df"><span class="l-en">1. Sampling Check</span><span class="l-ko">1. Sampling 확인</span></a><a href="#sec-bb3c"><span class="l-en">2. FFT Calculation</span><span class="l-ko">2. FFT 계산</span></a><a href="#sec-f563">3. Amplitude Spectrum</a><a href="#sec-8e77"><span class="l-en">4. Peak Detection</span><span class="l-ko">4. Peak 검출</span></a><a href="#block-4"><span class="l-en">Floor Acceleration Spectrum Example</span><span class="l-ko">층 가속도 Spectrum 예제</span></a></nav>
+<article>
+<section class="card sec" id="sec-c0df">
+<h2><span class="l-en">1. Sampling Check</span><span class="l-ko">1. Sampling 확인</span></h2><div class="eqs">
+<figure class="eq"><figcaption><span class="l-en">Time Step &amp; Sampling Frequency</span><span class="l-ko">시간 간격과 Sampling 주파수</span></figcaption><img src="images/fft_eq_sampling1.png" alt="Time Step &amp; Sampling Frequency" loading="lazy" width="377" height="319"></figure>
+<figure class="eq"><figcaption><span class="l-en">Frequency Resolution &amp; Nyquist</span><span class="l-ko">주파수 분해능과 Nyquist 주파수</span></figcaption><img src="images/fft_eq_sampling2.png" alt="Frequency Resolution &amp; Nyquist" loading="lazy" width="249" height="324"></figure></div>
+<p class="where"><span class="l-en"><i>where</i><br><i>dt</i> : time step between samples<br><i>t</i><sub>0</sub>, <i>t</i><sub><i>N</i>−1</sub> : time of the first and last sample<br><i>N</i> : number of data points<br><i>F</i><sub><i>s</i></sub> : sampling frequency<br>Δ<i>f</i> : frequency resolution<br><i>f</i><sub><i>Nyq</i></sub> : Nyquist frequency<br><br>FFT results depend on the sampling conditions, so the time step (dt) and the number of points (N) are checked first.<br>Components above the Nyquist frequency, half of the sampling frequency Fs = 1/dt, are distorted by aliasing, and the frequency resolution is Fs/N.<br>Since the range of interest in seismic qualification is 0.5–50 Hz, the Nyquist frequency should be well above 50 Hz.</span><span class="l-ko">여기서<br><i>dt</i> : 데이터 사이의 시간 간격<br><i>t</i><sub>0</sub>, <i>t</i><sub><i>N</i>−1</sub> : 첫 데이터와 마지막 데이터의 시간<br><i>N</i> : 데이터 수<br><i>F</i><sub><i>s</i></sub> : Sampling 주파수<br>Δ<i>f</i> : 주파수 분해능<br><i>f</i><sub><i>Nyq</i></sub> : Nyquist 주파수<br><br>FFT 결과는 Sampling 조건에 따라 정해지기 때문에, 우선 시간 간격(dt)과 데이터 수(N)를 확인해야 합니다.<br>Sampling 주파수 Fs = 1/dt의 절반인 Nyquist 주파수보다 높은 성분은 Aliasing으로 왜곡되고, 주파수 분해능은 Fs/N으로 정해집니다.<br>내진검증의 관심 범위가 0.5~50 Hz이므로, Nyquist 주파수가 50 Hz보다 충분히 높은지 먼저 봅니다.</span></p></section>
+<section class="card sec" id="sec-bb3c">
+<h2><span class="l-en">2. FFT Calculation</span><span class="l-ko">2. FFT 계산</span></h2><div class="eqs">
+<figure class="eq"><figcaption><span class="l-en">Discrete Fourier Transform</span><span class="l-ko">Discrete Fourier Transform(DFT)</span></figcaption><img src="images/fft_eq_fft1.png" alt="Discrete Fourier Transform" loading="lazy" width="551" height="263"></figure>
+<figure class="eq"><figcaption><span class="l-en">Frequency of Each Bin</span><span class="l-ko">각 주파수 칸의 주파수</span></figcaption><img src="images/fft_eq_fft2.png" alt="Frequency of Each Bin" loading="lazy" width="379" height="324"></figure></div>
+<p class="where"><span class="l-en"><i>where</i><br><i>X</i>[<i>k</i>] : FFT result at frequency bin k (complex)<br><i>x</i>[<i>n</i>] : n-th sample of the time history<br><i>k</i>, <i>n</i> : frequency bin index and sample index<br><i>N</i> : number of data points<br><i>j</i> : imaginary unit<br><i>f</i><sub><i>k</i></sub> : frequency of bin k<br><i>F</i><sub><i>s</i></sub> : sampling frequency<br><br>FFT is a fast way to compute the DFT, which breaks a time history into a sum of sine waves at different frequencies.<br>Each frequency bin corresponds to k·Fs/N, and the result is a complex number holding the magnitude and phase of that component.<br>This step reveals which frequencies are contained in the time signal.</span><span class="l-ko">여기서<br><i>X</i>[<i>k</i>] : k번째 주파수 칸의 FFT 결과(복소수)<br><i>x</i>[<i>n</i>] : 시간이력의 n번째 데이터<br><i>k</i>, <i>n</i> : 주파수 칸 번호와 데이터 번호<br><i>N</i> : 데이터 수<br><i>j</i> : 허수 단위<br><i>f</i><sub><i>k</i></sub> : k번째 주파수 칸의 진동수<br><i>F</i><sub><i>s</i></sub> : Sampling 주파수<br><br>FFT는 시간이력을 여러 주파수의 정현파 합으로 분해하는 DFT를 빠르게 계산하는 방법입니다.<br>각 주파수 칸은 k·Fs/N의 주파수에 대응하고, 결과는 그 주파수 성분의 크기와 위상을 가진 복소수입니다.<br>한마디로, 시간 신호 안에 어떤 진동수가 들어 있는지 꺼내 보는 단계라는 뜻입니다.</span></p></section>
+<section class="card sec" id="sec-f563">
+<h2>3. Amplitude Spectrum</h2><div class="eqs">
+<figure class="eq"><figcaption><span class="l-en">Two-Sided Amplitude</span><span class="l-ko">양측 진폭</span></figcaption><img src="images/fft_eq_amp1.png" alt="Two-Sided Amplitude" loading="lazy" width="370" height="163"></figure>
+<figure class="eq"><figcaption><span class="l-en">Single-Sided Amplitude</span><span class="l-ko">단측 진폭</span></figcaption><img src="images/fft_eq_amp2.png" alt="Single-Sided Amplitude" loading="lazy" width="640" height="230"></figure></div>
+<p class="where"><span class="l-en"><i>where</i><br><i>P</i><sub>2</sub>[<i>k</i>] : two-sided amplitude<br><i>P</i><sub>1</sub>[<i>k</i>] : single-sided amplitude<br>|<i>X</i>[<i>k</i>]| : magnitude of the FFT result<br><i>N</i> : number of data points<br><br>The FFT magnitude grows with the number of points, so it is divided by N to recover the actual amplitude.<br>For a real signal the positive and negative frequencies are symmetric, so only one side is kept and doubled to get the single-sided amplitude.<br>This lets the spectrum be read in the original acceleration unit (G).</span><span class="l-ko">여기서<br><i>P</i><sub>2</sub>[<i>k</i>] : 양측 진폭<br><i>P</i><sub>1</sub>[<i>k</i>] : 단측 진폭<br>|<i>X</i>[<i>k</i>]| : FFT 결과의 크기<br><i>N</i> : 데이터 수<br><br>FFT 결과의 크기는 데이터 수에 비례해서 커지기 때문에, N으로 나눠 실제 진폭으로 바꿔야 합니다.<br>실수 신호의 FFT는 양의 주파수와 음의 주파수가 대칭이므로, 한쪽만 남기고 2배를 해서 단측 진폭을 구합니다.<br>이렇게 해야 Spectrum의 값을 원래 가속도 단위(G)로 읽을 수 있습니다.</span></p></section>
+<section class="card sec" id="sec-8e77">
+<h2><span class="l-en">4. Peak Detection</span><span class="l-ko">4. Peak 검출</span></h2><div class="eqs">
+<figure class="eq"><figcaption><span class="l-en">Peak Conditions</span><span class="l-ko">Peak 조건</span></figcaption><img src="images/fft_eq_peak1.png" alt="Peak Conditions" loading="lazy" width="478" height="222"></figure>
+<figure class="eq"><figcaption><span class="l-en">Minimum Peak Distance</span><span class="l-ko">Peak 최소 간격</span></figcaption><img src="images/fft_eq_peak2.png" alt="Minimum Peak Distance" loading="lazy" width="409" height="158"></figure></div>
+<p class="where"><span class="l-en"><i>where</i><br><i>P</i><sub>1</sub>[<i>k</i>] : single-sided amplitude at bin k<br><i>h</i> : minimum peak amplitude (0.05 G)<br><i>k</i><sub><i>i</i></sub>, <i>k</i><sub><i>j</i></sub> : bin indices of two neighboring peaks<br>Δ<i>f</i> : frequency resolution<br><i>G</i> : acceleration in units of gravity<br><br>Frequencies where peaks appear in the spectrum are the dominant frequencies of the structure or the input.<br>The program marks a point as a peak when it is larger than its neighbors and above the minimum amplitude, and keeps a minimum spacing between peaks to filter out small peaks caused by noise.<br>The main frequencies to check in a seismic analysis are picked automatically this way.</span><span class="l-ko">여기서<br><i>P</i><sub>1</sub>[<i>k</i>] : k번째 칸의 단측 진폭<br><i>h</i> : Peak 최소 진폭(0.05 G)<br><i>k</i><sub><i>i</i></sub>, <i>k</i><sub><i>j</i></sub> : 이웃한 두 Peak의 주파수 칸 번호<br>Δ<i>f</i> : 주파수 분해능<br><i>G</i> : 중력가속도 단위의 가속도<br><br>Spectrum에서 Peak가 나타나는 진동수는 구조물이나 입력이 가진 지배 진동수를 뜻합니다.<br>프로그램은 이웃 값보다 크고 최소 진폭을 넘는 점을 Peak로 찾고, Peak 사이에 최소 간격을 두어 잡음 때문에 생기는 작은 Peak를 걸러 냅니다.<br>이렇게 찾은 진동수가 내진해석에서 먼저 확인해야 할 주요 진동수가 됩니다.</span></p></section>
+<section class="card sec" id="block-4"><small class="ey"><span class="l-en">EXAMPLE 2</span><span class="l-ko">예제문제 2</span></small>
+<h2><span class="l-en">Floor Acceleration Spectrum Example</span><span class="l-ko">층 가속도 Spectrum 예제</span></h2>
+<p><span class="l-en">This example analyzes a synthetic floor acceleration time history of a nuclear building (N = 4000, dt = 0.005 s, Fs = 200 Hz, PGA 1.20 G). The record was band-limited to 0.5-50 Hz and passed through three structural modes with 3 % damping. FFT Analyzer gives a frequency resolution of 0.05 Hz and finds the dominant peaks at 3.20 Hz (0.123 G), 8.35 Hz (0.104 G) and 14.20 Hz (0.099 G) above the minimum amplitude of 0.05 G.</span><span class="l-ko">이번 예제에서는 원전 건물의 합성 층 가속도 시간이력(N = 4000, dt = 0.005 s, Fs = 200 Hz, PGA 1.20 G)을 분석합니다.<br>이 기록은 0.5~50 Hz로 대역을 제한한 뒤, Damping 3 %인 구조 모드 세 개를 통과시켜 만든 데이터입니다.<br>FFT 분석기의 주파수 분해능은 0.05 Hz이고, 최소 진폭 0.05 G를 넘는 지배 Peak로 3.20 Hz(0.123 G), 8.35 Hz(0.104 G), 14.20 Hz(0.099 G)를 찾습니다.</span></p><div class="figs">
+<figure><img src="images/fft_ex2_input.png" alt="" loading="lazy" width="2100" height="630"></figure>
+<figure><img src="images/fft_ex2_result.png" alt="" loading="lazy" width="1638" height="756"></figure></div></section></article></div>
+<!-- 본문 끝 -->
+</main>
+<footer class="foot"><span><span class="l-en">© 2025 Lee Sung-hyung</span><span class="l-ko">© 2025 이성형</span></span><a href="mailto:mguklee0505@naver.com">mguklee0505@naver.com</a></footer>
+<script src="home/page.js"></script>
+</body>
+</html>

@@ -1,252 +1,65 @@
 <!DOCTYPE html>
-<html style="font-size: 16px;" lang="en"><head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- 이 페이지 정보 -->
-    <title>Seismic Analysis</title>
-    <meta name="keywords" content="seismic qualification, response spectrum analysis, ANSYS, SRSS, CQC, missing mass, 100-40-40, RG 1.92, IEEE 344">
-    <meta name="description" content="Background, ANSYS procedure and theory of response spectrum analysis for seismic qualification of nuclear equipment, with a worked 4-DOF cabinet example.">
-    <meta property="og:title" content="Seismic Analysis">
-    <meta property="og:description" content="Background, ANSYS procedure and theory of response spectrum analysis for seismic qualification of nuclear equipment, with a worked 4-DOF cabinet example.">
-    <meta property="og:type" content="website">
-    <!-- [공통 HEAD 시작] 이 사이는 _common/head.html 내용으로 build.py 가 자동으로 채웁니다. 직접 고치지 마세요 -->
-    <meta name="theme-color" content="#478ac9">
-    <link rel="stylesheet" href="nicepage.css" media="screen">
-    <link rel="stylesheet" href="site.css" media="screen">
-    <link id="u-page-google-font" rel="stylesheet" href="https://fonts.googleapis.com/css2?display=swap&amp;family=Roboto:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900">
-    <script class="u-script" type="text/javascript" src="jquery.js" defer=""></script>
-    <script class="u-script" type="text/javascript" src="nicepage.js" defer=""></script>
-    <script type="text/javascript" src="site.js" defer=""></script>
-    <!-- [공통 HEAD 끝] -->
-    <!-- 이 페이지 전용 CSS -->
-    <link rel="stylesheet" href="Seismic-Analysis.css" media="screen">
+<html lang="en" data-title-en="Seismic Analysis · Lee Sunghyung" data-title-ko="내진해석 · 이성형">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* 언어: 주소 ?lang=ko → 지난번 선택 → 브라우저 언어 순 */(function(){var l=null;try{l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('lang')}catch(e){}if(l!=='ko'&&l!=='en')l=(navigator.language||'').toLowerCase().indexOf('ko')===0?'ko':'en';document.documentElement.lang=l;try{localStorage.setItem('lang',l)}catch(e){};if(l==='ko')document.title=document.documentElement.getAttribute('data-title-ko')})();</script>
+<title>Seismic Analysis · Lee Sunghyung</title>
+<meta name="description" content="Safety-related equipment in a nuclear power plant must keep its structural integrity and perform its safety function during and after a design basis earthq">
+<meta name="menu-here" content="Seismic-Analysis.html">
+<meta property="og:title" content="Seismic Analysis · Lee Sunghyung">
+<meta property="og:description" content="Safety-related equipment in a nuclear power plant must keep its structural integrity and perform its safety function during and after a design basis earthq">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://www.leesunghyung.com/images/home/lab-still.jpg">
+<meta name="theme-color" content="#eef0f3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%233dff7a%22/%3E%3Ctext x=%2216%22 y=%2221%22 font-family=%22Arial%22 font-weight=%22700%22 font-size=%2211%22 fill=%22%230b2414%22 text-anchor=%22middle%22%3ELSH%3C/text%3E%3C/svg%3E">
+<link rel="canonical" href="https://www.leesunghyung.com/Seismic-Analysis.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<!-- 모양: home/home.css(공통) + home/page.css(내부 페이지). 영어·한국어 글이 한 파일에 같이 있고 class l-en / l-ko 로 하나만 보입니다 -->
+<link rel="stylesheet" href="home/home.css">
+<link rel="stylesheet" href="home/page.css">
 </head>
-  <body data-path-to-root="./" data-include-products="false" class="u-body u-clearfix u-xl-mode" data-lang="en"><!-- [공통 머리글 시작] 이 사이는 _common/header.html, menu-en.txt, menu-ko.txt 로 build.py 가 자동으로 채웁니다 -->
-<header class="u-box-shadow u-clearfix u-gradient u-header u-header" id="header" data-animation-name="" data-animation-duration="0" data-animation-delay="0" data-animation-direction=""><div class="u-clearfix u-sheet u-sheet-1">
-        <nav class="u-align-right u-dropdown-icon u-menu u-menu-hamburger u-menu-open-right u-offcanvas u-menu-1" role="navigation" data-responsive-from="XL">
-          <div class="menu-collapse">
-            <a class="u-button-style u-custom-text-color u-custom-text-hover-color u-hamburger-link u-nav-link" aria-label="Open menu" aria-controls="bb96" href="#">
-              <svg class="u-svg-link" viewBox="0 0 24 24"><use xlink:href="#svg-8176"></use></svg>
-              <svg class="u-svg-content" version="1.1" id="svg-8176" viewBox="0 0 16 16" x="0px" y="0px" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg"><g><rect y="1" width="16" height="2"></rect><rect y="7" width="16" height="2"></rect><rect y="13" width="16" height="2"></rect>
-</g></svg>
-            </a>
-          </div>
-          <div class="u-custom-menu u-nav-container">
-            <ul role="menubar" class="u-nav u-unstyled"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-custom-color-1 u-text-hover-custom-color-3" href="./">Home</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-custom-color-1 u-text-hover-custom-color-3" href="About.html">About</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-custom-color-1 u-text-hover-custom-color-3" href="#">Background</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="Background menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Seismic-Analysis.html">Seismic Analysis</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Floor-Response-Spectrum.html">Floor Response Spectrum</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-custom-color-1 u-text-hover-custom-color-3" href="#">Spectrum Tools</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="Spectrum Tools menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Coherence.html">Coherence</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="SRS-Analysis-Transfer.html">SRS Analysis Transfer</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="FFT-Analyzer.html">FFT Analyzer</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="RRS-Verification.html">RRS Verification</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-custom-color-1 u-text-hover-custom-color-3" href="#">ANSYS Tools</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="ANSYS Tools menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Ansys-Scripts.html">Ansys Scripts</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="APDL-Seismic-Analysis.html">APDL Seismic Analysis</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Extract-Nodal-Load.html">Extract Nodal Load</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Modal-to-Word.html">Modal to Word</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-custom-color-1 u-text-hover-custom-color-3" href="#">Calculation Tools</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="Calculation Tools menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Weld-Moment-of-Inertia.html">Weld Moment of Inertia</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="AutoPlot-Excel-to-Word.html">AutoPlot Excel to Word</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="PyMathcad-Worksheet.html">PyMathcad Worksheet</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="MPT-English.html">Modern Portfolio Theory</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-custom-color-1 u-text-hover-custom-color-3" href="Download.html">Download</a>
-</li></ul>
-          </div>
-          <div id="bb96" role="region" aria-label="Menu panel" class="u-custom-menu u-nav-container-collapse">
-            <div class="u-container-style u-custom-color-1 u-inner-container-layout u-opacity u-opacity-95 u-sidenav">
-              <div class="u-inner-container-layout u-sidenav-overflow">
-                <div class="u-menu-close" tabindex="-1" aria-controls="bb96" aria-label="Close menu"></div>
-                <ul role="menubar" class="u-align-center u-nav u-popupmenu-items u-text-active-custom-color-3 u-text-custom-color-2 u-text-hover-palette-1-base u-unstyled u-nav-6"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="./">Home</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="About.html">About</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="#">Background</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="Background menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Seismic-Analysis.html">Seismic Analysis</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Floor-Response-Spectrum.html">Floor Response Spectrum</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="#">Spectrum Tools</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="Spectrum Tools menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Coherence.html">Coherence</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="SRS-Analysis-Transfer.html">SRS Analysis Transfer</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="FFT-Analyzer.html">FFT Analyzer</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="RRS-Verification.html">RRS Verification</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="#">ANSYS Tools</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="ANSYS Tools menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Ansys-Scripts.html">Ansys Scripts</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="APDL-Seismic-Analysis.html">APDL Seismic Analysis</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Extract-Nodal-Load.html">Extract Nodal Load</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Modal-to-Word.html">Modal to Word</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="#">Calculation Tools</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="Calculation Tools menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Weld-Moment-of-Inertia.html">Weld Moment of Inertia</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="AutoPlot-Excel-to-Word.html">AutoPlot Excel to Word</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="PyMathcad-Worksheet.html">PyMathcad Worksheet</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="MPT-English.html">Modern Portfolio Theory</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Download.html">Download</a>
-</li></ul>
-              </div>
-            </div>
-            <div class="u-custom-color-2 u-menu-overlay u-opacity u-opacity-70"></div>
-          </div>
-          <style class="menu-style">@media (max-width: 1199px) {
-                    [data-responsive-from="LG"] .u-nav-container {
-                        display: none;
-                    }
-                    [data-responsive-from="LG"] .menu-collapse {
-                        display: block;
-                    }
-                }</style>
-        </nav>
-        <img class="u-align-left u-image u-image-contain u-image-default u-preserve-proportions u-image-1" src="images/ae8ee035-170c-245c-ffb7-a8663eb57a17.png" alt="" data-image-width="1024" data-image-height="1024" data-href="./" data-page-id="77279015" title="Home">
-        <nav class="u-align-right u-dropdown-icon u-menu u-menu-hamburger u-menu-open-right u-offcanvas u-menu-2" role="navigation" data-responsive-from="XL">
-          <div class="menu-collapse">
-            <a class="u-button-style u-custom-text-color u-custom-text-hover-color u-hamburger-link u-nav-link" aria-label="Open menu" aria-controls="bb96" href="#">
-              <svg class="u-svg-link" viewBox="0 0 24 24"><use xlink:href="#svg-6881"></use></svg>
-              <svg class="u-svg-content" version="1.1" id="svg-6881" viewBox="0 0 16 16" x="0px" y="0px" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg"><g><rect y="1" width="16" height="2"></rect><rect y="7" width="16" height="2"></rect><rect y="13" width="16" height="2"></rect>
-</g></svg>
-            </a>
-          </div>
-          <div class="u-custom-menu u-nav-container">
-            <ul role="menubar" class="menu-ko u-nav u-unstyled"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-custom-color-1 u-text-hover-custom-color-3" href="KO-Home.html">홈</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-custom-color-1 u-text-hover-custom-color-3" href="KO-About.html">소개</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-custom-color-1 u-text-hover-custom-color-3" href="#">배경 이론</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="배경 이론 menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Seismic-Analysis.html">지진해석</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Floor-Response-Spectrum.html">층응답스펙트럼(FRS)</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-custom-color-1 u-text-hover-custom-color-3" href="#">Spectrum 도구</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="Spectrum 도구 menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Coherence.html">Coherence</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-SRS-Analysis-Transfer.html">SRS 분석</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-FFT-Analyzer.html">FFT 분석기</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-RRS-Verification.html">RRS 검증</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-custom-color-1 u-text-hover-custom-color-3" href="#">ANSYS 도구</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="ANSYS 도구 menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Ansys-Scripts.html">Ansys Scripts</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-APDL-Seismic-Analysis.html">APDL 지진해석</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Extract-Nodal-Load.html">Nodal Load 추출</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Modal-to-Word.html">Modal 결과 Word 변환</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-custom-color-1 u-text-hover-custom-color-3" href="#">계산 도구</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="계산 도구 menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Weld-Moment-of-Inertia.html">용접부 단면2차모멘트</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-AutoPlot-Excel-to-Word.html">AutoPlot Excel→Word</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-PyMathcad-Worksheet.html">PyMathcad Worksheet</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Modern-Portfolio-Theory.html">현대 포트폴리오 이론</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-custom-color-1 u-text-hover-custom-color-3" href="KO-Download.html">다운로드</a>
-</li></ul>
-          </div>
-          <div id="bb96" role="region" aria-label="Menu panel" class="u-custom-menu u-nav-container-collapse">
-            <div class="u-container-style u-custom-color-1 u-inner-container-layout u-opacity u-opacity-95 u-sidenav">
-              <div class="u-inner-container-layout u-sidenav-overflow">
-                <div class="u-menu-close" tabindex="-1" aria-controls="bb96" aria-label="Close menu"></div>
-                <ul role="menubar" class="u-align-center u-nav u-popupmenu-items u-text-active-custom-color-3 u-text-custom-color-2 u-text-hover-palette-1-base u-unstyled u-nav-16"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Home.html">홈</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-About.html">소개</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="#">배경 이론</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="배경 이론 menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Seismic-Analysis.html">지진해석</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Floor-Response-Spectrum.html">층응답스펙트럼(FRS)</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="#">Spectrum 도구</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="Spectrum 도구 menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Coherence.html">Coherence</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-SRS-Analysis-Transfer.html">SRS 분석</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-FFT-Analyzer.html">FFT 분석기</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-RRS-Verification.html">RRS 검증</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="#">ANSYS 도구</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="ANSYS 도구 menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Ansys-Scripts.html">Ansys Scripts</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-APDL-Seismic-Analysis.html">APDL 지진해석</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Extract-Nodal-Load.html">Nodal Load 추출</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Modal-to-Word.html">Modal 결과 Word 변환</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="#">계산 도구</a><div class="u-nav-popup"><ul role="menu" class="u-nav u-unstyled" aria-label="계산 도구 menu"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Weld-Moment-of-Inertia.html">용접부 단면2차모멘트</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-AutoPlot-Excel-to-Word.html">AutoPlot Excel→Word</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-PyMathcad-Worksheet.html">PyMathcad Worksheet</a>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Modern-Portfolio-Theory.html">현대 포트폴리오 이론</a>
-</li></ul>
-</div>
-</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="KO-Download.html">다운로드</a>
-</li></ul>
-              </div>
-            </div>
-            <div class="u-custom-color-2 u-menu-overlay u-opacity u-opacity-70"></div>
-          </div>
-          <style class="menu-style">@media (max-width: 1199px) {
-                    [data-responsive-from="LG"] .u-nav-container {
-                        display: none;
-                    }
-                    [data-responsive-from="LG"] .menu-collapse {
-                        display: block;
-                    }
-                }</style>
-        </nav>
-        <p class="u-text u-text-1">
-          <a href="./" data-page-id="77279015" class="u-active-none u-border-none u-btn u-button-link u-button-style u-hover-none u-none u-text-palette-1-base">EN</a> | <a href="KO-Home.html" data-page-id="99432168" class="u-active-none u-border-none u-btn u-button-link u-button-style u-hover-none u-none u-text-palette-1-base">한국어</a>
-        </p>
-      </div></header>
-<!-- [공통 머리글 끝] -->
-    <section class="u-align-center u-clearfix u-color-var u-container-align-center u-lightbox u-section-1" id="block-6">
-      <div class="u-clearfix u-sheet u-valign-middle-lg u-valign-middle-md u-valign-middle-sm u-valign-middle-xs u-sheet-1">
-        <a href="./" data-page-id="77279015" class="u-active-custom-color-3 u-align-center u-btn u-button-style u-custom-color-1 u-hover-custom-color-1 u-btn-1" title="Home">Return to the Home Page</a>
-        <h5 class="u-align-center u-text u-text-default u-text-1">BACKGROUND</h5>
-        <h2 class="u-align-center u-text u-text-default u-text-2">Seismic Qualification of Equipment</h2>
-        <p class="u-align-center u-text u-text-3">Safety-related equipment in a nuclear power plant must keep its structural integrity and perform its safety function during and after a design basis earthquake (SSE). This is demonstrated by seismic qualification according to IEEE Std 344 (now IEC/IEEE 60980-344). Qualification can be done by analysis, by test, by a combination of both, or by experience data. Analysis is generally used for passive equipment such as cabinets, racks, tanks and supports, while active devices whose function must be confirmed are usually qualified by shake-table testing.</p>
-        <img class="u-image u-image-contain u-image-default u-image-1" src="images/sa_methods.png" alt="" data-image-width="1520" data-image-height="494">
-      </div>
-    </section>
-    <section class="u-align-center u-clearfix u-color-var u-container-align-center u-lightbox u-section-2" id="block-7">
-      <div class="u-clearfix u-sheet u-valign-middle-lg u-valign-middle-md u-valign-middle-sm u-valign-middle-xs u-sheet-1">
-        <h5 class="u-align-center u-text u-text-default u-text-1">PROCEDURE</h5>
-        <h2 class="u-align-center u-text u-text-default u-text-2">Response Spectrum Analysis in ANSYS</h2>
-        <p class="u-align-center u-text u-text-3">For equipment qualified by analysis, the response spectrum method is the most common approach. In ANSYS Mechanical, a Modal analysis is solved first to obtain the natural frequencies, mode shapes and effective masses of the FE model. A Response Spectrum analysis is then linked to the modal solution, and the floor response spectra (FRS) for the X, Y and Z directions are applied at the anchorage with the specified damping. The modal responses are combined (SRSS or CQC), the residual rigid response is added with the missing mass option, and the three directional results are combined. Finally, stresses, anchor bolt loads and deflections are compared with the allowable values.</p>
-        <img class="u-image u-image-contain u-image-default u-image-1" src="images/sa_workflow.png" alt="" data-image-width="1783" data-image-height="258">
-      </div>
-    </section>
-    <section class="u-align-center u-clearfix u-color-var u-container-align-center u-lightbox u-section-3" id="block-8">
-      <div class="u-clearfix u-sheet u-valign-middle-lg u-valign-middle-md u-valign-middle-sm u-valign-middle-xs u-sheet-1">
-        <h5 class="u-align-center u-text u-text-default u-text-1">THEORY</h5>
-        <h2 class="u-align-center u-text u-text-default u-text-2">Combining Modal and Spatial Responses</h2>
-        <p class="u-align-center u-text u-text-3">Each mode reaches its peak response at a different time, so the modal peaks cannot simply be added. For well-separated modes the SRSS rule is used, and when modes are closely spaced (frequencies within 10 % of each other for damping of 2 % or less) the CQC method accounts for the correlation between modes. Modes above the ZPA frequency respond rigidly, in phase with the input. Their contribution is included with the missing mass method, which RG 1.92 Rev. 3 describes as the only acceptable method for high-frequency modal contributions. The responses to the three earthquake directions are combined by SRSS, or by the 100-40-40 rule as an alternative.</p>
-        <img class="u-image u-image-contain u-image-default u-image-1" src="images/sa_formula.png" alt="" data-image-width="1800" data-image-height="930">
-      </div>
-    </section>
-    <section class="u-align-center u-clearfix u-color-var u-container-align-center u-lightbox u-section-4" id="block-9">
-      <div class="u-clearfix u-sheet u-valign-middle-lg u-valign-middle-md u-valign-middle-sm u-valign-middle-xs u-sheet-1">
-        <h5 class="u-align-center u-text u-text-default u-text-1">EXAMPLE</h5>
-        <h2 class="u-align-center u-text u-text-default u-text-2">4-DOF Cabinet Model Example</h2>
-        <p class="u-align-center u-text u-text-3">A simple 4-DOF lumped-mass model of a cabinet (total mass 550 kg) is analyzed with an SSE design FRS (3 % damping, ZPA 0.5 g at 33 Hz). In nuclear equipment qualification the FRS damping is 3 % for the SSE and 2 % for the OBE. Modes 1 to 3 are below the ZPA frequency and are combined with CQC (3,899 N), while mode 4 at 51.7 Hz, which carries 40.7 % of the mass, is treated as rigid through the missing mass (1,098 N). The total base shear in the X direction is 4,050 N, about 4 % larger than the modal result alone. In the spatial combination, the 100-40-40 rule gives a result about 10 % higher than SRSS.</p>
-        <img class="u-image u-image-contain u-image-default u-image-1" src="images/sa_example1-1.png" alt="" data-image-width="1654" data-image-height="767">
-        <img class="u-image u-image-contain u-image-default u-image-2" src="images/sa_example2-1.png" alt="" data-image-width="910" data-image-height="356">
-        <a href="SRS-Analysis-Transfer.html" data-page-id="100247550" class="u-active-custom-color-3 u-align-center u-btn u-button-style u-custom-color-1 u-hover-custom-color-1 u-btn-1" title="SRS Analysis Transfer">Try the SRS Analysis Tool</a>
-      </div>
-    </section>
-    
-    
-    
-    <!-- [공통 바닥글 시작] 이 사이는 _common/footer.html 로 build.py 가 자동으로 채웁니다 -->
-<footer class="u-clearfix u-footer u-gradient u-footer" id="footer"><div class="u-clearfix u-sheet u-valign-middle u-sheet-1">
-        <div class="data-layout-selected u-clearfix u-expanded-width u-gutter-30 u-layout-wrap u-layout-wrap-1">
-          <div class="u-gutter-0 u-layout">
-            <div class="u-layout-row">
-              <div class="u-align-left u-container-align-left u-container-style u-layout-cell u-left-cell u-size-30 u-layout-cell-1">
-                <div class="u-container-layout u-valign-top-lg u-valign-top-md u-valign-top-sm u-valign-top-xs u-container-layout-1">
-                  <h6 class="u-text u-text-1">Infomation</h6>
-                  <div class="u-clearfix u-custom-html u-custom-html-1"><!-- 프로젝트 카드 휠 스크립트는 site.js 로 옮겼습니다 -->
-                  </div>
-                </div>
-              </div>
-              <div class="u-align-left u-container-align-left u-container-align-right u-container-style u-layout-cell u-right-cell u-size-30 u-layout-cell-2">
-                <div class="u-container-layout u-valign-top u-container-layout-2">
-                  <h6 class="u-align-right u-text u-text-2"> mguklee0505@naver.com</h6>
-                  <p class="u-align-right u-small-text u-text u-text-variant u-text-3"> © 2025 by Lee Sung-hyung's website.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div></footer>
-<!-- [공통 바닥글 끝] -->
-  
-</body></html>
+<body class="pg">
+<header class="card top">
+  <a class="brand" href="./"><i><span class="l-en">Lee Sunghyung</span><span class="l-ko">이성형</span></i></a>
+  <!-- [홈 메뉴 시작] 이 사이는 _common/menu-en.txt 로 build.py 가 자동으로 채웁니다. 직접 고치지 마세요 -->
+    <nav class="hnav l-en"><a href="./">Home</a><a href="About.html">About</a><div class="dd cur"><button type="button">Background</button><div class="pop"><a href="Seismic-Analysis.html" class="on">Seismic Analysis</a><a href="Floor-Response-Spectrum.html">Floor Response Spectrum</a></div></div><div class="dd"><button type="button">Spectrum Tools</button><div class="pop"><a href="Coherence.html">Coherence</a><a href="SRS-Analysis-Transfer.html">SRS Analysis Transfer</a><a href="FFT-Analyzer.html">FFT Analyzer</a><a href="RRS-Verification.html">RRS Verification</a></div></div><div class="dd"><button type="button">ANSYS Tools</button><div class="pop"><a href="Ansys-Scripts.html">Ansys Scripts</a><a href="APDL-Seismic-Analysis.html">APDL Seismic Analysis</a><a href="Extract-Nodal-Load.html">Extract Nodal Load</a><a href="Modal-to-Word.html">Modal to Word</a></div></div><div class="dd"><button type="button">Calculation Tools</button><div class="pop"><a href="Weld-Moment-of-Inertia.html">Weld Moment of Inertia</a><a href="AutoPlot-Excel-to-Word.html">AutoPlot Excel to Word</a><a href="PyMathcad-Worksheet.html">PyMathcad Worksheet</a><a href="Modern-Portfolio-Theory.html">Modern Portfolio Theory</a></div></div><a href="Download.html">Download</a></nav>
+    <nav class="hnav l-ko"><a href="./">홈</a><a href="About.html">소개</a><div class="dd cur"><button type="button">배경 이론</button><div class="pop"><a href="Seismic-Analysis.html" class="on">내진해석</a><a href="Floor-Response-Spectrum.html">층응답스펙트럼(FRS)</a></div></div><div class="dd"><button type="button">Spectrum 도구</button><div class="pop"><a href="Coherence.html">Coherence</a><a href="SRS-Analysis-Transfer.html">SRS 분석</a><a href="FFT-Analyzer.html">FFT 분석기</a><a href="RRS-Verification.html">RRS 검증</a></div></div><div class="dd"><button type="button">ANSYS 도구</button><div class="pop"><a href="Ansys-Scripts.html">Ansys Scripts</a><a href="APDL-Seismic-Analysis.html">APDL 내진해석</a><a href="Extract-Nodal-Load.html">Nodal Load 추출</a><a href="Modal-to-Word.html">Modal 결과 Word 변환</a></div></div><div class="dd"><button type="button">계산 도구</button><div class="pop"><a href="Weld-Moment-of-Inertia.html">용접부 단면2차모멘트</a><a href="AutoPlot-Excel-to-Word.html">AutoPlot Excel→Word</a><a href="PyMathcad-Worksheet.html">PyMathcad Worksheet</a><a href="Modern-Portfolio-Theory.html">현대 포트폴리오 이론</a></div></div><a href="Download.html">다운로드</a></nav>
+    <div class="sheet" id="sheet"><div class="srbox"><input class="sr" type="search" aria-label="search"><div class="sres"></div></div><div class="l-en"><a href="./">Home</a><a href="About.html">About</a><div class="grp cur"><b>Background</b><a href="Seismic-Analysis.html" class="on">Seismic Analysis</a><a href="Floor-Response-Spectrum.html">Floor Response Spectrum</a></div><div class="grp"><b>Spectrum Tools</b><a href="Coherence.html">Coherence</a><a href="SRS-Analysis-Transfer.html">SRS Analysis Transfer</a><a href="FFT-Analyzer.html">FFT Analyzer</a><a href="RRS-Verification.html">RRS Verification</a></div><div class="grp"><b>ANSYS Tools</b><a href="Ansys-Scripts.html">Ansys Scripts</a><a href="APDL-Seismic-Analysis.html">APDL Seismic Analysis</a><a href="Extract-Nodal-Load.html">Extract Nodal Load</a><a href="Modal-to-Word.html">Modal to Word</a></div><div class="grp"><b>Calculation Tools</b><a href="Weld-Moment-of-Inertia.html">Weld Moment of Inertia</a><a href="AutoPlot-Excel-to-Word.html">AutoPlot Excel to Word</a><a href="PyMathcad-Worksheet.html">PyMathcad Worksheet</a><a href="Modern-Portfolio-Theory.html">Modern Portfolio Theory</a></div><a href="Download.html">Download</a></div><div class="l-ko"><a href="./">홈</a><a href="About.html">소개</a><div class="grp cur"><b>배경 이론</b><a href="Seismic-Analysis.html" class="on">내진해석</a><a href="Floor-Response-Spectrum.html">층응답스펙트럼(FRS)</a></div><div class="grp"><b>Spectrum 도구</b><a href="Coherence.html">Coherence</a><a href="SRS-Analysis-Transfer.html">SRS 분석</a><a href="FFT-Analyzer.html">FFT 분석기</a><a href="RRS-Verification.html">RRS 검증</a></div><div class="grp"><b>ANSYS 도구</b><a href="Ansys-Scripts.html">Ansys Scripts</a><a href="APDL-Seismic-Analysis.html">APDL 내진해석</a><a href="Extract-Nodal-Load.html">Nodal Load 추출</a><a href="Modal-to-Word.html">Modal 결과 Word 변환</a></div><div class="grp"><b>계산 도구</b><a href="Weld-Moment-of-Inertia.html">용접부 단면2차모멘트</a><a href="AutoPlot-Excel-to-Word.html">AutoPlot Excel→Word</a><a href="PyMathcad-Worksheet.html">PyMathcad Worksheet</a><a href="Modern-Portfolio-Theory.html">현대 포트폴리오 이론</a></div><a href="Download.html">다운로드</a></div></div>
+    <!-- [홈 메뉴 끝] -->
+  <div class="search"><span>⌕</span><input type="search" placeholder="Search pages…" aria-label="Search"><div class="sres"></div></div>
+  <span class="lang"><button data-l="en">EN</button> · <button data-l="ko">한국어</button></span>
+  <button class="mbtn" id="mbtn" aria-label="Menu">☰</button>
+</header>
+<main class="wrap">
+<!-- 본문 시작 -->
+<div class="crumb"><a href="./"><span class="l-en">Home</span><span class="l-ko">홈</span></a> › <span class="l-en">Background</span><span class="l-ko">배경 이론</span> › <b><span class="l-en">Seismic Analysis</span><span class="l-ko">내진해석</span></b></div>
+<section class="hero2 noside"><div class="ht"><small><span class="l-en">BACKGROUND</span><span class="l-ko">배경 이론</span></small><h1><span class="l-en">Seismic Analysis</span><span class="l-ko">내진해석</span></h1></div></section>
+<nav class="mtoc"><a href="#block-6"><span class="l-en">Seismic Qualification of Equipment</span><span class="l-ko">기기 내진검증</span></a><a href="#block-7"><span class="l-en">Response Spectrum Analysis in ANSYS</span><span class="l-ko">ANSYS Response Spectrum 해석</span></a><a href="#block-8"><span class="l-en">Combining Modal and Spatial Responses</span><span class="l-ko">모드 응답과 방향 응답의 조합</span></a><a href="#block-9"><span class="l-en">4-DOF Cabinet Model Example</span><span class="l-ko">4자유도 캐비닛 모델 예제</span></a></nav>
+<div class="grid">
+<nav class="card toc"><b><span class="l-en">ON THIS PAGE</span><span class="l-ko">이 페이지</span></b><a href="#block-6"><span class="l-en">Seismic Qualification of Equipment</span><span class="l-ko">기기 내진검증</span></a><a href="#block-7"><span class="l-en">Response Spectrum Analysis in ANSYS</span><span class="l-ko">ANSYS Response Spectrum 해석</span></a><a href="#block-8"><span class="l-en">Combining Modal and Spatial Responses</span><span class="l-ko">모드 응답과 방향 응답의 조합</span></a><a href="#block-9"><span class="l-en">4-DOF Cabinet Model Example</span><span class="l-ko">4자유도 캐비닛 모델 예제</span></a></nav>
+<article>
+<section class="card sec" id="block-6"><small class="ey"><span class="l-en">BACKGROUND</span><span class="l-ko">배경</span></small>
+<h2><span class="l-en">Seismic Qualification of Equipment</span><span class="l-ko">기기 내진검증</span></h2>
+<p><span class="l-en">Safety-related equipment in a nuclear power plant must keep its structural integrity and perform its safety function during and after a design basis earthquake (SSE). This is demonstrated by seismic qualification according to IEEE Std 344 (now IEC/IEEE 60980-344). Qualification can be done by analysis, by test, by a combination of both, or by experience data. Analysis is generally used for passive equipment such as cabinets, racks, tanks and supports, while active devices whose function must be confirmed are usually qualified by shake-table testing.</span><span class="l-ko">원자력발전소의 안전성 관련 기기는 설계기준지진(SSE) 동안과 그 이후에도 구조 건전성을 유지하고 안전 기능을 수행해야 합니다.<br>이를 입증하는 것이 IEEE Std 344(현재 IEC/IEEE 60980-344)에 따른 내진검증(Seismic Qualification)입니다.<br>내진검증은 해석, 시험, 해석과 시험의 조합, 또는 경험 데이터로 수행할 수 있습니다.<br>캐비닛, 랙, 탱크, 지지부 같은 수동 기기는 주로 해석으로, 기능을 확인해야 하는 능동 기기는 주로 진동대 시험으로 검증합니다.</span></p>
+<figure><img src="images/sa_methods.png" alt="" loading="lazy" width="1520" height="494"></figure></section>
+<section class="card sec" id="block-7"><small class="ey"><span class="l-en">PROCEDURE</span><span class="l-ko">절차</span></small>
+<h2><span class="l-en">Response Spectrum Analysis in ANSYS</span><span class="l-ko">ANSYS Response Spectrum 해석</span></h2>
+<p><span class="l-en">For equipment qualified by analysis, the response spectrum method is the most common approach. In ANSYS Mechanical, a Modal analysis is solved first to obtain the natural frequencies, mode shapes and effective masses of the FE model. A Response Spectrum analysis is then linked to the modal solution, and the floor response spectra (FRS) for the X, Y and Z directions are applied at the anchorage with the specified damping. The modal responses are combined (SRSS or CQC), the residual rigid response is added with the missing mass option, and the three directional results are combined. Finally, stresses, anchor bolt loads and deflections are compared with the allowable values.</span><span class="l-ko">해석으로 검증하는 기기는 Response Spectrum법을 가장 많이 씁니다.<br>우선, ANSYS Mechanical에서 Modal 해석을 먼저 풀어 유한요소 모델의 고유진동수, Mode Shape, Effective Mass를 구합니다.<br>이어서 Modal 해석 결과에 Response Spectrum 해석을 연결하고, X, Y, Z 방향의 층응답스펙트럼(FRS)을 정해진 Damping 값으로 고정부에 입력합니다.<br>모드 응답은 SRSS 또는 CQC로 조합하고, Missing Mass 옵션으로 잔류 강체 응답을 더한 뒤, 세 방향 결과를 조합합니다.<br>마지막으로 응력, Anchor Bolt 하중, 변위를 허용값과 비교합니다.</span></p>
+<figure><img src="images/sa_workflow.png" alt="" loading="lazy" width="1783" height="258"></figure></section>
+<section class="card sec" id="block-8"><small class="ey"><span class="l-en">THEORY</span><span class="l-ko">이론</span></small>
+<h2><span class="l-en">Combining Modal and Spatial Responses</span><span class="l-ko">모드 응답과 방향 응답의 조합</span></h2>
+<p><span class="l-en">Each mode reaches its peak response at a different time, so the modal peaks cannot simply be added. For well-separated modes the SRSS rule is used, and when modes are closely spaced (frequencies within 10 % of each other for damping of 2 % or less) the CQC method accounts for the correlation between modes. Modes above the ZPA frequency respond rigidly, in phase with the input. Their contribution is included with the missing mass method, which RG 1.92 Rev. 3 describes as the only acceptable method for high-frequency modal contributions. The responses to the three earthquake directions are combined by SRSS, or by the 100-40-40 rule as an alternative.</span><span class="l-ko">각 모드는 서로 다른 시각에 최대 응답에 도달하므로, 모드별 최대값을 단순히 더할 수는 없습니다.<br>모드가 충분히 떨어져 있으면 SRSS를 씁니다. 모드가 근접한 경우(Damping 2 % 이하에서 진동수 차이 10 % 이내)에는 모드 간 상관성을 고려하는 CQC를 씁니다.<br>ZPA 진동수보다 높은 모드는 입력과 같은 위상으로 강체처럼 응답합니다.<br>이 기여분은 Missing Mass 방법으로 포함하며, RG 1.92 Rev. 3에서는 고주파 모드 기여분에 대해 이 방법만을 인정합니다.<br>세 지진 방향의 응답은 SRSS로 조합하며, 대안으로 100-40-40 규칙을 쓸 수도 있습니다.</span></p>
+<figure><img src="images/sa_formula.png" alt="" loading="lazy" width="1800" height="930"></figure></section>
+<section class="card sec" id="block-9"><small class="ey"><span class="l-en">EXAMPLE</span><span class="l-ko">예제문제</span></small>
+<h2><span class="l-en">4-DOF Cabinet Model Example</span><span class="l-ko">4자유도 캐비닛 모델 예제</span></h2>
+<p><span class="l-en">A simple 4-DOF lumped-mass model of a cabinet (total mass 550 kg) is analyzed with an SSE design FRS (3 % damping, ZPA 0.5 g at 33 Hz). In nuclear equipment qualification the FRS damping is 3 % for the SSE and 2 % for the OBE. Modes 1 to 3 are below the ZPA frequency and are combined with CQC (3,899 N), while mode 4 at 51.7 Hz, which carries 40.7 % of the mass, is treated as rigid through the missing mass (1,098 N). The total base shear in the X direction is 4,050 N, about 4 % larger than the modal result alone. In the spatial combination, the 100-40-40 rule gives a result about 10 % higher than SRSS.</span><span class="l-ko">이번 예제에서는 캐비닛을 단순화한 4자유도 집중질량 모델(총 질량 550 kg)을 SSE 설계 FRS(Damping 3 %, 33 Hz에서 ZPA 0.5 g)로 해석합니다.<br>원자력 기기 내진검증에서 FRS Damping 값은 SSE 3 %, OBE 2 %를 씁니다.<br>모드 1~3은 ZPA 진동수보다 낮아 CQC로 조합하고(3,899 N), 질량의 40.7 %를 차지하는 51.7 Hz의 모드 4는 Missing Mass로 강체 처리합니다(1,098 N).<br>X 방향 총 밑단 전단력은 4,050 N으로, 모드 결과만 쓴 경우보다 약 4 % 큽니다.<br>방향 조합에서는 100-40-40 규칙이 SRSS보다 약 10 % 큰 값을 줍니다.</span></p><div class="figs">
+<figure><img src="images/sa_example1-1.png" alt="" loading="lazy" width="1654" height="767"></figure>
+<figure><img src="images/sa_example2-1.png" alt="" loading="lazy" width="910" height="356"></figure></div></section><div class="cta"><b><span class="l-en">Next</span><span class="l-ko">다음</span></b><a href="SRS-Analysis-Transfer.html"><span class="l-en">Try the SRS Analysis Tool</span><span class="l-ko">SRS 분석 도구 사용해 보기</span></a></div></article></div>
+<!-- 본문 끝 -->
+</main>
+<footer class="foot"><span><span class="l-en">© 2025 Lee Sung-hyung</span><span class="l-ko">© 2025 이성형</span></span><a href="mailto:mguklee0505@naver.com">mguklee0505@naver.com</a></footer>
+<script src="home/page.js"></script>
+</body>
+</html>
