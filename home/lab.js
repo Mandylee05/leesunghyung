@@ -410,8 +410,17 @@
     let VW = 1, VH = 1; const fit = () => { const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return; R.setSize(w, h, false); VW = w; VH = h };
     new ResizeObserver(fit).observe(box); fit();
     const CK = [[0, -4, 4.5, 34], [5, -2.5, 4, 26], [9, -.5, 3, 18], [14.5, 1.6, 1.2, 15], [23, .5, .5, 11], [40, .4, .4, 10.5], [42, .8, 1, 14], [50, 1.5, 2.5, 18], [56, -1.5, 4, 24], [62, -4, 4.5, 34]];
+    /* 마우스 드래그·스와이프로 좌우만 돌려 보기 (위아래 각도 고정, 앞면 위주 ±0.55 rad) */
+    const UA = { v: 0, to: 0, x: null, v0: 0, id: null }, UAMAX = .55, cvs = R.domElement;
+    cvs.style.touchAction = 'pan-y'; cvs.style.cursor = 'grab';
+    cvs.addEventListener('pointerdown', e => { if (e.button) return; UA.x = e.clientX; UA.v0 = UA.to; UA.id = e.pointerId; cvs.setPointerCapture(e.pointerId); cvs.style.cursor = 'grabbing' });
+    cvs.addEventListener('pointermove', e => { if (UA.x === null || e.pointerId !== UA.id) return; UA.to = Math.max(-UAMAX, Math.min(UAMAX, UA.v0 - (e.clientX - UA.x) / Math.max(320, VW) * 2.2)) });
+    const upUA = e => { if (e.pointerId !== UA.id) return; UA.x = null; UA.id = null; cvs.style.cursor = 'grab' };
+    cvs.addEventListener('pointerup', upUA); cvs.addEventListener('pointercancel', upUA);
+    S.resetView = () => { UA.to = 0 };
     function camAt(t) {
-      const ofs = opt.offset || [0, 0], asp0 = VW / VH, [, x, z, vh0] = key(CK, t), vh = vh0 * (opt.zoom || 1) * (opt.uz || 1) * Math.max(1, (opt.minAsp || 0) / asp0), az = PI / 4 + .22 * Math.sin(2 * PI * t / 62), el = .72, asp = VW / VH;
+      UA.v += (UA.to - UA.v) * .18;
+      const ofs = opt.offset || [0, 0], asp0 = VW / VH, [, x, z, vh0] = key(CK, t), vh = vh0 * (opt.zoom || 1) * (opt.uz || 1) * Math.max(1, (opt.minAsp || 0) / asp0), az = PI / 4 + .22 * Math.sin(2 * PI * t / 62) + UA.v, el = .72, asp = VW / VH;
       cam.top = vh / 2 + ofs[1] * vh; cam.bottom = -vh / 2 + ofs[1] * vh; cam.left = -vh * asp / 2 - ofs[0] * vh * asp; cam.right = vh * asp / 2 - ofs[0] * vh * asp; cam.updateProjectionMatrix();
       cam.position.set(x + 40 * Math.cos(el) * Math.sin(az), 40 * Math.sin(el), z + 40 * Math.cos(el) * Math.cos(az)); cam.lookAt(x, 0, z)
     }

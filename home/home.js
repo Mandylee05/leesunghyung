@@ -127,7 +127,7 @@
   lay(); addEventListener('resize', lay);
   const Z = document.querySelectorAll('.zoom button');
   Z[0].onclick = () => LO.uz = Math.max(.55, LO.uz / 1.2); Z[1].onclick = () => LO.uz = Math.min(1.7, LO.uz * 1.2);
-  Z[2].onclick = () => S0 && S0.restart(); Z[3].onclick = () => LO.uz = 1;
+  Z[2].onclick = () => S0 && S0.restart(); Z[3].onclick = () => { LO.uz = 1; S0 && S0.resetView && S0.resetView() };
   LO.onTick = S => {
     S0 = S; const n = performance.now(); if (n - last < 120 && window.__LT === undefined) return; last = n;
     const st = S.stage, G = S.G, shaking = S.shaking, sweep = st === 2;
