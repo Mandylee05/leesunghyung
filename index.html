@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <!-- 홈 전용 모양: home/home.css. 영어·한국어 글이 한 파일에 같이 있고 class l-en / l-ko 로 하나만 보입니다 -->
-<link rel="stylesheet" href="home/home.css?v=04685f2e">
+<link rel="stylesheet" href="home/home.css?v=50008120">
 <link rel="stylesheet" href="home/theme.css?v=41b654a5">
 </head>
 <body>
@@ -43,10 +43,15 @@
       <div><small><span class="l-en">Top displacement</span><span class="l-ko">상단 변위</span></small><b id="sD">0.00 mm</b></div>
       <div><small><span class="l-en">Amplification</span><span class="l-ko">증폭비</span></small><b id="sA">0.00×</b></div>
     </div>
-    <div class="lbl2"><span><span class="l-en">Time history</span><span class="l-ko">시간이력</span></span><em id="thL"></em></div><div class="fig th"><canvas id="cT"></canvas></div>
+    <div class="lbl2 thl"><span><span class="l-en">Time history</span><span class="l-ko">시간이력</span></span><em id="thL"></em></div><div class="fig th"><canvas id="cT"></canvas></div>
     <div class="lbl2"><span><span class="l-en">Response spectrum</span><span class="l-ko">응답스펙트럼</span></span><em><span class="l-en">target: <a href="Floor-Response-Spectrum.html">roof FRS, 3-story example</a></span><span class="l-ko">목표: <a href="Floor-Response-Spectrum.html">3층 건물 예제 Roof FRS</a></span></em></div><div class="fig"><canvas id="cR"></canvas></div>
     <div class="leg"><span><i style="background:#9aa3ab"></i><span class="l-en">Table</span><span class="l-ko">진동대</span></span><span><i style="background:var(--x)"></i><span class="l-en">Top / TRS X</span><span class="l-ko">상단 / TRS X</span></span><span><i style="background:var(--y)"></i>TRS Y</span><span><i style="border-top:2px dashed #16181b"></i><span class="l-en">FRS target</span><span class="l-ko">FRS 목표</span></span></div>
-    <div class="verdict"><span>TRS ≥ FRS, 0.5–50 Hz</span><b id="vd">—</b></div>
+    <div class="verdict vlist">
+      <div class="vr"><i></i><span>TRS ≥ FRS<small><span class="l-en">input requirement, 0.5–50 Hz</span><span class="l-ko">시험 입력 조건, 0.5–50 Hz</span></small></span><b id="v1">—</b></div>
+      <div class="vr"><i></i><span><span class="l-en">Function</span><span class="l-ko">기능 확인</span><small><span class="l-en">signals, chatter · before, during, after</span><span class="l-ko">신호·채터링 · 시험 전·중·후</span></small></span><b id="v2">—</b></div>
+      <div class="vr"><i></i><span><span class="l-en">Structural integrity</span><span class="l-ko">구조 건전성</span><small><span class="l-en">post-test visual · loose bolts, damage</span><span class="l-ko">시험 후 육안검사 · 볼트 풀림·손상</span></small></span><b id="v3">—</b></div>
+      <div class="vr vt"><span><span class="l-en">Verdict</span><span class="l-ko">판정</span></span><b id="vd">—</b></div>
+    </div>
   </aside>
   <div class="card track">
     <div class="hd"><h3>🚚 <span class="l-en">Test sequence</span><span class="l-ko">시험 순서</span></h3><span id="tNow"></span></div>
@@ -59,7 +64,7 @@
 </div>
 <footer class="foot"><span><span class="l-en">© 2025 Lee Sung-hyung · The test above is a simulation with an example spectrum, not a real test record.</span><span class="l-ko">© 2025 이성형 · 위 시험은 예제 스펙트럼으로 계산한 시뮬레이션이며, 실제 시험 기록이 아닙니다.</span></span><a href="mailto:mguklee0505@naver.com">mguklee0505@naver.com</a></footer>
 <script src="home/three.min.js?v=7a7802bf"></script>
-<script src="home/cabinet.js?v=bcbb72a0"></script><script src="home/frs_record.js?v=a87acc4d"></script><script src="home/lab.js?v=57f18d9e"></script>
-<script src="home/home.js?v=5d08075b"></script>
+<script src="home/cabinet.js?v=bcbb72a0"></script><script src="home/frs_record.js?v=a87acc4d"></script><script src="home/lab.js?v=dda002ae"></script>
+<script src="home/home.js?v=07348993"></script>
 </body>
 </html>
