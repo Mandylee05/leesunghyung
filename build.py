@@ -4,12 +4,13 @@ leesunghyung.com 메뉴 반영 + 링크 검사 스크립트
 
 사용법 (Windows):  저장소 폴더에서  python build.py
   - _common/menu-en.txt, menu-ko.txt 로 모든 페이지의 상단 메뉴(PC 드롭다운 + 휴대폰 ☰ 시트)를 똑같이 넣습니다.
+  - home/ 폴더 파일(js·css) 주소 끝에 ?v=지문 을 붙여 휴대폰 캐시에 예전 파일이 남지 않게 합니다.
   - 끝나면 깨진 링크·없는 이미지가 있는지 검사해서 알려줍니다.
   - 파이썬 기본 기능만 씁니다(설치할 것 없음). 인터넷·AI 사용 안 함.
 
 페이지 안에서 <!-- [홈 메뉴 시작] --> ~ <!-- [홈 메뉴 끝] --> 사이는 이 스크립트가 덮어씁니다. 그 사이는 직접 고치지 마세요.
 """
-import os, re, sys, glob, html
+import os, re, sys, glob, html, hashlib
 from urllib.parse import unquote
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -17,6 +18,27 @@ COMMON = os.path.join(ROOT, "_common")
 SKIP = {"Home.html", "KO-Home.html"}   # 홈(./)으로 넘겨주는 짧은 파일이라 제외 (KO-Home.html 은 ./?lang=ko 로 이동)
 # E안 스타일 페이지(홈·내부 페이지)는 [홈 메뉴] 칸만 채웁니다. 영어·한국어 메뉴를 둘 다 넣고 언어 버튼으로 하나만 보임
 # 지금 페이지는 <meta name="menu-here" content="파일이름"> 으로 알려줌 (계산과정 페이지는 부모 도구 이름)
+
+# ── 0. 캐시 깨기: home/ 파일 주소 끝에 ?v=내용지문 을 붙임 ─────────────
+# 파일 내용이 바뀌면 지문도 바뀌어서, 휴대폰·브라우저가 예전 파일을 붙잡고 있지 않고 새로 받습니다.
+def file_ver(rel):
+    full = os.path.join(ROOT, rel)
+    return hashlib.sha1(open(full, "rb").read()).hexdigest()[:8] if os.path.isfile(full) else None
+
+def add_versions(text, base=""):
+    def sub(m):
+        v = file_ver(os.path.normpath(os.path.join(base, m.group(2))))
+        return m.group(1) + m.group(2) + (f"?v={v}" if v else "") + m.group(4)
+    text = re.sub(r'((?:src|href)=")(home/[^"?#]+)(\?v=[^"]*)?(")', sub, text)
+    return text
+
+def version_css():
+    for c in glob.glob(os.path.join(ROOT, "home", "*.css")):
+        old = open(c, encoding="utf-8", newline="").read()
+        new = re.sub(r'(url\()(\.\./images/[^)?"\']+)(\?v=[^)"\']*)?(\))',
+                     lambda m: m.group(1) + m.group(2) + (f"?v={file_ver(os.path.normpath(os.path.join('home', m.group(2))))}" if file_ver(os.path.normpath(os.path.join('home', m.group(2)))) else "") + m.group(4), old)
+        if new != old:
+            open(c, "w", encoding="utf-8", newline="").write(new)
 
 # ── 1. 메뉴 파일 읽기 ─────────────────────────────────────────────
 def read_menu(path):
@@ -68,6 +90,7 @@ def replace_region(text, label, content, page):
 
 def main():
     pages = sorted(p for p in glob.glob(os.path.join(ROOT, "*.html")) if os.path.basename(p) not in SKIP)
+    version_css()   # css 안 그림 주소 먼저 (css 지문이 이걸 반영하도록)
     changed = 0
     for p in pages:
         name = os.path.basename(p)
@@ -83,6 +106,7 @@ def main():
             new = replace_region(new, "홈 메뉴", "\n    " + menu + "\n    ", name)
         elif 'http-equiv="refresh"' not in old:   # 예전 주소(KO- 페이지 등)를 넘겨주는 짧은 파일은 제외
             print(f"  [경고] {name}: [홈 메뉴] 표시가 없어 건너뜀")
+        new = add_versions(new)
         if new != old:
             with open(p, "w", encoding="utf-8", newline="") as f:
                 f.write(new)
