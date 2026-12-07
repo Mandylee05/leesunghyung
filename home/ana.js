@@ -70,7 +70,7 @@
   /* 크기 맞추기: 프로그램 화면을 가상 크기로 그리고 줄여서 보여 줌 */
   function fit() {
     const pc = innerWidth > 1024, v = $('vana');
-    if (pc) { const h = document.querySelector('.hello').getBoundingClientRect(), t = $('atrack').getBoundingClientRect(); v.style.top = Math.round(h.bottom + 12) + 'px'; v.style.bottom = Math.round(innerHeight - t.top + 12) + 'px' } else { v.style.top = v.style.bottom = '' }
+    if (pc) { const h = document.querySelector('.hello').getBoundingClientRect(), t = $('atrack').getBoundingClientRect(); const a = (v.offsetParent || document.body).getBoundingClientRect(); v.style.top = Math.round(h.bottom - a.top + 12) + 'px'; v.style.bottom = Math.round(a.bottom - t.top + 12) + 'px' } else { v.style.top = v.style.bottom = '' }
     const f = $('vfr'), cw = f.clientWidth, ch = f.clientHeight; if (!cw || !ch) return;
     const s = pc ? Math.max(0.62, Math.min(1, cw / 1340)) : cw < 700 ? 0.64 : 0.74;
     ifr.style.width = Math.round(cw / s) + 'px'; ifr.style.height = Math.round(ch / s) + 'px'; ifr.style.transform = `scale(${s})`;

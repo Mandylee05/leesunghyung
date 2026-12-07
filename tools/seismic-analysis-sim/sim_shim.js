@@ -4,6 +4,6 @@
  const subs={};const snap=p=>{const d=DOCS[p];return d?{exists:true,data:()=>JSON.parse(JSON.stringify(d))}:{exists:false,data:()=>null}};
  const fire=p=>(subs[p]||[]).forEach(f=>{try{f(snap(p))}catch(e){console.error(e)}});
  const db={doc:p=>({onSnapshot:ok=>{(subs[p]=subs[p]||[]).push(ok);setTimeout(()=>ok(snap(p)),0);return()=>{subs[p]=(subs[p]||[]).filter(x=>x!==ok)}},get:async()=>snap(p),set:async d=>{DOCS[p]=d;fire(p)}})};
- window.claude={use:async k=>k==="db"?db:null};
+ window.__demoClaude={use:async k=>k==="db"?db:null};
  if(location.hash!=="#dat")history.replaceState(null,"",location.pathname+location.search+"#dat");
 })();

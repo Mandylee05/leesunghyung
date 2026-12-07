@@ -904,7 +904,7 @@ function busyState(){const b=BUSY,r=R||{},now=Date.now();
   return {st:"idle",text:b&&b.text?b.text:"",end:b&&b.end}}
 function renderBusy(){const el=$("busy");if(!el)return;const s=busyState(),mm=ms=>{const t=Math.max(0,Math.round(ms/1000));return t>=60?Math.floor(t/60)+"분 "+(t%60)+"초":t+"초"},hm=ms=>new Date(ms).toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit"});
   el.className="busy "+s.st;const ind=s.pct==null;{const k=s.st+"|"+((BUSY&&BUSY.scope)||"");if(k!==BUSYL){BUSYL=k;if(TR)renderTree()}}
-  if(s.st==="run"){$("busyt").textContent=(s.dat?"● dat 읽는 중: ":"● 해석 중: ")+s.text+(ind?"":" ("+Math.round(s.pct)+"%)");$("busyb").parentNode.classList.toggle("ind",ind);$("busyb").style.width=ind?"":s.pct+"%";$("busye").textContent=(s.start?"경과 "+mm(Date.now()-s.start):"")+(s.eta?" · 남은 시간 "+s.eta:"")}
+  if(s.st==="run"){$("busyt").textContent=(s.dat?"● Loading: ":"● 해석 중: ")+s.text+(ind?"":" ("+Math.round(s.pct)+"%)");$("busyb").parentNode.classList.toggle("ind",ind);$("busyb").style.width=ind?"":s.pct+"%";$("busye").textContent=(s.start?"경과 "+mm(Date.now()-s.start):"")+(s.eta?" · 남은 시간 "+s.eta:"")}
   else if(s.st==="dead"){$("busyt").textContent="■ 응답 없음: PC 계산이 "+mm(s.age)+" 동안 소식이 없습니다 (멈춘 것 같습니다). 마지막 작업: "+s.text;$("busye").textContent=""}
   else{$("busyt").textContent=BUSYK||db?"○ 대기 중 (돌고 있는 해석 없음)":"PC 계산 상태를 확인하는 중…";$("busye").textContent=(s.text?s.text:"")+(s.end?" · "+hm(s.end)+" 끝":"")}
   const m0=$("mst0");if(m0){if(s.st==="run")m0.innerHTML=`<span class="sp ${ind?"ind":""}"><i style="${ind?"":"left:0;width:"+s.pct+"%"}"></i></span><span style="color:#ff6b6b">■</span> ${ind?"":"("+Math.round(s.pct)+"%) "}${esc(s.text)}`;else if(!/Solve 요청/.test(m0.textContent))m0.textContent=s.st==="dead"?"응답 없음":"Ready"}}
@@ -1045,7 +1045,7 @@ function buildChrome(){
 let OQ="",DCL={},LMODE=null;
 function renderTree(){
   const el=$("mtreeb"),ns=trNodes();
-  if(!ns.length){el.innerHTML='<div style="padding:8px;color:#666">dat 자료를 읽는 중입니다.</div>';return}
+  if(!ns.length){el.innerHTML='<div style="padding:8px;color:#666">Loading model...</div>';return}
   if(SEL===null||!ns.some(n=>n.id===SEL)){SEL=(ns.find(n=>n.id==="geom")||ns[0]).id;ns.forEach(n=>{if(n.open!==false&&!(n.id in OPEN))OPEN[n.id]=true})}
   const q=OQ.trim().toLowerCase(),hit=new Set();
   if(q){ns.forEach(n=>{if(String(n.label).toLowerCase().includes(q)){let m=n;while(m){hit.add(m.id);m=ns.find(x=>x.id===m.parent)}}})}
@@ -1190,7 +1190,7 @@ function drawMech(){
   const c=cv.getContext("2d");c.setTransform(r,0,0,r,0,0);c.clearRect(0,0,W,H);const ink=getComputedStyle(document.body).color;
   if(MESH&&MESH.v&&!MESH.B){try{MESH.B=buildMesh(MESH)}catch(e){MESH.B=null;MESH.v=null}}
   const gp=(MESH&&MESH.B&&MESH.v)||(TR&&TR.geo)||(G&&G.p);
-  if(!gp){c.fillStyle=ink;c.globalAlpha=.6;c.font="13px sans-serif";c.textAlign="center";c.fillText("모양 자료를 만드는 중입니다",W/2,H/2);c.globalAlpha=1;$("mcap").textContent="";return}
+  if(!gp){c.fillStyle=ink;c.globalAlpha=.6;c.font="13px sans-serif";c.textAlign="center";c.fillText("Building geometry...",W/2,H/2);c.globalAlpha=1;$("mcap").textContent="";return}
   let mn=[1e9,1e9,1e9],mx=[-1e9,-1e9,-1e9];for(let i=0;i<gp.length;i+=3)for(let k=0;k<3;k++){mn[k]=Math.min(mn[k],gp[i+k]);mx[k]=Math.max(mx[k],gp[i+k])}
   const ce=[0,1,2].map(k=>(mn[k]+mx[k])/2),R=Math.hypot(mx[0]-mn[0],mx[1]-mn[1],mx[2]-mn[2])/2||1,sc=(Math.min(W,H)/2-22)/(R*0.82);
   if(!VW.piv)VW.piv=ce.slice();const pv=VW.piv,zs=sc*VW.zoom,cx=W/2+VW.off[0],cyy=H/2+VW.off[1];MG={gp,ce,W,H};
@@ -1211,7 +1211,7 @@ function drawMech(){
   if(RS&&(RES.max||RES.min)){const tag=(i,t,col)=>{const u=RS.u,v=MESH.v,a=P(v[3*i]+u[3*i]*RAMP,v[3*i+1]+u[3*i+1]*RAMP,v[3*i+2]+u[3*i+2]*RAMP);c.font="11px Segoe UI,sans-serif";const w=c.measureText(t).width+10;c.fillStyle=col;c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(a[0]-7,a[1]-8);c.lineTo(a[0]-7-w,a[1]-8);c.lineTo(a[0]-7-w,a[1]+8);c.lineTo(a[0]-7,a[1]+8);c.closePath();c.fill();c.fillStyle="#fff";c.textAlign="left";c.fillText(t,a[0]-w-2,a[1]+4)};if(RES.max)tag(RS.imax,"Max","#e00000");if(RES.min)tag(RS.imin,"Min","#1040d0")}
   if(!ANIM){const sn=trNodes().find(x=>x.id===SEL);let lg=$("mleg").innerHTML;
    if(rn){const m=MU[rn.file],um=m&&m.umax!=null?+m.umax:null,BC=["#f00","#ffb300","#ff0","#b3ff00","#0f0","#00ff80","#0ff","#00b3ff","#00f"],val=i=>um==null?(i/9).toFixed(3):(um*i/9).toPrecision(5).replace(/\.?0+$/,"");
-    lg=`<div class="h"><b style="margin-bottom:2px">A: Modal</b><div>${esc(rn.label)}</div><div>Type: Total Deformation</div><div>${rn.pre?esc(setName(rn.pre)):"맞춤 후 모델"}</div><div>Frequency: ${fx(rn.mode.f,3)} Hz</div><div>Unit: ${um==null?"최대값 대비":"m (질량 정규화)"}</div></div>`+(RS?`<div class="lgd"><div class="bar">${BC.map(x=>`<i style="background:${x}"></i>`).join("")}</div><div class="lv">${[9,8,7,6,5,4,3,2,1,0].map(i=>`<div class="${i===9||i===0?"e":""}">${i===0?"0 Min":val(i)+(i===9?" Max":"")}</div>`).join("")}</div></div>`:`<div style="margin-top:10px;color:#a05a00">${rn.file?(m&&m.err?"모드 형상 자료를 불러오지 못했습니다":"모드 형상 자료를 불러오는 중입니다"):"이 모드의 형상 자료가 아직 없습니다 (PC에서 올리는 중)"}</div>`)}
+    lg=`<div class="h"><b style="margin-bottom:2px">A: Modal</b><div>${esc(rn.label)}</div><div>Type: Total Deformation</div><div>${rn.pre?esc(setName(rn.pre)):"맞춤 후 모델"}</div><div>Frequency: ${fx(rn.mode.f,3)} Hz</div><div>Unit: ${um==null?"최대값 대비":"m (질량 정규화)"}</div></div>`+(RS?`<div class="lgd"><div class="bar">${BC.map(x=>`<i style="background:${x}"></i>`).join("")}</div><div class="lv">${[9,8,7,6,5,4,3,2,1,0].map(i=>`<div class="${i===9||i===0?"e":""}">${i===0?"0 Min":val(i)+(i===9?" Max":"")}</div>`).join("")}</div></div>`:`<div style="margin-top:10px;color:#a05a00">${rn.file?(m&&m.err?"Mode shape not available":"Loading mode shape..."):"Mode shape not available"}</div>`)}
    else if(sn&&!lg.startsWith("<b>"))lg=`<b>${esc(sn.label)}</b>`+lg;
    $("mleg").innerHTML=lg}
 }
@@ -1312,7 +1312,7 @@ const ro=new ResizeObserver(()=>{renderFigs();drawHist();renderViews();drawMech(
 buildChrome();applyLayout();setAct();all();route();
 (async()=>{
   db=await (window.__demoClaude||claude).use("db"); if(!db){status();return}
-  const timer=setTimeout(()=>{$("st").textContent="결과를 불러오지 못했습니다 (10초 초과)"},10000);
+  const timer=setTimeout(()=>{$("st").textContent="Could not load results (timeout)"},10000);
   const on=(p,fn)=>db.doc(p).onSnapshot(s=>{clearTimeout(timer);let dv=s&&s.exists?s.data():null;if(dv)try{dv=JSON.parse(JSON.stringify(dv))}catch(_){}fn(dv&&dv.cleared?null:dv);all()},e=>{clearTimeout(timer);$("msg").textContent="불러오기 오류: "+e.message});
   // 큰 자료는 아티팩트 파일(geo.json 등)에 두고 db 에는 {file,v} 만 둘 수 있음
   const big=(p,set)=>{let last="";on(p,v=>{if(v&&v.file&&/^[\w.-]+\.json$/.test(v.file)){const k=v.file+"|"+v.v;if(k===last)return;last=k;
@@ -1496,8 +1496,8 @@ async function run(){
  }}
 function simRestart(){SIMG++;SIMP=false;setTimeout(()=>run().catch(e=>{if(e!==SIMSTOP)console.error(e)}),60)}
 /* 휴대폰처럼 좁으면 3D 화면 + 그래프만, 넓으면 Manage Views·Section Planes 숨김 */
-function simLayout(){const w=innerWidth,c=w<760;document.body.classList.toggle("compact",c);
- PAN=c?{pOut:0,pDet:0,pMV:0,pSP:0,pGr:1,pTab:0}:{pOut:1,pDet:1,pMV:0,pSP:0,pGr:1,pTab:1};LW=c?{w1:250,w2:240,h1:110,h2:Math.max(120,Math.round(innerHeight*.3))}:{w1:w<1250?236:270,w2:w<1250?220:250,h1:110,h2:Math.max(150,Math.min(210,Math.round(innerHeight*.26)))};applyLayout()}
+function simLayout(){const w=innerWidth,c=w<760||innerHeight<480,g=innerHeight>=420;document.body.classList.toggle("compact",c);
+ PAN=c?{pOut:0,pDet:0,pMV:0,pSP:0,pGr:g?1:0,pTab:0}:{pOut:1,pDet:1,pMV:0,pSP:0,pGr:1,pTab:1};LW=c?{w1:250,w2:240,h1:110,h2:Math.max(120,Math.round(innerHeight*.3))}:{w1:w<1250?236:270,w2:w<1250?220:250,h1:110,h2:Math.max(150,Math.min(210,Math.round(innerHeight*.26)))};applyLayout()}
 addEventListener("resize",()=>simLayout());
 addEventListener("message",e=>{const d=e.data||{};if(d.src!=="home")return;if(d.lang&&SIML.indexOf(d.lang)>=0){SLANG=d.lang;simText();post()}if(d.cmd==="restart")simRestart();if(d.cmd==="pause")SIMP=true;if(d.cmd==="play")SIMP=false});
 addEventListener("storage",e=>{if(e.key==="lang"&&SIML.indexOf(e.newValue)>=0){SLANG=e.newValue;simText()}});
