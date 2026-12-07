@@ -7,7 +7,7 @@
 홈 | ./
 소개 | About.html
 배경 이론
-  - 지진해석 | Seismic-Analysis.html
+  - 내진해석 | Seismic-Analysis.html
   - 층응답스펙트럼(FRS) | Floor-Response-Spectrum.html
 Spectrum 도구
   - Coherence | Coherence.html
@@ -16,7 +16,7 @@ Spectrum 도구
   - RRS 검증 | RRS-Verification.html
 ANSYS 도구
   - Ansys Scripts | Ansys-Scripts.html
-  - APDL 지진해석 | APDL-Seismic-Analysis.html
+  - APDL 내진해석 | APDL-Seismic-Analysis.html
   - Nodal Load 추출 | Extract-Nodal-Load.html
   - Modal 결과 Word 변환 | Modal-to-Word.html
 계산 도구
