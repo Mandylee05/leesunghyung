@@ -4,7 +4,7 @@
    - 계산은 모두 브라우저 안의 알고리즘(Newmark 적분)이며, 외부 서버·AI를 쓰지 않습니다. */
 (function () {
   const $ = id => document.getElementById(id);
-  let KO = document.documentElement.lang === 'ko', T, LISTS;
+  let LANG = document.documentElement.lang || 'en', KO = LANG === 'ko', T, LISTS;
   const TT = { ko: {
     steps: [['⇣', '입고'], ['⛟', '설치'], ['∿', 'Resonance search'], ['O', 'OBE'], ['S', 'SSE'], ['✓', '판정'], ['⇡', '반출']],
     now: ['시료 입고', '', '고유진동수 확인 (sine sweep)', '운전기준지진(OBE), FRS의 ½ · 실제 시험은 5회', '안전정지지진(SSE), 목표 FRS', '', '시료 반출'],
@@ -26,7 +26,10 @@
     thLive: 'table X · cabinet top X · last 2.4 s', thAll: 'full SSE input X',
     open: 'Open ↗', read: 'Read →', web: '<u>Web App</u> runs in the browser', none: 'No matching page'
   } };
-  const P = (en, ko) => KO ? ko : en;
+  /* 한국어·영어 외 언어: 영어 문구를 home/l10n.js 번역표로 바꿈 (글자가 없는 값은 영어 그대로) */
+  const mapT = (v, k) => typeof v === 'string' ? (/[A-Za-z]/.test(v) ? tr(v, k, LANG) : v) : v.map((x, i) => mapT(x, k[i]));
+  const getT = l => { if (TT[l]) return TT[l]; const o = {}; for (const k in TT.en) o[k] = mapT(TT.en[k], TT.ko[k]); return o };
+  const P = (en, ko) => tr(en, ko, LANG);
   /* 프로젝트 목록 (홈 오른쪽 아래 카드). 그림은 images/home/ */
   const mkLists = () => ({
     projects: [
@@ -66,7 +69,7 @@
   /* 검색: 메뉴에 있는 페이지 이름으로 찾기 */
   let PAGES = [];
   function mkPages() { PAGES = []; const seen = new Set();
-  document.querySelectorAll('.hnav.l-' + (KO ? 'ko' : 'en') + ' a').forEach(a => { const h = a.getAttribute('href'); if (!h || seen.has(h)) return; seen.add(h); const g = a.closest('.dd'); PAGES.push({ name: a.textContent.trim(), grp: g ? g.querySelector('button').textContent.trim() : '', href: h }) });
+  document.querySelectorAll((document.querySelector('.hnav.l-' + LANG) ? '.hnav.l-' + LANG : '.hnav.l-en') + ' a').forEach(a => { const h = a.getAttribute('href'); if (!h || seen.has(h)) return; seen.add(h); const g = a.closest('.dd'); PAGES.push({ name: a.textContent.trim(), grp: g ? g.querySelector('button').textContent.trim() : '', href: h }) });
   LISTS.projects.filter(p => p.web).forEach(p => PAGES.push({ name: p.name + ' · Web App', grp: 'Web App', href: p.href })) }
   const norm = s => s.toLowerCase().replace(/[\s\-·()→]/g, '');
   const ph = document.querySelector('.search input');
@@ -84,15 +87,17 @@
   /* 시험 단계 표시 */
   $('mSeg').innerHTML = '<i></i>'.repeat(7);
   function mkSteps() { $('steps').querySelectorAll('.st').forEach(e => e.remove()); $('steps').insertAdjacentHTML('beforeend', T.steps.map((s, i) => `<div class="st" id="st${i}"><i>${s[0]}</i>${s[1]}</div>`).join('')) }
-  /* 언어 바꾸기: 한 페이지 안에서 영어·한국어 (선택은 브라우저에 기억) */
+  /* 언어 바꾸기: 한 페이지 안에서 10개 언어 (선택은 브라우저에 기억). 번역이 없는 글은 영어로 보임 */
+  const ZT = [['Zoom in', '확대'], ['Zoom out', '축소'], ['Replay', '다시 재생'], ['Reset view', '시점 초기화']];
   function setLang(l) {
-    KO = l === 'ko'; T = TT[l]; LISTS = mkLists(); document.documentElement.lang = l;
-    try { localStorage.setItem('lang', l) } catch (e) {}
-    document.title = KO ? '이성형 · 원자력 기기 내진검증' : 'Lee Sunghyung · Nuclear Equipment Seismic Qualification';
-    document.querySelectorAll('.search input, .sheet input').forEach(i => i.placeholder = KO ? '페이지 찾기…' : 'Search pages…');
+    if (LANGS.indexOf(l) < 0) l = 'en';
+    LANG = l; KO = l === 'ko'; T = getT(l); LISTS = mkLists(); I18N.apply(l);
+    document.title = P('Lee Sunghyung · Nuclear Equipment Seismic Qualification', '이성형 · 원자력 기기 내진검증');
+    document.querySelectorAll('.search input, .sheet input').forEach(i => i.placeholder = P('Search pages…', '페이지 찾기…'));
+    document.querySelectorAll('.zoom button').forEach((b, i) => { if (ZT[i]) { const v = P(ZT[i][0], ZT[i][1]); b.title = v; b.setAttribute('aria-label', v) } });
     showTab(tab); mkPages(); mkSteps(); last = 0;
   }
-  document.querySelectorAll('.lang button').forEach(b => b.onclick = () => setLang(b.dataset.l));
+  I18N.picker(setLang);
 
   /* 목표 FRS: 사이트 FRS 페이지 3층 건물 예제 Roof FRS (±15 % 확폭, 3 %), X·Y 같은 값. OBE 구간은 ½ */
   const RP = FRSREC.f.map((f, i) => [f, FRSREC.sa[i]]);
@@ -159,6 +164,6 @@
     $('vd').parentNode.classList.toggle('on', pass);
     drawR(S); drawT(S);
   };
-  setLang(KO ? 'ko' : 'en');
+  setLang(LANG);
   try { Lab.mount($('v3d'), LO) } catch (e) { document.body.classList.add('no3d'); console.warn(e) }
 })();

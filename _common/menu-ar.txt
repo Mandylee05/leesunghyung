@@ -1,0 +1,22 @@
+# العربية 메뉴 (ar). menu-en.txt 와 줄·링크·순서를 똑같이 맞춥니다. 이름만 번역
+الرئيسية | ./
+نبذة عني | About.html
+الخلفية النظرية
+  - التحليل الزلزالي | Seismic-Analysis.html
+  - طيف استجابة الطابق (FRS) | Floor-Response-Spectrum.html
+أدوات Spectrum
+  - Coherence | Coherence.html
+  - SRS Analysis Transfer | SRS-Analysis-Transfer.html
+  - FFT Analyzer | FFT-Analyzer.html
+  - RRS Verification | RRS-Verification.html
+أدوات ANSYS
+  - Ansys Scripts | Ansys-Scripts.html
+  - APDL Seismic Analysis | APDL-Seismic-Analysis.html
+  - Extract Nodal Load | Extract-Nodal-Load.html
+  - Modal to Word | Modal-to-Word.html
+أدوات الحساب
+  - عزم القصور الذاتي للحامات | Weld-Moment-of-Inertia.html
+  - AutoPlot Excel to Word | AutoPlot-Excel-to-Word.html
+  - PyMathcad Worksheet | PyMathcad-Worksheet.html
+  - نظرية المحفظة الحديثة | Modern-Portfolio-Theory.html
+تنزيل | Download.html

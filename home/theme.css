@@ -8,9 +8,10 @@ body.pg{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear
 .search,.lang,.mbtn,.sheet,.sheet .sr,.dd .pop,.sres,.tabs button.on,.tabs span.on,.btn,.steps .step,.steplinks a,.tline div,.chips span,.ctl button,.zoom button:hover,.st.now i,.st i{background:var(--surface)!important;border-color:var(--line)!important;color:var(--ink)}
 .search input,.sheet input{background:transparent;color:var(--ink)}
 .dd .pop a{color:var(--ink)}.dd .pop a:hover,.sres a:hover,.sres a.hi{background:var(--soft)!important}
-.hnav>a,.hnav .dd>button,.lang button{color:var(--mute)}
-.hnav>a:hover,.hnav .dd>button:hover,.hnav>a.on,.hnav .dd.cur>button,.lang button[data-l]:hover{color:var(--ink)!important;background:transparent}
-html:not([lang=ko]) .lang button[data-l=en],html[lang=ko] .lang button[data-l=ko]{color:var(--ink)!important}
+.hnav>a,.hnav .dd>button{color:var(--mute)}
+.hnav>a:hover,.hnav .dd>button:hover,.hnav>a.on,.hnav .dd.cur>button{color:var(--ink)!important;background:transparent}
+.lang .lcur{color:var(--ink)!important}.lang .lpop{background:var(--surface)!important;border-color:var(--line)!important}.lang .lpop button{color:var(--ink)}.lang .lpop button:hover,.lang .lpop button:focus-visible{background:var(--soft)!important}
+.lang .lpop button[aria-checked=true]::after{background:var(--led)!important;box-shadow:0 0 6px var(--led-glow)!important}
 .btn.pri,.cta a,a.tb,.trow.web .wi,.st.done i{background:var(--pri)!important;color:var(--pri-ink)!important;border-color:var(--pri)!important}
 .cta{background:var(--soft)!important;color:var(--ink)!important;border:1px solid var(--line)}.cta span{color:var(--mute)!important}
 .sec p,.lead,ol.howto li,.tline span,.hello p,.side,.trow small{color:var(--body)!important}

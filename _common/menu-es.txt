@@ -1,0 +1,22 @@
+# Español 메뉴 (es). menu-en.txt 와 줄·링크·순서를 똑같이 맞춥니다. 이름만 번역
+Inicio | ./
+Acerca de | About.html
+Fundamentos
+  - Análisis sísmico | Seismic-Analysis.html
+  - Espectro de respuesta de piso | Floor-Response-Spectrum.html
+Herramientas de Spectrum
+  - Coherence | Coherence.html
+  - SRS Analysis Transfer | SRS-Analysis-Transfer.html
+  - FFT Analyzer | FFT-Analyzer.html
+  - RRS Verification | RRS-Verification.html
+Herramientas ANSYS
+  - Ansys Scripts | Ansys-Scripts.html
+  - APDL Seismic Analysis | APDL-Seismic-Analysis.html
+  - Extract Nodal Load | Extract-Nodal-Load.html
+  - Modal to Word | Modal-to-Word.html
+Herramientas de cálculo
+  - Momento de inercia de soldadura | Weld-Moment-of-Inertia.html
+  - AutoPlot Excel to Word | AutoPlot-Excel-to-Word.html
+  - PyMathcad Worksheet | PyMathcad-Worksheet.html
+  - Teoría moderna de carteras | Modern-Portfolio-Theory.html
+Descargas | Download.html

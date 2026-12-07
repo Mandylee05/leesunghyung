@@ -1,0 +1,22 @@
+# 中文(简体) 메뉴 (zh). menu-en.txt 와 줄·링크·순서를 똑같이 맞춥니다. 이름만 번역
+首页 | ./
+关于 | About.html
+背景知识
+  - 抗震分析 | Seismic-Analysis.html
+  - 楼层反应谱 | Floor-Response-Spectrum.html
+Spectrum 工具
+  - Coherence | Coherence.html
+  - SRS Analysis Transfer | SRS-Analysis-Transfer.html
+  - FFT Analyzer | FFT-Analyzer.html
+  - RRS Verification | RRS-Verification.html
+ANSYS 工具
+  - Ansys Scripts | Ansys-Scripts.html
+  - APDL Seismic Analysis | APDL-Seismic-Analysis.html
+  - Extract Nodal Load | Extract-Nodal-Load.html
+  - Modal to Word | Modal-to-Word.html
+计算工具
+  - 焊缝惯性矩 | Weld-Moment-of-Inertia.html
+  - AutoPlot Excel to Word | AutoPlot-Excel-to-Word.html
+  - PyMathcad Worksheet | PyMathcad-Worksheet.html
+  - 现代投资组合理论 | Modern-Portfolio-Theory.html
+下载 | Download.html
