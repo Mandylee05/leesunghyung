@@ -151,8 +151,8 @@
     const W = (t, p, act, b) => [t, p[0], p[1], act, b];
     const TE = T_END, U = T_EV;   // 판정 시작, 볼트 해체 시작
     const IK = [ // 점검원: 하부 확인 → 볼트 D 체결 → 안전선 밖 관찰 → 판정(기록·육안검사) → 볼트 C 해체 → 기록
-      [0, 5.4, -3.3, 'write'], [5.5, 5.4, -3.3, 'write'], [7.5, 2.8, -2.9, 'walk'], [13.4, 2.8, -2.9, 'watch'], [14.8, 4.25, .15, 'walk'], [16.1, 4.25, .15, 'crouch'],
-      [16.9, 5.3, -1.0, 'walk'], [23.6, 5.3, -1.0, 'watch'],
+      [0, 5.4, -3.3, 'write'], [5.5, 5.4, -3.3, 'write'], [7.5, 2.8, -2.9, 'walk'], [15.4, 2.8, -2.9, 'watch'], [16.4, 4.25, .15, 'walk'], [17.2, 4.25, .15, 'crouch'],   // 지게차가 빠진 뒤 하부 확인
+      [17.9, 5.3, -1.0, 'walk'], [23.6, 5.3, -1.0, 'watch'],
       [25.4, 2.2, 1.75, 'walk'], W(27.0, pD, 'walk'), W(30.4, pD, 'wrench', BD), W(33.0, pD, 'write'),   // 체결 후 체결 기록
       [34.4, 2.2, 1.75, 'walk'], [36.6, 2.85, -2.9, 'walk'], [TE, 2.85, -2.9, 'watch'],
       [TE + 2, 2.85, -2.9, 'write'],                                   // 판정 ① TRS ≥ FRS 기록
@@ -189,8 +189,10 @@
       for (const sx of [-1, 1]) for (const sz of [-1, 1]) bx(.03, .43, .03, sx * .2, 0, .02 + sz * .19, 0x7b838b, g, { cast: false });
     }
     /* 입회자 2명: 구석 의자에 앉아 체크 시트를 들고 관찰 (발주처·공급사, 조끼 색으로만 구분) */
-    const WT = [[-5.9, 2.55, 0xe6e4da, 0x8aa09f], [-5.15, 3.25, 0xe6e4da, 0xc9ad84]].map(([x, z, hat, vest], i) => {
-      const ry = Math.atan2(0 - x, 0 - z) + (i ? .15 : -.1); chair(x, z, ry);
+    /* 자리: 제어 데스크 뒤 서쪽 구석 (지게차·호이스트·화물차 경로와 4 m 이상 떨어짐), 바닥에 노란 선으로 참관 구역 표시 */
+    yel(-8.1, -1.55, 2.3, 2.1);
+    const WT = [[-7.55, -1.05, 0xe6e4da, 0x8aa09f], [-8.5, -1.95, 0xe6e4da, 0xc9ad84]].map(([x, z, hat, vest], i) => {
+      const ry = Math.atan2(0 - x, 0 - z) + (i ? .05 : -.05); chair(x, z, ry);
       const P = person(x, z, ry, vest, { hat, shirt: i ? 0x5b636b : 0x46524a, clip: 1 }); P.ph = i * 2.3; return P });
     /* 센서 배선 3가닥: 캐비닛 → 진동대 → 바닥 (액추에이터 사이 통로) → 제어 데스크 */
     const CAB_C = [0x2a2e33, 0x5b636b, 0xd9783f], cables = CAB_C.map(c => Array.from({ length: 9 }, () => { const m = new THREE.Mesh(new THREE.CylinderGeometry(.012, .012, 1, 5), M(c)); m.visible = false; scene.add(m); return m }));
@@ -397,7 +399,7 @@
     S.restart = () => { t0 = performance.now() };
     const UP = new THREE.Vector3(0, 1, 0), tmpA = new THREE.Vector3(), tmpB = new THREE.Vector3();
     S.stage = 0;
-    if (/[?&]dbg\b/.test(location.search)) window.__labDbg = { scene, people: [opr, sig, ins, ...WT], skip: [...WR, ...cables.flat()], table, cab, LOOP };   // 충돌 검사용
+    if (/[?&]dbg\b/.test(location.search)) window.__labDbg = { fork, truck, scene, people: [opr, sig, ins, ...WT], skip: [...WR, ...cables.flat()], table, cab, LOOP };   // 충돌 검사용
     function frame(now) {
       if (!vis && window.__LT === undefined) { requestAnimationFrame(frame); return }
       const t = window.__LT !== undefined ? window.__LT : fixed !== null ? fixed : ((now - t0) / 1000) % LOOP;
