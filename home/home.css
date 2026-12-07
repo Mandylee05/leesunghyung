@@ -171,3 +171,7 @@ html[lang=ko] .l-en,html:not([lang=ko]) .l-ko{display:none!important}
 #v3d{background:#eef0f3 url(../images/home/lab-still.jpg) center/cover no-repeat}
 html[lang=ko] body{word-break:keep-all}html[lang=ko] .hello h1{letter-spacing:-.035em;line-height:1.18}html[lang=ko] .hello p{line-height:1.65}
 .list{max-height:none}@media(min-width:1025px){.list{max-height:min(208px,calc(100vh - 640px));min-height:104px;overflow-y:auto;scrollbar-width:thin}}
+/* 로고: 초록 LED 사각형 안에 이름 */
+.brand i{width:auto;height:32px;padding:0 12px;border-radius:9px;font:700 15px "Noto Sans KR","Inter Tight",sans-serif;letter-spacing:.02em;white-space:nowrap}
+html:not([lang=ko]) .brand i{font-family:"Inter Tight","Noto Sans KR",sans-serif;letter-spacing:0}
+@media(max-width:1024px){.brand i{height:30px;padding:0 10px;font-size:14px}}
