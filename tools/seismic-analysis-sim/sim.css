@@ -54,3 +54,5 @@ body.compact .mstat .r{display:none}
 body.compact #simbadge{font-size:10px;left:4px;bottom:4px}
 body.compact #simstamp{right:10px;top:10px;font-size:22px}
 @media(prefers-reduced-motion:reduce){#simdraw .ln{transition:none}}
+body:not(.compact) #simbadge{left:auto;right:8px;bottom:auto;top:6px;max-width:215px;text-align:right}
+body:not(.compact) #simstamp{top:62px}
