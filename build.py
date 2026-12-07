@@ -5,10 +5,12 @@ leesunghyung.com 메뉴 반영 + 링크 검사 스크립트
 사용법 (Windows):  저장소 폴더에서  python build.py
   - _common/menu-en.txt, menu-ko.txt 로 모든 페이지의 상단 메뉴(PC 드롭다운 + 휴대폰 ☰ 시트)를 똑같이 넣습니다.
   - home/ 폴더 파일(js·css) 주소 끝에 ?v=지문 을 붙여 휴대폰 캐시에 예전 파일이 남지 않게 합니다.
+  - _common/seo.txt 로 페이지마다 검색·공유 정보(제목, 설명, 공유 미리보기 그림)를 <head>에 넣고 sitemap.xml 을 만듭니다.
   - 끝나면 깨진 링크·없는 이미지가 있는지 검사해서 알려줍니다.
   - 파이썬 기본 기능만 씁니다(설치할 것 없음). 인터넷·AI 사용 안 함.
 
-페이지 안에서 <!-- [홈 메뉴 시작] --> ~ <!-- [홈 메뉴 끝] --> 사이는 이 스크립트가 덮어씁니다. 그 사이는 직접 고치지 마세요.
+페이지 안에서 <!-- [홈 메뉴 시작] --> ~ <!-- [홈 메뉴 끝] -->, <!-- [검색·공유 시작] --> ~ <!-- [검색·공유 끝] --> 사이는
+이 스크립트가 덮어씁니다. 그 사이는 직접 고치지 마세요.
 """
 import os, re, sys, glob, html, hashlib
 from urllib.parse import unquote
@@ -79,6 +81,123 @@ def render_home_menu(items, lang, here="./"):
             sheet.append(f'<a href="{html.escape(href)}"{on}>{esc(name)}</a>')
     return "".join(nav) + "</nav>", "".join(sheet) + "</div>"
 
+# ── 2-1. 검색·공유 정보 (_common/seo.txt) ───────────────────────────
+SITE = "https://www.leesunghyung.com/"
+
+def read_seo(path):
+    """seo.txt 를 {"사이트": {...}, "About.html": {"en":…, "ko":…}, …} 로 읽습니다."""
+    data, cur = {}, None
+    if not os.path.isfile(path):
+        return data
+    for no, raw in enumerate(open(path, encoding="utf-8"), 1):
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        m = re.match(r"^\[(.+)\]$", line)
+        if m:
+            cur = data.setdefault(m.group(1).strip(), {})
+        elif "=" in line and cur is not None:
+            k, v = line.split("=", 1)
+            cur[k.strip()] = v.strip()
+        else:
+            sys.exit(f"[오류] seo.txt {no}번째 줄을 읽을 수 없습니다: {line}")
+    return data
+
+def page_url(name):
+    return SITE if name == "index.html" else SITE + name
+
+def render_seo(name, text, seo):
+    """<title>, 설명, canonical, 공유 미리보기(og·twitter) 태그. 영어·한국어 둘 다 넣어 구글·네이버 모두 잡히게 합니다."""
+    info, site = seo.get(name, {}), seo.get("사이트", {})
+    a = lambda x: html.escape(x, quote=True)
+    if name == "index.html":
+        en, ko = info.get("title-en", "Lee Sunghyung"), info.get("title-ko", "이성형")
+        title, og_title = f"Lee Sunghyung 이성형 | {en} · {ko}", f"{en} · {ko} | Lee Sunghyung"
+    else:
+        h = re.search(r'<html[^>]*data-title-en="([^"]*)"[^>]*data-title-ko="([^"]*)"', text)
+        en = html.unescape(h.group(1)).replace(" · Lee Sunghyung", "") if h else name[:-5]
+        ko = html.unescape(h.group(2)).replace(" · 이성형", "") if h else en
+        both = en if en == ko else f"{en} · {ko}"
+        title, og_title = f"{both} | Lee Sunghyung 이성형", both
+    desc = " ".join(x for x in (info.get("en", ""), info.get("ko", "")) if x)
+    if not desc:
+        print(f"  [경고] {name}: seo.txt 에 설명이 없습니다")
+    img = "images/og/" + name[:-5] + ".jpg"
+    if not os.path.isfile(os.path.join(ROOT, img)):
+        img = "images/og/index.jpg"
+    v = file_ver(img)
+    img_url = SITE + img + (f"?v={v}" if v else "")
+    url = page_url(name)
+    out = [f"<title>{html.escape(title, quote=False)}</title>",
+           f'<meta name="description" content="{a(desc)}">',
+           f'<link rel="canonical" href="{url}">',
+           f'<meta property="og:type" content="{"website" if name == "index.html" else "article"}">',
+           '<meta property="og:site_name" content="Lee Sunghyung · 이성형">',
+           f'<meta property="og:title" content="{a(og_title)}">',
+           f'<meta property="og:description" content="{a(desc)}">',
+           f'<meta property="og:url" content="{url}">',
+           f'<meta property="og:image" content="{img_url}">',
+           '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">',
+           f'<meta property="og:image:alt" content="{a(og_title)}">',
+           '<meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="ko_KR">',
+           '<meta name="twitter:card" content="summary_large_image">']
+    if name == "index.html":
+        if site.get("google"):
+            out.append(f'<meta name="google-site-verification" content="{a(site["google"])}">')
+        if site.get("naver"):
+            out.append(f'<meta name="naver-site-verification" content="{a(site["naver"])}">')
+        out.append('<script type="application/ld+json">{"@context":"https://schema.org","@graph":['
+                   '{"@type":"WebSite","name":"Lee Sunghyung","alternateName":"이성형","url":"' + SITE + '","inLanguage":["en","ko"]},'
+                   '{"@type":"Person","name":"Lee Sunghyung","alternateName":"이성형","url":"' + SITE + '",'
+                   '"jobTitle":"Seismic Qualification Engineer","knowsAbout":["Seismic qualification of nuclear equipment","Floor response spectrum","ANSYS","Python"],'
+                   '"sameAs":["https://github.com/Mandylee05"]}]}</script>')
+    return "\n" + "\n".join(out) + "\n"
+
+SEO_START = "<!-- [검색·공유 시작] 이 사이는 _common/seo.txt 로 build.py 가 자동으로 채웁니다. 직접 고치지 마세요 -->"
+SEO_END = "<!-- [검색·공유 끝] -->"
+
+def apply_seo(text, name, seo):
+    if "[검색·공유 시작]" not in text:
+        # 처음 한 번: 예전 제목·설명·og·canonical 태그를 걷어내고 그 자리에 칸을 만듭니다
+        m = re.search(r"<title>.*?</title>\n?", text, re.S)
+        if not m:
+            print(f"  [경고] {name}: <title> 이 없어 검색·공유 정보를 건너뜀")
+            return text
+        text = text[:m.start()] + SEO_START + "\n" + SEO_END + "\n" + text[m.end():]
+        text = re.sub(r'<meta (?:name="description"|property="og:[^"]*"|name="twitter:[^"]*")[^>]*>\n?', "", text)
+        text = re.sub(r'<link rel="canonical"[^>]*>\n?', "", text)
+    return replace_region(text, "검색·공유", render_seo(name, text, seo), name)
+
+# ── 2-2. sitemap.xml (검색 사이트가 읽는 페이지 목록) ───────────────
+def git_date(path):
+    try:
+        import subprocess
+        r = subprocess.run(["git", "log", "-1", "--format=%cs", "--", os.path.basename(path)],
+                           cwd=ROOT, capture_output=True, text=True, timeout=20)
+        return r.stdout.strip() or None
+    except Exception:
+        return None
+
+def write_sitemap(pages):
+    path = os.path.join(ROOT, "sitemap.xml")
+    old = open(path, encoding="utf-8").read() if os.path.isfile(path) else ""
+    old_dates = dict(re.findall(r"<loc>([^<]+)</loc><lastmod>([^<]+)</lastmod>", old))
+    rows = []
+    for p in pages:
+        name = os.path.basename(p)
+        text = open(p, encoding="utf-8").read()
+        if 'http-equiv="refresh"' in text:   # 예전 주소를 넘겨주는 짧은 파일은 넣지 않음
+            continue
+        d = git_date(p) or old_dates.get(page_url(name))   # git 이 없는 PC에서는 예전 날짜 유지
+        rows.append((0 if name == "index.html" else 1, name,
+                     f"  <url><loc>{page_url(name)}</loc>" + (f"<lastmod>{d}</lastmod>" if d else "") + "</url>"))
+    xml = ('<?xml version="1.0" encoding="UTF-8"?>\n'
+           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+           + "\n".join(r[2] for r in sorted(rows)) + "\n</urlset>\n")
+    if old != xml:
+        open(path, "w", encoding="utf-8", newline="\n").write(xml)
+    print(f"sitemap.xml: 페이지 {len(rows)}개")
+
 # ── 2. 각 페이지에 메뉴 넣기 ─────────────────────────────────────
 def replace_region(text, label, content, page):
     pat = re.compile(r"(<!-- \[" + label + r" 시작\][^>]*-->)(.*?)(<!-- \[" + label + r" 끝\] -->)", re.S)
@@ -91,6 +210,7 @@ def replace_region(text, label, content, page):
 def main():
     pages = sorted(p for p in glob.glob(os.path.join(ROOT, "*.html")) if os.path.basename(p) not in SKIP)
     version_css()   # css 안 그림 주소 먼저 (css 지문이 이걸 반영하도록)
+    seo = read_seo(os.path.join(COMMON, "seo.txt"))
     changed = 0
     for p in pages:
         name = os.path.basename(p)
@@ -106,12 +226,15 @@ def main():
             new = replace_region(new, "홈 메뉴", "\n    " + menu + "\n    ", name)
         elif 'http-equiv="refresh"' not in old:   # 예전 주소(KO- 페이지 등)를 넘겨주는 짧은 파일은 제외
             print(f"  [경고] {name}: [홈 메뉴] 표시가 없어 건너뜀")
+        if 'http-equiv="refresh"' not in old:
+            new = apply_seo(new, name, seo)
         new = add_versions(new)
         if new != old:
             with open(p, "w", encoding="utf-8", newline="") as f:
                 f.write(new)
             changed += 1
     print(f"페이지 {len(pages)}개 확인, {changed}개 갱신")
+    write_sitemap(pages)
     check_links(pages)
 
 # ── 3. 깨진 링크·이미지 검사 ────────────────────────────────────────
