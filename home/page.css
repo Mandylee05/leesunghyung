@@ -131,3 +131,16 @@ html[lang=ko] .sec p,html[lang=ko] .lead,html[lang=ko] ol.howto li{word-break:ke
 .btns{justify-content:center}
 @media(max-width:1024px){.howwrap{grid-template-columns:1fr}}
 @media(max-width:700px){.hero3 h1{font-size:30px}.sec{padding:20px 16px}.sec h2{font-size:22px}.hero3 .lead{font-size:15px}html[lang=ko] .hero3 .lead,html[lang=ko] .sec p{text-align:left}.sec>p{text-align:left}.sec p.where{display:block}}
+/* 소개 페이지: 웹 앱·프로젝트·전문 분야 카드 목록 */
+.pf{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:8px;text-align:left}
+.pf a{flex:0 1 228px;display:flex;flex-direction:column;gap:6px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--surface,#fff);color:var(--ink);transition:transform .15s,box-shadow .15s}
+.pf a:hover{transform:translateY(-2px);box-shadow:0 10px 24px -14px var(--shadow,#0003)}
+.pf img{width:56px;height:56px;border-radius:12px;object-fit:contain;background:#fff;margin-bottom:4px}
+.pf b{font:600 16px "Inter Tight","Noto Sans KR",sans-serif}
+.pf span{font-size:14px;line-height:1.6;color:var(--body,#3f4851);flex:1}
+.pf i{font-style:normal;font-size:13px;color:var(--acc);font-weight:600}
+html[lang=ko] .pf span{word-break:keep-all}
+#webapp .pf a{flex-basis:360px}
+#projects h3{margin:22px auto 4px;font-size:15px;color:var(--mute)}#projects h3:first-of-type{margin-top:4px}#projects h3{text-align:center}
+#profile .tline{max-width:640px;margin:6px auto 0;text-align:left}
+@media(max-width:700px){.pf a{flex:1 1 100%;flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:12px}.pf img{width:48px;height:48px;margin:0}.pf b{flex:1}.pf span{flex-basis:100%}}
