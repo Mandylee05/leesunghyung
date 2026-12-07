@@ -426,7 +426,7 @@
     }
 
     const q = new URLSearchParams(location.search), fixed = q.has('lt') ? +q.get('lt') : null;
-    let t0 = performance.now(), lastT = -1, lastF = null, vis = true;
+    let t0 = performance.now(), lastT = -1, lastF = null, vis = true, hkPrev = null, hkMv = -9;
     if ('IntersectionObserver' in window) new IntersectionObserver(e => { vis = e[0].isIntersecting }).observe(box);
     S.restart = () => { t0 = performance.now() };
     const UP = new THREE.Vector3(0, 1, 0), tmpA = new THREE.Vector3(), tmpB = new THREE.Vector3();
@@ -466,7 +466,8 @@
       if (lastF) { const dd = Math.hypot(fx - lastF[0], fz - lastF[1]); if (dd < 1) fw.forEach(w => w.rotation.x += (fdir || 1) * dd / w.userData.r) } lastF = [fx, fz];
       bea.material.emissiveIntensity = .3 + .7 * Math.abs(Math.sin(r * 6));
       const [, hx, hy] = key(HK, tp); bridge.position.x = hx; const len = HY - .45 - hy; cable.scale.y = Math.max(.01, len); cable.position.set(0, HY - .45 - len / 2, 0); hook.position.set(0, hy, 0);
-      { const [vx, vy] = hkV(tp), mv = !insp && Math.hypot(vx, vy) > .05, k = mv ? 1 : 0;   // 경고등: 호이스트가 움직이는 동안만 회전
+      { if (hkPrev && Math.hypot(hx - hkPrev[0], hy - hkPrev[1]) > 1e-4) hkMv = r; if (r < hkMv) hkMv = -9; hkPrev = [hx, hy];   // 경고등: 호이스트가 실제로 움직인 뒤 0.6 s 까지만 (미리 보지 않음)
+        const mv = !insp && r - hkMv < .6, k = mv ? 1 : 0;
         bPiv.rotation.y = r * 7; bSpot.intensity = bSpot2.intensity = 2.2 * k; bcn.material.emissiveIntensity = k * (.7 + .5 * Math.abs(Math.sin(r * 7))) }
       /* 로드셀: 슬링 걸고 들어 올릴 때 무게 (약 1,000 kg) */
       { const on = tp >= 17.5 && tp < 23.5, ld = tp < 18 ? 0 : tp < 18.5 ? (tp - 18) / .5 : tp < 22.5 ? 1 : 0;
