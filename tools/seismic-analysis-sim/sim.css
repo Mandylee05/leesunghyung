@@ -56,3 +56,6 @@ body.compact #simstamp{right:10px;top:10px;font-size:22px}
 @media(prefers-reduced-motion:reduce){#simdraw .ln{transition:none}}
 body:not(.compact) #simbadge{left:auto;right:8px;bottom:auto;top:6px;max-width:215px;text-align:right}
 body:not(.compact) #simstamp{top:62px}
+/* 홈 전체 배경일 때: 오른쪽 요약 카드 폭(--sr)만큼 표시를 안쪽으로 */
+body.embed:not(.compact) #simbadge{right:calc(8px + var(--sr,0px))}
+body.embed:not(.compact) #simstamp{right:calc(22px + var(--sr,0px))}

@@ -1193,7 +1193,7 @@ function drawMech(){
   if(!gp){c.fillStyle=ink;c.globalAlpha=.6;c.font="13px sans-serif";c.textAlign="center";c.fillText("Building geometry...",W/2,H/2);c.globalAlpha=1;$("mcap").textContent="";return}
   let mn=[1e9,1e9,1e9],mx=[-1e9,-1e9,-1e9];for(let i=0;i<gp.length;i+=3)for(let k=0;k<3;k++){mn[k]=Math.min(mn[k],gp[i+k]);mx[k]=Math.max(mx[k],gp[i+k])}
   const ce=[0,1,2].map(k=>(mn[k]+mx[k])/2),R=Math.hypot(mx[0]-mn[0],mx[1]-mn[1],mx[2]-mn[2])/2||1,sc=(Math.min(W,H)/2-22)/(R*0.82);
-  if(!VW.piv)VW.piv=ce.slice();const pv=VW.piv,zs=sc*VW.zoom,cx=W/2+VW.off[0],cyy=H/2+VW.off[1];MG={gp,ce,W,H};
+  if(!VW.piv)VW.piv=ce.slice();const pv=VW.piv,zs=sc*VW.zoom,cx=W/2+VW.off[0]+(window.__SX||0),cyy=H/2+VW.off[1];MG={gp,ce,W,H};
   const P=(x,y,z)=>{const a=rot(x-pv[0],y-pv[1],z-pv[2]);return [cx+a[0]*zs,cyy+a[1]*zs]};MG.P=P;
   RAMP=ampOf(R)*Math.sin(RES.ph);MG.R=R;const drew=glDraw(W,H,R,zs,cx,cyy,pv);const RS=curRes(),rn=curMode();
   if(!ANIM)$("mleg").innerHTML=drew&&MESH.legend&&$("sface").checked&&!rn?MESH.legend.map(l=>`<div><span style="display:inline-block;width:13px;height:13px;border:1px solid #333;vertical-align:-2px;margin-right:5px;background:rgb(${l[1].map(x=>Math.round(x*255)).join(",")})"></span>${esc(l[0])}</div>`).join(""):"";
@@ -1221,9 +1221,9 @@ $("mtreeb").addEventListener("click",e=>{const w=e.target.closest("[data-tw]"),t
 document.addEventListener("click",e=>{const v=e.target.dataset&&e.target.dataset.vw;if(!v)return;const q=v==="iso"?{yaw:-0.6,pit:0.35}:v==="x"?{yaw:-Math.PI/2,pit:0}:v==="y"?{yaw:0,pit:Math.PI/2}:v==="z"?{yaw:0,pit:0}:{yaw:VW.yaw,pit:VW.pit};VW={yaw:q.yaw,pit:q.pit,zoom:1,off:[0,0],piv:null};drawMech()});
 {const cv=$("mcv"),pts=new Map();let mode=null,last=null,pd=0;
  const loc=e=>{const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
- const zoomAt=(c,k)=>{if(!MG)return;const nz=Math.max(0.2,Math.min(80,VW.zoom*k));k=nz/VW.zoom;const cx=MG.W/2+VW.off[0],cy=MG.H/2+VW.off[1];VW.off=[c[0]+(cx-c[0])*k-MG.W/2,c[1]+(cy-c[1])*k-MG.H/2];VW.zoom=nz};
+ const zoomAt=(c,k)=>{if(!MG)return;const nz=Math.max(0.2,Math.min(80,VW.zoom*k));k=nz/VW.zoom;const cx=MG.W/2+VW.off[0]+(window.__SX||0),cy=MG.H/2+VW.off[1];VW.off=[c[0]+(cx-c[0])*k-MG.W/2,c[1]+(cy-c[1])*k-MG.H/2];VW.zoom=nz};
  const setPivot=c=>{if(!MG)return;const g=MG.gp;let best=-1,bd=1e18,bz=-1e18,near=-1;const cy_=Math.cos(VW.yaw),sy_=Math.sin(VW.yaw),cp_=Math.cos(VW.pit),sp_=Math.sin(VW.pit);for(let i=0;i<g.length;i+=3){const a=MG.P(g[i],g[i+1],g[i+2]),d=(a[0]-c[0])**2+(a[1]-c[1])**2;if(d<bd){bd=d;best=i}if(d<144){const z1=-g[i]*sy_+g[i+2]*cy_,z2=g[i+1]*sp_+z1*cp_;if(z2>bz){bz=z2;near=i}}}if(near>=0)best=near;
-   const q=best>=0?[g[best],g[best+1],g[best+2]]:MG.ce.slice(),a=MG.P(q[0],q[1],q[2]);VW.piv=q;VW.off=[a[0]-MG.W/2,a[1]-MG.H/2]};
+   const q=best>=0?[g[best],g[best+1],g[best+2]]:MG.ce.slice(),a=MG.P(q[0],q[1],q[2]);VW.piv=q;VW.off=[a[0]-MG.W/2-(window.__SX||0),a[1]-MG.H/2]};
  cv.addEventListener("mousedown",e=>{if(e.button===1)e.preventDefault()});
  cv.addEventListener("contextmenu",e=>e.preventDefault());
  cv.addEventListener("wheel",e=>{e.preventDefault();zoomAt(loc(e),Math.exp(-e.deltaY*0.0015));drawMech()},{passive:false});
@@ -1503,7 +1503,7 @@ function simRestart(){SIMG++;SIMP=false;setTimeout(()=>run().catch(e=>{if(e!==SI
 /* 휴대폰처럼 좁으면 3D 화면 + 그래프만, 넓으면 Manage Views·Section Planes 숨김 */
 function simLayout(){document.body.classList.remove("compact");PAN={pOut:1,pDet:1,pMV:0,pSP:0,pGr:1,pTab:1};LW={w1:290,w2:258,h1:110,h2:170};applyLayout()}
 addEventListener("resize",()=>simLayout());
-addEventListener("message",e=>{const d=e.data||{};if(d.src!=="home")return;if(d.lang&&SIML.indexOf(d.lang)>=0){SLANG=d.lang;simText();post()}if(d.cmd==="restart")simRestart();if(d.cmd==="pause")SIMP=true;if(d.cmd==="play")SIMP=false});
+addEventListener("message",e=>{const d=e.data||{};if(d.src!=="home")return;if(d.lang&&SIML.indexOf(d.lang)>=0){SLANG=d.lang;simText();post()}if(d.cmd==="restart")simRestart();if(d.cmd==="pause")SIMP=true;if(d.cmd==="play")SIMP=false;if(d.cmd==="zin"||d.cmd==="zout"){VW.zoom=d.cmd==="zin"?Math.min(80,VW.zoom*1.25):Math.max(0.2,VW.zoom/1.25);drawMech()}if(d.cmd==="safe"){const r=Math.max(0,+d.sr||0);window.__SX=-r/2;document.body.style.setProperty("--sr",r+"px");drawMech()}if(d.cmd==="home"){VW={yaw:-0.6,pit:0.35,zoom:ZB,off:[0,0],piv:null};drawMech()}});
 addEventListener("storage",e=>{if(e.key==="lang"&&SIML.indexOf(e.newValue)>=0){SLANG=e.newValue;simText()}});
 (function boot(){if(!TR||!MESH||!MODES||!RSD||!$("mtreeb")||!document.querySelector("#mtreeb [data-tn]")){setTimeout(boot,120);return}simDom();simLayout();simRestart()})();
 

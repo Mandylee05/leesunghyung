@@ -246,7 +246,7 @@ html[dir=rtl] .track .steps .prog{left:auto;right:7%}
 .modesw button.on i{background:#3dff7a;box-shadow:0 0 6px #22c55e99;color:#0b2414}
 .modesw button:not(.on):hover{color:var(--ink)}
 .vana,.aside,.atrack{display:none}
-body.ana #v3d,body.ana .side:not(.aside),body.ana .track:not(.atrack),body.ana .zoom button:not(:nth-child(3)){display:none}
+body.ana #v3d,body.ana .side:not(.aside),body.ana .track:not(.atrack){display:none}
 body.ana .vana,body.ana .aside,body.ana .atrack{display:block}
 .vana{left:16px;right:388px;top:262px;bottom:178px;padding:6px;overflow:hidden}
 .vfr{position:relative;width:100%;height:100%;border-radius:11px;overflow:hidden;background:#e9ecef}
@@ -272,4 +272,9 @@ body.ana .vana,body.ana .aside,body.ana .atrack{display:block}
 .vfr:fullscreen{background:#e9ecef;border-radius:0}.vfr:-webkit-full-screen{background:#e9ecef;border-radius:0}
 .vfr.vmax{position:fixed!important;inset:0;z-index:2000;border-radius:0;width:100vw;height:100vh;height:100dvh;aspect-ratio:auto}
 body.vmaxon{overflow:hidden}
-@media(min-width:1025px){body.ana .hello small,body.ana .hello p{display:none}body.ana .hello h1{font-size:22px;margin:0}body.ana .hello .modesw{margin-top:8px}}
+/* PC: 내진해석도 내진시험처럼 프로그램 창이 화면 전체 배경, 카드(제목·확대 버튼·요약·순서)는 같은 자리에 */
+@media(min-width:1025px){
+ body.ana .vana{inset:0;padding:0;border:0;border-radius:0;background:#e9ecef;box-shadow:none;backdrop-filter:none;z-index:0}
+ body.ana .vfr{border-radius:0}
+ body.ana .vfs{right:386px;top:232px;bottom:auto;width:40px;height:40px;border-radius:12px;background:var(--glass);backdrop-filter:blur(14px)}
+}

@@ -71,11 +71,13 @@
   /* 크기 맞추기: 프로그램 창을 가상 크기(VW x VH)로 그대로 그리고, 칸에 맞게 줄여서 가운데에 둠 (창 안 요소는 빼지 않음) */
   const VW = 1280, VH = 780, fr = $('vfr');
   function fit() {
-    const pc = innerWidth > 1024, v = $('vana'), full = fr.classList.contains('vmax') || document.fullscreenElement === fr || document.webkitFullscreenElement === fr;
-    if (pc) { const h = document.querySelector('.hello').getBoundingClientRect(), t = $('atrack').getBoundingClientRect(), a = (v.offsetParent || document.body).getBoundingClientRect(); v.style.top = Math.round(h.bottom - a.top + 12) + 'px'; v.style.bottom = Math.round(a.bottom - t.top + 12) + 'px' } else { v.style.top = v.style.bottom = '' }
+    const full = fr.classList.contains('vmax') || document.fullscreenElement === fr || document.webkitFullscreenElement === fr;
     const cw = fr.clientWidth, ch = fr.clientHeight; if (!cw || !ch) return;
     const s = Math.min(full ? 1.2 : 1, cw / VW, ch / VH);   // 창이 최소 VW x VH 는 되게, 남는 쪽은 창을 넓혀 채움
     ifr.style.width = Math.round(cw / s) + 'px'; ifr.style.height = Math.round(ch / s) + 'px'; ifr.style.transform = `scale(${s})`;
+    // PC 전체 배경일 때 오른쪽 요약 카드에 가리는 폭(가상 px)을 프로그램에 알려 3D 모델·표시를 왼쪽으로
+    let sr = 0; if (!full && innerWidth > 1024 && B.classList.contains('ana')) { const a = $('aside').getBoundingClientRect(), z = document.querySelector('.zoom'), zl = z ? z.getBoundingClientRect().left : a.left, f = fr.getBoundingClientRect(); if (a.width) sr = Math.max(0, (f.right - Math.min(a.left, zl || a.left) + 8) / s) }
+    post({ cmd: 'safe', sr: Math.round(sr) });
   }
   /* 크게 보기: 전체 화면(되면 가로로), 안 되면 화면 가득 */
   const fsb = document.createElement('button'); fsb.type = 'button'; fsb.className = 'vfs'; fsb.setAttribute('aria-label', 'Full screen'); fsb.textContent = '⛶'; fr.appendChild(fsb);
@@ -86,6 +88,7 @@
     if (rq) { Promise.resolve(rq.call(fr)).then(() => { try { screen.orientation.lock('landscape').catch(() => {}) } catch (e) {} setTimeout(fit, 150) }).catch(() => { fr.classList.add('vmax'); B.classList.add('vmaxon'); fit() }) }
     else { fr.classList.add('vmax'); B.classList.add('vmaxon'); fit() }
   };
+  ifr.addEventListener('load', () => setTimeout(fit, 50));
   ['fullscreenchange', 'webkitfullscreenchange'].forEach(ev => document.addEventListener(ev, () => setTimeout(fit, 120)));
   /* 전환 */
   function setMode(m, push) {
@@ -97,9 +100,9 @@
     requestAnimationFrame(() => { fit(); paint() });
   }
   document.querySelectorAll('.modesw button').forEach(b => b.onclick = () => setMode(b.dataset.m, true));
-  /* 확대 카드: 내진해석에서는 '다시 재생'만 */
+  /* 확대 카드: 내진해석에서는 확대·축소·다시 재생·처음 시점을 프로그램 3D 화면에 보냄 */
   const zoom = document.querySelector('.zoom');
-  if (zoom) zoom.addEventListener('click', e => { if (!B.classList.contains('ana')) return; const b = e.target.closest('button'); if (!b) return; e.stopPropagation(); if ([...zoom.querySelectorAll('button')].indexOf(b) === 2) { DONE = false; post({ cmd: 'restart' }) } }, true);
+  if (zoom) zoom.addEventListener('click', e => { if (!B.classList.contains('ana')) return; const b = e.target.closest('button'); if (!b) return; e.stopPropagation(); const k = [...zoom.querySelectorAll('button')].indexOf(b); if (k === 2) { DONE = false; post({ cmd: 'restart' }) } else if (k >= 0) post({ cmd: ['zin', 'zout', '', 'home'][k] }) }, true);
   addEventListener('message', e => { const d = e.data || {}; if (d.src !== 'ana' || e.source !== ifr.contentWindow) return; if (d.i !== I) DONE = false; I = d.i | 0; CAP = d.cap || ''; if (d.done) DONE = true; paint() });
   new MutationObserver(() => { mkSteps(); paint(); post({ lang: lang() }) }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   addEventListener('resize', () => { if (B.classList.contains('ana')) { fit(); drawR() } });
