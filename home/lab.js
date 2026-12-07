@@ -358,8 +358,12 @@
       const g = new THREE.BoxGeometry(w, h, d, o.ws || 1, o.hs || 1, 1); g.translate(x, y, z); const n = g.attributes.position.count, cc = new Float32Array(n * 3), c = new THREE.Color(col);
       for (let i = 0; i < n; i++) { cc[i * 3] = c.r; cc[i * 3 + 1] = c.g; cc[i * 3 + 2] = c.b } g.setAttribute('color', new THREE.BufferAttribute(cc, 3));
       const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, metalness: .3, roughness: .55, transparent: !!o.op, opacity: o.op || 1, emissive: o.em || 0, depthWrite: !o.op }));
-      m.castShadow = !o.op; m.receiveShadow = true; cab.add(m); parts.push({ g, o: Float32Array.from(g.attributes.position.array), base: c, st: !!o.st })
+      m.castShadow = !o.op; m.receiveShadow = true; cab.add(m); parts.push({ g, o: Float32Array.from(g.attributes.position.array), base: c, st: !!o.st });
+      if (o.em) LEDS.push({ m, em: new THREE.Color(o.em) })
     }
+    /* 캐비닛 안 기기 LED: 센서·전원 배선이 연결된 동안만 켜짐 */
+    const LEDS = []; let ledOn = null;
+    function setLeds(on) { if (on === ledOn) return; ledOn = on; LEDS.forEach(L => { L.m.material.emissive.copy(on ? L.em : new THREE.Color(0)); L.m.material.color.setScalar(on ? 1 : .22) }) }
     cp(.9, .1, .7, 0, .05, 0, 0x2b3136); for (const sx of [-1, 1]) for (const sz of [-1, 1]) cp(.06, .04, .06, sx * .4, .1, sz * .3, 0xb8a060);
     for (const sx of [-1, 1]) for (const sz of [-1, 1]) cp(.05, H, .05, sx * .375, Y0 + H / 2, sz * .275, 0xbfc6c2, { hs: 14, st: 1 });
     for (const sx of [-1, 1]) cp(.012, H, .55, sx * .394, Y0 + H / 2, 0, 0xc9cfca, { hs: 14, st: 1, op: .5 });
@@ -447,7 +451,7 @@
       if (shaking) { const u = MODES.map((m, i) => m.p * MB.u[i]); deform([-u[1], u[0], u[2], -u[4], u[3]], DEF, S.runMax, true) }
       else if (sweep) { const a = swA * .002 * Math.sin(swPh); deform([0, a, 0, 0, 0], DEF, Math.max(.4, Math.abs(a) * 1000), true) }
       else deform([0, 0, 0, 0, 0], 0, 1, false);
-      people(t, tp); S.stage = stage(t); S.t = t; S.TE = T_END; S.BOLT = [B0, B0 + B1]; S.UNB = [T_EV, T_UB]; S.WIRE = [CBL[2], CBL[3]]; S.where = st;
+      people(t, tp); setLeds(t >= CBL[2] && t < CBL[3]); S.stage = stage(t); S.t = t; S.TE = T_END; S.BOLT = [B0, B0 + B1]; S.UNB = [T_EV, T_UB]; S.WIRE = [CBL[2], CBL[3]]; S.where = st;
       camAt(tp); R.render(scene, cam); opt.onTick && opt.onTick(S);
       requestAnimationFrame(frame)
     }
