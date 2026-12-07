@@ -102,7 +102,7 @@
     x.textAlign = 'center'; x.textBaseline = 'top'; for (const f of [0.5, 1, 5, 10, 50]) x.fillText(f + (f == 50 ? ' Hz' : ''), Math.min(X(f), L + W - 12), Tp + H + 3);
     x.setLineDash([4, 3]); x.strokeStyle = (getComputedStyle(document.body).getPropertyValue('--ink').trim()||'#16181b'); x.lineWidth = 1.4; x.beginPath(); for (let i = 0; i <= 80; i++) { const f = 0.5 * Math.pow(100, i / 80); i ? x.lineTo(X(f), Y(frs(f) * k)) : x.moveTo(X(f), Y(frs(f) * k)) } x.stroke(); x.setLineDash([]);
     if (!S.shaking && !S.final) return; const FR = Cabinet.FR, G = S.G;
-    for (const [a, col] of [[S.SY.mx, '#2f6fe0'], [S.SX.mx, '#e0442f']]) { x.strokeStyle = col; x.lineWidth = 1.8; x.beginPath(); FR.forEach((f, j) => { j ? x.lineTo(X(f), Y(a[j] / G)) : x.moveTo(X(f), Y(a[j] / G)) }); x.stroke() }
+    for (const [a, col] of [[S.SY.mx, '#3f6fb5'], [S.SX.mx, '#c8553d']]) { x.strokeStyle = col; x.lineWidth = 1.8; x.beginPath(); FR.forEach((f, j) => { j ? x.lineTo(X(f), Y(a[j] / G)) : x.moveTo(X(f), Y(a[j] / G)) }); x.stroke() }
   }
   function drawT(S) {
     const [x, r] = cv('cT'), L = 30, W = r.width - L - 4, H = r.height - 14, mid = 7 + H / 2;
@@ -113,7 +113,7 @@
     for (const v of A) m = Math.max(m, Math.abs(v)); if (B) for (const v of B) m = Math.max(m, Math.abs(v)); m = Math.ceil(m);
     for (const v of [-m, 0, m]) { const y = mid - v / m * H / 2; x.beginPath(); x.moveTo(L, y); x.lineTo(L + W, y); x.stroke(); x.fillText(v ? v + ' g' : '0', L - 4, y) }
     const line = (a, col, lw) => { x.strokeStyle = col; x.lineWidth = lw; x.beginPath(); a.forEach((v, i) => { const px = L + i / (a.length - 1) * W, py = mid - v / m * H / 2; i ? x.lineTo(px, py) : x.moveTo(px, py) }); x.stroke() };
-    line(A, '#9aa3ab', 1.1); if (B) line(B, '#e0442f', 1.4);
+    line(A, '#9aa3ab', 1.1); if (B) line(B, '#c8553d', 1.4);
   }
 
   /* 3D 장면: 화면 폭에 따라 카메라 위치·확대 */

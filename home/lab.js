@@ -64,8 +64,8 @@
     R.domElement.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block'; box.prepend(R.domElement);
     const scene = new THREE.Scene(); scene.background = new THREE.Color(0xe6ebe3);
     const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, -100, 200);
-    scene.add(new THREE.HemisphereLight(0xffffff, 0xb4bcc6, .78));
-    const sun = new THREE.DirectionalLight(0xffffff, .82); sun.position.set(-12, 22, 10); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+    scene.add(new THREE.HemisphereLight(0xffffff, 0xb3baad, .70));
+    const sun = new THREE.DirectionalLight(0xfffbf2, .62); sun.position.set(-12, 22, 10); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
     Object.assign(sun.shadow.camera, { left: -16, right: 16, top: 16, bottom: -16, near: 1, far: 60 }); sun.shadow.bias = -.0006; scene.add(sun);
     const MC = {}, M = (c, o = {}) => { const k = c + JSON.stringify(o); return MC[k] || (MC[k] = new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: .8, metalness: .05, flatShading: true }, o))) };
     function bx(w, h, d, x, y, z, c, par = scene, o = {}) { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), o.mat || M(c, o.m)); m.position.set(x, y + h / 2, z); m.castShadow = o.cast !== false; m.receiveShadow = true; par.add(m); return m }
@@ -80,32 +80,32 @@
     }
 
     /* 바닥·건물 */
-    bx(90, .1, 90, 0, -.1, 0, 0x9fa29d, scene, { cast: false });
-    bx(90, .02, 30, 0, -.04, 25.2, 0x979f92, scene, { cast: false });
-    bx(19, .06, 13.4, -.5, 0, -.4, 0x9ca098, scene, { cast: false });
-    for (let i = -9; i <= 9.5; i += 1.5) bx(.02, .005, 13.4, i, .06, -.4, 0x8d938a, scene, { cast: false });
-    for (let k = -7; k <= 6; k += 1.5) bx(19, .005, .02, -.5, .06, k, 0x8d938a, scene, { cast: false });
-    bx(.4, 3.4, 13.4, -10.2, 0, -.4, 0xf6f7f1); bx(19.4, 3.4, .4, -.5, 0, -7.3, 0xf6f7f1);
-    bx(.44, .25, 13.44, -10.2, 3.4, -.4, 0x3b4148); bx(19.44, .25, .44, -.5, 3.4, -7.3, 0x3b4148);
-    for (const z of [-4.6, -1.2, 2.2]) { bx(.5, 2.8, .18, -10.0, 0, z - 1.15, 0x3b4148); bx(.5, 2.8, .18, -10.0, 0, z + 1.15, 0x3b4148); bx(.5, .22, 2.5, -10.0, 2.8, z, 0x3b4148); for (let s = 0; s < 9; s++) bx(.04, .26, 2.1, -9.97, .05 + s * .29, z, s % 2 ? 0xd9dee5 : 0xe6eaef, scene, { cast: false }) }
-    for (const x of [2.8, 6.8]) { bx(.18, 2.8, .5, x - 1.15, 0, -7.1, 0x3b4148); bx(.18, 2.8, .5, x + 1.15, 0, -7.1, 0x3b4148); bx(2.5, .22, .5, x, 2.8, -7.1, 0x3b4148); bx(2.1, 2.6, .05, x, 0, -7.07, 0xdfe4ea) }
+    bx(90, .1, 90, 0, -.1, 0, 0xaab2a3, scene, { cast: false });
+    bx(90, .02, 30, 0, -.04, 25.2, 0x9eaa95, scene, { cast: false });
+    bx(19, .06, 13.4, -.5, 0, -.4, 0xb1afa6, scene, { cast: false });
+    for (let i = -9; i <= 9.5; i += 1.5) bx(.02, .005, 13.4, i, .06, -.4, 0x9c9a92, scene, { cast: false });
+    for (let k = -7; k <= 6; k += 1.5) bx(19, .005, .02, -.5, .06, k, 0x9c9a92, scene, { cast: false });
+    bx(.4, 3.4, 13.4, -10.2, 0, -.4, 0xdedcd2); bx(19.4, 3.4, .4, -.5, 0, -7.3, 0xdedcd2);
+    bx(.44, .25, 13.44, -10.2, 3.4, -.4, 0x4d5552); bx(19.44, .25, .44, -.5, 3.4, -7.3, 0x4d5552);
+    for (const z of [-4.6, -1.2, 2.2]) { bx(.5, 2.8, .18, -10.0, 0, z - 1.15, 0x4d5552); bx(.5, 2.8, .18, -10.0, 0, z + 1.15, 0x4d5552); bx(.5, .22, 2.5, -10.0, 2.8, z, 0x4d5552); for (let s = 0; s < 9; s++) bx(.04, .26, 2.1, -9.97, .05 + s * .29, z, s % 2 ? 0xbfc3bb : 0xcacdc5, scene, { cast: false }) }
+    for (const x of [2.8, 6.8]) { bx(.18, 2.8, .5, x - 1.15, 0, -7.1, 0x4d5552); bx(.18, 2.8, .5, x + 1.15, 0, -7.1, 0x4d5552); bx(2.5, .22, .5, x, 2.8, -7.1, 0x4d5552); bx(2.1, 2.6, .05, x, 0, -7.07, 0xc6cac2) }
     const cv = document.createElement('canvas'); cv.width = 1024; cv.height = 160; const c2 = cv.getContext('2d');
-    c2.fillStyle = '#fbfbf9'; c2.fillRect(0, 0, 1024, 160); c2.fillStyle = '#16181b'; c2.font = '700 80px Inter Tight, Inter, sans-serif'; c2.textBaseline = 'middle'; c2.fillText('SEISMIC TEST LAB', 36, 80); c2.fillStyle = '#f2c230'; c2.fillRect(36, 128, 160, 8);
+    c2.fillStyle = '#e9e8e0'; c2.fillRect(0, 0, 1024, 160); c2.fillStyle = '#2e3a31'; c2.font = '700 80px Inter Tight, Inter, sans-serif'; c2.textBaseline = 'middle'; c2.fillText('SEISMIC TEST LAB', 36, 80); c2.fillStyle = '#cfa53e'; c2.fillRect(36, 128, 160, 8);
     const sign = new THREE.Mesh(new THREE.PlaneGeometry(6.4, 1), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(cv) })); sign.position.set(-5.4, 2.2, -7.09); scene.add(sign);
-    const yel = (x, z, w, d) => { for (const [a, b, ww, dd] of [[0, d / 2, w, .07], [0, -d / 2, w, .07], [w / 2, 0, .07, d], [-w / 2, 0, .07, d]]) bx(ww, .01, dd, x + a, .06, z + b, 0xf2c230, scene, { cast: false }) };
+    const yel = (x, z, w, d) => { for (const [a, b, ww, dd] of [[0, d / 2, w, .07], [0, -d / 2, w, .07], [w / 2, 0, .07, d], [-w / 2, 0, .07, d]]) bx(ww, .01, dd, x + a, .06, z + b, 0xcfa53e, scene, { cast: false }) };
     yel(3.2, 0, 1.4, 1.2); yel(-7.4, 1.4, 3.4, 3.2);
-    for (let i = 0; i < 12; i++) bx(.25, .011, .25, -1 + i * .5 + .12, .06, 5.9, i % 2 ? 0x16181b : 0xf2c230, scene, { cast: false });
-    bx(90, .03, 3.6, 0, 0, 8.1, 0x464c53, scene, { cast: false });
-    for (let x = -34; x < 34; x += 3) bx(1.4, .01, .14, x, .035, 8.1, 0xf3efe4, scene, { cast: false });
-    bx(90, .12, .32, 0, 0, 6.16, 0xd8d2c3);
-    for (let x = -34; x <= 34; x += 3.4) { cy(.09, .8, x, .4, 10.8, 0x8a6a4a); const c = new THREE.Mesh(new THREE.IcosahedronGeometry(.62, 0), M(0x8cc17a)); c.position.set(x, 1.3, 10.8); c.castShadow = true; scene.add(c) }
-    for (let x = -34; x <= 34; x += 1.2) bx(.05, .6, .05, x, 0, 10.2, 0xb9c2cc, scene, { cast: false });
-    bx(68, .04, .04, 0, .55, 10.2, 0xb9c2cc, scene, { cast: false }); bx(68, .04, .04, 0, .3, 10.2, 0xb9c2cc, scene, { cast: false });
-    bx(7, 3.8, 6, 14.6, 0, -3.5, 0xf7f8f3); bx(7.04, .25, 6.04, 14.6, 3.8, -3.5, 0xc9ced4);
-    for (const y of [.9, 2.3]) { bx(7.02, .55, .1, 14.6, y, -.45, 0x9fb4d8, scene, { cast: false }); bx(.1, .55, 6.02, 11.05, y, -3.5, 0x9fb4d8, scene, { cast: false }) }
-    for (let i = 0; i < 4; i++) bx(.8, .35, .6, 12.5 + i * 1.3, 4.05, -4.5, 0xd6dbe1);
-    bx(3.4, 2.6, 2.6, -7.4, 0, -4.8, 0xf7f8f3); bx(3.42, .8, 2.62, -7.4, 1.35, -4.8, 0x4a5058, scene, { cast: false }); bx(3.44, .12, 2.64, -7.4, 2.6, -4.8, 0xd6dbe1);
-    bx(1.8, .75, .6, -5.6, 0, -1.6, 0xd7dbe0); bx(.55, .38, .05, -5.95, .78, -1.8, 0x16181b); bx(.55, .38, .05, -5.3, .78, -1.8, 0x16181b); bx(.5, .02, .3, -5.6, .76, -1.45, 0x9aa1a8);
+    for (let i = 0; i < 12; i++) bx(.25, .011, .25, -1 + i * .5 + .12, .06, 5.9, i % 2 ? 0x3a3e3c : 0xcfa53e, scene, { cast: false });
+    bx(90, .03, 3.6, 0, 0, 8.1, 0x5d6360, scene, { cast: false });
+    for (let x = -34; x < 34; x += 3) bx(1.4, .01, .14, x, .035, 8.1, 0xcfcbbc, scene, { cast: false });
+    bx(90, .12, .32, 0, 0, 6.16, 0xb3afa2);
+    for (let x = -34; x <= 34; x += 3.4) { cy(.09, .8, x, .4, 10.8, 0x76634f); const c = new THREE.Mesh(new THREE.IcosahedronGeometry(.62, 0), M(0x7d9b6c)); c.position.set(x, 1.3, 10.8); c.castShadow = true; scene.add(c) }
+    for (let x = -34; x <= 34; x += 1.2) bx(.05, .6, .05, x, 0, 10.2, 0xa2a9a2, scene, { cast: false });
+    bx(68, .04, .04, 0, .55, 10.2, 0xa2a9a2, scene, { cast: false }); bx(68, .04, .04, 0, .3, 10.2, 0xa2a9a2, scene, { cast: false });
+    bx(7, 3.8, 6, 14.6, 0, -3.5, 0xd4d5cb); bx(7.04, .25, 6.04, 14.6, 3.8, -3.5, 0xa8aca3);
+    for (const y of [.9, 2.3]) { bx(7.02, .55, .1, 14.6, y, -.45, 0x8aa09f, scene, { cast: false }); bx(.1, .55, 6.02, 11.05, y, -3.5, 0x8aa09f, scene, { cast: false }) }
+    for (let i = 0; i < 4; i++) bx(.8, .35, .6, 12.5 + i * 1.3, 4.05, -4.5, 0xb8bcb3);
+    bx(3.4, 2.6, 2.6, -7.4, 0, -4.8, 0xd4d5cb); bx(3.42, .8, 2.62, -7.4, 1.35, -4.8, 0x4d5552, scene, { cast: false }); bx(3.44, .12, 2.64, -7.4, 2.6, -4.8, 0xb8bcb3);
+    bx(1.8, .75, .6, -5.6, 0, -1.6, 0xbfc2ba); bx(.55, .38, .05, -5.95, .78, -1.8, 0x16181b); bx(.55, .38, .05, -5.3, .78, -1.8, 0x16181b); bx(.5, .02, .3, -5.6, .76, -1.45, 0x9aa1a8);
     /* 사람: 관절(엉덩이·어깨·팔꿈치) 있는 작업자, 부드러운 음영, 안전모·형광 조끼 */
     const SM = (c) => M(c, { flatShading: false, roughness: .7 });
     function limb(r1, r2, len, c, par, y) { const p = new THREE.Group(); p.position.y = y; par.add(p); const m = new THREE.Mesh(new THREE.CylinderGeometry(r1, r2, len, 10), SM(c)); m.position.y = -len / 2; m.castShadow = true; p.add(m); const j = new THREE.Mesh(new THREE.SphereGeometry(r1, 10, 8), SM(c)); p.add(j); return p }
@@ -123,8 +123,8 @@
       const nk = new THREE.Mesh(new THREE.CylinderGeometry(.05, .055, .1, 8), SM(skin)); nk.position.y = 1.58; body.add(nk);
       const head = new THREE.Group(); head.position.y = 1.62; body.add(head);
       const hd = new THREE.Mesh(new THREE.SphereGeometry(.11, 14, 12), SM(skin)); hd.scale.set(.92, 1.08, 1); hd.position.y = .1; hd.castShadow = true; head.add(hd);
-      const hat = new THREE.Mesh(new THREE.SphereGeometry(.128, 14, 8, 0, 2 * PI, 0, PI / 2), SM(o.hat || 0xf2c230)); hat.position.y = .15; hat.scale.set(1, .95, 1.08); head.add(hat);
-      const brim = new THREE.Mesh(new THREE.CylinderGeometry(.15, .15, .015, 16), SM(o.hat || 0xf2c230)); brim.position.set(0, .155, .03); brim.scale.z = 1.12; head.add(brim);
+      const hat = new THREE.Mesh(new THREE.SphereGeometry(.128, 14, 8, 0, 2 * PI, 0, PI / 2), SM(o.hat || 0xd4ad42)); hat.position.y = .15; hat.scale.set(1, .95, 1.08); head.add(hat);
+      const brim = new THREE.Mesh(new THREE.CylinderGeometry(.15, .15, .015, 16), SM(o.hat || 0xd4ad42)); brim.position.set(0, .155, .03); brim.scale.z = 1.12; head.add(brim);
       const arms = [-1, 1].map(sd => { const sh = new THREE.Group(); sh.position.set(sd * .235, 1.49, 0); body.add(sh);
         const up = limb(.056, .048, .3, shirt, sh, 0); up.rotation.z = sd * .1; const fo = limb(.046, .04, .27, shirt, up, -.3);
         const hand = new THREE.Mesh(new THREE.SphereGeometry(.045, 8, 8), SM(o.glove || 0x6b6f3a)); hand.position.y = -.29; fo.add(hand);
@@ -137,9 +137,9 @@
       P.arms.forEach((A, i) => { const v = a.arms ? a.arms[i] : [0, 0, 0]; A.up.rotation.x = v[0]; A.up.rotation.z = A.sd * (.1 + v[1]); A.fo.rotation.x = v[2] });
       P.head.rotation.y = a.head || 0; P.head.rotation.x = a.nod || 0; P.body.position.y = a.bob || 0; P.body.rotation.x = a.lean || 0
     }
-    const opr = person(-5.6, -.75, PI, 0x8bd13c, { shirt: 0x34404f });            // 제어실 앞 시험 운전자
-    const sig = person(6.4, 1.2, -PI * .62, 0xff7a2f, { pants: 0x3a3f46 });         // 호이스트 신호수
-    const ins = person(1.6, -3.1, PI / 2, 0xc8f23a, { shirt: 0x4a5058, hat: 0xffffff, clip: 1 }); // 점검원(걸어다님)
+    const opr = person(-5.6, -.75, PI, 0x9cbf5a, { shirt: 0x34404f });            // 제어실 앞 시험 운전자
+    const sig = person(6.4, 1.2, -PI * .62, 0xd9783f, { pants: 0x3a3f46 });         // 호이스트 신호수
+    const ins = person(1.6, -3.1, PI / 2, 0xbcd25a, { shirt: 0x4a5058, hat: 0xe6e4da, clip: 1 }); // 점검원(걸어다님)
     /* 작업자 동작: 실제 시험장 순서대로
        운전자 = 제어 데스크에서 키보드·마우스 조작, 가진 중엔 모니터(DAQ)를 보면서 비상정지 버튼에 손, 가끔 진동대 확인
        신호수 = 호이스트 동작에 맞춘 크레인 수신호 (권상: 팔 들고 손가락 원 / 권하: 팔 내리고 원 / 주행: 팔 뻗어 방향 / 정지: 팔 수평)
@@ -190,13 +190,13 @@
         const note = shake && (t % 5) > 3.6;
         pose(ins, { arms: note ? [[-.62 + .03 * Math.sin(t * 9), -.32, -1.05], [-.45, .02, -1.3]] : [[.05 + .02 * Math.sin(t), .03, -.1], [-.35, .02, -1.25]], head: note ? .1 : .25 * Math.sin(t * .5), nod: note ? .5 : .15, bob: br }) }
     }
-    function pallet(x, z, c, n) { bx(1, .14, 1, x, .06, z, 0xc79a5b); for (let i = 0; i < n; i++) { bx(.9, .42, .9, x, .2 + i * .44, z, c); bx(.92, .05, .2, x, .2 + i * .44 + .2, z, 0xffffff, scene, { cast: false }) } }
-    pallet(-8.1, .8, 0xb7beba, 3); pallet(-6.9, .8, 0xb7beba, 2); pallet(-8.1, 2.1, 0xd8b98a, 2); pallet(6.4, -5.3, 0xb7beba, 3); pallet(5.2, -5.3, 0xd8b98a, 2); pallet(7.6, -5.3, 0xb7beba, 1);
-    for (let x = -8; x <= 8; x += 4) { const c = new THREE.Mesh(new THREE.ConeGeometry(.18, .5, 10), M(0xff7a2f)); c.position.set(x, .37, 6.15); c.castShadow = true; scene.add(c); bx(.32, .03, .32, x, .12, 6.15, 0x16181b) }
+    function pallet(x, z, c, n) { bx(1, .14, 1, x, .06, z, 0xae8a5f); for (let i = 0; i < n; i++) { bx(.9, .42, .9, x, .2 + i * .44, z, c); bx(.92, .05, .2, x, .2 + i * .44 + .2, z, 0xdcd8ca, scene, { cast: false }) } }
+    pallet(-8.1, .8, 0xb7beba, 3); pallet(-6.9, .8, 0xb7beba, 2); pallet(-8.1, 2.1, 0xc9ad84, 2); pallet(6.4, -5.3, 0xb7beba, 3); pallet(5.2, -5.3, 0xc9ad84, 2); pallet(7.6, -5.3, 0xb7beba, 1);
+    for (let x = -8; x <= 8; x += 4) { const c = new THREE.Mesh(new THREE.ConeGeometry(.18, .5, 10), M(0xd9783f)); c.position.set(x, .37, 6.15); c.castShadow = true; scene.add(c); bx(.32, .03, .32, x, .12, 6.15, 0x16181b) }
 
     /* 진동대: 반력 블록 + 테이블 + X·Y 액추에이터 */
-    bx(4.8, .3, 4.8, 0, 0, 0, 0xc4c8cd); bx(4.4, .02, 4.4, 0, .3, 0, 0x6e757c, scene, { cast: false });
-    for (const [x, z, w, d] of [[0, 2.45, 5, .14], [0, -2.45, 5, .14], [2.45, 0, .14, 5], [-2.45, 0, .14, 5]]) bx(w, .02, d, x, .3, z, 0xf2c230, scene, { cast: false });
+    bx(4.8, .3, 4.8, 0, 0, 0, 0xb0b4ad); bx(4.4, .02, 4.4, 0, .3, 0, 0x6e757c, scene, { cast: false });
+    for (const [x, z, w, d] of [[0, 2.45, 5, .14], [0, -2.45, 5, .14], [2.45, 0, .14, 5], [-2.45, 0, .14, 5]]) bx(w, .02, d, x, .3, z, 0xcfa53e, scene, { cast: false });
     const table = new THREE.Group(); scene.add(table);
     bx(3, .12, 3, 0, .26, 0, 0x9aa1a8, table, { m: { metalness: .45, roughness: .45 } });
     for (let i = -1.25; i <= 1.26; i += .5) for (let j = -1.25; j <= 1.26; j += .5) bx(.05, .005, .05, i, .38, j, 0x5d656d, table, { cast: false });
@@ -206,27 +206,27 @@
       bx(.7, .8, .9, s * .8, .05, -4.2, 0x5b636b); bx(.3, .3, .3, s * .8, .3, -3.6, 0x3b4148); cy(.17, 1.1, s * .8, .45, -3.0, 0xa9b0b7, scene, 'z');
       cy(.07, 1.2, s * .8, .45, -2.0, 0xdfe3e7, table, 'z'); bx(.22, .22, .2, s * .8, .34, -1.48, 0x3b4148, table)
     }
-    bx(1.2, .9, 1.0, -4.6, 0, -3.8, 0x3b4148); bx(1.0, .1, .8, -4.6, .9, -3.8, 0xff7a2f);
+    bx(1.2, .9, 1.0, -4.6, 0, -3.8, 0x3b4148); bx(1.0, .1, .8, -4.6, .9, -3.8, 0xd9783f);
 
     /* 천장 호이스트 */
     const RZ = 2.1, HY = 4.9;
-    for (const x of [-3.7, 4.7]) for (const z of [-RZ, RZ]) { bx(.25, HY, .25, x, 0, z, 0xf2c230); bx(.5, .05, .5, x, 0, z, 0x5b636b) }
-    for (const z of [-RZ, RZ]) { bx(8.7, .3, .22, .5, HY, z, 0xf2c230); bx(8.74, .05, .34, .5, HY - .02, z, 0xd8ab1f) }
+    for (const x of [-3.7, 4.7]) for (const z of [-RZ, RZ]) { bx(.25, HY, .25, x, 0, z, 0xd2a83a); bx(.5, .05, .5, x, 0, z, 0x5b636b) }
+    for (const z of [-RZ, RZ]) { bx(8.7, .3, .22, .5, HY, z, 0xd2a83a); bx(8.74, .05, .34, .5, HY - .02, z, 0xb89228) }
     const bridge = new THREE.Group(); scene.add(bridge);
-    bx(.32, .34, 2 * RZ + .44, 0, HY + .2, 0, 0xd8ab1f, bridge); bx(.52, .23, .52, 0, HY + .18, -RZ, 0x16181b, bridge); bx(.52, .23, .52, 0, HY + .18, RZ, 0x16181b, bridge);
-    bx(.6, .45, .55, 0, HY - .25, 0, 0x2c3238, bridge); bx(.3, .2, .6, .4, HY - .2, 0, 0xff7a2f, bridge);
+    bx(.32, .34, 2 * RZ + .44, 0, HY + .2, 0, 0xb89228, bridge); bx(.52, .23, .52, 0, HY + .18, -RZ, 0x16181b, bridge); bx(.52, .23, .52, 0, HY + .18, RZ, 0x16181b, bridge);
+    bx(.6, .45, .55, 0, HY - .25, 0, 0x2c3238, bridge); bx(.3, .2, .6, .4, HY - .2, 0, 0xd9783f, bridge);
     const cable = cy(.022, 1, 0, 0, 0, 0x2c3238, bridge); const hook = new THREE.Group(); bridge.add(hook);
-    bx(.32, .3, .2, 0, -.05, 0, 0xf2c230, hook); const hk = new THREE.Mesh(new THREE.TorusGeometry(.09, .025, 6, 12, PI * 1.4), M(0x5b636b)); hk.position.set(0, -.12, 0); hk.castShadow = true; hook.add(hk);
+    bx(.32, .3, .2, 0, -.05, 0, 0xd2a83a, hook); const hk = new THREE.Mesh(new THREE.TorusGeometry(.09, .025, 6, 12, PI * 1.4), M(0x5b636b)); hk.position.set(0, -.12, 0); hk.castShadow = true; hook.add(hk);
     const slings = [[-.32, -.24], [.32, -.24], [-.32, .24], [.32, .24]].map(([x, z]) => { const s = cy(.012, 1, 0, 0, 0, 0x16181b, scene); s.userData = { x, z }; return s });
 
     /* 화물차 (+x 방향) */
     const truck = new THREE.Group(); scene.add(truck); truck.position.z = 8;
     bx(.4, .3, 2.2, 4.85, .35, 0, 0x2c3238, truck);
-    bx(2.1, 1.75, 2.2, 3.7, .7, 0, 0xe4572e, truck); bx(1.6, .7, 2.2, 3.45, 2.45, 0, 0xe4572e, truck);
+    bx(2.1, 1.75, 2.2, 3.7, .7, 0, 0xb9633f, truck); bx(1.6, .7, 2.2, 3.45, 2.45, 0, 0xb9633f, truck);
     bx(.05, .62, 1.9, 4.27, 2.48, 0, 0x22303c, truck, { m: { metalness: .4, roughness: .2 } }); bx(.9, .5, .03, 3.4, 2.5, 1.11, 0x22303c, truck); bx(.9, .5, .03, 3.4, 2.5, -1.11, 0x22303c, truck);
     bx(.05, .5, 1.4, 4.77, .75, 0, 0x8d949b, truck); for (const z of [-.8, .8]) bx(.06, .14, .3, 4.78, 1.2, z, 0xfff6c8, truck);
     for (const z of [-1.25, 1.25]) { bx(.06, .35, .06, 4.1, 2.3, z, 0x16181b, truck); bx(.08, .25, .12, 4.1, 2.45, z * 1.02, 0x16181b, truck) }
-    bx(.25, .4, .25, 2.75, 2.45, .9, 0xc9ced4, truck); bx(1.2, .03, 2.24, 3.45, 3.14, 0, 0xf6f6f2, truck);
+    bx(.25, .4, .25, 2.75, 2.45, .9, 0xc9ced4, truck); bx(1.2, .03, 2.24, 3.45, 3.14, 0, 0xd6d5cb, truck);
     bx(7, .22, 1.0, -.6, .55, 0, 0x2c3238, truck);
     bx(6.2, .22, 2.3, -.8, .95, 0, 0x9aa1a8, truck, { m: { metalness: .3 } });
     for (let x = -3.8; x <= 2.2; x += .6) bx(.05, .03, 2.3, x, 1.17, 0, 0x7b838b, truck, { cast: false });
@@ -237,8 +237,8 @@
 
     /* 지게차 (+z 방향) */
     const fork = new THREE.Group(); scene.add(fork);
-    bx(1.3, .55, 2.0, 0, .3, -.1, 0xf2b705, fork); bx(1.32, .1, 2.02, 0, .85, -.1, 0x2c3238, fork);
-    bx(1.34, .75, .55, 0, .45, -.95, 0x3b4148, fork); bx(1.32, .12, .5, 0, 1.2, -.95, 0xf2b705, fork);
+    bx(1.3, .55, 2.0, 0, .3, -.1, 0xd2a83a, fork); bx(1.32, .1, 2.02, 0, .85, -.1, 0x2c3238, fork);
+    bx(1.34, .75, .55, 0, .45, -.95, 0x3b4148, fork); bx(1.32, .12, .5, 0, 1.2, -.95, 0xd2a83a, fork);
     bx(.55, .12, .55, 0, .95, -.25, 0x2c3238, fork); bx(.55, .55, .12, 0, 1.05, -.5, 0x2c3238, fork);
     cy(.03, .45, 0, 1.25, .25, 0x2c3238, fork); const sw = new THREE.Mesh(new THREE.TorusGeometry(.16, .025, 6, 16), M(0x16181b)); sw.position.set(0, 1.45, .32); sw.rotation.x = PI / 2.6; fork.add(sw);
     for (const x of [-.58, .58]) for (const z of [-.8, .5]) bx(.07, 1.45, .07, x, .95, z, 0x2c3238, fork);
