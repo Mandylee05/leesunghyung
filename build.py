@@ -3,7 +3,8 @@
 leesunghyung.com 메뉴 반영 + 링크 검사 스크립트
 
 사용법 (Windows):  저장소 폴더에서  python build.py
-  - _common/menu-en.txt, menu-ko.txt 로 모든 페이지의 상단 메뉴(PC 드롭다운 + 휴대폰 ☰ 시트)를 똑같이 넣습니다.
+  - _common/menu-en.txt, menu-ko.txt, menu-zh.txt … (10개 언어) 로 모든 페이지의 상단 메뉴(PC 드롭다운 + 휴대폰 ☰ 시트)를 똑같이 넣습니다.
+    메뉴 파일이 없는 언어는 건너뜁니다(그 언어에선 영어 메뉴가 보임).
   - home/ 폴더 파일(js·css) 주소 끝에 ?v=지문 을 붙여 휴대폰 캐시에 예전 파일이 남지 않게 합니다.
   - _common/seo.txt 로 페이지마다 검색·공유 정보(제목, 설명, 공유 미리보기 그림)를 <head>에 넣고 sitemap.xml 을 만듭니다.
   - 끝나면 깨진 링크·없는 이미지가 있는지 검사해서 알려줍니다.
@@ -17,8 +18,9 @@ from urllib.parse import unquote
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 COMMON = os.path.join(ROOT, "_common")
-SKIP = {"Home.html", "KO-Home.html"}   # 홈(./)으로 넘겨주는 짧은 파일이라 제외 (KO-Home.html 은 ./?lang=ko 로 이동)
-# E안 스타일 페이지(홈·내부 페이지)는 [홈 메뉴] 칸만 채웁니다. 영어·한국어 메뉴를 둘 다 넣고 언어 버튼으로 하나만 보임
+SKIP = {"Home.html", "KO-Home.html"}
+LANGS = ["en", "ko", "zh", "ja", "es", "fr", "de", "vi", "hi", "ar"]   # 사이트 언어 (en 이 기본, ar 은 오른쪽→왼쪽)   # 홈(./)으로 넘겨주는 짧은 파일이라 제외 (KO-Home.html 은 ./?lang=ko 로 이동)
+# E안 스타일 페이지(홈·내부 페이지)는 [홈 메뉴] 칸만 채웁니다. 모든 언어 메뉴를 다 넣고 언어 드롭다운으로 하나만 보임
 # 지금 페이지는 <meta name="menu-here" content="파일이름"> 으로 알려줌 (계산과정 페이지는 부모 도구 이름)
 
 # ── 0. 캐시 깨기: home/ 파일 주소 끝에 ?v=내용지문 을 붙임 ─────────────
@@ -42,7 +44,7 @@ def version_css():
         if new != old:
             open(c, "w", encoding="utf-8", newline="").write(new)
 
-# ── 1. 메뉴 파일 읽기 ─────────────────────────────────────────────
+# ── 1. 메뉴 파일 읽기 (모든 언어 파일은 줄 수·링크가 영어 파일과 같아야 합니다) ─────────────────────────────────────────────
 def read_menu(path):
     """menu-en.txt / menu-ko.txt 를 [(이름, 링크, [하위항목...]), ...] 로 읽습니다."""
     items = []
@@ -139,7 +141,7 @@ def render_seo(name, text, seo):
            f'<meta property="og:image" content="{img_url}">',
            '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">',
            f'<meta property="og:image:alt" content="{a(og_title)}">',
-           '<meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="ko_KR">',
+           '<meta property="og:locale" content="en_US">' + "".join(f'<meta property="og:locale:alternate" content="{c}">' for c in ("ko_KR", "zh_CN", "ja_JP", "es_ES", "fr_FR", "de_DE", "vi_VN", "hi_IN", "ar_AR")),
            '<meta name="twitter:card" content="summary_large_image">']
     if name == "index.html":
         if site.get("google"):
@@ -207,7 +209,17 @@ def replace_region(text, label, content, page):
         return text
     return text[:m.start(2)] + content + text[m.end(2):]
 
+def check_menus():
+    """다른 언어 메뉴 파일의 링크·순서가 영어 메뉴와 같은지 확인"""
+    links = lambda items: [(h, [c for _, c in ch]) for _, h, ch in items]
+    base = links(read_menu(os.path.join(COMMON, "menu-en.txt")))
+    for l in LANGS[1:]:
+        f = os.path.join(COMMON, f"menu-{l}.txt")
+        if os.path.isfile(f) and links(read_menu(f)) != base:
+            print(f"  [경고] menu-{l}.txt: 링크나 순서가 menu-en.txt 와 다릅니다")
+
 def main():
+    check_menus()
     pages = sorted(p for p in glob.glob(os.path.join(ROOT, "*.html")) if os.path.basename(p) not in SKIP)
     version_css()   # css 안 그림 주소 먼저 (css 지문이 이걸 반영하도록)
     seo = read_seo(os.path.join(COMMON, "seo.txt"))
@@ -220,9 +232,9 @@ def main():
         if "[홈 메뉴 시작]" in old:
             m = re.search(r'<meta name="menu-here" content="([^"]*)"', old)
             here = m.group(1) if m else "./"
-            (ne, se), (nk, sk) = [render_home_menu(read_menu(os.path.join(COMMON, f)), l, here) for f, l in (("menu-en.txt", "en"), ("menu-ko.txt", "ko"))]
-            menu = (ne + "\n    " + nk + '\n    <div class="sheet" id="sheet"><div class="srbox"><input class="sr" type="search" aria-label="search"><div class="sres"></div></div>'
-                    + se + sk + "</div>")
+            rendered = [render_home_menu(read_menu(os.path.join(COMMON, f"menu-{l}.txt")), l, here) for l in LANGS if os.path.isfile(os.path.join(COMMON, f"menu-{l}.txt"))]
+            menu = ("\n    ".join(n for n, _ in rendered) + '\n    <div class="sheet" id="sheet"><div class="srbox"><input class="sr" type="search" aria-label="search"><div class="sres"></div></div>'
+                    + "".join(sh for _, sh in rendered) + "</div>")
             new = replace_region(new, "홈 메뉴", "\n    " + menu + "\n    ", name)
         elif 'http-equiv="refresh"' not in old:   # 예전 주소(KO- 페이지 등)를 넘겨주는 짧은 파일은 제외
             print(f"  [경고] {name}: [홈 메뉴] 표시가 없어 건너뜀")

@@ -12,9 +12,12 @@
 |---|---|---|
 | 메뉴 항목 추가·이름 변경 (영어) | `_common/menu-en.txt` | `python build.py` |
 | 메뉴 항목 추가·이름 변경 (한국어) | `_common/menu-ko.txt` | `python build.py` |
+| 메뉴 이름 (다른 언어) | `_common/menu-zh.txt` 등 | `python build.py` |
+| 검색창·3D 홈 상태 문구 번역 | `home/l10n.js` | 바로 반영 |
 | 한 페이지의 글·그림 | 그 페이지 `.html` (예: `About.html`) | 바로 반영 |
 | 내부 페이지 모양 (카드, 목차, 표, 휴대폰 화면) | `home/page.css` | 바로 반영 |
-| 내부 페이지 동작 (메뉴, 검색, 언어 전환, 목차 LED, 그림 크게 보기) | `home/page.js` | 바로 반영 |
+| 내부 페이지 동작 (메뉴, 검색, 목차 LED, 그림 크게 보기) | `home/page.js` | 바로 반영 |
+| 언어 드롭다운, 번역 빠진 글 영어로 보이기 | `home/i18n.js` | 바로 반영 |
 | 사이트 공통 모양 (상단 바, 색, 글꼴) | `home/home.css` | 바로 반영 |
 | FRS 페이지의 3층 건물 예제 그래프 | `home/frs-chart.js` | 바로 반영 |
 | 그림 파일 | `images/` 폴더에 넣고 `.html`에서 `images/파일이름` 으로 연결 | 바로 반영 |
@@ -30,7 +33,7 @@
 python build.py
 ```
 
-- 메뉴 파일 두 개로 모든 페이지의 상단 메뉴(PC 드롭다운, 휴대폰 ☰ 메뉴)를 똑같이 넣어줍니다.
+- 언어별 메뉴 파일로 모든 페이지의 상단 메뉴(PC 드롭다운, 휴대폰 ☰ 메뉴)를 똑같이 넣어줍니다.
 - 지금 보고 있는 페이지가 들어 있는 메뉴 그룹에 초록 LED가 켜집니다.
 - `_common/seo.txt` 의 설명으로 페이지마다 제목·설명·공유 미리보기 태그를 넣고, `sitemap.xml`(검색 사이트용 페이지 목록)을 새로 만듭니다.
 - 끝나면 깨진 링크나 없는 그림이 있는지 검사해서 알려줍니다.
@@ -45,19 +48,27 @@ python build.py
 - 소유권 확인 코드는 `_common/seo.txt` 맨 위 `[사이트]` 의 `google =`, `naver =` 뒤에 넣고 `python build.py` 를 실행하면 홈(index.html)에 들어갑니다.
 - 페이지 제목은 검색 로봇용으로 영어·한국어를 같이 적어 두고(예: `Seismic Analysis · 내진해석 | Lee Sunghyung 이성형`), 화면에서는 고른 언어로 바뀝니다.
 
-## 한국어·영어
+## 언어 (10개)
 
-- 한 페이지 안에 영어와 한국어 글이 같이 들어 있습니다. 상단의 `EN · 한국어` 버튼으로 바꿉니다.
-- 영어 글은 `<span class="l-en">…</span>`, 한국어 글은 `<span class="l-ko">…</span>` 안에 씁니다. 둘이 같은 글(숫자, 그림)은 한 번만 씁니다.
-- 처음 들어오면 주소의 `?lang=ko` → 지난번에 고른 언어 → 브라우저 언어 순서로 정합니다.
+- 사이트 언어는 영어(en, 기본), 한국어(ko), 중국어 간체(zh), 일본어(ja), 스페인어(es), 프랑스어(fr), 독일어(de), 베트남어(vi), 힌디어(hi), 아랍어(ar)입니다.
+- 한 페이지 안에 모든 언어 글이 같이 들어 있습니다. 상단의 언어 드롭다운(🌐)으로 바꾸고, 고른 언어는 브라우저에 기억됩니다.
+- 영어 글은 `<span class="l-en">…</span>`, 그 바로 뒤에 `<span class="l-ko">…</span>`, `<span class="l-zh">…</span>` … 순서로 이어서 씁니다. 숫자·그림처럼 모든 언어가 같은 것은 한 번만 씁니다.
+- 어떤 언어 글이 빠져 있으면 그 자리에는 영어 글이 대신 보입니다. (`home/i18n.js`)
+- 페이지 제목은 맨 위 `<html … data-title-en="…" data-title-ko="…" data-title-zh="…">` 에 언어별로 씁니다.
+- 메뉴는 `_common/menu-en.txt`, `menu-ko.txt`, `menu-zh.txt` … 언어별 파일입니다. 줄 수와 링크는 영어 파일과 똑같이 맞추고 이름만 바꿉니다. 고친 뒤 `python build.py`.
+- 검색창·3D 홈 상태 표시처럼 스크립트가 쓰는 문구는 `home/l10n.js` 번역표(영어 원문 → 각 언어)에 있습니다.
+- 처음 들어오면 주소의 `?lang=xx` → 지난번에 고른 언어 → 브라우저 언어 순서로 정합니다.
+- 아랍어는 오른쪽→왼쪽(`dir="rtl"`)으로 배치됩니다. 숫자·그래프·수식 그림은 왼쪽→오른쪽 그대로입니다.
+- 번역은 미리 만들어 파일에 넣어 둔 고정 글입니다. 사이트 안에서 자동 번역이나 AI는 쓰지 않습니다.
+- 그림 속 글자는 영어(또는 원래 글자) 그대로입니다.
 - 예전 한국어 주소(`KO-About.html` 등)와 `MPT-English.html` 은 새 페이지로 넘겨주는 짧은 파일만 남아 있습니다. 예전 링크가 깨지지 않게 지우지 않습니다.
 
 ## 새 페이지 만들기
 
 1. 모양이 비슷한 기존 페이지 `.html` 을 복사해서 새 이름으로 저장합니다. (예: `New-Tool.html`)
-2. 맨 위 `data-title-en`, `data-title-ko`, `<meta name="menu-here">` 를 새 페이지에 맞게 바꾸고, `_common/seo.txt` 에 `[New-Tool.html]` 설명을 추가합니다. (제목·canonical·공유 태그는 build.py가 채웁니다)
+2. 맨 위 `data-title-en`, `data-title-ko`(다른 언어 `data-title-zh` 등), `<meta name="menu-here">` 를 새 페이지에 맞게 바꾸고, `_common/seo.txt` 에 `[New-Tool.html]` 설명을 추가합니다. (제목·canonical·공유 태그는 build.py가 채웁니다)
 3. `<!-- 본문 시작 -->` ~ `<!-- 본문 끝 -->` 사이의 글·그림을 바꿉니다. 카드 하나는 `<section class="card sec" id="이름">` 이고, 왼쪽 목차(`.toc`, 휴대폰은 `.mtoc`)에 `#이름` 링크를 넣습니다.
-4. 메뉴에 넣으려면 `_common/menu-en.txt`, `menu-ko.txt` 에 한 줄씩 추가하고 `python build.py` 를 실행합니다.
+4. 메뉴에 넣으려면 `_common/menu-en.txt`, `menu-ko.txt` 와 다른 언어 메뉴 파일(`menu-zh.txt` 등)에 한 줄씩 추가하고 `python build.py` 를 실행합니다.
 
 ## 올리기
 

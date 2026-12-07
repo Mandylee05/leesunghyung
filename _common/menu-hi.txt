@@ -1,0 +1,22 @@
+# हिन्दी 메뉴 (hi). menu-en.txt 와 줄·링크·순서를 똑같이 맞춥니다. 이름만 번역
+होम | ./
+परिचय | About.html
+पृष्ठभूमि
+  - भूकंपीय विश्लेषण | Seismic-Analysis.html
+  - फ़्लोर रिस्पॉन्स स्पेक्ट्रम | Floor-Response-Spectrum.html
+Spectrum टूल्स
+  - Coherence | Coherence.html
+  - SRS Analysis Transfer | SRS-Analysis-Transfer.html
+  - FFT Analyzer | FFT-Analyzer.html
+  - RRS Verification | RRS-Verification.html
+ANSYS टूल्स
+  - Ansys Scripts | Ansys-Scripts.html
+  - APDL Seismic Analysis | APDL-Seismic-Analysis.html
+  - Extract Nodal Load | Extract-Nodal-Load.html
+  - Modal to Word | Modal-to-Word.html
+गणना टूल्स
+  - वेल्ड का जड़त्व आघूर्ण | Weld-Moment-of-Inertia.html
+  - AutoPlot Excel to Word | AutoPlot-Excel-to-Word.html
+  - PyMathcad Worksheet | PyMathcad-Worksheet.html
+  - आधुनिक पोर्टफोलियो सिद्धांत | Modern-Portfolio-Theory.html
+डाउनलोड | Download.html
