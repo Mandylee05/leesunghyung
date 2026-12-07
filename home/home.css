@@ -1,5 +1,5 @@
 /* leesunghyung.com 홈 (E안: 3D 내진시험장 + 유리 카드). index.html·KO-Home.html 공용 */
-:root{--ink:#16181b;--mute:#69717a;--line:#e3e6ea;--acc:#2b3036;--x:#e0442f;--y:#2f6fe0;--ok:#16a34a;--glass:rgba(255,255,255,.82)}
+:root{--ink:#16181b;--mute:#69717a;--line:#e3e6ea;--acc:#2b3036;--x:#c8553d;--y:#3f6fb5;--ok:#16a34a;--glass:rgba(255,255,255,.82)}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:#eef0f3;color:var(--ink);font:14px/1.5 Inter,"Noto Sans KR",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
