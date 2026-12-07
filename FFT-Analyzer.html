@@ -35,12 +35,10 @@
 <main class="wrap">
 <!-- 본문 시작 -->
 <div class="crumb"><a href="./"><span class="l-en">Home</span><span class="l-ko">홈</span></a> › <span class="l-en">Spectrum Tools</span><span class="l-ko">Spectrum 도구</span> › <b><span class="l-en">FFT Analyzer</span><span class="l-ko">FFT 분석기</span></b></div>
-<section class="hero2"><div class="ht"><small><span class="l-en">SPECTRUM TOOLS</span><span class="l-ko">Spectrum 도구</span></small><h1><span class="l-en">FFT Analyzer</span><span class="l-ko">FFT 분석기</span></h1>
-<p class="lead"><span class="l-en">A tool that converts an acceleration time history into the frequency domain using the FFT (Fast Fourier Transform).<br>It draws the single-sided amplitude spectrum in G and finds the dominant frequencies automatically.<br>It can be used to check the natural frequencies of equipment and the frequency content of seismic inputs.</span><span class="l-ko">가속도 시간이력을 FFT(Fast Fourier Transform)로 주파수 영역으로 바꿔주는 도구입니다.<br>G 단위의 단측 Amplitude Spectrum을 그리고, 지배 주파수를 자동으로 찾아줍니다.<br>한마디로, 기기의 고유진동수나 지진 입력의 주파수 성분을 확인할 때 쓰는 프로그램입니다.</span></p><div class="hbtn"><a class="btn pri" href="Download.html"><span class="l-en">Download</span><span class="l-ko">다운로드</span></a><a class="btn" href="FFT-Analyzer-Calculation.html"><span class="l-en">Calculation steps</span><span class="l-ko">계산과정 보기</span></a></div></div>
-<figure class="card shot"><img src="images/fft_gui_ex1.png" alt="FFT Analyzer" loading="lazy"></figure></section>
-<nav class="mtoc"><a href="#block-3"><span class="l-en">Calculation Steps</span><span class="l-ko">계산 단계</span></a><a href="#sec-9280"><span class="l-en">How to Use it?</span><span class="l-ko">사용 방법</span></a></nav>
-<div class="grid">
-<nav class="card toc"><b><span class="l-en">ON THIS PAGE</span><span class="l-ko">이 페이지</span></b><a href="#block-3"><span class="l-en">Calculation Steps</span><span class="l-ko">계산 단계</span></a><a href="#sec-9280"><span class="l-en">How to Use it?</span><span class="l-ko">사용 방법</span></a></nav>
+<section class="hero3"><div class="ht"><small><span class="l-en">SPECTRUM TOOLS</span><span class="l-ko">Spectrum 도구</span></small><h1><span class="l-en">FFT Analyzer</span><span class="l-ko">FFT 분석기</span></h1>
+<p class="lead"><span class="l-en">A tool that converts an acceleration time history into the frequency domain using the FFT (Fast Fourier Transform).<br>It draws the single-sided amplitude spectrum in G and finds the dominant frequencies automatically.<br>It can be used to check the natural frequencies of equipment and the frequency content of seismic inputs.</span><span class="l-ko">가속도 시간이력을 FFT(Fast Fourier Transform)로 주파수 영역으로 바꿔주는 도구입니다.<br>G 단위의 단측 Amplitude Spectrum을 그리고, 지배 주파수를 자동으로 찾아줍니다.<br>한마디로, 기기의 고유진동수나 지진 입력의 주파수 성분을 확인할 때 쓰는 프로그램입니다.</span></p></div>
+<figure class="card shot"><img src="images/fft_gui_ex1.png" alt="FFT Analyzer" loading="lazy"></figure><div class="hbtn"><a class="btn pri" href="Download.html"><span class="l-en">Download</span><span class="l-ko">다운로드</span></a><a class="btn" href="FFT-Analyzer-Calculation.html"><span class="l-en">Calculation steps</span><span class="l-ko">계산과정 보기</span></a></div></section>
+<div class="grid one">
 <article>
 <section class="card sec" id="block-3">
 <h2><span class="l-en">Calculation Steps</span><span class="l-ko">계산 단계</span></h2><div class="steps"><div class="card step"><div class="sh"><i>01</i><img src="images/fft_icon_input-1.png" alt="" loading="lazy" width="362" height="362"></div>
@@ -53,7 +51,7 @@
 <h3><span class="l-en">Peak Detection<br>(Dominant Frequencies)</span><span class="l-ko">Peak 검출<br>(지배 주파수)</span></h3>
 <p><span class="l-en">Finds local maxima of the spectrum above 0.05 G, at least 10 frequency bins apart.<br>Peaks are sorted by amplitude and marked on the graph one by one with the Add Peak button.</span><span class="l-ko">0.05 G 이상이면서, 서로 10칸 이상 떨어진 Spectrum의 극댓값을 찾습니다.<br>Peak는 진폭이 큰 순서로 정렬되고, Add Peak 버튼을 누를 때마다 하나씩 그래프에 표시됩니다.</span></p><a class="more" href="FFT-Analyzer-Calculation.html#sec-8e77"><span class="l-en">Details →</span><span class="l-ko">자세히 보기 →</span></a></div></div></section>
 <section class="card sec" id="sec-9280">
-<h2><span class="l-en">How to Use it?</span><span class="l-ko">사용 방법</span></h2>
+<h2><span class="l-en">How to Use it?</span><span class="l-ko">사용 방법</span></h2><div class="howwrap">
 <figure><img src="images/fft_howto.png" alt="" loading="lazy" width="1240" height="780"></figure>
 <ol class="howto">
 <li><span class="l-en">Copy the time [s] and acceleration [G] columns from Excel, click the table and press Ctrl+V. (Only two numeric columns can be pasted.)</span><span class="l-ko">Excel에서 시간 [s]과 가속도 [G] 두 열을 복사한 뒤, 표를 클릭하고 Ctrl+V로 붙여넣습니다. (숫자 두 열만 붙여넣을 수 있습니다.)</span></li>
@@ -61,7 +59,7 @@
 <li><span class="l-en">Click the "Start" button. The FFT is performed, the amplitude spectrum is drawn and the number of detected peaks (0.05 G or more) is shown.</span><span class="l-ko">"Start" 버튼을 누르면 FFT가 수행되고 Amplitude Spectrum이 그려집니다. 검출된 Peak(0.05 G 이상) 개수도 함께 표시됩니다.</span></li>
 <li><span class="l-en">Click "Add Peak" to mark the peaks one by one from the largest amplitude, and "Remove Peak" to remove the last one. Use the graph toolbar to zoom, pan or save the graph.</span><span class="l-ko">"Add Peak"를 누르면 진폭이 큰 순서대로 Peak가 하나씩 표시되고, "Remove Peak"를 누르면 마지막 Peak가 지워집니다. 그래프 도구 모음으로 확대, 이동, 저장도 할 수 있습니다.</span></li>
 <li><span class="l-en">Click the "Copy to Clipboard" button. The frequency [Hz] and amplitude [G] of the whole spectrum are copied and can be pasted into Excel.</span><span class="l-ko">"Copy to Clipboard" 버튼을 누르면 전체 Spectrum의 주파수 [Hz]와 진폭 [G]이 복사됩니다. 그대로 Excel에 붙여넣으면 됩니다.</span></li>
-<li><span class="l-en">Click the "Reset" button to return the program to its initial state</span><span class="l-ko">"Reset" 버튼을 누르면 프로그램이 처음 상태로 돌아갑니다.</span></li></ol></section></article></div>
+<li><span class="l-en">Click the "Reset" button to return the program to its initial state</span><span class="l-ko">"Reset" 버튼을 누르면 프로그램이 처음 상태로 돌아갑니다.</span></li></ol></div></section></article></div>
 <!-- 본문 끝 -->
 </main>
 <footer class="foot"><span><span class="l-en">© 2025 Lee Sung-hyung</span><span class="l-ko">© 2025 이성형</span></span><a href="mailto:mguklee0505@naver.com">mguklee0505@naver.com</a></footer>

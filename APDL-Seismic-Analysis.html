@@ -35,12 +35,10 @@
 <main class="wrap">
 <!-- 본문 시작 -->
 <div class="crumb"><a href="./"><span class="l-en">Home</span><span class="l-ko">홈</span></a> › <span class="l-en">ANSYS Tools</span><span class="l-ko">ANSYS 도구</span> › <b><span class="l-en">APDL Seismic Analysis</span><span class="l-ko">APDL 내진해석</span></b></div>
-<section class="hero2"><div class="ht"><small><span class="l-en">ANSYS TOOLS</span><span class="l-ko">ANSYS 도구</span></small><h1><span class="l-en">APDL Seismic Analysis</span><span class="l-ko">APDL 내진해석</span></h1>
-<p class="lead"><span class="l-en">A tool that builds ANSYS APDL input for the seismic analysis of equipment from a Workbench model file (.dat).It reads the model, writes the modal and response spectrum commands from a few settings and runs ANSYS in batch mode. The X, Y and Z results are combined by SRSS and stored in numbered result sets for the qualification report.</span><span class="l-ko">Workbench 모델 파일(.dat)로 기기 내진해석용 ANSYS APDL Input file을 만드는 프로그램입니다.<br>모델을 읽고 몇 가지 설정값만 넣으면 Modal 해석·Response Spectrum 해석 명령을 작성하고, ANSYS를 Batch 모드로 실행합니다.<br>X, Y, Z 결과는 SRSS로 조합해서 번호가 매겨진 Load case 세트로 저장하기 때문에, 내진검증 보고서에 그대로 쓸 수 있습니다.</span></p><div class="hbtn"><a class="btn pri" href="Download.html"><span class="l-en">Download</span><span class="l-ko">다운로드</span></a><a class="btn" href="APDL-Seismic-Calculation.html"><span class="l-en">Calculation steps</span><span class="l-ko">계산과정 보기</span></a></div></div>
-<figure class="card shot"><img src="images/a_gui_ex1.png" alt="APDL Seismic Analysis" loading="lazy"></figure></section>
-<nav class="mtoc"><a href="#block-3"><span class="l-en">Calculation Steps</span><span class="l-ko">계산 단계</span></a><a href="#sec-9280"><span class="l-en">How to Use it?</span><span class="l-ko">사용 방법</span></a></nav>
-<div class="grid">
-<nav class="card toc"><b><span class="l-en">ON THIS PAGE</span><span class="l-ko">이 페이지</span></b><a href="#block-3"><span class="l-en">Calculation Steps</span><span class="l-ko">계산 단계</span></a><a href="#sec-9280"><span class="l-en">How to Use it?</span><span class="l-ko">사용 방법</span></a></nav>
+<section class="hero3"><div class="ht"><small><span class="l-en">ANSYS TOOLS</span><span class="l-ko">ANSYS 도구</span></small><h1><span class="l-en">APDL Seismic Analysis</span><span class="l-ko">APDL 내진해석</span></h1>
+<p class="lead"><span class="l-en">A tool that builds ANSYS APDL input for the seismic analysis of equipment from a Workbench model file (.dat).It reads the model, writes the modal and response spectrum commands from a few settings and runs ANSYS in batch mode. The X, Y and Z results are combined by SRSS and stored in numbered result sets for the qualification report.</span><span class="l-ko">Workbench 모델 파일(.dat)로 기기 내진해석용 ANSYS APDL Input file을 만드는 프로그램입니다.<br>모델을 읽고 몇 가지 설정값만 넣으면 Modal 해석·Response Spectrum 해석 명령을 작성하고, ANSYS를 Batch 모드로 실행합니다.<br>X, Y, Z 결과는 SRSS로 조합해서 번호가 매겨진 Load case 세트로 저장하기 때문에, 내진검증 보고서에 그대로 쓸 수 있습니다.</span></p></div>
+<figure class="card shot"><img src="images/a_gui_ex1.png" alt="APDL Seismic Analysis" loading="lazy"></figure><div class="hbtn"><a class="btn pri" href="Download.html"><span class="l-en">Download</span><span class="l-ko">다운로드</span></a><a class="btn" href="APDL-Seismic-Calculation.html"><span class="l-en">Calculation steps</span><span class="l-ko">계산과정 보기</span></a></div></section>
+<div class="grid one">
 <article>
 <section class="card sec" id="block-3">
 <h2><span class="l-en">Calculation Steps</span><span class="l-ko">계산 단계</span></h2><div class="steps"><div class="card step"><div class="sh"><i>01</i><img src="images/a_icon_model.png" alt="" loading="lazy" width="362" height="362"></div>
@@ -53,7 +51,7 @@
 <h3><span class="l-en">Load Combination(X, Y, Z Sets)</span><span class="l-ko">Load Combination<br>(X, Y, Z 세트)</span></h3>
 <p><span class="l-en">Combines the X, Y and Z spectrum results by the square root of the sum of squares. The set number of each direction and of the combined result is shown on screen. The sets are read in POST1 for the stress and displacement checks.</span><span class="l-ko">X, Y, Z Spectrum 결과를 SRSS로 조합합니다.<br>방향별 결과와 조합 결과의 세트 번호가 화면에 표시되기 때문에, POST1에서 그 세트를 읽어 응력·변위를 검토하면 됩니다.</span></p><a class="more" href="APDL-Seismic-Calculation.html#sec-8e77"><span class="l-en">Details →</span><span class="l-ko">자세히 보기 →</span></a></div></div></section>
 <section class="card sec" id="sec-9280">
-<h2><span class="l-en">How to Use it?</span><span class="l-ko">사용 방법</span></h2>
+<h2><span class="l-en">How to Use it?</span><span class="l-ko">사용 방법</span></h2><div class="howwrap">
 <figure><img src="images/a_howto.png" alt="" loading="lazy" width="1200" height="1326"></figure>
 <ol class="howto">
 <li><span class="l-en">Choose the vertical (gravity) direction X, Y or Z. It sets the plot view and decides which axis uses the vertical RRS.</span><span class="l-ko">우선, 수직(중력) 방향을 X, Y, Z 중에서 고릅니다. 이 값에 따라 그래프 시점과 수직 RRS를 적용할 축이 정해집니다.</span></li>
@@ -61,7 +59,7 @@
 <li><span class="l-en">Tick the analyses to run, modal analysis and response spectrum analysis. Each tick opens its own tab.</span><span class="l-ko">실행할 해석(Modal 해석, Response Spectrum 해석)을 체크합니다. 체크한 해석만 탭이 만들어집니다.</span></li>
 <li><span class="l-en">In the modal tab, enter the number of modes, choose the constraint and Block Lanczos, then press Run. The frequencies, mode shapes and effective mass are shown.</span><span class="l-ko">Modal 탭에서 모드 수를 입력하고 구속 조건과 Block Lanczos를 고른 뒤 Run을 누릅니다. 고유진동수, Mode Shape, Effective Mass가 표시됩니다.</span></li>
 <li><span class="l-en">In the spectrum tab, enter the damping ratio, choose SRSS or CQC and paste the H and V RRS from Excel with Ctrl+V.</span><span class="l-ko">Spectrum 탭에서 Damping 값을 입력하고 SRSS 또는 CQC를 고른 뒤, Excel의 H·V RRS를 Ctrl+V로 붙여넣습니다.</span></li>
-<li><span class="l-en">Press Run for the spectrum analysis. The result set numbers of X, Y, Z and the combined SRSS are shown, and Open Folder shows the output files.</span><span class="l-ko">Spectrum 해석 Run을 누르면 X, Y, Z, SRSS 조합 결과의 세트 번호가 표시됩니다.<br>출력 파일은 Open Folder로 확인할 수 있습니다.</span></li></ol></section></article></div>
+<li><span class="l-en">Press Run for the spectrum analysis. The result set numbers of X, Y, Z and the combined SRSS are shown, and Open Folder shows the output files.</span><span class="l-ko">Spectrum 해석 Run을 누르면 X, Y, Z, SRSS 조합 결과의 세트 번호가 표시됩니다.<br>출력 파일은 Open Folder로 확인할 수 있습니다.</span></li></ol></div></section></article></div>
 <!-- 본문 끝 -->
 </main>
 <footer class="foot"><span><span class="l-en">© 2025 Lee Sung-hyung</span><span class="l-ko">© 2025 이성형</span></span><a href="mailto:mguklee0505@naver.com">mguklee0505@naver.com</a></footer>

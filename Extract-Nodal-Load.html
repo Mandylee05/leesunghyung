@@ -35,12 +35,10 @@
 <main class="wrap">
 <!-- 본문 시작 -->
 <div class="crumb"><a href="./"><span class="l-en">Home</span><span class="l-ko">홈</span></a> › <span class="l-en">ANSYS Tools</span><span class="l-ko">ANSYS 도구</span> › <b><span class="l-en">Extract Nodal Load</span><span class="l-ko">Nodal Load 추출</span></b></div>
-<section class="hero2"><div class="ht"><small><span class="l-en">ANSYS TOOLS</span><span class="l-ko">ANSYS 도구</span></small><h1><span class="l-en">Extract Nodal Load</span><span class="l-ko">Nodal Load 추출</span></h1>
-<p class="lead"><span class="l-en">A tool that collects the reaction forces of an ANSYS APDL analysis into Excel.It reads the PRRSOL text listings, takes the TOTAL VALUES row or every node row and splits glued APDL numbers. Each file becomes its own Excel sheet with a formatted table, ready for the anchor and support load checks.</span><span class="l-ko">ANSYS APDL 해석의 반력을 Excel로 정리하는 프로그램입니다.<br>PRRSOL 출력 텍스트에서 TOTAL VALUES 행이나 전체 Node 행을 읽고, 서로 붙어서 출력된 APDL 숫자도 분리합니다.<br>파일별로 서식이 적용된 Excel 시트를 만들어주기 때문에, Anchor·지지부 하중 검토에 바로 쓸 수 있습니다.</span></p><div class="hbtn"><a class="btn pri" href="Download.html"><span class="l-en">Download</span><span class="l-ko">다운로드</span></a><a class="btn" href="Extract-Nodal-Load-Calculation.html"><span class="l-en">Calculation steps</span><span class="l-ko">계산과정 보기</span></a></div></div>
-<figure class="card shot"><img src="images/e_gui_ex1.png" alt="Extract Nodal Load" loading="lazy"></figure></section>
-<nav class="mtoc"><a href="#block-3"><span class="l-en">Calculation Steps</span><span class="l-ko">계산 단계</span></a><a href="#sec-9280"><span class="l-en">How to Use it?</span><span class="l-ko">사용 방법</span></a></nav>
-<div class="grid">
-<nav class="card toc"><b><span class="l-en">ON THIS PAGE</span><span class="l-ko">이 페이지</span></b><a href="#block-3"><span class="l-en">Calculation Steps</span><span class="l-ko">계산 단계</span></a><a href="#sec-9280"><span class="l-en">How to Use it?</span><span class="l-ko">사용 방법</span></a></nav>
+<section class="hero3"><div class="ht"><small><span class="l-en">ANSYS TOOLS</span><span class="l-ko">ANSYS 도구</span></small><h1><span class="l-en">Extract Nodal Load</span><span class="l-ko">Nodal Load 추출</span></h1>
+<p class="lead"><span class="l-en">A tool that collects the reaction forces of an ANSYS APDL analysis into Excel.It reads the PRRSOL text listings, takes the TOTAL VALUES row or every node row and splits glued APDL numbers. Each file becomes its own Excel sheet with a formatted table, ready for the anchor and support load checks.</span><span class="l-ko">ANSYS APDL 해석의 반력을 Excel로 정리하는 프로그램입니다.<br>PRRSOL 출력 텍스트에서 TOTAL VALUES 행이나 전체 Node 행을 읽고, 서로 붙어서 출력된 APDL 숫자도 분리합니다.<br>파일별로 서식이 적용된 Excel 시트를 만들어주기 때문에, Anchor·지지부 하중 검토에 바로 쓸 수 있습니다.</span></p></div>
+<figure class="card shot"><img src="images/e_gui_ex1.png" alt="Extract Nodal Load" loading="lazy"></figure><div class="hbtn"><a class="btn pri" href="Download.html"><span class="l-en">Download</span><span class="l-ko">다운로드</span></a><a class="btn" href="Extract-Nodal-Load-Calculation.html"><span class="l-en">Calculation steps</span><span class="l-ko">계산과정 보기</span></a></div></section>
+<div class="grid one">
 <article>
 <section class="card sec" id="block-3">
 <h2><span class="l-en">Calculation Steps</span><span class="l-ko">계산 단계</span></h2><div class="steps"><div class="card step"><div class="sh"><i>01</i><img src="images/e_icon_read.png" alt="" loading="lazy" width="362" height="362"></div>
@@ -53,7 +51,7 @@
 <h3><span class="l-en">Excel Output(One Sheet per File)</span><span class="l-ko">Excel 출력<br>(파일당 1시트)</span></h3>
 <p><span class="l-en">Writes each file to its own sheet with a blue header, a filter, the scientific number format and frozen panes.</span><span class="l-ko">파일마다 시트를 하나씩 만들고, 파란 머리글, 필터, 지수 서식, 틀 고정을 적용합니다.</span></p><a class="more" href="Extract-Nodal-Load-Calculation.html#sec-8e77"><span class="l-en">Details →</span><span class="l-ko">자세히 보기 →</span></a></div></div></section>
 <section class="card sec" id="sec-9280">
-<h2><span class="l-en">How to Use it?</span><span class="l-ko">사용 방법</span></h2>
+<h2><span class="l-en">How to Use it?</span><span class="l-ko">사용 방법</span></h2><div class="howwrap">
 <figure><img src="images/e_howto.png" alt="" loading="lazy" width="1751" height="690"></figure>
 <ol class="howto">
 <li><span class="l-en">Choose the extraction range: Total only for the TOTAL VALUES row, or All values for every node row plus the total.</span><span class="l-ko">우선, 추출 범위를 고릅니다. Total only는 TOTAL VALUES 행만, All values는 전체 Node 행과 합계를 가져옵니다.</span></li>
@@ -61,7 +59,7 @@
 <li><span class="l-en">Check the file names and the file count in the list. Selecting again replaces the list.</span><span class="l-ko">목록에서 파일명과 개수를 확인합니다. 다시 선택하면 목록이 새로 바뀝니다.</span></li>
 <li><span class="l-en">Press Extract. The files are read and parsed, and Microsoft Excel opens with a new workbook.</span><span class="l-ko">Extract를 누르면 파일을 분석한 뒤 Excel 새 통합문서로 출력합니다.</span></li>
 <li><span class="l-en">Each file gets its own sheet named after the file, with the source, extraction mode, row count and result table. Failed files are listed in an error sheet.</span><span class="l-ko">파일마다 원본, 추출 방식, 행 수, 결과 표가 들어간 시트가 만들어집니다. 읽지 못한 파일은 오류 시트에 따로 정리됩니다.</span></li>
-<li><span class="l-en">Press Close to end the program.</span><span class="l-ko">Close를 누르면 프로그램이 종료됩니다.</span></li></ol></section></article></div>
+<li><span class="l-en">Press Close to end the program.</span><span class="l-ko">Close를 누르면 프로그램이 종료됩니다.</span></li></ol></div></section></article></div>
 <!-- 본문 끝 -->
 </main>
 <footer class="foot"><span><span class="l-en">© 2025 Lee Sung-hyung</span><span class="l-ko">© 2025 이성형</span></span><a href="mailto:mguklee0505@naver.com">mguklee0505@naver.com</a></footer>

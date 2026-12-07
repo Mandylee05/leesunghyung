@@ -35,12 +35,10 @@
 <main class="wrap">
 <!-- 본문 시작 -->
 <div class="crumb"><a href="./"><span class="l-en">Home</span><span class="l-ko">홈</span></a> › <span class="l-en">Spectrum Tools</span><span class="l-ko">Spectrum 도구</span> › <b>Coherence</b></div>
-<section class="hero2"><div class="ht"><small><span class="l-en">SPECTRUM TOOLS</span><span class="l-ko">Spectrum 도구</span></small><h1><span class="l-en">Coherence Function</span><span class="l-ko">Coherence 함수</span></h1>
-<p class="lead"><span class="l-en">A statistical tool used in signal processing to analyze the correlation between two signals or datasets.<br>If the measurement time is representative of the entire system (ergodic process) and the system is linear,<br>it can be used to estimate the causal relationship between the two signals.</span><span class="l-ko">신호처리에서 두 신호(또는 데이터) 사이의 상관관계를 분석하는 통계적 도구입니다.<br>측정 시간이 전체 시스템을 대표하고(Ergodic Process) 시스템이 선형이라면,<br>두 신호 사이의 인과관계를 추정하는 데에도 쓸 수 있습니다.</span></p><div class="hbtn"><a class="btn pri" href="Download.html"><span class="l-en">Download</span><span class="l-ko">다운로드</span></a><a class="btn" href="Coherence-Calculation.html"><span class="l-en">Calculation steps</span><span class="l-ko">계산과정 보기</span></a></div></div>
-<figure class="card shot"><img src="images/CoherenceFunctionApp.png" alt="Coherence" loading="lazy"></figure></section>
-<nav class="mtoc"><a href="#block-3"><span class="l-en">Calculation Steps</span><span class="l-ko">계산과정</span></a><a href="#sec-9280"><span class="l-en">How to Use it?</span><span class="l-ko">사용 방법</span></a></nav>
-<div class="grid">
-<nav class="card toc"><b><span class="l-en">ON THIS PAGE</span><span class="l-ko">이 페이지</span></b><a href="#block-3"><span class="l-en">Calculation Steps</span><span class="l-ko">계산과정</span></a><a href="#sec-9280"><span class="l-en">How to Use it?</span><span class="l-ko">사용 방법</span></a></nav>
+<section class="hero3"><div class="ht"><small><span class="l-en">SPECTRUM TOOLS</span><span class="l-ko">Spectrum 도구</span></small><h1><span class="l-en">Coherence Function</span><span class="l-ko">Coherence 함수</span></h1>
+<p class="lead"><span class="l-en">A statistical tool used in signal processing to analyze the correlation between two signals or datasets.<br>If the measurement time is representative of the entire system (ergodic process) and the system is linear,<br>it can be used to estimate the causal relationship between the two signals.</span><span class="l-ko">신호처리에서 두 신호(또는 데이터) 사이의 상관관계를 분석하는 통계적 도구입니다.<br>측정 시간이 전체 시스템을 대표하고(Ergodic Process) 시스템이 선형이라면,<br>두 신호 사이의 인과관계를 추정하는 데에도 쓸 수 있습니다.</span></p></div>
+<figure class="card shot"><img src="images/CoherenceFunctionApp.png" alt="Coherence" loading="lazy"></figure><div class="hbtn"><a class="btn pri" href="Download.html"><span class="l-en">Download</span><span class="l-ko">다운로드</span></a><a class="btn" href="Coherence-Calculation.html"><span class="l-en">Calculation steps</span><span class="l-ko">계산과정 보기</span></a></div></section>
+<div class="grid one">
 <article>
 <section class="card sec" id="block-3">
 <h2><span class="l-en">Calculation Steps</span><span class="l-ko">계산과정</span></h2><div class="steps"><div class="card step"><div class="sh"><i>01</i><img src="images/FFT.png" alt="" loading="lazy" width="362" height="362"></div>
@@ -53,7 +51,7 @@
 <h3><span class="l-en">Coherence Function</span><span class="l-ko">Coherence 함수</span></h3>
 <p><span class="l-en">a statistical measure used in signal processing to analyze the relationship between two signals or data sets.<br>It provides a value between 0 and 1 for each frequency (higher value indicating stronger relation), and can be used to estimate causality in linear, ergodic systems.</span><span class="l-ko">신호처리에서 두 신호(또는 데이터) 사이의 관계를 분석하는 통계적 지표입니다.<br>주파수마다 0~1 사이의 값을 주며(클수록 관계가 강함), 선형이고 에르고드한 시스템에서는 인과관계를 추정하는 데에 쓸 수 있습니다.</span></p><a class="more" href="Coherence-Calculation.html#sec-8e77"><span class="l-en">Details →</span><span class="l-ko">자세히 보기 →</span></a></div></div></section>
 <section class="card sec" id="sec-9280">
-<h2><span class="l-en">How to Use it?</span><span class="l-ko">사용 방법</span></h2>
+<h2><span class="l-en">How to Use it?</span><span class="l-ko">사용 방법</span></h2><div class="howwrap">
 <figure><img src="images/Howtouseit.png" alt="" loading="lazy" width="2096" height="1531"></figure>
 <ol class="howto">
 <li><span class="l-en">Select the seismic loads you wish to compare. (Your selection will be reflected and displayed in the graph title, XY is currently selected by default.)</span><span class="l-ko">비교할 지진하중을 선택합니다. (선택한 내용은 그래프 제목에 표시되며, 기본값은 XY입니다.)</span></li>
@@ -61,7 +59,7 @@
 <li><span class="l-en">Copy the Y-direction time history RRS from Excel and paste it.</span><span class="l-ko">Excel에서 Y 방향 시간이력 RRS를 복사해 붙여넣습니다.</span></li>
 <li><span class="l-en">Click the "Run" button. The Coherence function will be calculated and displayed in the graph window along with its maximum value.</span><span class="l-ko">"Run" 버튼을 누릅니다. 코히어런스 함수가 계산되어 최대값과 함께 그래프 창에 표시됩니다.</span></li>
 <li><span class="l-en">Click the "Copy Graph" button. This copies the image to the clipboard. (Use this function to paste the graph image into reports or presentations like PPT.)</span><span class="l-ko">"Copy Graph" 버튼을 누르면 그래프 이미지가 클립보드로 복사됩니다. (보고서나 PPT 발표 자료에 그래프를 붙여넣을 때 씁니다.)</span></li>
-<li><span class="l-en">Click the "Reset" button to return the program to its initial state</span><span class="l-ko">"Reset" 버튼을 누르면 프로그램이 처음 상태로 돌아갑니다.</span></li></ol></section></article></div>
+<li><span class="l-en">Click the "Reset" button to return the program to its initial state</span><span class="l-ko">"Reset" 버튼을 누르면 프로그램이 처음 상태로 돌아갑니다.</span></li></ol></div></section></article></div>
 <!-- 본문 끝 -->
 </main>
 <footer class="foot"><span><span class="l-en">© 2025 Lee Sung-hyung</span><span class="l-ko">© 2025 이성형</span></span><a href="mailto:mguklee0505@naver.com">mguklee0505@naver.com</a></footer>
