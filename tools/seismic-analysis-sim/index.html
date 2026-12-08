@@ -1221,7 +1221,7 @@ $("mtreeb").addEventListener("click",e=>{const w=e.target.closest("[data-tw]"),t
 document.addEventListener("click",e=>{const v=e.target.dataset&&e.target.dataset.vw;if(!v)return;const q=v==="iso"?{yaw:-0.6,pit:0.35}:v==="x"?{yaw:-Math.PI/2,pit:0}:v==="y"?{yaw:0,pit:Math.PI/2}:v==="z"?{yaw:0,pit:0}:{yaw:VW.yaw,pit:VW.pit};VW={yaw:q.yaw,pit:q.pit,zoom:1,off:[0,0],piv:null};drawMech()});
 {const cv=$("mcv"),pts=new Map();let mode=null,last=null,pd=0;
  const loc=e=>{const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
- const zoomAt=(c,k)=>{if(!MG)return;const nz=Math.max(0.2,Math.min(80,VW.zoom*k));k=nz/VW.zoom;const cx=MG.W/2+VW.off[0]+(window.__SX||0),cy=MG.H/2+VW.off[1];VW.off=[c[0]+(cx-c[0])*k-MG.W/2,c[1]+(cy-c[1])*k-MG.H/2];VW.zoom=nz};
+ const zoomAt=(c,k)=>{if(!MG)return;const nz=Math.max(0.2,Math.min(80,VW.zoom*k));k=nz/VW.zoom;const cx=MG.W/2+VW.off[0]+(window.__SX||0),cy=MG.H/2+VW.off[1];VW.off=[c[0]+(cx-c[0])*k-MG.W/2-(window.__SX||0),c[1]+(cy-c[1])*k-MG.H/2];VW.zoom=nz};
  const setPivot=c=>{if(!MG)return;const g=MG.gp;let best=-1,bd=1e18,bz=-1e18,near=-1;const cy_=Math.cos(VW.yaw),sy_=Math.sin(VW.yaw),cp_=Math.cos(VW.pit),sp_=Math.sin(VW.pit);for(let i=0;i<g.length;i+=3){const a=MG.P(g[i],g[i+1],g[i+2]),d=(a[0]-c[0])**2+(a[1]-c[1])**2;if(d<bd){bd=d;best=i}if(d<144){const z1=-g[i]*sy_+g[i+2]*cy_,z2=g[i+1]*sp_+z1*cp_;if(z2>bz){bz=z2;near=i}}}if(near>=0)best=near;
    const q=best>=0?[g[best],g[best+1],g[best+2]]:MG.ce.slice(),a=MG.P(q[0],q[1],q[2]);VW.piv=q;VW.off=[a[0]-MG.W/2-(window.__SX||0),a[1]-MG.H/2]};
  cv.addEventListener("mousedown",e=>{if(e.button===1)e.preventDefault()});
@@ -1234,9 +1234,9 @@ document.addEventListener("click",e=>{const v=e.target.dataset&&e.target.dataset
  cv.addEventListener("pointermove",e=>{if(!pts.has(e.pointerId)||!mode)return;const c=loc(e);pts.set(e.pointerId,c);
    if(mode==="pinch"){if(pts.size<2)return;const a=[...pts.values()],d=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]),m=[(a[0][0]+a[1][0])/2,(a[0][1]+a[1][1])/2];VW.off=[VW.off[0]+m[0]-last[0],VW.off[1]+m[1]-last[1]];if(pd>0)zoomAt(m,d/pd);pd=d;last=m;drawMech();return}
    const dx=c[0]-last[0],dy=c[1]-last[1];last=c;
-   if(mode==="rot"){VW.yaw+=dx*0.01;VW.pit=Math.max(-1.57,Math.min(1.57,VW.pit+dy*0.01))}else if(mode==="pan"){VW.off=[VW.off[0]+dx,VW.off[1]+dy]}else if(mode==="zoom"){zoomAt([MG.W/2,MG.H/2],Math.exp(-dy*0.01))}else if(mode==="box"){BOX[2]=c[0];BOX[3]=c[1]}
+   if(mode==="rot"){VW.yaw+=dx*0.01;VW.pit=Math.max(-1.57,Math.min(1.57,VW.pit+dy*0.01))}else if(mode==="pan"){VW.off=[VW.off[0]+dx,VW.off[1]+dy]}else if(mode==="zoom"){zoomAt([MG.W/2+(window.__SX||0),MG.H/2],Math.exp(-dy*0.01))}else if(mode==="box"){BOX[2]=c[0];BOX[3]=c[1]}
    drawMech()});
- const up=e=>{pts.delete(e.pointerId);if(pts.size===0){if(mode==="box"&&BOX&&MG){const bw=Math.abs(BOX[2]-BOX[0]),bh=Math.abs(BOX[3]-BOX[1]);if(bw>6&&bh>6){const bc=[(BOX[0]+BOX[2])/2,(BOX[1]+BOX[3])/2];zoomAt(bc,Math.min(MG.W/bw,MG.H/bh));VW.off=[VW.off[0]+MG.W/2-bc[0],VW.off[1]+MG.H/2-bc[1]]}}BOX=null;mode=null;ROTB=false;cv.style.cursor="grab";drawMech()}else if(mode==="pinch"){mode=null}};
+ const up=e=>{pts.delete(e.pointerId);if(pts.size===0){if(mode==="box"&&BOX&&MG){const bw=Math.abs(BOX[2]-BOX[0]),bh=Math.abs(BOX[3]-BOX[1]);if(bw>6&&bh>6){const bc=[(BOX[0]+BOX[2])/2,(BOX[1]+BOX[3])/2];zoomAt(bc,Math.min(MG.W/bw,MG.H/bh));VW.off=[VW.off[0]+MG.W/2+(window.__SX||0)-bc[0],VW.off[1]+MG.H/2-bc[1]]}}BOX=null;mode=null;ROTB=false;cv.style.cursor="grab";drawMech()}else if(mode==="pinch"){mode=null}};
  cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up)}
 let DT=null;
 function renderDat(){
