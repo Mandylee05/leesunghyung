@@ -246,7 +246,7 @@ html[dir=rtl] .track .steps .prog{left:auto;right:7%}
 .modesw button.on i{background:#3dff7a;box-shadow:0 0 6px #22c55e99;color:#0b2414}
 .modesw button:not(.on):hover{color:var(--ink)}
 .vana,.aside,.atrack{display:none}
-body.ana #v3d,body.ana .side:not(.aside),body.ana .track:not(.atrack),body.ana .zoom button:not(:nth-child(3)){display:none}
+body.ana #v3d,body.ana .side:not(.aside),body.ana .track:not(.atrack){display:none}
 body.ana .vana,body.ana .aside,body.ana .atrack{display:block}
 .vana{left:16px;right:388px;top:262px;bottom:178px;padding:6px;overflow:hidden}
 .vfr{position:relative;width:100%;height:100%;border-radius:11px;overflow:hidden;background:#e9ecef}
@@ -272,4 +272,15 @@ body.ana .vana,body.ana .aside,body.ana .atrack{display:block}
 .vfr:fullscreen{background:#e9ecef;border-radius:0}.vfr:-webkit-full-screen{background:#e9ecef;border-radius:0}
 .vfr.vmax{position:fixed!important;inset:0;z-index:2000;border-radius:0;width:100vw;height:100vh;height:100dvh;aspect-ratio:auto}
 body.vmaxon{overflow:hidden}
-@media(min-width:1025px){body.ana .hello small,body.ana .hello p{display:none}body.ana .hello h1{font-size:22px;margin:0}body.ana .hello .modesw{margin-top:8px}}
+/* PC: 내진해석도 내진시험처럼 프로그램 창이 화면 전체 배경, 카드(제목·확대 버튼·요약·순서)는 같은 자리에 */
+@media(min-width:1025px){
+ body.ana .vana{inset:0;padding:0;border:0;border-radius:0;background:#e9ecef;box-shadow:none;backdrop-filter:none;z-index:0}
+ body.ana .vfr{border-radius:0}
+ /* 프로그램 창은 밝은 회색이라 같은 유리 효과도 불투명해 보임 → 내진해석에서만 카드를 더 비치게 */
+ body.ana .card:not(.vana),body.ana .vfs{background:rgba(255,255,255,.64);backdrop-filter:blur(3px) saturate(1.3);-webkit-backdrop-filter:blur(3px) saturate(1.3)}
+ /* 도면 단계(1/9): 오른쪽 카드·버튼을 거의 투명하게 해서 도면이 보이게 → 3D 형상 단계부터 원래대로 (마우스를 올리면 바로 보임) */
+ body.ana .aside,body.ana .tools,body.ana .zoom,body.ana .vfs{transition:opacity .7s ease}
+ body.ana.adraw .aside,body.ana.adraw .tools,body.ana.adraw .zoom,body.ana.adraw .vfs{opacity:.1}
+ body.ana.adraw .aside:hover,body.ana.adraw .tools:hover,body.ana.adraw .zoom:hover,body.ana.adraw .vfs:hover{opacity:1}
+ body.ana .vfs{right:386px;top:232px;bottom:auto;width:40px;height:40px;border-radius:12px;background:var(--glass);backdrop-filter:blur(14px)}
+}
