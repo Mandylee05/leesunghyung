@@ -7,16 +7,16 @@
   if (!$('vana')) return;
   const SYM = ['✎', '◇', '▦', '⊥', '∿', '▤', 'Σ', 'σ', '✓'];
   const NAME = {
-    en: ['Drawing', '3D model', 'Mesh', 'Supports', 'Modal', 'FRS input', 'Response spectrum', 'Stress', 'Evaluation'],
-    ko: ['도면', '3D 형상', 'Mesh', '경계조건', 'Modal 해석', 'FRS 입력', '응답스펙트럼', '응력', '판정'],
-    zh: ['图纸', '三维模型', 'Mesh', '边界条件', 'Modal 分析', 'FRS 输入', '响应谱分析', '应力', '判定'],
-    ja: ['図面', '3D形状', 'Mesh', '境界条件', 'Modal解析', 'FRS入力', '応答スペクトル', '応力', '判定'],
-    es: ['Plano', 'Modelo 3D', 'Mesh', 'Apoyos', 'Modal', 'Entrada FRS', 'Espectro de respuesta', 'Tensiones', 'Evaluación'],
-    fr: ['Plan', 'Modèle 3D', 'Mesh', 'Appuis', 'Modal', 'Entrée FRS', 'Spectre de réponse', 'Contraintes', 'Évaluation'],
-    de: ['Zeichnung', '3D-Modell', 'Mesh', 'Lagerung', 'Modal', 'FRS-Eingabe', 'Antwortspektrum', 'Spannungen', 'Bewertung'],
-    vi: ['Bản vẽ', 'Mô hình 3D', 'Mesh', 'Điều kiện biên', 'Modal', 'Nhập FRS', 'Phổ phản ứng', 'Ứng suất', 'Đánh giá'],
-    hi: ['ड्रॉइंग', '3D मॉडल', 'Mesh', 'सीमा शर्तें', 'Modal', 'FRS इनपुट', 'रिस्पॉन्स स्पेक्ट्रम', 'प्रतिबल', 'मूल्यांकन'],
-    ar: ['المخطط', 'نموذج ثلاثي الأبعاد', 'Mesh', 'شروط الحدود', 'Modal', 'إدخال FRS', 'طيف الاستجابة', 'الإجهادات', 'التقييم']
+    en: ['Drawing', '3D model', 'Mesh', 'Supports', 'Modal', 'RRS input', 'Response spectrum', 'Stress', 'Evaluation'],
+    ko: ['도면', '3D 형상', 'Mesh', '경계조건', 'Modal 해석', 'RRS 입력', '응답스펙트럼', '응력', '판정'],
+    zh: ['图纸', '三维模型', 'Mesh', '边界条件', 'Modal 分析', 'RRS 输入', '响应谱分析', '应力', '判定'],
+    ja: ['図面', '3D形状', 'Mesh', '境界条件', 'Modal解析', 'RRS入力', '応答スペクトル', '応力', '判定'],
+    es: ['Plano', 'Modelo 3D', 'Mesh', 'Apoyos', 'Modal', 'Entrada RRS', 'Espectro de respuesta', 'Tensiones', 'Evaluación'],
+    fr: ['Plan', 'Modèle 3D', 'Mesh', 'Appuis', 'Modal', 'Entrée RRS', 'Spectre de réponse', 'Contraintes', 'Évaluation'],
+    de: ['Zeichnung', '3D-Modell', 'Mesh', 'Lagerung', 'Modal', 'RRS-Eingabe', 'Antwortspektrum', 'Spannungen', 'Bewertung'],
+    vi: ['Bản vẽ', 'Mô hình 3D', 'Mesh', 'Điều kiện biên', 'Modal', 'Nhập RRS', 'Phổ phản ứng', 'Ứng suất', 'Đánh giá'],
+    hi: ['ड्रॉइंग', '3D मॉडल', 'Mesh', 'सीमा शर्तें', 'Modal', 'RRS इनपुट', 'रिस्पॉन्स स्पेक्ट्रम', 'प्रतिबल', 'मूल्यांकन'],
+    ar: ['المخطط', 'نموذج ثلاثي الأبعاد', 'Mesh', 'شروط الحدود', 'Modal', 'إدخال RRS', 'طيف الاستجابة', 'الإجهادات', 'التقييم']
   };
   const W = {
     pass: { en: 'Pass', ko: '합격', zh: '合格', ja: '合格', es: 'Aprobado', fr: 'Conforme', de: 'Bestanden', vi: 'Đạt', hi: 'पास', ar: 'مقبول' },
@@ -37,17 +37,18 @@
     const n = NAME[lang()];
     n.forEach((_, k) => { const e = $('ast' + k); if (e) e.className = 'st' + (k < I || (DONE && k === I) ? ' done' : k === I ? ' now' : '') });
     $('aprog').style.width = (89 * I / 8) + '%';
+    B.classList.toggle('adraw', I === 0 && B.classList.contains('ana'));   // 도면 단계: 오른쪽 카드를 살짝 뒤로 (home.css)
     [...$('aSeg').children].forEach((e, k) => e.className = k < I ? 'done' : k === I ? 'now' : '');
     $('aStep').textContent = (I + 1) + '/9'; $('aName').textContent = n[I]; $('aNow').textContent = CAP; $('aNow2').textContent = CAP;
     const ok = (id, v, on) => { $(id).textContent = v; $(id).parentNode.classList.toggle('on', !!on) };
     if (RS) {
-      const m1 = RS.modes[0], mr = RS.parts.reduce((a, p) => Math.max(a, p[4]), 0);
+      const m1 = RS.modes[0], sf = Math.min(...RS.parts.map(p => Math.min(p[5], p[7] ?? p[5]))), bsf = Math.min(RS.bolt.sf, RS.bolt.obe ? RS.bolt.obe.sf : 99);   // 안전율 = 허용응력 ÷ 계산응력 (OBE·SSE 중 작은 값)
       $('aF1').textContent = I >= 4 ? m1[1].toFixed(2) + ' Hz X' : '—';
       $('aSm').textContent = I >= 7 ? RS.smax.toFixed(1) + ' MPa' : '—';
       ok('aV1', I > 4 ? RS.modes.length + w('modes') : I === 4 ? w('run') : '—', I > 4);
       ok('aV2', I > 6 ? RS.umax_mm.toFixed(1) + ' mm' : I === 6 ? w('run') : '—', I > 6);
-      ok('aV3', I >= 8 ? mr.toFixed(2) : I === 7 ? RS.smax.toFixed(1) + ' MPa' : '—', I >= 8);
-      ok('aV4', I >= 8 ? RS.bolt.rt.toFixed(2) : '—', I >= 8);
+      ok('aV3', I >= 8 ? sf.toFixed(1) : I === 7 ? RS.smax.toFixed(1) + ' MPa' : '—', I >= 8);
+      ok('aV4', I >= 8 ? bsf.toFixed(1) : '—', I >= 8);
       $('aVd').textContent = I >= 8 && DONE ? w('pass') : I >= 8 ? w('eval') : '—'; $('aVd').parentNode.classList.toggle('on', I >= 8 && DONE);
     }
     drawR();
@@ -63,6 +64,9 @@
     for (let v = 0; v <= m; v += 2) { x.beginPath(); x.moveTo(L, Y(v)); x.lineTo(L + Wd, Y(v)); x.stroke(); x.fillText(v ? v + ' g' : '0', L - 4, Y(v)) }
     x.textAlign = 'center'; x.textBaseline = 'top'; for (const f of [0.5, 1, 5, 10, 50]) x.fillText(f + (f == 50 ? ' Hz' : ''), Math.min(X(f), L + Wd - 12), Tp + H + 3);
     x.setLineDash([4, 3]); x.strokeStyle = css('--ink') || '#16181b'; x.lineWidth = 1.4; x.beginPath(); for (let i = 0; i <= 80; i++) { const f = 0.5 * Math.pow(100, i / 80); i ? x.lineTo(X(f), Y(sa(f))) : x.moveTo(X(f), Y(sa(f))) } x.stroke(); x.setLineDash([]);
+    // RRS OBE = SSE x ½ (예시, 내진시험 화면과 같은 가정)
+    x.setLineDash([1.5, 2.5]); x.strokeStyle = '#7d8790'; x.lineWidth = 1.3; x.beginPath(); for (let i = 0; i <= 80; i++) { const f = 0.5 * Math.pow(100, i / 80); i ? x.lineTo(X(f), Y(sa(f) / 2)) : x.moveTo(X(f), Y(sa(f) / 2)) } x.stroke(); x.setLineDash([]);
+    x.font = '600 9.5px Inter'; x.textAlign = 'left'; x.textBaseline = 'middle'; x.fillStyle = css('--ink') || '#16181b'; x.fillText('SSE', X(5.6), Y(3.3)); x.fillStyle = '#7d8790'; x.fillText('OBE', X(5.6), Y(1.65)); x.font = '10px Inter';
     if (I < 4) return;
     RS.modes.forEach(md => { const f = md[1], big = Math.max(...md[2]) > 10; x.strokeStyle = big ? '#c8553d' : '#c9cfd6'; x.lineWidth = big ? 1.4 : 1; x.beginPath(); x.moveTo(X(f), Tp); x.lineTo(X(f), Tp + H); x.stroke();
       if (I >= 5) { x.fillStyle = big ? '#c8553d' : '#9aa3ab'; x.beginPath(); x.arc(X(f), Y(sa(f)), big ? 3.4 : 2.4, 0, 7); x.fill() } });
