@@ -146,6 +146,7 @@ def render_seo(name, text, seo):
     if site.get("goatcounter"):
         # 방문자 수 집계 (GoatCounter). 쿠키를 쓰지 않고, 같은 페이지의 ?lang= 주소는 canonical 주소 하나로 묶여 집계됩니다
         out.append(f'<script data-goatcounter="https://{a(site["goatcounter"])}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>')
+        out.append('<script src="home/visits.js" defer></script>')   # 바닥글에 오늘·전체 방문자 수 표시
     if name == "index.html":
         if site.get("google"):
             out.append(f'<meta name="google-site-verification" content="{a(site["google"])}">')

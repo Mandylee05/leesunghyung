@@ -52,6 +52,7 @@ python build.py
 
 - 무료 집계 서비스 GoatCounter 를 씁니다. 쿠키를 쓰지 않아 동의 창이 필요 없습니다.
 - 계정 이름은 `_common/seo.txt` `[사이트]` 의 `goatcounter =` 뒤에 있고, `python build.py` 를 실행하면 27쪽 모든 페이지 `<head>` 에 집계 스크립트가 들어갑니다. 비우면 집계를 멈춥니다.
+- 바닥글에 오늘(한국 시간)·전체 방문자 수가 나옵니다(`home/visits.js`, GoatCounter 설정 "Allow adding visitor counts" 켜져 있어야 함, 숫자는 최대 4시간 늦게 반영).
 - 통계는 `https://계정이름.goatcounter.com` 에서 로그인해서 봅니다(휴대폰 브라우저도 됨). `?lang=` 언어 주소는 같은 페이지로 묶여 집계됩니다.
 
 ## 언어 (10개)

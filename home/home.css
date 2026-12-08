@@ -284,3 +284,5 @@ body.vmaxon{overflow:hidden}
  body.ana.adraw .aside:hover,body.ana.adraw .tools:hover,body.ana.adraw .zoom:hover,body.ana.adraw .vfs:hover{opacity:1}
  body.ana .vfs{right:386px;top:232px;bottom:auto;width:40px;height:40px;border-radius:12px;background:var(--glass);backdrop-filter:blur(14px)}
 }
+.foot .vc{font-variant-numeric:tabular-nums;white-space:nowrap}.foot .vc b{font-weight:600;color:var(--ink)}
+@media(max-width:700px){.foot .vc{order:3;flex-basis:100%}}
