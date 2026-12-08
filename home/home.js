@@ -59,7 +59,10 @@
   let showTab = function (k) { $('tl').innerHTML = LISTS[k].map(row).join(''); document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.k === k)) }
   document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => showTab(b.dataset.k));
   let tab = 'projects';
-  const _show = showTab; showTab = k => { tab = k; _show(k) };
+  /* 목록이 카드 안에서 잘릴 때 아래쪽을 흐리게 해서 스크롤할 수 있음을 보여 줌(끝까지 내리면 사라짐) */
+  const tlEl = $('tl'), tlEnd = () => tlEl.classList.toggle('end', tlEl.scrollTop + tlEl.clientHeight >= tlEl.scrollHeight - 4);
+  tlEl.addEventListener('scroll', tlEnd, { passive: true }); addEventListener('resize', tlEnd);
+  const _show = showTab; showTab = k => { tab = k; _show(k); tlEl.scrollTop = 0; tlEnd() };
 
   /* 메뉴(☰) */
   $('mbtn').onclick = e => { e.stopPropagation(); document.body.classList.toggle('menu') };
