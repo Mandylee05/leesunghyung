@@ -79,9 +79,13 @@
     const cw = fr.clientWidth, ch = fr.clientHeight; if (!cw || !ch) return;
     const s = Math.min(full ? 1.2 : 1, cw / VW, ch / VH);   // 창이 최소 VW x VH 는 되게, 남는 쪽은 창을 넓혀 채움
     ifr.style.width = Math.round(cw / s) + 'px'; ifr.style.height = Math.round(ch / s) + 'px'; ifr.style.transform = `scale(${s})`;
-    // PC 전체 배경일 때 오른쪽 요약 카드에 가리는 폭(가상 px)을 프로그램에 알려 3D 모델·표시를 왼쪽으로
-    let sr = 0; if (!full && innerWidth > 1024 && B.classList.contains('ana')) { const a = $('aside').getBoundingClientRect(), z = document.querySelector('.zoom'), zl = z ? z.getBoundingClientRect().left : a.left, f = fr.getBoundingClientRect(); if (a.width) sr = Math.max(0, (f.right - Math.min(a.left, zl || a.left) + 8) / s) }
-    post({ cmd: 'safe', sr: Math.round(sr) });
+    // PC 전체 배경일 때: 프로그램 위에 뜬 카드들의 사각형(프로그램 화면 px)을 보내면, 프로그램이 가리지 않는 가장 넓은 빈 곳 가운데에 모델을 놓음
+    const cards = [];
+    if (!full && innerWidth > 1024 && B.classList.contains('ana')) {
+      const f = ifr.getBoundingClientRect();
+      document.querySelectorAll('.top,.hello,.zoom,.vfs,#aside,.tools,#atrack').forEach(e => { const b = e.getBoundingClientRect(); if (b.width && b.height && getComputedStyle(e).display !== 'none') cards.push([(b.left - f.left) / s, (b.top - f.top) / s, (b.right - f.left) / s, (b.bottom - f.top) / s].map(Math.round)) });
+    }
+    post({ cmd: 'safe', cards });
   }
   /* 크게 보기: 전체 화면(되면 가로로), 안 되면 화면 가득 */
   const fsb = document.createElement('button'); fsb.type = 'button'; fsb.className = 'vfs'; fsb.setAttribute('aria-label', 'Full screen'); fsb.textContent = '⛶'; fr.appendChild(fsb);
