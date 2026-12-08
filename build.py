@@ -6,7 +6,7 @@ leesunghyung.com 메뉴 반영 + 링크 검사 스크립트
   - _common/menu-en.txt, menu-ko.txt, menu-zh.txt … (10개 언어) 로 모든 페이지의 상단 메뉴(PC 드롭다운 + 휴대폰 ☰ 시트)를 똑같이 넣습니다.
     메뉴 파일이 없는 언어는 건너뜁니다(그 언어에선 영어 메뉴가 보임).
   - home/ 폴더 파일(js·css) 주소 끝에 ?v=지문 을 붙여 휴대폰 캐시에 예전 파일이 남지 않게 합니다.
-  - _common/seo.txt 로 페이지마다 검색·공유 정보(제목, 설명, 공유 미리보기 그림)를 <head>에 넣고 sitemap.xml 을 만듭니다.
+  - _common/seo.txt 로 페이지마다 검색·공유 정보(제목, 설명, 공유 미리보기 그림)와 방문자 수 집계(GoatCounter) 스크립트를 <head>에 넣고 sitemap.xml 을 만듭니다.
   - 끝나면 깨진 링크·없는 이미지가 있는지 검사해서 알려줍니다.
   - 파이썬 기본 기능만 씁니다(설치할 것 없음). 인터넷·AI 사용 안 함.
 
@@ -143,6 +143,9 @@ def render_seo(name, text, seo):
            f'<meta property="og:image:alt" content="{a(og_title)}">',
            '<meta property="og:locale" content="en_US">' + "".join(f'<meta property="og:locale:alternate" content="{c}">' for c in ("ko_KR", "zh_CN", "ja_JP", "es_ES", "fr_FR", "de_DE", "vi_VN", "hi_IN", "ar_AR")),
            '<meta name="twitter:card" content="summary_large_image">']
+    if site.get("goatcounter"):
+        # 방문자 수 집계 (GoatCounter). 쿠키를 쓰지 않고, 같은 페이지의 ?lang= 주소는 canonical 주소 하나로 묶여 집계됩니다
+        out.append(f'<script data-goatcounter="https://{a(site["goatcounter"])}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>')
     if name == "index.html":
         if site.get("google"):
             out.append(f'<meta name="google-site-verification" content="{a(site["google"])}">')
