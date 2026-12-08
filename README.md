@@ -48,6 +48,12 @@ python build.py
 - 소유권 확인 코드는 `_common/seo.txt` 맨 위 `[사이트]` 의 `google =`, `naver =` 뒤에 넣고 `python build.py` 를 실행하면 홈(index.html)에 들어갑니다.
 - 페이지 제목은 검색 로봇용으로 영어·한국어를 같이 적어 두고(예: `Seismic Analysis · 내진해석 | Lee Sunghyung 이성형`), 화면에서는 고른 언어로 바뀝니다.
 
+## 방문자 수 (GoatCounter)
+
+- 무료 집계 서비스 GoatCounter 를 씁니다. 쿠키를 쓰지 않아 동의 창이 필요 없습니다.
+- 계정 이름은 `_common/seo.txt` `[사이트]` 의 `goatcounter =` 뒤에 있고, `python build.py` 를 실행하면 27쪽 모든 페이지 `<head>` 에 집계 스크립트가 들어갑니다. 비우면 집계를 멈춥니다.
+- 통계는 `https://계정이름.goatcounter.com` 에서 로그인해서 봅니다(휴대폰 브라우저도 됨). `?lang=` 언어 주소는 같은 페이지로 묶여 집계됩니다.
+
 ## 언어 (10개)
 
 - 사이트 언어는 영어(en, 기본), 한국어(ko), 중국어 간체(zh), 일본어(ja), 스페인어(es), 프랑스어(fr), 독일어(de), 베트남어(vi), 힌디어(hi), 아랍어(ar)입니다.

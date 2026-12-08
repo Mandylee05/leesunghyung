@@ -11,6 +11,8 @@
 # 검색 등록 확인 코드. Google Search Console·네이버 서치어드바이저에서 'HTML 태그' 방식으로 받은 content="…" 안의 값만 넣습니다.
 google = AiP6P-BFLetFOqZz2Pb9SvTgHwdfiy3A9sC11JWgEMw
 naver =
+# 방문자 수 집계(GoatCounter, 무료·쿠키 없음). 계정 이름만 넣습니다 → https://계정이름.goatcounter.com 에서 통계 확인. 비우면 집계 안 함
+goatcounter = leesunghyung
 
 [index.html]
 title-en = Nuclear Equipment Seismic Qualification
