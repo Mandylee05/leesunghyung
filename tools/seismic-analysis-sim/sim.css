@@ -59,3 +59,5 @@ body:not(.compact) #simstamp{top:62px}
 /* 홈 전체 배경일 때: 오른쪽 요약 카드 폭(--sr)만큼 표시를 안쪽으로 */
 body.embed:not(.compact) #simbadge{right:calc(8px + var(--sr,0px))}
 body.embed:not(.compact) #simstamp{right:calc(22px + var(--sr,0px))}
+/* 홈 안에서는 오른쪽 요약 카드 아래 문구가 같은 내용이라 노란 표기는 숨김 (사용자 2026-12-08) */
+body.embed #simbadge{display:none!important}
