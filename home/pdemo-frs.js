@@ -104,12 +104,21 @@
   const col3 = f => { const u = Math.log(f / .5) / Math.log(100), A = [[.30, .50, .70], [.36, .62, .44], [.85, .55, .24]];
     const s = u < .5 ? u / .5 : (u - .5) / .5, a = u < .5 ? A[0] : A[1], b = u < .5 ? A[1] : A[2]; return [0, 1, 2].map(i => lerp(a[i], b[i], s)) };
   let R = null, SC = null;
+  /* 마우스·손가락 드래그로 돌려 보기 (홈 내진시험과 같은 방식): 좌우 = 방위각, 위아래(마우스만) = 높이각, ⌂ = 원위치 */
+  const UA = { yaw: 0, pit: 0, ty: 0, tp: 0, x: null, y: 0, y0: 0, p0: 0, id: null, moved: 0, redraw: null };
   function scene3() {
     if (SC) return SC;
     const T3 = window.THREE;
     R = new T3.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
     R.setPixelRatio(1); R.setSize(W, H, false); R.shadowMap.enabled = true; R.shadowMap.type = T3.PCFSoftShadowMap;
     R.domElement.className = 'fx3';
+    const cv = R.domElement; cv.style.touchAction = 'pan-y'; cv.style.cursor = 'grab';
+    cv.addEventListener('pointerdown', e => { if (e.button) return; UA.x = e.clientX; UA.y = e.clientY; UA.y0 = UA.ty; UA.p0 = UA.tp; UA.id = e.pointerId; UA.moved = 0; UA.mouse = e.pointerType === 'mouse'; cv.setPointerCapture(e.pointerId); cv.style.cursor = 'grabbing' });
+    cv.addEventListener('pointermove', e => { if (UA.x === null || e.pointerId !== UA.id) return; const w = cv.getBoundingClientRect().width || 600, dx = e.clientX - UA.x, dy = e.clientY - UA.y;
+      UA.moved = Math.max(UA.moved, Math.hypot(dx, dy)); UA.ty = Math.max(-1.1, Math.min(1.1, UA.y0 - dx / w * 2.6)); if (UA.mouse) UA.tp = Math.max(-.32, Math.min(.5, UA.p0 + dy / w * 1.8)); UA.redraw && UA.redraw() });
+    const up = e => { if (e.pointerId !== UA.id) return; UA.x = null; UA.id = null; cv.style.cursor = 'grab' };
+    cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+    cv.addEventListener('click', e => { if (UA.moved > 6) e.stopPropagation() });   // 드래그였으면 재생·멈춤 안 바뀜
     const sc = new T3.Scene(); sc.background = new T3.Color(0xe6ebe3);
     const cam = new T3.PerspectiveCamera(34, W / H, .1, 200);
     sc.add(new T3.HemisphereLight(0xffffff, 0xb3baad, .72));
@@ -225,14 +234,18 @@
         <p class="l3"><i class="ln" style="background:#8f99a2"></i>${L('Ground RS', '지반 RS')}</p></div>
       <div class="fx-tag"><b>SDOF</b> ${L('mass m · spring k · damping c', '질량 m · 스프링 k · 감쇠 c')}<br><span>f = 0.5 ~ 50 Hz, ${L('81 oscillators', '81개')}</span></div>
       <div class="fx-pk"></div><div class="fx-br"></div>
-      <div class="fx-spd"></div>`;
+      <div class="fx-spd"></div><button type="button" class="fx-home" aria-label="Reset view">⌂</button><div class="fx-hint">⟲ ${L('Drag to rotate', '드래그해서 돌려 보기')}</div>`;
     function mount(gui) {
       gui0 = gui; gui.querySelector('.fxv').appendChild(R.domElement);
       th = gui.querySelector('.fx-th canvas'); thx = th.getContext('2d');
+      const hb = gui.querySelector('.fx-home'); hb.onclick = e => { e.stopPropagation(); UA.ty = UA.tp = 0; UA.redraw && UA.redraw() };
       info = gui.querySelector('.fx-info'); leg = gui.querySelector('.fx-leg'); tag = gui.querySelector('.fx-tag'); pk = gui.querySelector('.fx-pk'); spd = gui.querySelector('.fx-spd');
     }
     const proj = (x, y, z) => { const v = new T3.Vector3(x, y, z).project(S.cam); return [(v.x + 1) / 2 * W, (1 - v.y) / 2 * H] };
+    let lastT = 0, rq = 0;
+    UA.redraw = () => { if (!rq) rq = requestAnimationFrame(() => { rq = 0; render(lastT); if (Math.abs(UA.ty - UA.yaw) + Math.abs(UA.tp - UA.pit) > 1e-3) UA.redraw() }) };
     function render(t) {
+      lastT = t;
       /* 해상도: 카드 크기 × 화면 배율 */
       const k = (gui0.getBoundingClientRect().width / W) * (window.devicePixelRatio || 1), pr = Math.max(.6, Math.min(2, k));
       if (Math.abs(pr - k0) > .08) { k0 = pr; R.setPixelRatio(pr); R.setSize(W, H, false) }
@@ -271,7 +284,10 @@
         ribbon(S.lnBr, FR.map((f, j) => [XB(f), BY0 + lerp(a[j], b[j], w) * GY]), .05, [.16, .1]); S.lnBr.material.opacity = bo }
       S.lnG.visible = grOn > 0 && bo > .01; if (S.lnG.visible) { ribbon(S.lnG, FR.map((f, j) => [XB(f), BY0 + c.GRS[j] * GY]), .035); S.lnG.material.opacity = grOn * bo }
       /* 카메라 */
-      const cm = camAt(t); S.cam.position.set(cm[0][0], cm[1][0], cm[2][0]); S.cam.lookAt(cm[0][1], cm[1][1], cm[2][1]); S.cam.updateMatrixWorld();
+      const cm = camAt(t); UA.yaw += (UA.ty - UA.yaw) * .25; UA.pit += (UA.tp - UA.pit) * .25; if (Math.abs(UA.ty - UA.yaw) + Math.abs(UA.tp - UA.pit) < 1e-3) { UA.yaw = UA.ty; UA.pit = UA.tp }
+      { const q = [cm[0][1], cm[1][1], cm[2][1]], v = [cm[0][0] - q[0], cm[1][0] - q[1], cm[2][0] - q[2]], r = Math.hypot(...v), az = Math.atan2(v[0], v[2]) + UA.yaw, el = Math.min(1.25, Math.max(.03, Math.asin(v[1] / r) + UA.pit));
+        S.cam.position.set(q[0] + r * Math.cos(el) * Math.sin(az), q[1] + r * Math.sin(el), q[2] + r * Math.cos(el) * Math.cos(az)); S.cam.lookAt(q[0], q[1], q[2]) }
+      S.cam.updateMatrixWorld();
       R.render(S.sc, S.cam);
       /* 겹침 글자 */
       const on = (e, v) => { e.style.opacity = v; e.style.visibility = v > .01 ? 'visible' : 'hidden' };
@@ -286,6 +302,7 @@
       if (po > .01) { const p = proj(XB(FR[J424]), BY0 + c.raw[J424] * GY, BZ); pk.style.left = p[0] + 'px'; pk.style.top = p[1] + 'px'; pk.innerHTML = `<b>${FR[J424].toFixed(2)} Hz · ${c.raw[J424].toFixed(2)} g</b>` + (t >= T_GR + 1 ? `<span>${L('ground', '지반')} ${c.GRS[J424].toFixed(2)} g · ×${(c.raw[J424] / c.GRS[J424]).toFixed(1)}</span>` : '') }
       const br = gui0.querySelector('.fx-br'), bvis = ss((t - T_BR0) / .6) * (1 - ss((t - T_GR + .5) / .8)); on(br, bvis);
       if (bvis > .01) { const yy = BY0 + c.raw[J424] * GY + .3, a = proj(XB(FR[J424] / 1.15), yy, BZ), b = proj(XB(FR[J424] * 1.15), yy, BZ); br.style.left = a[0] + 'px'; br.style.top = a[1] + 'px'; br.style.width = (b[0] - a[0]) + 'px'; br.innerHTML = '<span>±15 %</span>' }
+      on(gui0.querySelector('.fx-home'), Math.abs(UA.ty) + Math.abs(UA.tp) > .02 ? 1 : 0); on(gui0.querySelector('.fx-hint'), ss((t - 11.5) / .6) * (1 - ss((t - 16.5) / .6)) * (Math.abs(UA.ty) + Math.abs(UA.tp) > .02 ? 0 : 1));
       spd.textContent = ta > 0 && ta < 20 ? (t < TQ1 ? '× 0.5' : '× 1.5') : ''; on(spd, ta > 0 && ta < 20 ? 1 : 0);
     }
     function drawTH(ta) {

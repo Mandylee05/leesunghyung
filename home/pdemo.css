@@ -107,3 +107,6 @@ html[lang=ko] .pdg .g-en,html:not([lang=ko]) .pdg .g-ko{display:none!important}
 .pdg .fx-br span{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);white-space:nowrap;line-height:1.2;margin-bottom:2px}
 .pdg .fx-br::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px dashed #c8553d;z-index:-1}
 .pdg .fx-spd{position:absolute;left:16px;top:14px;padding:4px 10px;border-radius:8px;background:rgba(46,58,49,.8);color:#f5f7f1;font:600 15px "JetBrains Mono",ui-monospace,monospace}
+.pdg .fx-home{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);width:44px;height:40px;border-radius:11px;border:1px solid #d4ddd0;background:rgba(245,247,241,.94);color:#2e3a31;font-size:22px;cursor:pointer;display:grid;place-items:center;padding:0;transition:opacity .2s}
+.pdg .fx-home:hover{background:#ebf0e7}
+.pdg .fx-hint{position:absolute;left:50%;top:14px;transform:translateX(-50%);padding:6px 14px;border-radius:99px;background:rgba(46,58,49,.82);color:#f5f7f1;font-size:16px;pointer-events:none;transition:opacity .25s}
