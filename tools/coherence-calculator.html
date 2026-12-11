@@ -65,7 +65,7 @@ button:focus-visible{outline:2px solid var(--head);outline-offset:1px}
 .sg .au{display:flex;align-items:center;gap:4px;cursor:pointer;font-size:12.5px;white-space:nowrap}
 .sg input[type=checkbox]{width:14px;height:14px;accent-color:var(--head);margin:0}
 .sg input:focus-visible,.sg select:focus-visible{outline:2px solid var(--head);outline-offset:0}
-@media(max-width:760px){.wrap{grid-template-columns:1fr}.tbl{height:200px}}
+@media(max-width:599px){.wrap{grid-template-columns:1fr}.tbl{height:200px}}
 /* 언어별 글꼴·아랍어(오른쪽→왼쪽). 숫자·표·그래프는 왼쪽→오른쪽 그대로 */
 html[lang=zh] body,html[lang=zh] button{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif}
 html[lang=zt] body,html[lang=zt] button{font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif}
@@ -130,6 +130,19 @@ html:is([lang=es],[lang=fr],[lang=de],[lang=vi],[lang=id],[lang=ms]) body,html:i
 </div>
 <div class="dlg" id="dlg" role="dialog" aria-modal="true"><div class="box"><div class="tt"></div><div class="mm"><span class="ic"></span><span class="tx"></span></div><div class="bb"></div></div></div>
 
+<script>
+/* 창이 좁아도(600~1000px) PC 배치(가로)를 그대로 두고 전체를 비례로 줄임 → 글자·창이 같이 작아짐.
+   600px 아래(휴대폰)에서만 세로 배치. window.appZoom = 지금 축소 비율 (좌표 계산에 씀) */
+(function () {
+  var DW = 1000, MIN = 600, wrap = document.querySelector('.wrap');
+  window.appZoom = 1;
+  function layout() {
+    var vw = document.documentElement.clientWidth, z = vw < DW && vw >= MIN ? vw / DW : 1;
+    window.appZoom = z; wrap.style.width = z < 1 ? DW + 'px' : ''; wrap.style.zoom = z < 1 ? String(z) : '';
+  }
+  layout(); window.addEventListener('resize', layout);
+})();
+</script>
 <script id="engine">
 /* ===== 계산 엔진: 파이썬 Coherence_Function_Kor.py (Ver 1.2) 의 검사·계산 방식 + 설정 칸 =====
    scipy.signal.coherence(x, y, fs=1/dt, window=scipy.signal.windows.<종류>(nperseg) (대칭형), nperseg, noverlap, nfft)
@@ -395,7 +408,8 @@ if (typeof module !== 'undefined') module.exports = COH;
   /* ----- 그래프 (matplotlib 그림과 같은 모양) ----- */
   var cv = document.getElementById('cv'), R = null, title = '';
   function plot() {
-    var box = cv.getBoundingClientRect(), W = Math.max(300, box.width), H = Math.max(210, box.height), dpr = Math.max(2, window.devicePixelRatio || 1);
+    var box = cv.getBoundingClientRect(), zz = window.appZoom || 1, W = Math.max(300, box.width / zz), H = Math.max(210, box.height / zz),   /* 축소 중이어도 PC 크기로 그림 (복사 그림도 같음) */
+        dpr = Math.max(2, window.devicePixelRatio || 1);
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
     var g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
     g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
@@ -573,6 +587,7 @@ if (typeof module !== 'undefined') module.exports = COH;
   window.__cohSync = syncSet; syncSet();
   plot(); fit();
   window.addEventListener('load', function () { plot(); fit() });
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(document.querySelector('.wrap'));
 })();
 </script>
 </body>

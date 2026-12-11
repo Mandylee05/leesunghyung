@@ -80,8 +80,8 @@ table.res td.e{color:#c62828;font-weight:700}
 .dlg .btns{text-align:right;margin-top:8px}
 .dlg img{max-width:100%;border:1px solid #ccc}
 .dlg textarea{width:100%;height:240px;font:13px Consolas,monospace}
-@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.eq{font-size:15px}.sheet{padding:4px 8px}}
+@media(max-width:599px){.wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:599px){.eq{font-size:15px}.sheet{padding:4px 8px}.ref{flex-wrap:wrap}.ref .f{border-left:0;padding-left:8px;white-space:nowrap}.wg .h{white-space:normal;line-height:1.2;font-size:11px}.small{margin-left:0;white-space:normal}}
 /* 언어별 글꼴·아랍어(오른쪽→왼쪽). 수식·숫자는 왼쪽→오른쪽 그대로 */
 html[lang=zh] body,html[lang=zh] button{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif}
 html[lang=zt] body,html[lang=zt] button{font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif}
@@ -142,6 +142,19 @@ html:is([lang=en],[lang=es],[lang=fr],[lang=de],[lang=vi],[lang=id],[lang=ms]) b
 </div>
 </div>
 <div class="modal" id="modal"><div class="dlg" id="dlg"></div></div>
+<script>
+/* 창이 좁아도(600~1000px) PC 배치(가로)를 그대로 두고 전체를 비례로 줄임 → 글자·창이 같이 작아짐.
+   600px 아래(휴대폰)에서만 세로 배치. window.appZoom = 지금 축소 비율 (좌표 계산에 씀) */
+(function () {
+  var DW = 1000, MIN = 600, wrap = document.querySelector('.wrap');
+  window.appZoom = 1;
+  function layout() {
+    var vw = document.documentElement.clientWidth, z = vw < DW && vw >= MIN ? vw / DW : 1;
+    window.appZoom = z; wrap.style.width = z < 1 ? DW + 'px' : ''; wrap.style.zoom = z < 1 ? String(z) : '';
+  }
+  layout(); window.addEventListener('resize', layout);
+})();
+</script>
 <script src="lang/weld.js"></script>
 <script>
 {
@@ -465,8 +478,9 @@ function sheet(r) {
   const sh = $("sheet"); sh.innerHTML = h;
   // 결과칸이 한 줄로 서도록 왼쪽 칸 너비를 가장 긴 식에 맞춤
   let ml = 340, mb = 120;
-  for (const e of sh.querySelectorAll(".eq .l")) ml = Math.max(ml, e.getBoundingClientRect().width);
-  for (const e of sh.querySelectorAll(".eq .box")) mb = Math.max(mb, e.getBoundingClientRect().width);
+  const z = window.appZoom || 1; // 축소 중이면 화면 크기 → CSS 크기로 되돌림
+  for (const e of sh.querySelectorAll(".eq .l")) ml = Math.max(ml, e.getBoundingClientRect().width / z);
+  for (const e of sh.querySelectorAll(".eq .box")) mb = Math.max(mb, e.getBoundingClientRect().width / z);
   sh.style.setProperty("--ew", Math.ceil(ml + 40 + 22 + mb) + "px");
 }
 function diagram(r) {
