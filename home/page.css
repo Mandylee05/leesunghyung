@@ -166,3 +166,7 @@ html[dir=rtl] .sec.pol>p{text-align:right}
 .adwrap .adlb{display:none;font-size:11px;letter-spacing:.04em;color:var(--mute);margin:0 0 4px}
 .adwrap:has(ins[data-ad-status="filled"]) .adlb{display:block}
 .adwrap:has(ins[data-ad-status="unfilled"]){display:none}
+/* 다운로드 표: 자세히 링크·(준비중) 표시 */
+.dt a.dl{color:inherit;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+.dt .soon{color:#8a9088;font-size:12.5px;white-space:nowrap}
+.dt tr.pre td:nth-child(2){color:#3d4440}
