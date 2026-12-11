@@ -173,3 +173,9 @@ html[dir=rtl] .sec.pol>p{text-align:right}
 .dt tr.pre td:nth-child(2){color:#3d4440}
 /* FFT Analyzer 웹앱: 높이는 앱이 내용에 맞춰 직접 조절(tools/fft-analyzer.html fit), 아래는 처음 값 */
 .appframe.fft iframe{height:820px}
+
+/* 내진해석 이론 수식 칸 */
+.eqb{margin:6px auto 16px;max-width:680px;padding:12px 18px;background:#eef2ea;border:1px solid #d9e1d4;border-radius:12px;text-align:center;font-family:"Times New Roman",Cambria,"Noto Serif",serif;font-size:21px;line-height:1.7;color:#22302a;overflow-x:auto;white-space:nowrap}
+.eqb sub{font-size:.62em;font-family:Inter,"Noto Sans KR",sans-serif;font-style:normal}.eqb .mb{font-style:normal;font-weight:700}
+.sec p sub{font-size:.75em}
+@media(max-width:700px){.eqb{font-size:17px;padding:10px 12px}}
