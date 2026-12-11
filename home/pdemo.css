@@ -160,8 +160,17 @@ article>.pd:not(.full){margin:0 0 18px}
 .pdg .sa-bm{position:absolute;left:-4000px;top:0;visibility:hidden}.pdg .sa-bm .mr{position:relative;white-space:nowrap}.pdg .sa-bm .sa-tk{display:inline-block;margin-right:.2em}
 html[dir=rtl] .pdg .sa-nt{direction:rtl}
 /* 직접 해보기 안내 (바닥 흔들기·질량 당기기) */
-.sa-lb.go{text-shadow:none;background:#2e7d4f;color:#fff;font:600 19px/1.3 Inter,"Noto Sans KR",sans-serif;padding:8px 16px;border-radius:24px;box-shadow:0 4px 14px rgba(30,60,40,.25);white-space:nowrap;transform:translate(-50%,-50%);animation:saGo 1.4s ease-in-out infinite;z-index:6}
+.sa-lb.go{text-shadow:none;background:#2e7d4f;color:#fff;font:600 19px/1.3 Inter,"Noto Sans KR",sans-serif;padding:8px 16px;border-radius:24px;box-shadow:0 4px 14px rgba(30,60,40,.25);white-space:nowrap;transform:translate(-50%,-50%);animation:saGo 1.2s ease-in-out infinite;z-index:6}
 .sa-lb.go b{display:inline-block;margin-right:6px;animation:saGoA 1.4s ease-in-out infinite}
-@keyframes saGo{50%{box-shadow:0 4px 22px rgba(46,125,79,.55)}}
+@keyframes saGo{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(46,125,79,.55),0 4px 14px rgba(30,60,40,.25)}50%{opacity:.4;box-shadow:0 0 0 10px rgba(46,125,79,0),0 4px 14px rgba(30,60,40,.25)}}
+/* 끌 대상(바닥·질량) 위 손가락: 손끝이 대상에 닿고 좌우로 끄는 시늉, 손끝 자리에 물결 */
+.pdg .sa-lb.hand{transform:none;width:0;height:0;z-index:5;text-shadow:none}
+.sa-lb.hand .hd{position:absolute;left:-21px;top:-2px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.28));animation:saHd1 1.6s ease-in-out infinite}
+.sa-lb.hand.h2 .hd{animation:saHd2 2s ease-in-out infinite}
+.sa-lb.hand .rp{position:absolute;left:-16px;top:-16px;width:32px;height:32px;border-radius:50%;border:3px solid #2e7d4f;animation:saRp 1.6s ease-out infinite}
+.sa-lb.hand.h2 .rp{animation-duration:2s}
+@keyframes saHd1{0%,100%{transform:translateX(-28px)}50%{transform:translateX(28px)}}
+@keyframes saHd2{0%,15%{transform:translateX(0)}55%,70%{transform:translateX(46px)}78%{transform:translateX(0)}100%{transform:translateX(0)}}
+@keyframes saRp{0%{transform:scale(.4);opacity:.9}100%{transform:scale(1.6);opacity:0}}
 @keyframes saGoA{0%,100%{transform:translateX(-5px)}50%{transform:translateX(5px)}}
 .sa-skip{position:absolute;right:18px;bottom:16px;z-index:7;border:1px solid #b9c7b6;background:rgba(244,248,242,.92);color:#2b3a30;border-radius:18px;padding:6px 14px;font:500 15px Inter,"Noto Sans KR",sans-serif;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .3s}
