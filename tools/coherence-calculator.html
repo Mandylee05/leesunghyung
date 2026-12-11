@@ -256,7 +256,7 @@ if (typeof module !== 'undefined') module.exports = COH;
   var TX = {
     ko: {
       title: 'Coherence 계산기', pick: '비교 대상을 선택하세요',
-      lab: { XY: ['X방향 RRS를 입력하세요', 'Y방향 RRS를 입력하세요'], YZ: ['Y방향 RRS를 입력하세요', 'Z방향 RRS를 입력하세요'], ZX: ['Z방향 RRS를 입력하세요', 'X방향 RRS를 입력하세요'] },
+      lab: { XY: ['X방향 시간이력을 입력하세요', 'Y방향 시간이력을 입력하세요'], YZ: ['Y방향 시간이력을 입력하세요', 'Z방향 시간이력을 입력하세요'], ZX: ['Z방향 시간이력을 입력하세요', 'X방향 시간이력을 입력하세요'] },
       done: '붙여넣기 완료', empty: '표를 한 번 누르고\nExcel에서 복사한 시간·가속도 2열을\nCtrl+V 로 붙여넣습니다.',
       rows: function (n) { return n.toLocaleString() + '행' },
       fmt: 'Excel에서 데이터를 복사하여 붙여넣는 경우 반드시 서식을 제거하거나 소숫점 자리가 충분히 표현된 데이터를 붙여넣습니다.\n예시) 소숫점 6자리, 음수는 (-)로 표현된 데이터 (O) / 소숫점 2자리, 음수는 빨강으로 표현된 데이터 (X)',
@@ -290,7 +290,7 @@ if (typeof module !== 'undefined') module.exports = COH;
     },
     en: {
       title: 'Coherence Calculator', pick: 'Select directions to compare.',
-      lab: { XY: ['Enter the X-direction RRS', 'Enter the Y-direction RRS'], YZ: ['Enter the Y-direction RRS', 'Enter the Z-direction RRS'], ZX: ['Enter the Z-direction RRS', 'Enter the X-direction RRS'] },
+      lab: { XY: ['Enter the X-direction time history', 'Enter the Y-direction time history'], YZ: ['Enter the Y-direction time history', 'Enter the Z-direction time history'], ZX: ['Enter the Z-direction time history', 'Enter the X-direction time history'] },
       done: 'Paste complete', empty: 'Click the table once, then press Ctrl+V\nto paste two columns (time, acceleration)\ncopied from Excel.',
       rows: function (n) { return n.toLocaleString('en') + ' rows' },
       fmt: 'When pasting data copied from Excel, remove the cell formatting or make sure enough decimal places are shown.\nExample) 6 decimal places with negative values shown as (-) (O) / 2 decimal places with negative values shown in red (X)',
