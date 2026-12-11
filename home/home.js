@@ -33,7 +33,7 @@
   /* 프로젝트 목록 (홈 오른쪽 아래 카드). 그림은 images/home/ */
   const mkLists = () => ({
     projects: [
-      { web: 1, name: P('Weld Moment of Inertia', '용접부 단면2차모멘트'), href: 'tools/weld-moi-calculator.html' },
+      { web: 1, name: P('Weld Moment of Inertia', '용접부 단면2차모멘트'), href: 'Weld-Moment-of-Inertia.html' },
       { ic: 'fft', name: P('FFT Analyzer', 'FFT 분석기'), sub: 'Spectrum · Python', href: 'FFT-Analyzer.html' },
       { ic: 'rrs', name: P('RRS Verification', 'RRS 검증'), sub: 'Spectrum · Python', href: 'RRS-Verification.html' },
       { ic: 'apdl', name: P('APDL Seismic Analysis', 'APDL 내진해석'), sub: 'ANSYS · APDL', href: 'APDL-Seismic-Analysis.html' },
