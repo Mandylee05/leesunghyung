@@ -151,7 +151,7 @@ html[dir=rtl] .hnav .dd.cur>button::before{margin-right:0;margin-left:6px}
 html[dir=rtl] .eqs img,html[dir=rtl] .eq img{direction:ltr}
 @media(max-width:700px){html[dir=rtl] .sec>p,html[dir=rtl] .hero3 .lead{text-align:right}}
 @media(max-width:1024px){html[dir=rtl] .flow{margin-right:0;padding-right:0;margin-left:-20px;padding-left:20px}}
-html[lang=zh] :is(.sec p,.lead,ol.howto li,.pf span),html[lang=ja] :is(.sec p,.lead,ol.howto li,.pf span){word-break:normal;line-break:strict}
+html[lang=zh] :is(.sec p,.lead,ol.howto li,.pf span),html[lang=zt] :is(.sec p,.lead,ol.howto li,.pf span),html[lang=ja] :is(.sec p,.lead,ol.howto li,.pf span){word-break:normal;line-break:strict}
 html[lang=hi] .sec p,html[lang=hi] .lead,html[lang=hi] ol.howto li,html[lang=bn] .sec p,html[lang=bn] .lead,html[lang=bn] ol.howto li{line-height:1.85}
 html[lang=ar] .sec p,html[lang=ar] .lead,html[lang=ar] ol.howto li{line-height:1.85}
 html[dir=rtl] .crumb>*,html[dir=rtl] .crumb>a>span{unicode-bidi:isolate}

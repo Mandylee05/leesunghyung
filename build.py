@@ -3,7 +3,7 @@
 leesunghyung.com 메뉴 반영 + 링크 검사 스크립트
 
 사용법 (Windows):  저장소 폴더에서  python build.py
-  - _common/menu-en.txt, menu-ko.txt, menu-zh.txt … (13개 언어) 로 모든 페이지의 상단 메뉴(PC 드롭다운 + 휴대폰 ☰ 시트)를 똑같이 넣습니다.
+  - _common/menu-en.txt, menu-ko.txt, menu-zh.txt … (14개 언어) 로 모든 페이지의 상단 메뉴(PC 드롭다운 + 휴대폰 ☰ 시트)를 똑같이 넣습니다.
     메뉴 파일이 없는 언어는 건너뜁니다(그 언어에선 영어 메뉴가 보임).
   - home/ 폴더 파일(js·css) 주소 끝에 ?v=지문 을 붙여 휴대폰 캐시에 예전 파일이 남지 않게 합니다.
   - _common/seo.txt 로 페이지마다 검색·공유 정보(제목, 설명, 공유 미리보기 그림)와 방문자 수 집계(GoatCounter) 스크립트를 <head>에 넣고 sitemap.xml 을 만듭니다.
@@ -19,7 +19,7 @@ from urllib.parse import unquote
 ROOT = os.path.dirname(os.path.abspath(__file__))
 COMMON = os.path.join(ROOT, "_common")
 SKIP = {"Home.html", "KO-Home.html"}
-LANGS = ["en", "ko", "zh", "ja", "es", "fr", "de", "vi", "hi", "ar", "bn", "id", "ms"]   # 사이트 언어 (en 이 기본, ar 은 오른쪽→왼쪽)   # 홈(./)으로 넘겨주는 짧은 파일이라 제외 (KO-Home.html 은 ./?lang=ko 로 이동)
+LANGS = ["en", "ko", "zh", "ja", "es", "fr", "de", "vi", "hi", "ar", "bn", "id", "ms", "zt"]   # 사이트 언어 (en 이 기본, ar 은 오른쪽→왼쪽)   # 홈(./)으로 넘겨주는 짧은 파일이라 제외 (KO-Home.html 은 ./?lang=ko 로 이동)
 # E안 스타일 페이지(홈·내부 페이지)는 [홈 메뉴] 칸만 채웁니다. 모든 언어 메뉴를 다 넣고 언어 드롭다운으로 하나만 보임
 # 지금 페이지는 <meta name="menu-here" content="파일이름"> 으로 알려줌 (계산과정 페이지는 부모 도구 이름)
 
@@ -185,7 +185,7 @@ AD_START = "<!-- [광고 시작] 이 사이는 _common/seo.txt 의 adsense-slot 
 AD_END = "<!-- [광고 끝] -->"
 AD_LABEL = {"en": "Advertisement", "ko": "광고", "zh": "广告", "ja": "広告", "es": "Publicidad", "fr": "Publicité",
             "de": "Anzeige", "vi": "Quảng cáo", "hi": "विज्ञापन", "ar": "إعلان",
-            "bn": "বিজ্ঞাপন", "id": "Iklan", "ms": "Iklan"}
+            "bn": "বিজ্ঞাপন", "id": "Iklan", "ms": "Iklan", "zt": "廣告"}
 
 def apply_ad(text, name, seo):
     """내부 페이지 본문 맨 끝에 애드센스 광고 단위 하나를 넣습니다.
@@ -222,10 +222,11 @@ def apply_ad(text, name, seo):
 
 # ── 2-4. 언어 고르기 칸(드롭다운)과 처음 언어 정하기 스크립트 ─────────────
 # 언어를 더하거나 빼려면 위 LANGS 와 아래 LANG_NAMES 만 고치고 python build.py 를 실행합니다.
-LANG_NAMES = {"en": "English", "ko": "한국어", "zh": "中文(简体)", "ja": "日本語", "es": "Español", "fr": "Français",
+LANG_NAMES = {"en": "English", "ko": "한국어", "zh": "简体中文", "zt": "繁體中文", "ja": "日本語", "es": "Español", "fr": "Français",
               "de": "Deutsch", "vi": "Tiếng Việt", "id": "Bahasa Indonesia", "ms": "Bahasa Melayu",
               "hi": "हिन्दी", "bn": "বাংলা", "ar": "العربية"}
-LANG_ORDER = ["en", "ko", "zh", "ja", "es", "fr", "de", "vi", "id", "ms", "hi", "bn", "ar"]   # 메뉴에 보이는 순서
+LANG_BADGE = {"zh": "简", "zt": "繁"}   # 배지 글자 (없으면 언어 코드 대문자)
+LANG_ORDER = ["en", "ko", "zh", "zt", "ja", "es", "fr", "de", "vi", "id", "ms", "hi", "bn", "ar"]   # 메뉴에 보이는 순서
 # 브라우저 언어가 영어이거나 사이트에 없는 언어일 때, 시간대(나라)로 고르는 언어. 외부 서비스 없이 브라우저 안에서만 판단
 LANG_TZ = {"Asia/Dhaka": "bn", "Asia/Jakarta": "id", "Asia/Pontianak": "id", "Asia/Makassar": "id", "Asia/Jayapura": "id",
            "Asia/Kuala_Lumpur": "ms", "Asia/Kuching": "ms"}
@@ -233,7 +234,7 @@ GLOBE = ('<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6
          'M8 1.8C6.2 3.7 5.4 5.7 5.4 8s.8 4.3 2.6 6.2"/></svg>')
 
 def render_lang_picker():
-    items = "".join(f'<button type="button" role="menuitemradio" data-l="{l}" lang="{l}"><span class="lc" aria-hidden="true">{l.upper()}</span>'
+    items = "".join(f'<button type="button" role="menuitemradio" data-l="{l}" lang="{l}"><span class="lc" aria-hidden="true">{LANG_BADGE.get(l, l.upper())}</span>'
                     f'<span class="ln">{LANG_NAMES[l]}</span></button>' for l in LANG_ORDER if l in LANGS)
     return (f'<div class="lang" id="lang"><button type="button" class="lcur" aria-haspopup="true" aria-expanded="false" aria-label="Language">'
             f'{GLOBE}<b></b><i aria-hidden="true">▾</i></button><div class="lpop" role="menu">{items}</div></div>')
@@ -241,15 +242,16 @@ def render_lang_picker():
 def render_lang_boot():
     import json
     js = ("(function(){var L=" + json.dumps(LANGS) + ",Z=" + json.dumps(LANG_TZ) + ",h=document.documentElement,l=null,n,f,z='',i,c;"
-          "try{l=(new URLSearchParams(location.search).get('lang')||localStorage.getItem('langPick')||'').toLowerCase().slice(0,2)}catch(e){}"
+          "function C(s){s=(s||'').toLowerCase();return /^zh-(tw|hk|mo|hant)/.test(s)?'zt':s.slice(0,2)}"
+          "try{l=C(new URLSearchParams(location.search).get('lang')||localStorage.getItem('langPick')||'')}catch(e){}"
           "if(L.indexOf(l)<0){l=null;n=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''];"
-          "f=(n[0]||'').toLowerCase().slice(0,2);if(f!=='en'&&L.indexOf(f)>=0)l=f;"
+          "f=C(n[0]);if(f!=='en'&&L.indexOf(f)>=0)l=f;"
           "if(!l){try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}l=Z[z]||null}"
-          "if(!l)for(i=0;i<n.length;i++){c=(n[i]||'').toLowerCase().slice(0,2);if(L.indexOf(c)>=0){l=c;break}}"
+          "if(!l)for(i=0;i<n.length;i++){c=C(n[i]);if(L.indexOf(c)>=0){l=c;break}}"
           "if(!l)l='en'}"
           "h.lang=l;h.dir=l==='ar'?'rtl':'ltr';var t=h.getAttribute('data-title-'+l);if(t)document.title=t})();")
     return ("<script>/* 언어: 주소 ?lang=xx → 메뉴에서 직접 고른 언어 → 브라우저 첫 언어(영어 아닐 때) → 시간대로 본 나라(방글라데시·인도네시아·말레이시아)"
-            " → 브라우저 다른 언어 → 영어. build.py 가 LANGS 로 만듭니다 */" + js + "</script>")
+            " → 브라우저 다른 언어 → 영어. 중국어는 zh-TW·HK·MO·Hant 이면 번체(zt). build.py 가 LANGS 로 만듭니다 */" + js + "</script>")
 
 def apply_lang(text, name):
     text, n1 = re.subn(r'<div class="lang" id="lang">.*?</div></div>', lambda m: render_lang_picker(), text, count=1, flags=re.S)

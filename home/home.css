@@ -175,7 +175,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
 .trow .wi.sym{background:#eef0f2;color:var(--ink);font-weight:600}
 /* 언어: 한 페이지에 10개 언어 글이 같이 있고, 지금 언어(html lang)만 보임. 번역이 빠진 글은 영어에 .fb 가 붙어 보임 (home/i18n.js) */
-html:not([lang=en]) .l-en:not(.fb),html:not([lang=ko]) .l-ko,html:not([lang=zh]) .l-zh,html:not([lang=ja]) .l-ja,html:not([lang=es]) .l-es,html:not([lang=fr]) .l-fr,html:not([lang=de]) .l-de,html:not([lang=vi]) .l-vi,html:not([lang=hi]) .l-hi,html:not([lang=ar]) .l-ar,html:not([lang=bn]) .l-bn,html:not([lang=id]) .l-id,html:not([lang=ms]) .l-ms{display:none!important}
+html:not([lang=en]) .l-en:not(.fb),html:not([lang=ko]) .l-ko,html:not([lang=zh]) .l-zh,html:not([lang=ja]) .l-ja,html:not([lang=es]) .l-es,html:not([lang=fr]) .l-fr,html:not([lang=de]) .l-de,html:not([lang=vi]) .l-vi,html:not([lang=hi]) .l-hi,html:not([lang=ar]) .l-ar,html:not([lang=bn]) .l-bn,html:not([lang=id]) .l-id,html:not([lang=ms]) .l-ms,html:not([lang=zt]) .l-zt{display:none!important}
 @media(min-width:1025px){html[lang=ko] .hello{max-width:520px}}
 
 #v3d{background:#eef0f3 url(../images/home/lab-still.jpg?v=8dca6336) center/cover no-repeat}
@@ -196,7 +196,7 @@ html:not([lang=ko]) .brand i{font-family:"Inter Tight","Noto Sans KR",sans-serif
 .lang .lcur svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.25;opacity:.7;flex:none}
 .lang .lcur i{font-style:normal;font-size:10px;opacity:.55;font-weight:400}
 .lang .lcur b{font-weight:600}.lang .lcur b::after{content:"EN"}
-html[lang=ko] .lang .lcur b::after{content:"한국어"}html[lang=zh] .lang .lcur b::after{content:"中文"}html[lang=ja] .lang .lcur b::after{content:"日本語"}html[lang=es] .lang .lcur b::after{content:"ES"}html[lang=fr] .lang .lcur b::after{content:"FR"}html[lang=de] .lang .lcur b::after{content:"DE"}html[lang=vi] .lang .lcur b::after{content:"VI"}html[lang=hi] .lang .lcur b::after{content:"हिन्दी"}html[lang=ar] .lang .lcur b::after{content:"العربية"}html[lang=bn] .lang .lcur b::after{content:"বাংলা"}html[lang=id] .lang .lcur b::after{content:"ID"}html[lang=ms] .lang .lcur b::after{content:"MS"}
+html[lang=ko] .lang .lcur b::after{content:"한국어"}html[lang=zh] .lang .lcur b::after{content:"简体"}html[lang=zt] .lang .lcur b::after{content:"繁體"}html[lang=ja] .lang .lcur b::after{content:"日本語"}html[lang=es] .lang .lcur b::after{content:"ES"}html[lang=fr] .lang .lcur b::after{content:"FR"}html[lang=de] .lang .lcur b::after{content:"DE"}html[lang=vi] .lang .lcur b::after{content:"VI"}html[lang=hi] .lang .lcur b::after{content:"हिन्दी"}html[lang=ar] .lang .lcur b::after{content:"العربية"}html[lang=bn] .lang .lcur b::after{content:"বাংলা"}html[lang=id] .lang .lcur b::after{content:"ID"}html[lang=ms] .lang .lcur b::after{content:"MS"}
 .lang .lpop{display:none;position:absolute;top:calc(100% + 8px);right:0;min-width:176px;padding:6px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 40px -18px #1b2b4a66;z-index:95}
 .lang .lpop::before{content:"";position:absolute;left:0;right:0;top:-9px;height:9px}
 .lang.open .lpop{display:block}
@@ -213,20 +213,22 @@ html[lang=ko] .lang .lcur b::after{content:"한국어"}html[lang=zh] .lang .lcur
 /* ===== 언어별 글꼴·줄바꿈 ===== */
 body{font-family:Inter,"Noto Sans KR","Noto Sans Arabic","Noto Sans Devanagari",system-ui,sans-serif}
 html[lang=zh] body{font-family:Inter,"PingFang SC","Microsoft YaHei","Noto Sans SC","Noto Sans CJK SC",system-ui,sans-serif}
+html[lang=zt] body{font-family:Inter,"PingFang TC","Microsoft JhengHei","Noto Sans TC","Noto Sans CJK TC",system-ui,sans-serif}
 html[lang=ja] body{font-family:Inter,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","YuGothic",Meiryo,"Noto Sans JP","Noto Sans CJK JP",system-ui,sans-serif}
 html[lang=hi] body{font-family:Inter,"Noto Sans Devanagari","Nirmala UI",Mangal,system-ui,sans-serif}
 html[lang=bn] body{font-family:Inter,"Noto Sans Bengali","Nirmala UI",Vrinda,"Hind Siliguri",system-ui,sans-serif;line-height:1.65}
 html[lang=ar] body{font-family:"Noto Sans Arabic",Inter,Tahoma,"Segoe UI",system-ui,sans-serif}
-html[lang=zh] :is(h1,h2,h3,b.n,.brand,.brand i,.sec h3,.pf b,.eqs figcaption,.tline b),html[lang=ja] :is(h1,h2,h3,b.n,.brand,.brand i,.sec h3,.pf b,.eqs figcaption,.tline b){font-family:"Inter Tight",Inter,var(--cjk,sans-serif);letter-spacing:0}
+html[lang=zh] :is(h1,h2,h3,b.n,.brand,.brand i,.sec h3,.pf b,.eqs figcaption,.tline b),html[lang=zt] :is(h1,h2,h3,b.n,.brand,.brand i,.sec h3,.pf b,.eqs figcaption,.tline b),html[lang=ja] :is(h1,h2,h3,b.n,.brand,.brand i,.sec h3,.pf b,.eqs figcaption,.tline b){font-family:"Inter Tight",Inter,var(--cjk,sans-serif);letter-spacing:0}
 html[lang=zh]{--cjk:"PingFang SC","Microsoft YaHei","Noto Sans SC","Noto Sans CJK SC",sans-serif}
+html[lang=zt]{--cjk:"PingFang TC","Microsoft JhengHei","Noto Sans TC","Noto Sans CJK TC",sans-serif}
 html[lang=ja]{--cjk:"Hiragino Sans","Yu Gothic",Meiryo,"Noto Sans JP","Noto Sans CJK JP",sans-serif}
 html[lang=hi] :is(h1,h2,h3,b.n,.brand,.sec h3,.pf b,.eqs figcaption,.tline b,.grid2 b,.verdict b,.vr>b,.sov-bot .r1 b){font-family:"Inter Tight",Inter,"Noto Sans Devanagari","Nirmala UI",sans-serif;letter-spacing:0}
 html[lang=bn] :is(h1,h2,h3,b.n,.brand,.sec h3,.pf b,.eqs figcaption,.tline b,.grid2 b,.verdict b,.vr>b,.sov-bot .r1 b){font-family:"Inter Tight",Inter,"Noto Sans Bengali","Nirmala UI",Vrinda,sans-serif}
 html[lang=ar] :is(h1,h2,h3,b.n,.brand,.sec h3,.pf b,.eqs figcaption,.tline b,.grid2 b,.verdict b,.vr>b,.sov-bot .r1 b,.kv b,.flow b,.cta b){font-family:"Noto Sans Arabic","Inter Tight",Inter,Tahoma,sans-serif}
 html[lang=ar] *{letter-spacing:0!important}
 html[lang=hi] body{line-height:1.6}
-html[lang=zh] body,html[lang=ja] body{word-break:normal;line-break:strict}
-html[lang=zh] .hello h1,html[lang=ja] .hello h1,html[lang=hi] .hello h1,html[lang=bn] .hello h1,html[lang=ar] .hello h1{line-height:1.25}
+html[lang=zh] body,html[lang=zt] body,html[lang=ja] body{word-break:normal;line-break:strict}
+html[lang=zh] .hello h1,html[lang=zt] .hello h1,html[lang=ja] .hello h1,html[lang=hi] .hello h1,html[lang=bn] .hello h1,html[lang=ar] .hello h1{line-height:1.25}
 /* ===== 아랍어: 오른쪽→왼쪽 배치 =====
    html dir=rtl 이면 글·메뉴·카드 안 순서가 거울처럼 바뀝니다. 3D 홈의 떠 있는 카드 위치는 3D 장면에 맞춰 그대로 둡니다.
    숫자·그래프(canvas)·수식 그림은 왼쪽→오른쪽 그대로. */
