@@ -3,6 +3,7 @@
 #   [파일이름.html]       → 페이지 하나
 #   en = 영어 설명 한두 문장 (150자 안팎)
 #   ko = 한국어 설명 한두 문장 (100자 안팎, '~합니다' 설명체)
+#   나머지 12개 언어 설명은 _common/seo-i18n.json (미리 번역해 둔 고정 문구). 새 페이지를 더하면 거기도 같이 넣습니다(없으면 영어 설명이 들어감)
 #   페이지 제목은 각 페이지 맨 위 <html data-title-en="…" data-title-ko="…"> 에서 가져옵니다.
 #   공유 미리보기 그림은 images/og/파일이름.jpg (없으면 images/og/index.jpg)
 # 고친 뒤 저장소 폴더에서  python build.py  를 실행하면 모든 페이지 <head>와 sitemap.xml 에 반영됩니다.
@@ -11,6 +12,8 @@
 # 검색 등록 확인 코드. Google Search Console·네이버 서치어드바이저에서 'HTML 태그' 방식으로 받은 content="…" 안의 값만 넣습니다.
 google = AiP6P-BFLetFOqZz2Pb9SvTgHwdfiy3A9sC11JWgEMw
 naver = b19025415226cc5ef48fdcceda3042d08a72dada
+# Bing 웹마스터 확인 코드(msvalidate.01). 2026-12-12 구글 Search Console 가져오기로 등록해서 지금은 비워 둠
+bing =
 # 방문자 수 집계(GoatCounter, 무료·쿠키 없음). 계정 이름만 넣습니다 → https://계정이름.goatcounter.com 에서 통계 확인. 비우면 집계 안 함
 goatcounter = leesunghyung
 # 구글 애드센스(광고) 게시자 ID. 애드센스 화면 [계정 → 계정 정보]의 "게시자 ID"(pub-숫자) 앞에 ca- 를 붙여 넣습니다. 비우면 광고 코드를 넣지 않습니다
