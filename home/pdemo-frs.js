@@ -1,0 +1,305 @@
+/* 층응답스펙트럼(FRS) 구하는 과정 3D 재생 (home/pdemo.js 엔진에 등록, three.js r128 로컬). 외부 서버·AI 없음
+   예제 = 이 페이지의 3층 전단 건물: 층 질량 800·800·600 t, 고유진동수 4.5·11.1·16.0 Hz, Rayleigh Damping 7 %(1·3차 모드),
+          Newmark-β 평균가속도법(γ = 1/2, β = 1/4), Δt = 0.001 s
+   지반운동 = 20 s, PGA 0.30 g 합성파 (home/frs-anim-data.js)
+   지붕 절대가속도를 0.5~50 Hz(1/12 Octave, 81개) Damping 3 % 단자유도(SDOF) 진동자에 넣고(구간 선형 입력의 정확해 점화식),
+   각 진동자의 최대 절대가속도를 모은 것이 원 FRS, 피크를 ±15 % 넓힌 것이 설계 FRS 입니다. 모든 값은 브라우저에서 직접 계산합니다.
+   화면의 움직임(지반·층 변위, 진동자 흔들림)은 보기 쉽게 크게 키워 그렸습니다. 그래프 값은 키우지 않은 실제 계산값입니다. */
+(function () {
+  const P = window.PDEMO; if (!P) return;
+  const DT = .001, N = 20000, G = 9.80665, ST = 10, NF = N / ST;   // 화면용 프레임 = 10 ms
+  const FR = []; for (let k = 0; k < 80; k++) FR.push(.5 * Math.pow(2, k / 12)); FR.push(50);
+  const NO = FR.length, J424 = 37, ZS = .03;
+  const W = 1200, H = 720;
+  /* 시간표 (재생 초) */
+  const TQ0 = 6, TQ1 = 34, TQ2 = 38, T_RAW0 = 38.4, T_RAW1 = 41.2, T_BR0 = 43, T_BR1 = 47.5, T_GR = 50, T_END = 58;
+  const tau = t => t < TQ0 ? 0 : t < TQ1 ? (t - TQ0) * .5 : t < TQ2 ? 14 + (t - TQ1) * 1.5 : 20;
+
+  /* ---------- 계산 (한 번만) ---------- */
+  let C = null;
+  function sdofCoef(f, z) {
+    const w = 2 * Math.PI * f, q1 = Math.sqrt(1 - z * z), wd = w * q1, E = Math.exp(-z * w * DT), S = Math.sin(wd * DT), Cc = Math.cos(wd * DT), q = z / q1;
+    const t1 = (2 * z * z - 1) / (w * w * DT), t2 = 2 * z / (w * w * w * DT), w2 = 1 / (w * w);
+    return { w, z, a11: E * (q * S + Cc), a12: E * S / wd, a21: -w / q1 * E * S, a22: E * (Cc - q * S),
+      b11: E * ((t1 + z / w) * S / wd + (t2 + w2) * Cc) - t2, b12: -E * (t1 * S / wd + t2 * Cc) - w2 + t2,
+      b21: E * ((t1 + z / w) * (Cc - q * S) - (t2 + w2) * (wd * S + z * w * Cc)) + w2 / DT, b22: -E * (t1 * (Cc - q * S) - t2 * (wd * S + z * w * Cc)) - w2 / DT };
+  }
+  function calc() {
+    if (C) return C;
+    /* 지반 가속도 (m/s²). 0 초에는 정지, 첫 값은 t = Δt */
+    const s = atob(window.FRSAG), ag = new Float64Array(N + 1);
+    for (let i = 0; i < N; i++) { let v = s.charCodeAt(2 * i) | s.charCodeAt(2 * i + 1) << 8; if (v > 32767) v -= 65536; ag[i + 1] = v * 1e-5 * G }
+    /* 3층 전단 건물: Newmark-β 평균가속도법 */
+    const m = [800e3, 800e3, 600e3], k = [3227397326.77, 2579320679.53, 1812857259.61], al = 3.089488190231827, be = .001086911806417008;
+    const K = [[k[0] + k[1], -k[1], 0], [-k[1], k[1] + k[2], -k[2]], [0, -k[2], k[2]]];
+    const Cm = K.map((r, i) => r.map((v, j) => be * v + (i === j ? al * m[i] : 0)));
+    const a0 = 4 / (DT * DT), a1 = 2 / DT, Ke = K.map((r, i) => r.map((v, j) => v + a1 * Cm[i][j] + (i === j ? a0 * m[i] : 0)));
+    const inv = (A) => { const [a, b, c] = A[0], [d, e, f] = A[1], [g, h, i] = A[2], D = a * (e * i - f * h) - b * (d * i - f * g) + c * (d * h - e * g);
+      return [[(e * i - f * h) / D, (c * h - b * i) / D, (b * f - c * e) / D], [(f * g - d * i) / D, (a * i - c * g) / D, (c * d - a * f) / D], [(d * h - e * g) / D, (b * g - a * h) / D, (a * e - b * d) / D]] };
+    const Ki = inv(Ke);
+    let u = [0, 0, 0], v = [0, 0, 0], a = [0, 0, 0];
+    const aR = new Float64Array(N + 1), UF = new Float32Array(3 * (NF + 1));   // 지붕 절대가속도, 층 상대변위(10 ms)
+    for (let n = 1; n <= N; n++) {
+      const pe = [0, 0, 0];
+      for (let i = 0; i < 3; i++) {
+        let s1 = -m[i] * ag[n] + m[i] * (a0 * u[i] + 4 / DT * v[i] + a[i]);
+        for (let j = 0; j < 3; j++) s1 += Cm[i][j] * (a1 * u[j] + v[j]);
+        pe[i] = s1;
+      }
+      const u1 = [0, 1, 2].map(i => Ki[i][0] * pe[0] + Ki[i][1] * pe[1] + Ki[i][2] * pe[2]);
+      for (let i = 0; i < 3; i++) { const du = u1[i] - u[i], v1 = a1 * du - v[i], ac = a0 * du - 4 / DT * v[i] - a[i]; u[i] = u1[i]; v[i] = v1; a[i] = ac }
+      aR[n] = a[2] + ag[n];
+      if (n % ST === 0) for (let i = 0; i < 3; i++) UF[3 * (n / ST) + i] = u[i];
+    }
+    /* 지반 변위 (보기용): 두 번 적분 후 2차 추세 빼기 */
+    const vg = new Float64Array(N + 1), dg = new Float64Array(N + 1);
+    for (let n = 1; n <= N; n++) vg[n] = vg[n - 1] + (ag[n] + ag[n - 1]) * DT / 2;
+    detr(vg); for (let n = 1; n <= N; n++) dg[n] = dg[n - 1] + (vg[n] + vg[n - 1]) * DT / 2; detr(dg);
+    const UG = new Float32Array(NF + 1); for (let i = 0; i <= NF; i++) UG[i] = dg[i * ST];
+    /* SDOF 진동자 81개: 지붕(원 FRS, 화면용 상대변위·절대가속도·누적 최대) + 지반(비교용 지반 스펙트럼) */
+    const UO = new Float32Array(NO * (NF + 1)), AO = new Float32Array(NO * (NF + 1)), RM = new Float32Array(NO * (NF + 1)), GRS = new Float64Array(NO);
+    for (let j = 0; j < NO; j++) {
+      const c = sdofCoef(FR[j], ZS);
+      for (const src of [aR, ag]) {
+        let uu = 0, vv = 0, pk = 0; const roof = src === aR;
+        for (let n = 0; n < N; n++) {
+          const p = src[n], p1 = src[n + 1], u1 = c.a11 * uu + c.a12 * vv + c.b11 * p + c.b12 * p1; vv = c.a21 * uu + c.a22 * vv + c.b21 * p + c.b22 * p1; uu = u1;
+          const aa = Math.abs(2 * c.z * c.w * vv + c.w * c.w * uu); if (aa > pk) pk = aa;
+          if (roof && (n + 1) % ST === 0) { const f = (n + 1) / ST, o = j * (NF + 1) + f; UO[o] = uu; AO[o] = aa / G; RM[o] = pk / G }
+        }
+        if (!roof) GRS[j] = pk / G;
+      }
+    }
+    const raw = []; for (let j = 0; j < NO; j++) raw.push(RM[j * (NF + 1) + NF]);
+    const brd = r => raw.map((_, j) => Math.max(...raw.slice(Math.max(0, j - r), j + r + 1)));
+    /* 시간이력 그림용 (칸마다 최소·최대, g) */
+    const COLS = 340, thG = [], thR = []; let pga = 0, pfa = 0;
+    for (let c = 0; c < COLS; c++) {
+      let g0 = 1e9, g1 = -1e9, r0 = 1e9, r1 = -1e9; const n0 = 1 + Math.floor(c * N / COLS), n1 = Math.floor((c + 1) * N / COLS);
+      for (let n = n0; n <= n1; n++) { const g = ag[n] / G, r = aR[n] / G; g0 = Math.min(g0, g); g1 = Math.max(g1, g); r0 = Math.min(r0, r); r1 = Math.max(r1, r) }
+      thG.push([g0, g1]); thR.push([r0, r1]);
+    }
+    const runG = new Float32Array(NF + 1), runR = new Float32Array(NF + 1);
+    for (let n = 1; n <= N; n++) { pga = Math.max(pga, Math.abs(ag[n]) / G); pfa = Math.max(pfa, Math.abs(aR[n]) / G); if (n % ST === 0) { runG[n / ST] = pga; runR[n / ST] = pfa } }
+    let ugm = 0, urm = 0; for (let i = 0; i <= NF; i++) { ugm = Math.max(ugm, Math.abs(UG[i])); urm = Math.max(urm, Math.abs(UF[3 * i + 2])) }
+    C = { UF, UG, UO, AO, RM, GRS: [...GRS], raw, b1: brd(1), b2: brd(2), thG, thR, runG, runR, pga, pfa, ugm, urm };
+    window.__frsAnim = { raw: C.raw, b2: C.b2, grs: C.GRS, pga, pfa, FR };   // 화면 확인용(검증 스크립트)
+    return C;
+  }
+  function detr(x) {   // 최소제곱 2차 추세 빼기
+    const n = x.length; let S = [0, 0, 0, 0, 0], B = [0, 0, 0];
+    for (let i = 0; i < n; i++) { const t = i / n; let p = 1; for (let k = 0; k < 5; k++) { S[k] += p; p *= t } B[0] += x[i]; B[1] += x[i] * t; B[2] += x[i] * t * t }
+    const A = [[S[0], S[1], S[2]], [S[1], S[2], S[3]], [S[2], S[3], S[4]]];
+    const det = M => M[0][0] * (M[1][1] * M[2][2] - M[1][2] * M[2][1]) - M[0][1] * (M[1][0] * M[2][2] - M[1][2] * M[2][0]) + M[0][2] * (M[1][0] * M[2][1] - M[1][1] * M[2][0]);
+    const D = det(A), c = [0, 1, 2].map(k => det(A.map((r, i) => r.map((v, j) => j === k ? B[i] : v))) / D);
+    for (let i = 0; i < n; i++) { const t = i / n; x[i] -= c[0] + c[1] * t + c[2] * t * t }
+  }
+
+  /* ---------- 3D 장면 (한 번만 만들고, 언어가 바뀌면 글자 그림만 다시) ---------- */
+  const XL = -4.8, XR = 4.8, X = f => XL + (XR - XL) * Math.log(f / .5) / Math.log(100);
+  /* 그래프판 x: 카메라(지붕 보기)에서 봤을 때 점이 각 진동자 바로 위에 오도록 원근 비율만큼 넓힘 */
+  const KB = 1.14, XB = f => X(f) * KB;
+  const YS = [0, 2.1, 4.2, 6.3], BY0 = YS[3] + 1.95, GY = .88, BZ = -1.25;   // 그래프판: 0 g 높이, 1 g = 0.88
+  const lerp = (a, b, u) => a + (b - a) * u, ss = u => { u = Math.min(1, Math.max(0, u)); return u * u * (3 - 2 * u) };
+  const col3 = f => { const u = Math.log(f / .5) / Math.log(100), A = [[.30, .50, .70], [.36, .62, .44], [.85, .55, .24]];
+    const s = u < .5 ? u / .5 : (u - .5) / .5, a = u < .5 ? A[0] : A[1], b = u < .5 ? A[1] : A[2]; return [0, 1, 2].map(i => lerp(a[i], b[i], s)) };
+  let R = null, SC = null;
+  function scene3() {
+    if (SC) return SC;
+    const T3 = window.THREE;
+    R = new T3.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+    R.setPixelRatio(1); R.setSize(W, H, false); R.shadowMap.enabled = true; R.shadowMap.type = T3.PCFSoftShadowMap;
+    R.domElement.className = 'fx3';
+    const sc = new T3.Scene(); sc.background = new T3.Color(0xe6ebe3);
+    const cam = new T3.PerspectiveCamera(34, W / H, .1, 200);
+    sc.add(new T3.HemisphereLight(0xffffff, 0xb3baad, .72));
+    const sun = new T3.DirectionalLight(0xfffbf2, .62); sun.position.set(-9, 20, 13); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+    Object.assign(sun.shadow.camera, { left: -14, right: 14, top: 14, bottom: -14, near: 1, far: 60 }); sun.shadow.bias = -.0006; sc.add(sun);
+    const MC = {}, M = (c, o = {}) => { const k = c + JSON.stringify(o); return MC[k] || (MC[k] = new T3.MeshStandardMaterial(Object.assign({ color: c, roughness: .82, metalness: .04 }, o))) };
+    const bx = (w, h, d, x, y, z, c, par, o = {}) => { const m = new T3.Mesh(new T3.BoxGeometry(w, h, d), M(c, o)); m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; par.add(m); return m };
+    /* 땅 (지반운동으로 통째로 흔들림) */
+    const site = new T3.Group(); sc.add(site);
+    const gnd = new T3.Mesh(new T3.PlaneGeometry(80, 80), M(0xb7c0b0)); gnd.rotation.x = -Math.PI / 2; gnd.receiveShadow = true; site.add(gnd);
+    for (let i = -20; i <= 20; i++) { bx(80, .004, .03, 0, .002, i * 2, 0xa9b3a2, site); bx(.03, .004, 80, i * 2, .002, 0, 0xa9b3a2, site) }
+    bx(11.6, .14, 4.8, 0, .07, 0, 0x9aa395, site);
+    /* 건물: 층 바닥판 3개 + 기둥 */
+    const bld = new T3.Group(); site.add(bld);
+    const slabs = [], cols = [];
+    for (let i = 1; i <= 3; i++) { const s = bx(10.7, .28, 3.9, 0, YS[i] - .14, 0, i === 3 ? 0xd3d8cc : 0xdcded5, bld); slabs.push(s) }
+    for (let i = 0; i < 3; i++) for (const x of [-4.95, -1.65, 1.65, 4.95]) for (const z of [-1.6, 1.6]) {
+      const c = bx(.26, 1, .26, x, 0, z, 0xb9bfb5, bld); c.userData = { i, x, z }; cols.push(c);
+    }
+    /* 질량 글자 (800 t 등) */
+    const tex = (w, h, draw) => { const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const g = cv.getContext('2d'); draw(g, w, h); const t = new T3.CanvasTexture(cv); t.anisotropy = 4; return t };
+    const label = (txt, x, y, z, sz, par) => {
+      const t = tex(256, 96, (g, w, h) => { g.fillStyle = 'rgba(245,247,241,.92)'; g.beginPath(); g.roundRect ? g.roundRect(4, 8, w - 8, h - 16, 18) : g.rect(4, 8, w - 8, h - 16); g.fill(); g.fillStyle = '#2e3a31'; g.font = '600 50px Inter, "Noto Sans KR", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(txt, w / 2, h / 2 + 2) });
+      const sp = new T3.Sprite(new T3.SpriteMaterial({ map: t, depthTest: false, transparent: true })); sp.scale.set(sz * 2.67, sz, 1); sp.position.set(x, y, z); sp.renderOrder = 5; par.add(sp); return sp;
+    };
+    const mlab = [800, 800, 600].map((v, i) => label(v + ' t', 6.35, YS[i + 1] - .15, 0, .5, bld));
+    /* 진동자(풍선) 81개: 받침 + 막대(스프링·감쇠) + 공(질량) */
+    const osc = [];
+    const stickG = new T3.CylinderGeometry(.014, .014, 1, 6), ballG = new T3.SphereGeometry(.058, 16, 12), baseG = new T3.CylinderGeometry(.04, .045, .07, 10);
+    for (let j = 0; j < NO; j++) {
+      const f = FR[j], L = .42 + .82 * (1 - Math.log(f / .5) / Math.log(100)), c = col3(f), cc = new T3.Color(c[0], c[1], c[2]);
+      const base = new T3.Mesh(baseG, M(0x5a625c)); base.position.set(X(f), YS[3] + .035, .5); bld.add(base);
+      const st = new T3.Mesh(stickG, M(0x6f7a72)); st.castShadow = true; bld.add(st);
+      const bm = new T3.MeshStandardMaterial({ color: cc, roughness: .45, metalness: .05, emissive: cc, emissiveIntensity: 0 });
+      const ball = new T3.Mesh(ballG, bm); ball.castShadow = true; bld.add(ball);
+      osc.push({ f, L, st, ball, bm, x: X(f) });
+    }
+    /* 그래프판 (세상에 고정, 흔들리지 않음) */
+    const board = new T3.Group(); sc.add(board);
+    const bw = 12.3, bh = 4.75, bcx = 0, bcy = BY0 + 1.62;
+    const bmat = new T3.MeshBasicMaterial({ transparent: true, opacity: 1, depthWrite: false });
+    const bpl = new T3.Mesh(new T3.PlaneGeometry(bw, bh), bmat); bpl.position.set(bcx, bcy, BZ); bpl.renderOrder = 0; board.add(bpl);
+    const bars = [], dots = [];
+    const barG = new T3.BoxGeometry(.045, 1, .01), dotG = new T3.SphereGeometry(.05, 12, 10);
+    for (let j = 0; j < NO; j++) {
+      const c = col3(FR[j]), cc = new T3.Color(c[0], c[1], c[2]);
+      const b = new T3.Mesh(barG, new T3.MeshBasicMaterial({ color: cc, transparent: true, opacity: .38, depthWrite: false })); b.position.set(XB(FR[j]), BY0, BZ + .02); b.renderOrder = 1; board.add(b); bars.push(b);
+      const d = new T3.Mesh(dotG, new T3.MeshBasicMaterial({ color: cc, transparent: true })); d.position.set(XB(FR[j]), BY0, BZ + .05); d.renderOrder = 4; board.add(d); dots.push(d);
+    }
+    /* 선(리본): 원 FRS 파랑, 설계 FRS 빨강 점선, 지반 회색 */
+    const lineMat = c => new T3.MeshBasicMaterial({ color: c, transparent: true, depthWrite: false, side: T3.DoubleSide });
+    const mkLine = (c, z, o) => { const m = new T3.Mesh(new T3.BufferGeometry(), lineMat(c)); m.position.z = z; m.renderOrder = o; board.add(m); return m };
+    const lnRaw = mkLine(0x3f6fb5, BZ + .07, 3), lnBr = mkLine(0xc8553d, BZ + .085, 5), lnG = mkLine(0x8f99a2, BZ + .06, 2);
+    SC = { T3, sc, cam, sun, site, bld, slabs, cols, osc, board, bpl, bmat, bars, dots, lnRaw, lnBr, lnG, tex, mlab, bw, bh, bcx, bcy };
+    return SC;
+  }
+  /* 리본 선: 점 [x,y] 목록 → 폭 w 삼각형 띠. dash = [선, 빈칸] 길이 */
+  function ribbon(mesh, pts, w, dash) {
+    const T3 = SC.T3, pos = [];
+    const seg = (a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, nx = -dy / l * w / 2, ny = dx / l * w / 2;
+      pos.push(a[0] + nx, a[1] + ny, 0, a[0] - nx, a[1] - ny, 0, b[0] + nx, b[1] + ny, 0, b[0] + nx, b[1] + ny, 0, a[0] - nx, a[1] - ny, 0, b[0] - nx, b[1] - ny, 0);
+      // 이음매 둥글게 대신 짧은 사각 덧대기
+      pos.push(b[0] - w / 2, b[1] - w / 2, 0, b[0] + w / 2, b[1] - w / 2, 0, b[0] + w / 2, b[1] + w / 2, 0, b[0] - w / 2, b[1] - w / 2, 0, b[0] + w / 2, b[1] + w / 2, 0, b[0] - w / 2, b[1] + w / 2, 0) };
+    if (!dash) for (let i = 0; i < pts.length - 1; i++) seg(pts[i], pts[i + 1]);
+    else { let on = true, left = dash[0];
+      for (let i = 0; i < pts.length - 1; i++) { let a = pts[i]; const b = pts[i + 1]; let l = Math.hypot(b[0] - a[0], b[1] - a[1]);
+        while (l > 1e-9) { const d = Math.min(l, left), u = d / l, c = [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u]; if (on) seg(a, c); a = c; l -= d; left -= d; if (left <= 1e-9) { on = !on; left = dash[on ? 0 : 1] } } } }
+    mesh.geometry.dispose(); const g = new T3.BufferGeometry(); g.setAttribute('position', new T3.Float32BufferAttribute(pos, 3)); mesh.geometry = g;
+  }
+  /* 그래프판 배경 그림 (격자·축 글자) */
+  function drawBoard(lang) {
+    const S = SC, PX = 200, cw = Math.round(S.bw * PX), ch = Math.round(S.bh * PX);
+    const wx = x => (x - (S.bcx - S.bw / 2)) * PX, wy = y => (S.bcy + S.bh / 2 - y) * PX;
+    const t = S.tex(cw, ch, (g) => {
+      g.fillStyle = 'rgba(251,252,248,.94)'; g.beginPath(); g.roundRect ? g.roundRect(0, 0, cw, ch, 36) : g.rect(0, 0, cw, ch); g.fill();
+      g.strokeStyle = '#d4ddd0'; g.lineWidth = 4; g.stroke();
+      g.font = '500 30px Inter, "Noto Sans KR", sans-serif'; g.fillStyle = '#707e73'; g.textBaseline = 'middle'; g.textAlign = 'right';
+      for (let v = 0; v <= 4; v++) { const y = wy(BY0 + v * GY); g.strokeStyle = v ? '#e2e8de' : '#9aa59b'; g.lineWidth = v ? 3 : 4; g.beginPath(); g.moveTo(wx(XL * KB), y); g.lineTo(wx(XR * KB), y); g.stroke(); g.fillText(v + ' g', wx(XL * KB) - 14, y) }
+      g.textAlign = 'center'; g.textBaseline = 'top';
+      for (const f of [.5, 1, 2, 5, 10, 20, 50]) { const x = wx(XB(f)); g.strokeStyle = '#e2e8de'; g.lineWidth = 3; g.beginPath(); g.moveTo(x, wy(BY0)); g.lineTo(x, wy(BY0 + 4 * GY)); g.stroke(); g.fillText(f, x, wy(BY0) + 10) }
+      g.textAlign = 'right'; g.fillText('Hz', wx(XR * KB) + 4, wy(BY0) + 46);
+      g.fillStyle = '#2e3a31'; g.font = '600 38px Inter, "Noto Sans KR", sans-serif'; g.textAlign = 'left'; g.textBaseline = 'middle';
+      g.fillText(lang === 'ko' ? '지붕 FRS · Damping 3 %' : 'Roof FRS · Damping 3 %', wx(XL * KB), wy(BY0 + 4 * GY) - 44);
+      g.setLineDash([10, 10]); g.strokeStyle = '#b9c0c8'; g.lineWidth = 3; g.font = '500 28px Inter, sans-serif'; g.fillStyle = '#8a929a'; g.textAlign = 'center';
+      [[4.5, 'f1'], [11.1, 'f2'], [16, 'f3']].forEach(([f, n]) => { const x = wx(XB(f)); g.beginPath(); g.moveTo(x, wy(BY0)); g.lineTo(x, wy(BY0 + 3.85 * GY)); g.stroke(); g.fillText(n, x + 22, wy(BY0 + 3.85 * GY)) });
+    });
+    if (S.bmat.map) S.bmat.map.dispose(); S.bmat.map = t; S.bmat.needsUpdate = true;
+  }
+
+  /* ---------- 카메라 (재생 초, 위치, 바라보는 곳) ---------- */
+  const CK = [[0, [10.5, 7.2, 20.5], [0, 4.4, 0]], [6, [8.4, 6.6, 21], [0, 4.4, 0]], [8.2, [8.4, 6.6, 21], [0, 4.4, 0]], [11.5, [1.2, 9.5, 13.6], [0, 8.05, -.4]],
+    [33, [.6, 9.4, 13.2], [0, 8.1, -.4]], [44, [0, 9.4, 13.0], [0, 8.15, -.4]], [55.2, [0, 9.4, 13.0], [0, 8.15, -.4]], [58, [10.5, 7.2, 20.5], [0, 4.4, 0]]];
+  function camAt(t) {
+    for (let i = 0; i < CK.length - 1; i++) { const a = CK[i], b = CK[i + 1]; if (t <= b[0]) { const u = ss((t - a[0]) / (b[0] - a[0])); return [0, 1, 2].map(k => [lerp(a[1][k], b[1][k], u), lerp(a[2][k], b[2][k], u)]) } }
+    const l = CK[CK.length - 1]; return [0, 1, 2].map(k => [l[1][k], l[2][k]]);
+  }
+
+  P.register('frs', function (P) {
+    const L = P.L, c = calc(), S = scene3(), T3 = S.T3, lang = P.lang() === 'ko' ? 'ko' : 'en';
+    drawBoard(lang);
+    let th, thx, info, leg, tag, pk, spd, gui0, k0 = 0;
+    const html = () => `
+      <div class="fxv"></div>
+      <div class="fxc fx-th"><div class="fx-h"><b>${L('Acceleration time history', '가속도 시간이력')}</b><span class="fx-t"></span></div><canvas width="696" height="152"></canvas>
+        <div class="fx-rw"><span><i style="background:#4a72b8"></i>${L('Ground', '지반')} <em class="fx-g">0.00 g</em></span><span><i style="background:#e07b39"></i>${L('Roof', '지붕')} <em class="fx-r">0.00 g</em></span></div></div>
+      <div class="fxc fx-info">
+        <b>${L('3-story shear building', '3층 전단 건물')}</b>
+        <p>m = 800 · 800 · 600 t</p><p>f = 4.5 · 11.1 · 16.0 Hz</p><p>Rayleigh Damping 7 %</p><p>Newmark-β, Δt = 0.001 s</p></div>
+      <div class="fxc fx-leg">
+        <p class="l0"><i class="dot"></i>${L('Peak of each SDOF (3 %)', '진동자별 최대값 (3 %)')}</p>
+        <p class="l1"><i class="ln" style="background:#3f6fb5"></i>${L('Roof FRS (raw)', '지붕 FRS (원본)')}</p>
+        <p class="l2"><i class="ln dash"></i>${L('Roof FRS (±15 %)', '지붕 FRS (±15 %)')}</p>
+        <p class="l3"><i class="ln" style="background:#8f99a2"></i>${L('Ground RS', '지반 RS')}</p></div>
+      <div class="fx-tag"><b>SDOF</b> ${L('mass m · spring k · damping c', '질량 m · 스프링 k · 감쇠 c')}<br><span>f = 0.5 ~ 50 Hz, ${L('81 oscillators', '81개')}</span></div>
+      <div class="fx-pk"></div><div class="fx-br"></div>
+      <div class="fx-spd"></div>`;
+    function mount(gui) {
+      gui0 = gui; gui.querySelector('.fxv').appendChild(R.domElement);
+      th = gui.querySelector('.fx-th canvas'); thx = th.getContext('2d');
+      info = gui.querySelector('.fx-info'); leg = gui.querySelector('.fx-leg'); tag = gui.querySelector('.fx-tag'); pk = gui.querySelector('.fx-pk'); spd = gui.querySelector('.fx-spd');
+    }
+    const proj = (x, y, z) => { const v = new T3.Vector3(x, y, z).project(S.cam); return [(v.x + 1) / 2 * W, (1 - v.y) / 2 * H] };
+    function render(t) {
+      /* 해상도: 카드 크기 × 화면 배율 */
+      const k = (gui0.getBoundingClientRect().width / W) * (window.devicePixelRatio || 1), pr = Math.max(.6, Math.min(2, k));
+      if (Math.abs(pr - k0) > .08) { k0 = pr; R.setPixelRatio(pr); R.setSize(W, H, false) }
+      const ta = tau(t), fi = Math.min(NF, ta * 100), i0 = Math.floor(fi), i1 = Math.min(NF, i0 + 1), fu = fi - i0;
+      const at = (A, j, n) => A[j * (NF + 1) + n], li = (A, j) => lerp(at(A, j, i0), at(A, j, i1), fu);
+      /* 흔들림: 지반 변위 → 땅 전체, 층 상대변위 → 바닥판·기둥, 진동자 상대변위 → 막대 기울기 */
+      const gd = lerp(c.UG[i0], c.UG[i1], fu) / c.ugm * .22, gb = .34 / c.urm;
+      S.site.position.x = gd;
+      const uf = [0, lerp(c.UF[3 * i0], c.UF[3 * i1], fu) * gb, lerp(c.UF[3 * i0 + 1], c.UF[3 * i1 + 1], fu) * gb, lerp(c.UF[3 * i0 + 2], c.UF[3 * i1 + 2], fu) * gb];
+      S.slabs.forEach((s, i) => s.position.x = uf[i + 1]);
+      const mo = 1 - ss((t - 8.4) / 1.4) + ss((t - 56) / 1.5); S.mlab.forEach((s, i) => { s.position.x = 6.35 + uf[i + 1]; s.material.opacity = Math.min(1, mo); s.visible = mo > .01 });
+      for (const cl of S.cols) { const { i, x } = cl.userData, h = YS[i + 1] - YS[i] - .28, d = uf[i + 1] - uf[i], y0 = YS[i] + (i ? 0 : .14);
+        const hh = YS[i + 1] - .28 - y0; cl.scale.y = Math.hypot(hh, d); cl.position.set(x + (uf[i] + uf[i + 1]) / 2, y0 + hh / 2, cl.userData.z); cl.rotation.z = -Math.atan2(d, hh) }
+      for (let j = 0; j < NO; j++) {
+        const o = S.osc[j], u = li(c.UO, j), off = o.L * .36 * Math.tanh(u / .04), bx0 = o.x + uf[3], by0 = YS[3] + .07;
+        const bxp = bx0 + off, byp = by0 + Math.sqrt(Math.max(.01, o.L * o.L - off * off));
+        o.ball.position.set(bxp, byp, .5); o.st.position.set((bx0 + bxp) / 2, (by0 + byp) / 2, .5); o.st.scale.y = o.L; o.st.rotation.z = -Math.atan2(off, byp - by0);
+        o.bm.emissiveIntensity = Math.min(1.3, li(c.AO, j) / 1.6) * (ta > 0 && ta < 20 ? 1 : 0);
+      }
+      /* 그래프판: 보이기, 막대·점 = 누적 최대 */
+      const bo = ss((t - 8.6) / 2) * (1 - ss((t - 55.4) / 1.8)); S.bmat.opacity = bo; S.board.visible = bo > .01;
+      const rawOn = ss((t - T_RAW0) / (T_RAW1 - T_RAW0)), brU = (t - T_BR0) / (T_BR1 - T_BR0), grOn = ss((t - T_GR) / 1.6);
+      for (let j = 0; j < NO; j++) {
+        const v = t >= TQ2 ? c.raw[j] : li(c.RM, j), y = BY0 + v * GY;
+        S.bars[j].scale.y = Math.max(.001, v * GY); S.bars[j].position.y = BY0 + v * GY / 2; S.bars[j].material.opacity = .38 * bo * (1 - .6 * rawOn);
+        S.dots[j].position.y = y; S.dots[j].material.opacity = bo;
+      }
+      /* 원 FRS 선: 왼쪽부터 그려짐 */
+      const nR = Math.floor(rawOn * (NO - 1)), ptsR = [];
+      for (let j = 0; j <= nR; j++) ptsR.push([XB(FR[j]), BY0 + c.raw[j] * GY]);
+      if (rawOn > 0 && rawOn < 1 && nR < NO - 1) { const u = rawOn * (NO - 1) - nR; ptsR.push([lerp(XB(FR[nR]), XB(FR[nR + 1]), u), BY0 + lerp(c.raw[nR], c.raw[nR + 1], u) * GY]) }
+      S.lnRaw.visible = rawOn > 0 && bo > .01; if (S.lnRaw.visible) ribbon(S.lnRaw, ptsR, .045); S.lnRaw.material.opacity = bo;
+      /* ±15 %: 이웃 1칸(±6 %) → 2칸(±12 %, 창 ±15 % 안의 격자) 순서로 넓어짐 */
+      S.lnBr.visible = brU > 0 && bo > .01;
+      if (S.lnBr.visible) { const u = Math.min(1, Math.max(0, brU)) * 2, a = u < 1 ? c.raw : c.b1, b = u < 1 ? c.b1 : c.b2, w = ss(u < 1 ? u : u - 1);
+        ribbon(S.lnBr, FR.map((f, j) => [XB(f), BY0 + lerp(a[j], b[j], w) * GY]), .05, [.16, .1]); S.lnBr.material.opacity = bo }
+      S.lnG.visible = grOn > 0 && bo > .01; if (S.lnG.visible) { ribbon(S.lnG, FR.map((f, j) => [XB(f), BY0 + c.GRS[j] * GY]), .035); S.lnG.material.opacity = grOn * bo }
+      /* 카메라 */
+      const cm = camAt(t); S.cam.position.set(cm[0][0], cm[1][0], cm[2][0]); S.cam.lookAt(cm[0][1], cm[1][1], cm[2][1]); S.cam.updateMatrixWorld();
+      R.render(S.sc, S.cam);
+      /* 겹침 글자 */
+      const on = (e, v) => { e.style.opacity = v; e.style.visibility = v > .01 ? 'visible' : 'hidden' };
+      on(info, 1 - ss((t - 8.6) / 1.2) + ss((t - 56.4) / 1.2)); on(leg, ss((t - 15.5) / 1.2) * (1 - ss((t - 55.4) / 1.5)));
+      leg.querySelector('.l1').style.opacity = rawOn > 0 ? 1 : .25; leg.querySelector('.l2').style.opacity = brU > 0 ? 1 : .25; leg.querySelector('.l3').style.opacity = grOn > 0 ? 1 : .25;
+      const thOn = ss((t - 5.2) / 1) * (1 - ss((t - 55.4) / 1.5)); on(gui0.querySelector('.fx-th'), thOn);
+      if (thOn > .01) drawTH(ta);
+      /* SDOF 설명 꼬리표: 4.24 Hz 진동자 */
+      const tg = ss((t - 11.2) / .8) * (1 - ss((t - 17) / .8)); on(tag, tg);
+      if (tg > .01) { const o = S.osc[J424], p = proj(o.ball.position.x, o.ball.position.y, .5); tag.style.left = (p[0] - 40) + 'px'; tag.style.top = (p[1] + 70) + 'px' }
+      const po = ss((t - T_RAW1) / .8) * (1 - ss((t - 55.4) / 1.5)); on(pk, po);
+      if (po > .01) { const p = proj(XB(FR[J424]), BY0 + c.raw[J424] * GY, BZ); pk.style.left = p[0] + 'px'; pk.style.top = p[1] + 'px'; pk.innerHTML = `<b>${FR[J424].toFixed(2)} Hz · ${c.raw[J424].toFixed(2)} g</b>` + (t >= T_GR + 1 ? `<span>${L('ground', '지반')} ${c.GRS[J424].toFixed(2)} g · ×${(c.raw[J424] / c.GRS[J424]).toFixed(1)}</span>` : '') }
+      const br = gui0.querySelector('.fx-br'), bvis = ss((t - T_BR0) / .6) * (1 - ss((t - T_GR + .5) / .8)); on(br, bvis);
+      if (bvis > .01) { const yy = BY0 + c.raw[J424] * GY + .3, a = proj(XB(FR[J424] / 1.15), yy, BZ), b = proj(XB(FR[J424] * 1.15), yy, BZ); br.style.left = a[0] + 'px'; br.style.top = a[1] + 'px'; br.style.width = (b[0] - a[0]) + 'px'; br.innerHTML = '<span>±15 %</span>' }
+      spd.textContent = ta > 0 && ta < 20 ? (t < TQ1 ? '× 0.5' : '× 1.5') : ''; on(spd, ta > 0 && ta < 20 ? 1 : 0);
+    }
+    function drawTH(ta) {
+      const g = thx, w = 696, h = 152, x0 = 4, x1 = w - 4, n = c.thG.length, yc = [h * .25, h * .75], sy = 66;
+      g.clearRect(0, 0, w, h);
+      g.strokeStyle = '#e2e8de'; g.lineWidth = 2; for (const y of yc) { g.beginPath(); g.moveTo(x0, y); g.lineTo(x1, y); g.stroke() }
+      const m = Math.floor(Math.min(1, ta / 20) * n);
+      [[c.thG, '#4a72b8', 0], [c.thR, '#e07b39', 1]].forEach(([A, col, r]) => { g.strokeStyle = col; g.lineWidth = 2; g.beginPath();
+        for (let i = 0; i < m; i++) { const x = x0 + (x1 - x0) * i / n; g.moveTo(x, yc[r] - A[i][1] * sy); g.lineTo(x, yc[r] - A[i][0] * sy) } g.stroke() });
+      if (ta > 0) { const x = x0 + (x1 - x0) * Math.min(1, ta / 20); g.strokeStyle = '#2e3a31'; g.lineWidth = 2; g.beginPath(); g.moveTo(x, 2); g.lineTo(x, h - 2); g.stroke() }
+      const f = Math.min(NF, Math.round(ta * 100));
+      gui0.querySelector('.fx-g').textContent = 'max ' + c.runG[f].toFixed(2) + ' g'; gui0.querySelector('.fx-r').textContent = 'max ' + c.runR[f].toFixed(2) + ' g';
+      gui0.querySelector('.fx-t').textContent = 't = ' + ta.toFixed(1) + ' s';
+    }
+    return { W, H, T: T_END, poster: 52, html, mount, render, cursor: [[0, -60, -60]], clicks: [], keys: [] };
+  });
+})();
