@@ -155,3 +155,7 @@ html[lang=zh] :is(.sec p,.lead,ol.howto li,.pf span),html[lang=ja] :is(.sec p,.l
 html[lang=hi] .sec p,html[lang=hi] .lead,html[lang=hi] ol.howto li{line-height:1.85}
 html[lang=ar] .sec p,html[lang=ar] .lead,html[lang=ar] ol.howto li{line-height:1.85}
 html[dir=rtl] .crumb>*,html[dir=rtl] .crumb>a>span{unicode-bidi:isolate}
+/* 개인정보처리방침(Privacy.html): 글이 길어 왼쪽 정렬, 링크는 줄바꿈 허용 */
+.sec.pol>p{text-align:left;max-width:760px}
+.sec.pol a{color:inherit;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
+html[dir=rtl] .sec.pol>p{text-align:right}

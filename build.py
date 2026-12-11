@@ -147,6 +147,12 @@ def render_seo(name, text, seo):
         # 방문자 수 집계 (GoatCounter). 쿠키를 쓰지 않고, 같은 페이지의 ?lang= 주소는 canonical 주소 하나로 묶여 집계됩니다
         out.append(f'<script data-goatcounter="https://{a(site["goatcounter"])}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>')
         out.append('<script src="home/visits.js" defer></script>')   # 바닥글에 오늘·전체 방문자 수 표시
+    if site.get("adsense"):
+        # 구글 애드센스(광고). 게시자 ID(ca-pub-숫자)만 넣으면 모든 페이지에 소유권 표시와 광고 코드가 들어갑니다.
+        # 이 코드만으로는 광고가 보이지 않습니다. 광고는 애드센스 화면의 '광고 단위'를 페이지에 넣거나 '자동 광고'를 켤 때만 나옵니다
+        pub = a(site["adsense"])
+        out.append(f'<meta name="google-adsense-account" content="{pub}">')
+        out.append(f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={pub}" crossorigin="anonymous"></script>')
     if name == "index.html":
         if site.get("google"):
             out.append(f'<meta name="google-site-verification" content="{a(site["google"])}">')

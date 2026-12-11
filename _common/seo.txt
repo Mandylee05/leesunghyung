@@ -13,12 +13,19 @@ google = AiP6P-BFLetFOqZz2Pb9SvTgHwdfiy3A9sC11JWgEMw
 naver =
 # 방문자 수 집계(GoatCounter, 무료·쿠키 없음). 계정 이름만 넣습니다 → https://계정이름.goatcounter.com 에서 통계 확인. 비우면 집계 안 함
 goatcounter = leesunghyung
+# 구글 애드센스(광고) 게시자 ID. 애드센스 화면 [계정 → 계정 정보]의 "게시자 ID"(pub-숫자) 앞에 ca- 를 붙여 넣습니다. 비우면 광고 코드를 넣지 않습니다
+# ads.txt(저장소 맨 위 폴더)의 pub-숫자도 같은 값이어야 합니다
+adsense = ca-pub-2481485017653035
 
 [index.html]
 title-en = Nuclear Equipment Seismic Qualification
 title-ko = 원자력 기기 내진검증
 en = How nuclear equipment is seismically qualified under IEEE 344 (KEPIC END 2000): floor response spectra, analysis, shake table testing, and Python and ANSYS tools.
 ko = KEPIC END 2000(IEEE 344)에 따른 원자력 기기 내진검증 과정을 소개합니다. 층응답스펙트럼, 내진해석, 내진테이블 시험과 Python·ANSYS 도구를 정리했습니다.
+
+[Privacy.html]
+en = Privacy policy of leesunghyung.com: visitor statistics without cookies (GoatCounter), Google AdSense advertising cookies, consent for visitors in Europe, and how to opt out.
+ko = leesunghyung.com 개인정보처리방침입니다. 쿠키 없는 방문자 수 집계(GoatCounter), Google AdSense 광고 쿠키, 유럽 방문자 동의, 맞춤 광고를 끄는 방법을 정리했습니다.
 
 [About.html]
 en = Personal projects and portfolio of Lee Sunghyung, an engineer in seismic qualification of nuclear equipment, with the apps made along the way.
