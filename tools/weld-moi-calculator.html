@@ -143,10 +143,10 @@ html:is([lang=en],[lang=es],[lang=fr],[lang=de],[lang=vi],[lang=id],[lang=ms]) b
 </div>
 <div class="modal" id="modal"><div class="dlg" id="dlg"></div></div>
 <script>
-/* 창이 좁아도(600~1000px) PC 배치(가로)를 그대로 두고 전체를 비례로 줄임 → 글자·창이 같이 작아짐.
+/* 창이 좁아도(600~1100px, 용접 계산기는 결과표가 잘리지 않게 1100px 기준) PC 배치(가로)를 그대로 두고 전체를 비례로 줄임 → 글자·창이 같이 작아짐.
    600px 아래(휴대폰)에서만 세로 배치. window.appZoom = 지금 축소 비율 (좌표 계산에 씀) */
 (function () {
-  var DW = 1000, MIN = 600, wrap = document.querySelector('.wrap');
+  var DW = 1100, MIN = 600, wrap = document.querySelector('.wrap');
   window.appZoom = 1;
   function layout() {
     var vw = document.documentElement.clientWidth, z = vw < DW && vw >= MIN ? vw / DW : 1;
