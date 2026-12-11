@@ -78,6 +78,16 @@ button:focus-visible{outline:2px solid var(--head);outline-offset:1px}
 .dlg .bb button{min-width:78px}
 @media(max-width:1000px){.wrap{grid-template-columns:250px minmax(0,1fr)}.right{grid-column:1/-1}.tbl{height:420px}}
 @media(max-width:620px){.wrap{grid-template-columns:1fr}.tbl{height:260px}}
+/* 언어별 글꼴·아랍어(오른쪽→왼쪽). 숫자·표·그래프는 왼쪽→오른쪽 그대로 */
+html[lang=zh] body,html[lang=zh] button{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif}
+html[lang=zt] body,html[lang=zt] button{font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif}
+html[lang=ja] body,html[lang=ja] button{font-family:"Yu Gothic UI","Yu Gothic",Meiryo,"Hiragino Sans","Noto Sans JP",sans-serif}
+html[lang=hi] body,html[lang=hi] button{font-family:"Nirmala UI","Noto Sans Devanagari",Mangal,"Segoe UI",sans-serif}
+html[lang=bn] body,html[lang=bn] button{font-family:"Nirmala UI","Noto Sans Bengali",Vrinda,"Segoe UI",sans-serif}
+html[lang=ar] body,html[lang=ar] button{font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif}
+html:is([lang=es],[lang=fr],[lang=de],[lang=vi],[lang=id],[lang=ms]) body,html:is([lang=es],[lang=fr],[lang=de],[lang=vi],[lang=id],[lang=ms]) button{font-family:"Segoe UI",Arial,"Noto Sans",sans-serif}
+[dir=rtl] .tbl,[dir=rtl] .plot,[dir=rtl] .ver,[dir=rtl] input[type=text],[dir=rtl] .rng{direction:ltr}
+[dir=rtl] #info{direction:ltr}[dir=rtl] input::placeholder{font-family:"Segoe UI",Tahoma,sans-serif;letter-spacing:0}[dir=rtl] .kv b{direction:ltr;unicode-bidi:isolate}
 </style>
 </head>
 <body>
@@ -244,7 +254,7 @@ var FFTA = (function () {
 })();
 if (typeof module !== 'undefined') module.exports = FFTA;
 </script>
-
+<script src="lang/fft.js"></script>
 <script>
 (function () {
   'use strict';
@@ -307,6 +317,23 @@ if (typeof module !== 'undefined') module.exports = FFTA;
       exdone: 'Example data (synthetic signal 0.5 G @ 2.5 Hz + 0.3 G @ 8 Hz + 0.2 G @ 25 Hz, Fs 200 Hz, 2,000 points = 10 s) was put in the table.\nPress Start to calculate.'
     }
   };
+  /* ----- 그 밖 12개 언어(중·번체·일·스·프·독·베·힌디·아랍·벵골·인니·말레이): tools/lang/fft.js 에서 읽음.
+     글은 그대로, 숫자가 들어가는 문구는 {n} 같은 자리표시 글 → 여기서 함수로 바꿈. 빠진 칸은 영어 ----- */
+  function fill(s, o) { return s.replace(/\{(\w+)\}/g, function (m, k) { return k in o ? o[k] : m }) }
+  (function (X) {
+    if (!X) return;
+    Object.keys(X).forEach(function (k) {
+      var L = X[k], o = {};
+      Object.keys(TX.en).forEach(function (key) { o[key] = typeof L[key] === 'string' && typeof TX.en[key] === 'string' ? L[key] : TX.en[key] });
+      if (L.rows) o.rows = function (n) { return fill(L.rows, { n: n.toLocaleString('en') }) };
+      if (L.cur) o.cur = function (f, a) { return fill(L.cur, { f: f, a: a }) };
+      if (L.pkrow) o.pkrow = function (f, a) { return fill(L.pkrow, { f: f, a: a }) };
+      if (L.calc) o.calc = function (r, p) { return fill(L.calc, { N: r.N.toLocaleString('en'), Fs: fmtN(r.Fs, 4), df: fmtN(r.Fs / r.N, 6), fh: fmtN(r.Fs / 2, 4), win: p.win === 'hann' ? 'Hann' : L.c_none, mean: p.mean ? L.c_on : L.c_off }) };
+      if (L.uneven) o.uneven = function (d) { return fill(L.uneven, { d: d }) };
+      if (L.cols) o.cols = function (i) { return fill(L.cols, { i: i }) };
+      TX[k] = o;
+    });
+  })(window.FFT_TX);
   var lang = 'ko';
   function T() { return TX[lang] }
   function fmtN(v, d) { return (+v.toFixed(d)).toString() }
@@ -575,9 +602,9 @@ if (typeof module !== 'undefined') module.exports = FFTA;
   }
   dlg.addEventListener('keydown', function (e) { if (e.key === 'Escape' || e.key === 'Enter') { e.preventDefault(); dlg.querySelector('.bb button').click() } });
 
-  /* ----- 언어: 홈페이지 언어(ko 면 한국어, 그 밖은 영어)를 따라감 ----- */
+  /* ----- 언어: 홈페이지 언어(14개)를 따라감, 언어 메뉴에서 바꾸면 바로 바뀜 ----- */
   function setLang(l) {
-    lang = l === 'ko' ? 'ko' : 'en'; document.documentElement.lang = lang;
+    lang = TX[l] ? l : 'en'; document.documentElement.lang = lang; document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
     document.querySelectorAll('[data-t]').forEach(function (e) { var v = T()[e.dataset.t]; if (typeof v === 'string') { e.textContent = v; e.style.whiteSpace = v.indexOf('\n') >= 0 ? 'pre-line' : '' } });
     tb.querySelector('.empty').textContent = T().empty; tb.querySelector('.empty').style.whiteSpace = 'pre-line';
     $('o_x0').placeholder = T().auto; $('o_x1').placeholder = T().auto;
@@ -586,9 +613,9 @@ if (typeof module !== 'undefined') module.exports = FFTA;
   }
   function parentLang() { try { return window.parent !== window && window.parent.document.documentElement.lang } catch (e) { return null } }
   var q = new URLSearchParams(location.search).get('lang');
-  setLang(q || parentLang() || (navigator.language || 'ko').slice(0, 2));
+  setLang(q || parentLang() || (navigator.language || 'ko').toLowerCase().replace(/^zh-(tw|hk|mo)|^zh-hant.*/, 'zt').slice(0, 2));
   try {
-    if (!q && window.parent !== window) new MutationObserver(function () { var l = parentLang(); if (l && (l === 'ko' ? 'ko' : 'en') !== lang) setLang(l) }).observe(window.parent.document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    if (!q && window.parent !== window) new MutationObserver(function () { var l = parentLang(); if (l && (TX[l] ? l : 'en') !== lang) setLang(l) }).observe(window.parent.document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   } catch (e) {}
 
   /* ----- 홈페이지 안에 넣었을 때 iframe 높이를 내용에 맞춤 ----- */
