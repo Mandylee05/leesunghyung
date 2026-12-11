@@ -95,7 +95,8 @@ html[lang=ko] .sec p,html[lang=ko] .lead,html[lang=ko] ol.howto li{word-break:ke
 .tline{display:grid;gap:14px;margin-top:6px}.tline div{display:grid;grid-template-columns:90px 1fr;gap:14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff}
 .tline b{font:600 20px "Inter Tight";color:var(--ink)}.tline span{font-size:15px;line-height:1.65;color:#3f4851}
 .appnote{display:none}
-@media(max-width:767px){.appframe{display:none}.appnote{display:block;background:#f6f7f9;border-radius:12px;padding:16px;text-align:center}}
+/* 휴대폰에서도 웹앱을 보여 줌 (웹앱이 600px 아래에서 세로 배치로 바뀜). 다시 숨기려면 아래 줄의 주석을 풀면 됨
+@media(max-width:767px){.appframe{display:none}.appnote{display:block;background:#f6f7f9;border-radius:12px;padding:16px;text-align:center}} */
 .mtoc a{flex:none}
 .cta a span{color:inherit;display:inline}
 .pg .steps::before{display:none}.pg .steps{position:static}
