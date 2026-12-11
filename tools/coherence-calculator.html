@@ -57,7 +57,25 @@ button:focus-visible{outline:2px solid var(--head);outline-offset:1px}
 .dlg .ic.w{background:#d79b00}.dlg .ic.i{background:#2f6fb5}.dlg .ic.q{background:#2f6fb5}
 .dlg .bb{display:flex;justify-content:flex-end;gap:8px;padding:10px 14px 12px}
 .dlg .bb button{min-width:78px}
+/* 설정 칸 (예전 Coherence 프로그램 설정 화면과 같은 배치: 이름 | 값 | Auto) */
+.sg{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:5px 8px;align-items:center;font-size:13px}
+.sg>b{font-weight:700;white-space:nowrap}
+.sg input[type=text],.sg select{width:100%;font:13px Consolas,"Malgun Gothic",monospace;padding:3px 5px;border:1px solid #9a968f;border-radius:2px;background:var(--paper);color:var(--ink);min-height:26px}
+.sg input[type=text]:disabled{border-color:transparent;background:transparent;color:#2f6fb5;padding-left:0}
+.sg .au{display:flex;align-items:center;gap:4px;cursor:pointer;font-size:12.5px;white-space:nowrap}
+.sg input[type=checkbox]{width:14px;height:14px;accent-color:var(--head);margin:0}
+.sg input:focus-visible,.sg select:focus-visible{outline:2px solid var(--head);outline-offset:0}
 @media(max-width:760px){.wrap{grid-template-columns:1fr}.tbl{height:200px}}
+/* 언어별 글꼴·아랍어(오른쪽→왼쪽). 숫자·표·그래프는 왼쪽→오른쪽 그대로 */
+html[lang=zh] body,html[lang=zh] button{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif}
+html[lang=zt] body,html[lang=zt] button{font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif}
+html[lang=ja] body,html[lang=ja] button{font-family:"Yu Gothic UI","Yu Gothic",Meiryo,"Hiragino Sans","Noto Sans JP",sans-serif}
+html[lang=hi] body,html[lang=hi] button{font-family:"Nirmala UI","Noto Sans Devanagari",Mangal,"Segoe UI",sans-serif}
+html[lang=bn] body,html[lang=bn] button{font-family:"Nirmala UI","Noto Sans Bengali",Vrinda,"Segoe UI",sans-serif}
+html[lang=ar] body,html[lang=ar] button{font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif}
+html:is([lang=es],[lang=fr],[lang=de],[lang=vi],[lang=id],[lang=ms]) body,html:is([lang=es],[lang=fr],[lang=de],[lang=vi],[lang=id],[lang=ms]) button{font-family:"Segoe UI",Arial,"Noto Sans",sans-serif}
+[dir=rtl] .tbl,[dir=rtl] .plot,[dir=rtl] .ver,[dir=rtl] .sg input,[dir=rtl] .sg select,[dir=rtl] input[type=text],[dir=rtl] .rng{direction:ltr}
+[dir=rtl] #info{direction:ltr}[dir=rtl] input::placeholder{font-family:"Segoe UI",Tahoma,sans-serif;letter-spacing:0}
 </style>
 </head>
 <body>
@@ -76,6 +94,16 @@ button:focus-visible{outline:2px solid var(--head);outline-offset:1px}
         <label class="r"><input type="radio" name="dir" value="XY" checked>XY</label>
         <label class="r"><input type="radio" name="dir" value="YZ">YZ</label>
         <label class="r"><input type="radio" name="dir" value="ZX">ZX</label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend data-t="set"></legend>
+      <div class="sg">
+        <b>Sampling Interval</b><input type="text" id="s_dt" value="0.005" inputmode="decimal" aria-label="Sampling Interval [s]"><label class="au"><input type="checkbox" id="a_dt">Auto</label>
+        <b>FFT Length</b><select id="s_nfft" aria-label="FFT Length"><option>64</option><option>128</option><option>256</option><option selected>512</option><option>1024</option><option>2048</option><option>4096</option><option>8192</option></select><span></span>
+        <b>Window Type</b><select id="s_win" aria-label="Window Type"><option value="hamming" selected>Hamming</option><option value="hann">Hann</option><option value="blackman">Blackman</option><option value="rectangular">Rectangular</option></select><span></span>
+        <b>Window Length</b><input type="text" id="s_np" value="512" inputmode="numeric" disabled aria-label="Window Length"><label class="au"><input type="checkbox" id="a_np" checked>Auto</label>
+        <b>Overlap</b><input type="text" id="s_ov" value="256" inputmode="numeric" disabled aria-label="Overlap"><label class="au"><input type="checkbox" id="a_ov" checked>Auto</label>
       </div>
     </fieldset>
     <div class="tlab" id="lab1"></div>
@@ -103,12 +131,11 @@ button:focus-visible{outline:2px solid var(--head);outline-offset:1px}
 <div class="dlg" id="dlg" role="dialog" aria-modal="true"><div class="box"><div class="tt"></div><div class="mm"><span class="ic"></span><span class="tx"></span></div><div class="bb"></div></div></div>
 
 <script id="engine">
-/* ===== 계산 엔진: 원본 Coherence_Function_Kor.py (Ver 1.2) 를 그대로 옮김 =====
-   scipy.signal.coherence(x, y, fs, nperseg=min(N,400), noverlap=min(nperseg//2,200),
-                          window=scipy.signal.windows.hamming(nperseg))   (대칭 Hamming)
+/* ===== 계산 엔진: 파이썬 Coherence_Function_Kor.py (Ver 1.2) 의 검사·계산 방식 + 설정 칸 =====
+   scipy.signal.coherence(x, y, fs=1/dt, window=scipy.signal.windows.<종류>(nperseg) (대칭형), nperseg, noverlap, nfft)
    기본값: detrend='constant'(구간마다 평균 제거), scaling='density', 단측 스펙트럼, 구간 평균(mean)
    Cxy = |Pxy|^2 / Pxx / Pyy
-   원본과 다른 점 하나: fs 를 200 Hz 고정 대신 시간열에서 1/dt 로 구함 (사용자 결정 2026-12-11, dt 0.005 s 면 원본과 같음) */
+   붙여넣기 검사(2열, 숫자, 행 수, 시간 간격 atol 1e-3, 시작·끝 시간)는 파이썬 원본과 같음 */
 var COH = (function () {
   'use strict';
   /* np.isclose(a, b, atol) : |a-b| <= atol + rtol*|b|, rtol = 1e-5 */
@@ -129,31 +156,43 @@ var COH = (function () {
     }
     return null;
   }
-  /* scipy.signal.windows.hamming(M) (sym=True): 0.54 + 0.46*cos(linspace(-pi, pi, M)) */
-  function hamming(M) {
-    var w = new Float64Array(M); if (M === 1) { w[0] = 1; return w }
+  /* scipy.signal.windows.<종류>(M) (sym=True, MATLAB hamming(M) 과 같은 대칭형): fac = linspace(-pi, pi, M)
+     hamming 0.54+0.46cos, hann 0.5+0.5cos, blackman 0.42+0.5cos+0.08cos2, rectangular(boxcar) 1 */
+  var WIN = { hamming: [0.54, 0.46], hann: [0.5, 0.5], blackman: [0.42, 0.5, 0.08], rectangular: [1] };
+  function window_(type, M) {
+    var a = WIN[type] || WIN.hamming, w = new Float64Array(M); if (M === 1) { w[0] = 1; return w }
     var step = (2 * Math.PI) / (M - 1);
-    for (var k = 0; k < M; k++) { var fac = k === M - 1 ? Math.PI : -Math.PI + k * step; w[k] = 0.54 + 0.46 * Math.cos(fac) }
+    for (var k = 0; k < M; k++) { var fac = k === M - 1 ? Math.PI : -Math.PI + k * step, v = 0; for (var j = 0; j < a.length; j++) v += a[j] * Math.cos(j * fac); w[k] = v }
     return w;
   }
-  /* 계산. fsMode: 'dt' = 시간열에서 fs=1/dt (웹판), 'fixed' = 원본처럼 200 Hz */
-  function compute(t1, x, t2, y, fsMode) {
+  function hamming(M) { return window_('hamming', M) }
+  /* 계산 = scipy.signal.coherence(x, y, fs=1/dt, window=windows.<종류>(nperseg), nperseg, noverlap, nfft)
+     기본 설정(사용자 지정 2026-12-11, 예전 Coherence 프로그램 설정값): dt 0.005 s 직접 입력, FFT Length 512, Hamming,
+     Window Length = FFT Length(Auto), Overlap = Window Length/2(Auto)
+     opt = { dt: 직접 입력한 시간 간격(없으면 시간열에서 구함), nfft, win, nperseg, noverlap } */
+  function compute(t1, x, t2, y, opt) {
+    opt = opt || {};
     var n = x.length;
     if (n < 2 || y.length < 2 || n !== y.length || t1.length !== n || t2.length !== y.length) return { err: 'short' };
     if (!allcloseDiff(t1, 1e-3)) return { err: 'dt1' };
     if (!allcloseDiff(t2, 1e-3)) return { err: 'dt2' };
     if (!isclose(t1[0], t2[0], 1e-3)) return { err: 't0' };
     if (!isclose(t1[n - 1], t2[n - 1], 1e-3)) return { err: 't1' };
-    var dt = (t1[n - 1] - t1[0]) / (n - 1);
-    var fs = fsMode === 'fixed' ? 200.0 : 1 / dt;
-    if (!(fs > 0) || !isFinite(fs)) return { err: 'dt0' };
-    var nperseg = Math.min(n, 400), noverlap = Math.min(Math.floor(nperseg / 2), 200);
-    if (nperseg <= noverlap) noverlap = Math.floor(nperseg / 2);
-    var win = hamming(nperseg), hop = nperseg - noverlap, nseg = Math.floor((n - noverlap) / hop);
-    var nf = Math.floor(nperseg / 2) + 1, M = nperseg, i, k;
-    /* 회전인자 표 e^{-j 2 pi m / M}, m = (n*k) mod M → 직접 DFT (numpy rfft 와 같은 값) */
-    var C = new Float64Array(M), S = new Float64Array(M);
-    for (var m = 0; m < M; m++) { C[m] = Math.cos(2 * Math.PI * m / M); S[m] = -Math.sin(2 * Math.PI * m / M) }
+    var dtData = (t1[n - 1] - t1[0]) / (n - 1);
+    if (!(dtData > 0) || !isFinite(dtData)) return { err: 'dt0' };
+    var manual = opt.dt != null, dt = manual ? +opt.dt : dtData;
+    if (!(dt > 0) || !isFinite(dt)) return { err: 'dtv' };
+    var fs = 1 / dt;
+    var L = Math.round(opt.nfft || 512), M = opt.nperseg != null ? Math.round(opt.nperseg) : L, noverlap = opt.noverlap != null ? Math.round(opt.noverlap) : Math.floor(M / 2);
+    if (!(M >= 2)) return { err: 'np' };
+    if (M > L) return { err: 'np_nfft' };
+    if (!(noverlap >= 0 && noverlap < M)) return { err: 'ov' };
+    if (M > n) return { err: 'np_n' };
+    var win = window_(opt.win || 'hamming', M), hop = M - noverlap, nseg = Math.floor((n - noverlap) / hop);
+    var nf = Math.floor(L / 2) + 1, i, k;
+    /* 회전인자 표 e^{-j 2 pi m / L}, m = (i*k) mod L → 길이 M 구간을 L 점(0 채움)으로 직접 DFT (numpy rfft(n=L) 과 같은 값) */
+    var C = new Float64Array(L), S = new Float64Array(L);
+    for (var m = 0; m < L; m++) { C[m] = Math.cos(2 * Math.PI * m / L); S[m] = -Math.sin(2 * Math.PI * m / L) }
     var pxx = new Float64Array(nf), pyy = new Float64Array(nf), pr = new Float64Array(nf), pim = new Float64Array(nf);
     var sx = new Float64Array(M), sy = new Float64Array(M);
     for (var s = 0; s < nseg; s++) {
@@ -163,7 +202,7 @@ var COH = (function () {
       for (i = 0; i < M; i++) { sx[i] = (x[o + i] - mx) * win[i]; sy[i] = (y[o + i] - my) * win[i] }
       for (k = 0; k < nf; k++) {
         var xr = 0, xi = 0, yr = 0, yi = 0, idx = 0;
-        for (i = 0; i < M; i++) { var c = C[idx], sn = S[idx]; xr += sx[i] * c; xi += sx[i] * sn; yr += sy[i] * c; yi += sy[i] * sn; idx += k; if (idx >= M) idx -= M }
+        for (i = 0; i < M; i++) { var c = C[idx], sn = S[idx]; xr += sx[i] * c; xi += sx[i] * sn; yr += sy[i] * c; yi += sy[i] * sn; idx += k; if (idx >= L) idx -= L }
         pxx[k] += xr * xr + xi * xi; pyy[k] += yr * yr + yi * yi;
         pr[k] += xr * yr + xi * yi; pim[k] += xr * yi - xi * yr;     // conj(X)*Y
       }
@@ -171,14 +210,16 @@ var COH = (function () {
     var sw = 0; for (i = 0; i < M; i++) sw += win[i] * win[i];
     var scale = 1 / (fs * sw), f = new Float64Array(nf), coh = new Float64Array(nf);
     for (k = 0; k < nf; k++) {
-      var two = (k > 0 && (M % 2 === 1 || k < nf - 1)) ? 2 : 1, g = scale * two / nseg;
+      var two = (k > 0 && (L % 2 === 1 || k < nf - 1)) ? 2 : 1, g = scale * two / nseg;
       var Pxx = pxx[k] * g, Pyy = pyy[k] * g, Pr = pr[k] * g, Pi = pim[k] * g;
-      f[k] = k * fs / M;
+      f[k] = k * fs / L;
       coh[k] = (Pr * Pr + Pi * Pi) / Pxx / Pyy;
     }
-    var best = -1;  // f <= 50 중 최대 (np.argmax: 같은 값이면 앞쪽, NaN 이 있으면 그 위치)
-    for (k = 0; k < nf; k++) { if (!(f[k] <= 50)) continue; if (coh[k] !== coh[k]) { best = k; break } if (best < 0 || coh[k] > coh[best]) best = k }
-    return { f: f, coh: coh, fs: fs, dt: dt, nperseg: nperseg, noverlap: noverlap, nseg: nseg,
+    /* 최대값: 그래프 범위 0.5~50 Hz 안에서 찾음 (파이썬 원본은 0 Hz 포함 f<=50. 0 Hz 는 구간 평균을 빼서 Rectangular 창이면 반올림 잡음만 남음)
+       np.argmax 처럼 같은 값이면 앞쪽, NaN 이 있으면 그 위치 */
+    var best = -1;
+    for (k = 0; k < nf; k++) { if (!(f[k] >= 0.5 && f[k] <= 50)) continue; if (coh[k] !== coh[k]) { best = k; break } if (best < 0 || coh[k] > coh[best]) best = k }
+    return { f: f, coh: coh, fs: fs, dt: dt, dtData: dtData, manual: manual, nfft: L, win: opt.win || 'hamming', nperseg: M, noverlap: noverlap, nseg: nseg,
              maxf: best >= 0 ? f[best] : null, maxv: best >= 0 ? coh[best] : null };
   }
   /* 파이썬 float() 과 같은 규칙으로 숫자 읽기 (앞뒤 공백, 1e-3, inf, nan, 1_000). 숫자가 아니면 undefined */
@@ -190,11 +231,11 @@ var COH = (function () {
     if (/^[+-]?nan$/.test(l)) return NaN;
     return undefined;
   }
-  return { compute: compute, pasteCheck: pasteCheck, hamming: hamming, pyFloat: pyFloat, isclose: isclose };
+  return { compute: compute, pasteCheck: pasteCheck, hamming: hamming, window: window_, WIN: Object.keys(WIN), pyFloat: pyFloat, isclose: isclose };
 })();
 if (typeof module !== 'undefined') module.exports = COH;
 </script>
-
+<script src="lang/coherence.js"></script>
 <script>
 (function () {
   'use strict';
@@ -207,8 +248,8 @@ if (typeof module !== 'undefined') module.exports = COH;
       rows: function (n) { return n.toLocaleString() + '행' },
       fmt: 'Excel에서 데이터를 복사하여 붙여넣는 경우 반드시 서식을 제거하거나 소숫점 자리가 충분히 표현된 데이터를 붙여넣습니다.\n예시) 소숫점 6자리, 음수는 (-)로 표현된 데이터 (O) / 소숫점 2자리, 음수는 빨강으로 표현된 데이터 (X)',
       run: '실행', copy: '그래프 복사', reset: '초기화', ex: '예제 데이터 넣기',
-      about: '서버·AI 없이 이 브라우저 안에서만 계산합니다. 붙여넣은 데이터는 어디에도 전송되지 않습니다.\n계산식은 파이썬 원본(scipy.signal.coherence, Hamming 400점, 50 % Overlap)과 같습니다.',
-      calc: function (r) { return '<b>fs</b> ' + fmtN(r.fs, 4) + ' Hz · <b>dt</b> ' + fmtN(r.dt, 6) + ' s · <b>Hamming</b> ' + r.nperseg + '점 · <b>Overlap</b> ' + r.noverlap + '점 · <b>구간</b> ' + r.nseg + '개 · <b>Δf</b> ' + fmtN(r.fs / r.nperseg, 4) + ' Hz' },
+      about: '서버·AI 없이 이 브라우저 안에서만 계산합니다. 붙여넣은 데이터는 어디에도 전송되지 않습니다.\n계산식은 scipy.signal.coherence(Welch 방법)와 같고, 기본 설정은 예전 Coherence 프로그램 설정값(FFT Length 512, Hamming, Overlap 256)입니다.',
+      calc: function (r) { return '<b>fs</b> ' + fmtN(r.fs, 4) + ' Hz · <b>dt</b> ' + fmtN(r.dt, 6) + ' s · <b>' + winName(r.win) + '</b> ' + r.nperseg + '점 · <b>Overlap</b> ' + r.noverlap + '점 · <b>구간</b> ' + r.nseg + '개 · <b>FFT</b> ' + r.nfft + ' · <b>Δf</b> ' + fmtN(r.fs / r.nfft, 4) + ' Hz' },
       one: ' · 구간이 1개라 Coherence가 모든 주파수에서 1이 됩니다(데이터가 짧음)',
       t_warn: '데이터 오류', t_val: '유효성 검사 실패', t_info: '정보', t_egg: '이스터에그', t_ok: '확인', t_q: '확인', yes: '예', no: '아니오',
       t_cdone: '복사 완료', t_cfail: '복사 불가', t_reset: '초기화 완료',
@@ -219,11 +260,18 @@ if (typeof module !== 'undefined') module.exports = COH;
       e_t0: '두 데이터의 시작 시간이 일치하지 않습니다.', e_t1: '두 데이터의 끝 시간이 일치하지 않습니다.',
       e_short: '계산에 필요한 데이터가 부족하거나\n두 데이터 세트(시간/값 포함)의 길이가 일치하지 않습니다.',
       e_dt0: '시간 간격이 0이거나 시간이 거꾸로 되어 있습니다.',
+      set: 'Coherence(FFT) 설정',
+      e_dtv: 'Sampling Interval 값이 올바르지 않습니다.\n0보다 큰 숫자(초)를 넣습니다.',
+      e_np: 'Window Length는 2 이상의 정수여야 합니다.',
+      e_npnfft: 'Window Length({np})는 FFT Length({nf})보다 클 수 없습니다.',
+      e_ov: 'Overlap은 0 이상, Window Length({np})보다 작은 정수여야 합니다.',
+      e_npn: '데이터 점 수({n})가 Window Length({np})보다 적습니다.\nFFT Length나 Window Length를 줄여야 합니다.',
+      dtdiff: ' · 시간열 간격 {d} s가 Sampling Interval과 다릅니다',
       clr2: '\n두 테이블의 내용이 초기화됩니다.',
       copied: '그래프가 클립보드에 복사되었습니다!', saved: '클립보드 복사가 막혀 있어 그래프를 PNG 파일로 저장했습니다.',
       nocopy: '복사할 그래프가 없습니다.\n먼저 데이터를 입력하고 실행하세요.',
       askreset: '모든 데이터를 초기화하시겠습니까?', resetdone: '모든 데이터가 초기화되었습니다.',
-      info: 'Ver. 1.0 Coherence 계산 프로그램 제작\n\nVer. 1.1 시간간격 차이 감지 완화(소숫점 3자리)\n\nVer. 1.2 붙여넣기(서식제거) 경고문 추가\n\nWeb 판: 브라우저에서 계산, 샘플링 주파수는 시간 간격에서 계산(fs = 1/dt)',
+      info: 'Ver. 1.0 Coherence 계산 프로그램 제작\n\nVer. 1.1 시간간격 차이 감지 완화(소숫점 3자리)\n\nVer. 1.2 붙여넣기(서식제거) 경고문 추가\n\nWeb 판: 브라우저에서 계산, 설정 칸(Sampling Interval, FFT Length, Window Type, Window Length, Overlap) 추가',
       egg: '만든이 : 이성형',
       exdone: '예제 데이터(합성 지진 가속도 20 s, dt 0.005 s, X·Y PGA 0.30 g, Z PGA 0.20 g, 서로 독립)를 두 표에 넣었습니다.\n실행 버튼을 누르면 계산합니다.'
     },
@@ -234,8 +282,8 @@ if (typeof module !== 'undefined') module.exports = COH;
       rows: function (n) { return n.toLocaleString('en') + ' rows' },
       fmt: 'When pasting data copied from Excel, remove the cell formatting or make sure enough decimal places are shown.\nExample) 6 decimal places with negative values shown as (-) (O) / 2 decimal places with negative values shown in red (X)',
       run: 'Run', copy: 'Copy Graph', reset: 'Reset', ex: 'Load example data',
-      about: 'Everything is calculated inside this browser, with no server and no AI. Pasted data is never sent anywhere.\nThe calculation is the same as the Python original (scipy.signal.coherence, Hamming 400 points, 50 % overlap).',
-      calc: function (r) { return '<b>fs</b> ' + fmtN(r.fs, 4) + ' Hz · <b>dt</b> ' + fmtN(r.dt, 6) + ' s · <b>Hamming</b> ' + r.nperseg + ' pts · <b>Overlap</b> ' + r.noverlap + ' pts · <b>Segments</b> ' + r.nseg + ' · <b>Δf</b> ' + fmtN(r.fs / r.nperseg, 4) + ' Hz' },
+      about: 'Everything is calculated inside this browser, with no server and no AI. Pasted data is never sent anywhere.\nThe calculation is the same as scipy.signal.coherence (Welch method). The default settings are those of the earlier Coherence program (FFT Length 512, Hamming, Overlap 256).',
+      calc: function (r) { return '<b>fs</b> ' + fmtN(r.fs, 4) + ' Hz · <b>dt</b> ' + fmtN(r.dt, 6) + ' s · <b>' + winName(r.win) + '</b> ' + r.nperseg + ' pts · <b>Overlap</b> ' + r.noverlap + ' pts · <b>Segments</b> ' + r.nseg + ' · <b>FFT</b> ' + r.nfft + ' · <b>Δf</b> ' + fmtN(r.fs / r.nfft, 4) + ' Hz' },
       one: ' · Only one segment, so the coherence is 1 at every frequency (data too short)',
       t_warn: 'Data Error', t_val: 'Validation Failed', t_info: 'Information', t_egg: 'Easter Egg', t_ok: 'OK', t_q: 'Confirm', yes: 'Yes', no: 'No',
       t_cdone: 'Copied', t_cfail: 'Cannot Copy', t_reset: 'Reset Complete',
@@ -246,18 +294,42 @@ if (typeof module !== 'undefined') module.exports = COH;
       e_t0: 'The start times of the two data sets do not match.', e_t1: 'The end times of the two data sets do not match.',
       e_short: 'There is not enough data for the calculation, or the two data sets\n(time/value) have different lengths.',
       e_dt0: 'The time step is zero or the time runs backwards.',
+      set: 'Coherence (FFT) settings',
+      e_dtv: 'The Sampling Interval is not valid.\nEnter a number greater than 0 (seconds).',
+      e_np: 'Window Length must be an integer of 2 or more.',
+      e_npnfft: 'Window Length ({np}) cannot be larger than FFT Length ({nf}).',
+      e_ov: 'Overlap must be an integer from 0 up to less than Window Length ({np}).',
+      e_npn: 'The number of data points ({n}) is smaller than Window Length ({np}).\nReduce the FFT Length or Window Length.',
+      dtdiff: ' · The time column interval ({d} s) differs from the Sampling Interval',
       clr2: '\nBoth tables will be cleared.',
       copied: 'The graph has been copied to the clipboard!', saved: 'Clipboard access is blocked, so the graph was saved as a PNG file.',
       nocopy: 'There is no graph to copy.\nEnter the data and run the calculation first.',
       askreset: 'Do you want to reset all data?', resetdone: 'All data has been reset.',
-      info: 'Ver. 1.0 Coherence calculation program\n\nVer. 1.1 Relaxed time step check (3 decimal places)\n\nVer. 1.2 Added paste (remove formatting) warning\n\nWeb version: runs in the browser, sampling frequency taken from the time step (fs = 1/dt)',
+      info: 'Ver. 1.0 Coherence calculation program\n\nVer. 1.1 Relaxed time step check (3 decimal places)\n\nVer. 1.2 Added paste (remove formatting) warning\n\nWeb version: runs in the browser, settings added (Sampling Interval, FFT Length, Window Type, Window Length, Overlap)',
       egg: 'Made by : Lee Sunghyung',
       exdone: 'Example data (synthetic seismic accelerations, 20 s, dt 0.005 s, X·Y PGA 0.30 g, Z PGA 0.20 g, mutually independent) was put in both tables.\nPress Run to calculate.'
     }
   };
+  /* ----- 그 밖 12개 언어(중·번체·일·스·프·독·베·힌디·아랍·벵골·인니·말레이): tools/lang/coherence.js 에서 읽음.
+     글은 그대로, 숫자가 들어가는 문구는 {n} 같은 자리표시 글 → 여기서 함수로 바꿈. 빠진 칸은 영어 ----- */
+  function fill(s, o) { return s.replace(/\{(\w+)\}/g, function (m, k) { return k in o ? o[k] : m }) }
+  (function (X) {
+    if (!X) return;
+    Object.keys(X).forEach(function (k) {
+      var L = X[k], o = {};
+      Object.keys(TX.en).forEach(function (key) { o[key] = typeof L[key] === 'string' && typeof TX.en[key] === 'string' ? L[key] : TX.en[key] });
+      if (L.lab_d) { var d = function (c) { return fill(L.lab_d, { d: c }) }; o.lab = { XY: [d('X'), d('Y')], YZ: [d('Y'), d('Z')], ZX: [d('Z'), d('X')] } }
+      if (L.rows) o.rows = function (n) { return fill(L.rows, { n: n.toLocaleString('en') }) };
+      if (L.calc) o.calc = function (r) { return fill(L.calc, { fs: fmtN(r.fs, 4), dt: fmtN(r.dt, 6), win: winName(r.win), np: r.nperseg, no: r.noverlap, ns: r.nseg, nf: r.nfft, df: fmtN(r.fs / r.nfft, 4) }) };
+      if (L.nonnum) o.nonnum = function (c) { return fill(L.nonnum, { c: c }) };
+      if (L.e_dt) o.e_dt = function (l) { return fill(L.e_dt, { l: l }) };
+      TX[k] = o;
+    });
+  })(window.COH_TX);
   var lang = 'ko';
   function T() { return TX[lang] }
   function fmtN(v, d) { return (+v.toFixed(d)).toString() }
+  function winName(w) { return { hamming: 'Hamming', hann: 'Hann', blackman: 'Blackman', rectangular: 'Rectangular' }[w] || w }
 
   /* ----- 표 ----- */
   var TB = [mkTable('t1', 'c1'), mkTable('t2', 'c2')];
@@ -280,7 +352,7 @@ if (typeof module !== 'undefined') module.exports = COH;
   }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c] }) }
   function clearTable(t) { t.rows = []; t.done = false; t.body.scrollTop = 0; draw(t) }
-  function clearAll() { TB.forEach(clearTable); labels() }
+  function clearAll() { TB.forEach(clearTable); labels(); if (window.__cohSync) window.__cohSync() }
   /* 원본 get_table_data: 빈 칸·숫자 아닌 칸은 건너뜀 */
   function col(t, c) { var out = []; t.rows.forEach(function (r) { var s = r[c]; if (s != null && s.trim()) { var v = COH.pyFloat(s); if (v !== undefined) out.push(v) } }); return out }
 
@@ -309,7 +381,7 @@ if (typeof module !== 'undefined') module.exports = COH;
       }
       if (e) { msg('w', T().t_val, e + T().clr2, clearAll); return }
     }
-    t.done = true; labels();
+    t.done = true; labels(); syncSet();
   }
 
   /* ----- 방향 선택·표 제목 ----- */
@@ -363,15 +435,49 @@ if (typeof module !== 'undefined') module.exports = COH;
 
   /* ----- 실행 (원본 compute_and_plot) ----- */
   function run() {
-    var a = TB[0], b = TB[1], r = COH.compute(col(a, 0), col(a, 1), col(b, 0), col(b, 1), 'dt');
+    var a = TB[0], b = TB[1], o = opts();
+    if (o.err) { msg('w', T().t_val, o.err); return }
+    var r = COH.compute(col(a, 0), col(a, 1), col(b, 0), col(b, 1), o);
+    if (/^(dtv|np|np_nfft|ov|np_n)$/.test(r.err)) {     // 설정 오류: 표는 그대로 둠
+      var tv = { np: o.nperseg != null ? o.nperseg : o.nfft, nf: o.nfft, n: col(a, 1).length };
+      msg('w', T().t_val, fill({ dtv: T().e_dtv, np: T().e_np, np_nfft: T().e_npnfft, ov: T().e_ov, np_n: T().e_npn }[r.err], tv)); return;
+    }
     if (r.err) {
       var m = { short: T().e_short, dt1: T().e_dt(labText(0)), dt2: T().e_dt(labText(1)), t0: T().e_t0, t1: T().e_t1, dt0: T().e_dt0 }[r.err];
       msg('w', T().t_val, m, clearAll); return;
     }
-    R = r; title = { XY: 'Cross Coherence between X and Y', YZ: 'Cross Coherence between Y and Z', ZX: 'Cross Coherence between Z and X' }[dir()];
+    R = r; window.__cohLast = r; title = { XY: 'Cross Coherence between X and Y', YZ: 'Cross Coherence between Y and Z', ZX: 'Cross Coherence between Z and X' }[dir()];
     plot(); calcLine();
   }
-  function calcLine() { document.getElementById('calc').innerHTML = R ? T().calc(R) + (R.nseg === 1 ? esc(T().one) : '') : '' }
+  function calcLine() {
+    var dd = R && R.manual && Math.abs(R.dt - R.dtData) > 1e-6 * Math.max(R.dt, R.dtData) + 1e-9;   // 직접 넣은 dt 가 시간열과 다를 때 알림
+    document.getElementById('calc').innerHTML = R ? T().calc(R) + (R.nseg === 1 ? esc(T().one) : '') + (dd ? '<span style="color:#b26a00">' + esc(fill(T().dtdiff, { d: fmtN(R.dtData, 6) })) + '</span>' : '') : '';
+  }
+
+  /* ----- 설정 칸: Auto 면 회색 글자 대신 파란 값(자동 계산값), 끄면 직접 입력 ----- */
+  var SE = { dt: document.getElementById('s_dt'), adt: document.getElementById('a_dt'), nfft: document.getElementById('s_nfft'), win: document.getElementById('s_win'),
+             np: document.getElementById('s_np'), anp: document.getElementById('a_np'), ov: document.getElementById('s_ov'), aov: document.getElementById('a_ov') };
+  var manualDt = '0.005';
+  function intOf(s) { var v = COH.pyFloat(String(s)); return v !== undefined && isFinite(v) && Math.floor(v) === v ? v : NaN }
+  function syncSet() {
+    var nf = +SE.nfft.value;
+    if (SE.anp.checked) SE.np.value = nf;
+    var np = intOf(SE.np.value);
+    if (SE.aov.checked) SE.ov.value = np >= 0 ? Math.floor(np / 2) : '';
+    if (SE.adt.checked) { var t = col(TB[0], 0); SE.dt.value = t.length > 1 ? fmtN((t[t.length - 1] - t[0]) / (t.length - 1), 6) : '' }
+    SE.np.disabled = SE.anp.checked; SE.ov.disabled = SE.aov.checked; SE.dt.disabled = SE.adt.checked;
+  }
+  SE.adt.addEventListener('change', function () { if (SE.adt.checked) manualDt = SE.dt.value; else SE.dt.value = manualDt; syncSet() });
+  [SE.nfft, SE.win, SE.anp, SE.aov].forEach(function (e) { e.addEventListener('change', syncSet) });
+  SE.np.addEventListener('input', syncSet);
+  function opts() {
+    syncSet();
+    var o = { nfft: +SE.nfft.value, win: SE.win.value };
+    if (!SE.adt.checked) { var d = COH.pyFloat(SE.dt.value); o.dt = d === undefined ? NaN : d }
+    if (!SE.anp.checked) { o.nperseg = intOf(SE.np.value); if (!(o.nperseg >= 2)) return { err: T().e_np } }
+    if (!SE.aov.checked) { o.noverlap = intOf(SE.ov.value); var m = o.nperseg != null ? o.nperseg : o.nfft; if (!(o.noverlap >= 0 && o.noverlap < m)) return { err: fill(T().e_ov, { np: m }) } }
+    return o;
+  }
   document.getElementById('run').addEventListener('click', run);
 
   /* ----- 그래프 복사 ----- */
@@ -429,7 +535,7 @@ if (typeof module !== 'undefined') module.exports = COH;
       for (var n = 0; n < s.length; n++) rows.push([(n * 0.005).toFixed(3), s[n].toFixed(8)]);
       TB[i].rows = rows; TB[i].done = true; TB[i].body.scrollTop = 0; draw(TB[i]);
     });
-    labels(); msg('i', T().t_info, T().exdone);
+    labels(); syncSet(); msg('i', T().t_info, T().exdone);
   });
 
   /* ----- 메시지 창 ----- */
@@ -446,9 +552,9 @@ if (typeof module !== 'undefined') module.exports = COH;
   }
   dlg.addEventListener('keydown', function (e) { if (e.key === 'Escape') { var bs = dlg.querySelectorAll('.bb button'); bs[bs.length - 1].click() } });
 
-  /* ----- 언어: 홈페이지 언어(ko 면 한국어, 그 밖은 영어)를 따라감 ----- */
+  /* ----- 언어: 홈페이지 언어(14개)를 따라감, 언어 메뉴에서 바꾸면 바로 바뀜 ----- */
   function setLang(l) {
-    lang = l === 'ko' ? 'ko' : 'en'; document.documentElement.lang = lang;
+    lang = TX[l] ? l : 'en'; document.documentElement.lang = lang; document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
     document.title = T().title;
     document.querySelectorAll('[data-t]').forEach(function (e) { var v = T()[e.dataset.t]; if (typeof v === 'string') { e.textContent = v; e.style.whiteSpace = v.indexOf('\n') >= 0 ? 'pre-line' : '' } });
     TB.forEach(function (t) { t.empty.textContent = T().empty; t.empty.style.whiteSpace = 'pre-line'; draw(t) });
@@ -456,14 +562,15 @@ if (typeof module !== 'undefined') module.exports = COH;
   }
   function parentLang() { try { return window.parent !== window && window.parent.document.documentElement.lang } catch (e) { return null } }
   var q = new URLSearchParams(location.search).get('lang');
-  setLang(q || parentLang() || (navigator.language || 'ko').slice(0, 2));
+  setLang(q || parentLang() || (navigator.language || 'ko').toLowerCase().replace(/^zh-(tw|hk|mo)|^zh-hant.*/, 'zt').slice(0, 2));
   try {
-    if (!q && window.parent !== window) new MutationObserver(function () { var l = parentLang(); if (l && (l === 'ko' ? 'ko' : 'en') !== lang) setLang(l) }).observe(window.parent.document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    if (!q && window.parent !== window) new MutationObserver(function () { var l = parentLang(); if (l && (TX[l] ? l : 'en') !== lang) setLang(l) }).observe(window.parent.document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   } catch (e) {}
 
   /* ----- 홈페이지 안에 넣었을 때 iframe 높이를 내용에 맞춤 ----- */
   function fit() { try { var fe = window.frameElement; if (fe) fe.style.height = Math.ceil(document.querySelector('.wrap').getBoundingClientRect().height + 2) + 'px' } catch (e) {} }
 
+  window.__cohSync = syncSet; syncSet();
   plot(); fit();
   window.addEventListener('load', function () { plot(); fit() });
 })();
