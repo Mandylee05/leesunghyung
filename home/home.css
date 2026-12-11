@@ -296,3 +296,17 @@ body.vmaxon{overflow:hidden}
 
 /* 프로젝트 목록 잘림 표시: 더 내려 볼 항목이 있으면 아래쪽을 흐리게 (home.js 가 끝에 닿으면 .end) */
 @media(min-width:1025px){.list{-webkit-mask-image:linear-gradient(#000 calc(100% - 30px),transparent);mask-image:linear-gradient(#000 calc(100% - 30px),transparent)}.list.end{-webkit-mask-image:none;mask-image:none}}
+
+/* ===== 상단 바: 메뉴를 화면 정중앙에 (2026-12-11) =====
+   머리글 = [로고] [메뉴] [.tr = 검색·언어·☰] 세 칸. 양쪽 칸을 같은 폭(1fr)으로 두어 메뉴가 화면 가운데(본문 제목과 같은 중심선)에 옵니다.
+   긴 언어(스페인어·독일어 등)로 자리가 모자라면 양쪽 칸이 글자 폭까지 줄고, 메뉴는 겹치지 않게 조금 옆으로 밀립니다.
+   1024px 이하(태블릿·휴대폰)는 메뉴가 ☰ 안에 있어 예전 배치 그대로. */
+.top .tr{display:flex;align-items:center;gap:8px;flex:none;margin-inline-start:auto}
+.top .tr .lang{margin-left:0}
+@media(min-width:1025px){
+ .top{display:grid;grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr);column-gap:18px}
+ .top .brand{justify-self:start}
+ .top .hnav{margin:0}
+ .top .tr{gap:18px;justify-self:end;margin:0}
+ .top .search{margin-left:0}
+}
