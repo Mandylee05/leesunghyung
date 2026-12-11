@@ -5,7 +5,7 @@
    - GoatCounter 가 숫자를 최대 4시간 캐시하므로 방금 들어온 방문은 조금 늦게 반영될 수 있습니다. */
 (function () {
   var L = {en:["Today","Total"], ko:["오늘","전체"], zh:["今日","总计"], ja:["今日","累計"], es:["Hoy","Total"],
-           fr:["Aujourd’hui","Total"], de:["Heute","Gesamt"], vi:["Hôm nay","Tổng"], hi:["आज","कुल"], ar:["اليوم","الإجمالي"], bn:["আজ","মোট"], id:["Hari ini","Total"], ms:["Hari ini","Jumlah"]};
+           fr:["Aujourd’hui","Total"], de:["Heute","Gesamt"], vi:["Hôm nay","Tổng"], hi:["आज","कुल"], ar:["اليوم","الإجمالي"], bn:["আজ","মোট"], id:["Hari ini","Total"], ms:["Hari ini","Jumlah"], zt:["今日","總計"]};
   function run() {
     var s = document.querySelector("script[data-goatcounter]"), foot = document.querySelector(".foot");
     if (!s || !foot || foot.querySelector(".vc")) return;

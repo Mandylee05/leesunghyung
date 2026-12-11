@@ -19,13 +19,14 @@
     ar: ['المخطط', 'نموذج ثلاثي الأبعاد', 'Mesh', 'شروط الحدود', 'Modal', 'إدخال RRS', 'طيف الاستجابة', 'الإجهادات', 'التقييم'],
     bn: ['ড্রয়িং', '3D মডেল', 'Mesh', 'বাউন্ডারি কন্ডিশন', 'Modal', 'RRS ইনপুট', 'রেসপন্স স্পেকট্রাম', 'স্ট্রেস', 'মূল্যায়ন'],
     id: ['Gambar', 'Model 3D', 'Mesh', 'Kondisi batas', 'Modal', 'Input RRS', 'Spektrum respons', 'Tegangan', 'Evaluasi'],
+    zt: ['圖面', '3D 模型', 'Mesh', '邊界條件', 'Modal 分析', 'RRS 輸入', '反應譜分析', '應力', '判定'],
     ms: ['Lukisan', 'Model 3D', 'Mesh', 'Keadaan sempadan', 'Modal', 'Input RRS', 'Spektrum sambutan', 'Tegasan', 'Penilaian']
   };
   const W = {
-    pass: { en: 'Pass', ko: '합격', zh: '合格', ja: '合格', es: 'Aprobado', fr: 'Conforme', de: 'Bestanden', vi: 'Đạt', hi: 'पास', ar: 'مقبول', bn: 'উত্তীর্ণ', id: 'Lulus', ms: 'Lulus' },
-    run: { en: 'solving', ko: '계산 중', zh: '计算中', ja: '計算中', es: 'calculando', fr: 'calcul', de: 'Berechnung', vi: 'đang tính', hi: 'गणना जारी', ar: 'قيد الحساب', bn: 'গণনা চলছে', id: 'menghitung', ms: 'mengira' },
-    eval: { en: 'evaluating', ko: '판정 중', zh: '判定中', ja: '判定中', es: 'evaluando', fr: 'évaluation', de: 'Bewertung', vi: 'đang đánh giá', hi: 'मूल्यांकन जारी', ar: 'قيد التقييم', bn: 'মূল্যায়ন চলছে', id: 'mengevaluasi', ms: 'menilai' },
-    modes: { en: ' modes', ko: '개 모드', zh: ' 个模态', ja: ' モード', es: ' modos', fr: ' modes', de: ' Moden', vi: ' mode', hi: ' मोड', ar: ' أنماط', bn: ' টি মোড', id: ' mode', ms: ' mod' }
+    pass: { en: 'Pass', ko: '합격', zh: '合格', ja: '合格', es: 'Aprobado', fr: 'Conforme', de: 'Bestanden', vi: 'Đạt', hi: 'पास', ar: 'مقبول', bn: 'উত্তীর্ণ', id: 'Lulus', ms: 'Lulus', zt: '合格' },
+    run: { en: 'solving', ko: '계산 중', zh: '计算中', ja: '計算中', es: 'calculando', fr: 'calcul', de: 'Berechnung', vi: 'đang tính', hi: 'गणना जारी', ar: 'قيد الحساب', bn: 'গণনা চলছে', id: 'menghitung', ms: 'mengira', zt: '計算中' },
+    eval: { en: 'evaluating', ko: '판정 중', zh: '判定中', ja: '判定中', es: 'evaluando', fr: 'évaluation', de: 'Bewertung', vi: 'đang đánh giá', hi: 'मूल्यांकन जारी', ar: 'قيد التقييم', bn: 'মূল্যায়ন চলছে', id: 'mengevaluasi', ms: 'menilai', zt: '判定中' },
+    modes: { en: ' modes', ko: '개 모드', zh: ' 个模态', ja: ' モード', es: ' modos', fr: ' modes', de: ' Moden', vi: ' mode', hi: ' मोड', ar: ' أنماط', bn: ' টি মোড', id: ' mode', ms: ' mod', zt: ' 個振態' }
   };
   const lang = () => { const l = document.documentElement.lang || 'en'; return NAME[l] ? l : 'en' };
   const w = k => W[k][lang()] || W[k].en;

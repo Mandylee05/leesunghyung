@@ -2,7 +2,7 @@
    페이지의 <section class="pd" data-demo="fft"> 를 찾아, home/pdemo-<이름>.js 에 등록된 장면을 15~20초 동안 반복 재생합니다.
    - 장면(scene)은 가상 크기(W×H px) 화면을 만들고, render(t) 로 t초 때 모습을 그립니다(시간만 알면 같은 그림 → 단계 클릭으로 바로 이동 가능)
    - 커서 이동(cursor), 클릭(clicks), 단축키 표시(keys)는 표로 적으면 엔진이 그립니다
-   - 자막(.pd-cap data-t0 data-t1)과 단계 동그라미(.pd-st data-t0)는 페이지 HTML 에 13개 언어로 들어 있고, 여기서는 켜고 끄기만 합니다
+   - 자막(.pd-cap data-t0 data-t1)과 단계 동그라미(.pd-st data-t0)는 페이지 HTML 에 14개 언어로 들어 있고, 여기서는 켜고 끄기만 합니다
    - 화면에 보일 때만 재생, ⏸/▶ ⟲ ⛶ 단추, 동작 줄이기 설정이면 멈춘 채 결과 화면을 보여 줍니다 */
 (function () {
   const P = window.PDEMO = window.PDEMO || { scenes: {} };

@@ -5,7 +5,7 @@ window.I18N = {
   fallback: function (lang) {
     document.querySelectorAll('.fb').forEach(function (e) { e.classList.remove('fb') });
     if (lang === 'en') return;
-    var re = /(^|\s)l-(ko|zh|ja|es|fr|de|vi|hi|ar|bn|id|ms)(\s|$)/;
+    var re = /(^|\s)l-(ko|zh|zt|ja|es|fr|de|vi|hi|ar|bn|id|ms)(\s|$)/;
     document.querySelectorAll('.l-en').forEach(function (e) {
       var s = e.nextElementSibling, has = false;
       while (s && re.test(s.className)) { if (s.classList.contains('l-' + lang)) { has = true; break } s = s.nextElementSibling }
