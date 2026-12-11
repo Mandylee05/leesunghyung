@@ -31,7 +31,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+Arabic:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap">
 <!-- 모양: home/home.css(공통) + home/page.css(내부 페이지). 영어·한국어 글이 한 파일에 같이 있고 class l-en / l-ko 로 하나만 보입니다 -->
 <link rel="stylesheet" href="home/home.css?v=7ff2ad21">
-<link rel="stylesheet" href="home/page.css?v=f46cbbbc">
+<link rel="stylesheet" href="home/page.css?v=fcee023e">
 <link rel="stylesheet" href="home/pdemo.css?v=110d2615">
 <link rel="stylesheet" href="home/theme.css?v=b8029fb9">
 </head>
@@ -86,14 +86,6 @@
 <p><span class="l-en">Written out more simply:</span><span class="l-ko">좀더 쉽게 풀어쓰면 아래와 같습니다.</span></p>
 <div class="eqb"><div><i>ω<sub>n</sub> = √(k / m) ,&nbsp;&nbsp; f<sub>n</sub> = ω<sub>n</sub> / 2π ,&nbsp;&nbsp; T = 1 / f<sub>n</sub></i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">ω<sub>n</sub></i> : <span class="l-en">natural circular frequency (rad/s)</span><span class="l-ko">고유원진동수 (rad/s)</span></div><div class="wv"><i class="ws">k</i> : <span class="l-en">spring stiffness (N/m)</span><span class="l-ko">스프링 강성 (N/m)</span></div><div class="wv"><i class="ws">m</i> : <span class="l-en">mass (kg)</span><span class="l-ko">질량 (kg)</span></div><div class="wv"><i class="ws">f<sub>n</sub></i> : <span class="l-en">natural frequency, the number of swings in one second (Hz)</span><span class="l-ko">고유진동수, 1초 동안 흔들리는 횟수 (Hz)</span></div><div class="wv"><i class="ws">T</i> : <span class="l-en">period, the time for one back-and-forth (s)</span><span class="l-ko">주기, 한 번 왕복하는 데 걸리는 시간 (s)</span></div></div></div>
 <p><span class="l-en">The stiffer the spring and the lighter the mass, the higher the natural frequency.</span><span class="l-ko">강성이 클수록, 질량이 작을수록 고유진동수는 높아집니다.</span></p></section>
-<section class="card sec sdp" id="sdof-play"><small class="ey"><span class="l-en">TRY IT</span><span class="l-ko">직접 해보기</span></small>
-<h2><span class="l-en">Pull and Release, Shake the Floor</span><span class="l-ko">당겼다 놓기, 바닥 흔들기</span></h2>
-<p><span class="l-en">Drag the mass with the mouse (or a finger) and let it go to see free vibration.<br>Drag the floor left and right to shake it like an earthquake.<br>When the floor is shaken at about the natural frequency, the mass swings strongly (resonance).</span><span class="l-ko">질량을 마우스(손가락)로 끌었다 놓으면 자유진동을 볼 수 있습니다.<br>바닥을 좌우로 끌어 흔들면 지진처럼 바닥이 흔들리는 경우를 볼 수 있습니다.<br>바닥을 고유진동수와 비슷한 빠르기로 흔들면 질량이 크게 흔들립니다(공진).</span></p>
-<div class="sdp-box"><canvas class="sdp-stage"></canvas><div class="sdp-hints"><span class="sh1"><span class="l-en">drag the mass and let go</span><span class="l-ko">질량을 끌었다 놓기</span></span><span class="sh2"><span class="l-en">drag the floor to shake</span><span class="l-ko">바닥을 끌어서 흔들기</span></span></div></div>
-<div class="sdp-tr"><canvas class="sdp-trace"></canvas><div class="sdp-lg"><span class="a">— <i>x</i><sub>rel</sub> <span class="l-en">relative displacement of the mass</span><span class="l-ko">질량의 상대변위</span></span><span class="b">— <span class="l-en">floor displacement</span><span class="l-ko">바닥 변위</span></span><span class="c"><span class="l-en">last 10 s, grid 1 s</span><span class="l-ko">최근 10초, 칸 1초</span></span></div></div>
-<div class="sdp-ctl"><label class="sdp-r"><span class="sdp-l"><span class="l-en">Mass</span><span class="l-ko">질량</span> <i>m</i></span><input type="range" data-k="m" min="0.5" max="4" step="0.1" value="1"><b><span data-o="m"></span> kg</b></label><label class="sdp-r"><span class="sdp-l"><span class="l-en">Stiffness</span><span class="l-ko">강성</span> <i>k</i></span><input type="range" data-k="k" min="10" max="200" step="1" value="40"><b><span data-o="k"></span> N/m</b></label><div class="sdp-r"><span class="sdp-l"><span class="l-en">Damping ratio</span><span class="l-ko">감쇠비</span> <i>ζ</i></span><span class="sdp-z"><button type="button" data-z="0">0 %</button><button type="button" data-z="0.03" class="on">3 %</button><button type="button" data-z="0.2">20 %</button></span></div><div class="sdp-out"><span><i>f</i><sub>n</sub> = <b data-o="f"></b> Hz</span><span><i>T</i> = <b data-o="T"></b> s</span><button type="button" class="sdp-reset"><span class="l-en">Stop and reset</span><span class="l-ko">멈추고 처음으로</span></button></div></div>
-<p class="sdp-note"><span class="l-en">The values are set low so that the motion is easy to see.</span><span class="l-ko">움직임이 잘 보이도록 실제 기기보다 낮은 진동수로 맞춰 두었습니다.</span></p>
-</section>
 <section class="card sec" id="theory-3"><small class="ey"><span class="l-en">THEORY · 3</span><span class="l-ko">이론 · 3</span></small>
 <h2><span class="l-en">Damping and the Standard Form</span><span class="l-ko">감쇠(Damping)와 표준형</span></h2>
 <p><span class="l-en">In a real structure the motion gradually dies out with time.<br>The size of damping is expressed by the damping ratio ζ instead of the damping coefficient c.</span><span class="l-ko">실제 구조물은 흔들림이 시간에 따라 점점 줄어듭니다.<br>감쇠의 크기는 감쇠계수 c 대신 감쇠비 ζ로 나타냅니다.</span></p>
@@ -143,6 +135,5 @@
 <script src="home/l10n.js?v=a21534ec"></script><script src="home/i18n.js?v=d04d9112"></script>
 <script src="home/page.js?v=e3de52a3"></script>
 <script src="home/three.min.js?v=7a7802bf"></script><script src="home/pdemo.js?v=797f86ef"></script><script src="home/pdemo-sa.js?v=9983a0c3"></script>
-<script src="home/sdof-play.js?v=324b8da7"></script>
 </body>
 </html>
