@@ -1,5 +1,5 @@
 /* leesunghyung.com 내부 페이지 공용 동작 (E안 스타일)
-   메뉴(☰)·검색·언어 전환(10개 언어 드롭다운)·목차 초록 LED(지금 보는 곳)·그림 크게 보기
+   메뉴(☰)·검색·언어 전환(13개 언어 드롭다운)·목차 초록 LED(지금 보는 곳)·그림 크게 보기
    외부 서버·AI 없이 브라우저 안에서만 동작합니다. */
 (function () {
   const $ = id => document.getElementById(id), H = document.documentElement;
