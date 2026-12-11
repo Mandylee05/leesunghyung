@@ -70,7 +70,7 @@
     function setPlay(on) { playing = on; root.classList.toggle('run', on && seen); if (bPlay) { bPlay.textContent = on ? '❚❚' : '▶'; bPlay.setAttribute('aria-label', on ? 'Pause' : 'Play') } }
     function tick(now) {
       const dt = Math.min(.1, (now - last) / 1000 || 0); last = now;
-      if (playing && seen && !document.hidden) { t += dt; if (t >= S.T) t = 0; draw() }
+      if (playing && seen && !document.hidden) { t = S.step ? S.step(t, dt) : t + dt; if (t >= S.T) t = 0; draw() }   // 장면이 step 을 주면 시간 진행을 장면이 정함(직접 해보기 기다림)
       requestAnimationFrame(tick);
     }
     build();
