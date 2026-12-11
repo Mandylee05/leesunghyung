@@ -16,6 +16,10 @@ goatcounter = leesunghyung
 # 구글 애드센스(광고) 게시자 ID. 애드센스 화면 [계정 → 계정 정보]의 "게시자 ID"(pub-숫자) 앞에 ca- 를 붙여 넣습니다. 비우면 광고 코드를 넣지 않습니다
 # ads.txt(저장소 맨 위 폴더)의 pub-숫자도 같은 값이어야 합니다
 adsense = ca-pub-2481485017653035
+# 본문 끝('다음' 버튼 위) 광고 단위 번호. 애드센스 [광고 → 광고 단위 기준]의 "본문 끝 (내부 페이지)" data-ad-slot 값. 비우면 광고 칸을 모두 뺍니다
+adsense-slot = 8620536983
+# 광고를 넣지 않을 페이지 (빈칸으로 구분). 홈(index.html)은 늘 빠집니다
+adsense-skip = About.html Download.html Privacy.html
 
 [index.html]
 title-en = Nuclear Equipment Seismic Qualification
