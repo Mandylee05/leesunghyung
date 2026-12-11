@@ -16,7 +16,7 @@
     PAGES = []; const seen = new Set();
     const nav = document.querySelector('.hnav.l-' + LANG) ? '.hnav.l-' + LANG : '.hnav.l-en';
     document.querySelectorAll(nav + ' a').forEach(a => { const h = a.getAttribute('href'); if (!h || seen.has(h)) return; seen.add(h); const g = a.closest('.dd'); PAGES.push({ name: a.textContent.trim(), grp: g ? g.querySelector('button').textContent.trim() : '', href: h }) });
-    PAGES.push({ name: T('Weld Moment of Inertia · Web App', '용접부 단면2차모멘트 · Web App'), grp: 'Web App', href: 'tools/weld-moi-calculator.html' });
+    PAGES.push({ name: T('Weld Moment of Inertia · Web App', '용접부 단면2차모멘트 · Web App'), grp: 'Web App', href: 'Weld-Moment-of-Inertia.html#block-5' });
   }
   const norm = s => s.toLowerCase().replace(/[\s\-·()→]/g, '');
   const ph = document.querySelector('.search input');
