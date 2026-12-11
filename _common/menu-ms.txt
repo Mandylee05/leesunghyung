@@ -1,0 +1,22 @@
+# Bahasa Melayu 메뉴 (ms). menu-en.txt 와 줄·링크·순서를 똑같이 맞춥니다. 이름만 번역
+Laman Utama | ./
+Perihal | About.html
+Latar Belakang
+  - Analisis Seismik | Seismic-Analysis.html
+  - Spektrum Tindak Balas Lantai | Floor-Response-Spectrum.html
+Alat Spektrum
+  - Coherence | Coherence.html
+  - SRS Analysis Transfer | SRS-Analysis-Transfer.html
+  - FFT Analyzer | FFT-Analyzer.html
+  - RRS Verification | RRS-Verification.html
+Alat ANSYS
+  - Ansys Scripts | Ansys-Scripts.html
+  - APDL Seismic Analysis | APDL-Seismic-Analysis.html
+  - Extract Nodal Load | Extract-Nodal-Load.html
+  - Modal to Word | Modal-to-Word.html
+Alat Pengiraan
+  - Momen Inersia Kimpalan | Weld-Moment-of-Inertia.html
+  - AutoPlot Excel to Word | AutoPlot-Excel-to-Word.html
+  - PyMathcad Worksheet | PyMathcad-Worksheet.html
+  - Teori Portfolio Moden | Modern-Portfolio-Theory.html
+Muat Turun | Download.html
