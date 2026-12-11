@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 430" width="820" height="430" font-family="Inter,Arial,sans-serif">
+<rect width="100%" height="100%" fill="#fbfcf8"/>
+<rect x="90" y="50" width="690" height="300" fill="#fff" stroke="#d3dccf"/>
+<text x="435.0" y="32" font-size="16" text-anchor="middle" fill="#2e3a31" font-weight="600">Design FRS (SSE, damping 3 %) and natural frequencies</text>
+<line x1="90" y1="350.0" x2="780" y2="350.0" stroke="#eef2ea"/>
+<text x="82" y="355.0" font-size="12" text-anchor="end" fill="#55645a" font-weight="400">0</text>
+<line x1="90" y1="264.3" x2="780" y2="264.3" stroke="#eef2ea"/>
+<text x="82" y="269.2857142857143" font-size="12" text-anchor="end" fill="#55645a" font-weight="400">0.5</text>
+<line x1="90" y1="178.6" x2="780" y2="178.6" stroke="#eef2ea"/>
+<text x="82" y="183.57142857142858" font-size="12" text-anchor="end" fill="#55645a" font-weight="400">1</text>
+<line x1="90" y1="92.9" x2="780" y2="92.9" stroke="#eef2ea"/>
+<text x="82" y="97.85714285714283" font-size="12" text-anchor="end" fill="#55645a" font-weight="400">1.5</text>
+<line x1="90.0" y1="50" x2="90.0" y2="350" stroke="#eef2ea"/>
+<text x="90.0" y="368" font-size="12" text-anchor="middle" fill="#55645a" font-weight="400">0.5</text>
+<line x1="189.9" y1="50" x2="189.9" y2="350" stroke="#eef2ea"/>
+<text x="189.9002359236311" y="368" font-size="12" text-anchor="middle" fill="#55645a" font-weight="400">1</text>
+<line x1="289.8" y1="50" x2="289.8" y2="350" stroke="#eef2ea"/>
+<text x="289.8004718472622" y="368" font-size="12" text-anchor="middle" fill="#55645a" font-weight="400">2</text>
+<line x1="421.9" y1="50" x2="421.9" y2="350" stroke="#eef2ea"/>
+<text x="421.861400400586" y="368" font-size="12" text-anchor="middle" fill="#55645a" font-weight="400">5</text>
+<line x1="521.8" y1="50" x2="521.8" y2="350" stroke="#eef2ea"/>
+<text x="521.7616363242171" y="368" font-size="12" text-anchor="middle" fill="#55645a" font-weight="400">10</text>
+<line x1="621.7" y1="50" x2="621.7" y2="350" stroke="#eef2ea"/>
+<text x="621.6618722478482" y="368" font-size="12" text-anchor="middle" fill="#55645a" font-weight="400">20</text>
+<line x1="753.7" y1="50" x2="753.7" y2="350" stroke="#eef2ea"/>
+<text x="753.722800801172" y="368" font-size="12" text-anchor="middle" fill="#55645a" font-weight="400">50</text>
+<polyline fill="none" stroke="#3f6fb5" stroke-width="2.6" points="90.0,315.7 100.0,313.8 110.0,311.7 120.0,309.6 130.0,307.3 140.0,304.9 149.9,302.3 159.9,299.6 169.9,296.8 179.9,293.8 189.9,290.6 199.9,287.3 209.9,283.7 219.9,280.0 229.9,276.0 239.9,271.8 249.8,267.4 259.8,262.8 269.8,257.8 279.8,252.6 289.8,247.1 289.8,247.1 294.8,242.3 299.8,237.3 304.8,232.0 309.8,226.5 314.8,220.7 319.8,214.6 324.8,208.3 329.8,201.6 334.8,194.7 339.8,187.4 344.7,179.7 349.7,171.8 354.7,163.4 359.7,154.7 364.7,145.5 369.7,135.9 374.7,125.9 379.7,115.4 384.7,104.4 389.7,92.9 389.7,92.9 399.2,92.9 408.8,92.9 418.3,92.9 427.8,92.9 437.3,92.9 446.9,92.9 456.4,92.9 465.9,92.9 475.4,92.9 485.0,92.9 494.5,92.9 504.0,92.9 513.5,92.9 523.0,92.9 532.6,92.9 542.1,92.9 551.6,92.9 561.1,92.9 570.7,92.9 580.2,92.9 580.2,92.9 585.9,106.6 591.6,119.6 597.2,131.9 602.9,143.6 608.6,154.6 614.3,165.1 620.0,174.9 625.7,184.3 631.3,193.2 637.0,201.5 642.7,209.5 648.4,217.0 654.1,224.1 659.7,230.8 665.4,237.2 671.1,243.2 676.8,248.9 682.5,254.3 688.2,259.4 693.8,264.3 693.8,264.3 698.1,264.3 702.5,264.3 706.8,264.3 711.1,264.3 715.4,264.3 719.7,264.3 724.0,264.3 728.3,264.3 732.6,264.3 736.9,264.3 741.2,264.3 745.5,264.3 749.8,264.3 754.2,264.3 758.5,264.3 762.8,264.3 767.1,264.3 771.4,264.3 775.7,264.3 780.0,264.3"/>
+<line x1="693.8" y1="50" x2="693.8" y2="350" stroke="#9aa79e" stroke-dasharray="5 4"/>
+<text x="699.836398539318" y="284.2857142857143" font-size="12" text-anchor="start" fill="#7d8f83" font-weight="400">ZPA 0.5 g @ 33 Hz</text>
+<line x1="555.9" y1="350" x2="555.9" y2="92.9" stroke="#d9822b" stroke-width="1.8" stroke-dasharray="6 4"/>
+<line x1="90" y1="92.9" x2="555.9" y2="92.9" stroke="#d9822b" stroke-width="1.2" stroke-dasharray="3 4"/>
+<circle cx="555.9" cy="92.9" r="6" fill="#d9822b" stroke="#fff" stroke-width="1.5"/>
+<text stroke="#fff" stroke-width="4" paint-order="stroke" x="547.8692276678676" y="62.85714285714283" font-size="13.5" text-anchor="end" fill="#a35b16" font-weight="600">Mode 1: 12.67 Hz</text>
+<text stroke="#fff" stroke-width="4" paint-order="stroke" x="547.8692276678676" y="79.85714285714283" font-size="13" text-anchor="end" fill="#a35b16" font-weight="400">Sa = 1.500 g</text>
+<line x1="650.8" y1="350" x2="650.8" y2="220.1" stroke="#d9822b" stroke-width="1.8" stroke-dasharray="6 4"/>
+<line x1="90" y1="220.1" x2="650.8" y2="220.1" stroke="#d9822b" stroke-width="1.2" stroke-dasharray="3 4"/>
+<circle cx="650.8" cy="220.1" r="6" fill="#d9822b" stroke="#fff" stroke-width="1.5"/>
+<text stroke="#fff" stroke-width="4" paint-order="stroke" x="658.7931364912719" y="190.05714285714285" font-size="13.5" text-anchor="start" fill="#a35b16" font-weight="600">Mode 2: 24.48 Hz</text>
+<text stroke="#fff" stroke-width="4" paint-order="stroke" x="658.7931364912719" y="207.05714285714285" font-size="13" text-anchor="start" fill="#a35b16" font-weight="400">Sa = 0.758 g</text>
+<text x="435.0" y="392" font-size="13.5" text-anchor="middle" fill="#55645a" font-weight="400">Frequency (Hz)</text>
+<text x="44" y="200.0" font-size="13.5" fill="#55645a" text-anchor="middle" transform="rotate(-90 44 200.0)">Sa (g)</text>
+</svg>
