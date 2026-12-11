@@ -170,3 +170,5 @@ html[dir=rtl] .sec.pol>p{text-align:right}
 .dt a.dl{color:inherit;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
 .dt .soon{color:#8a9088;font-size:12.5px;white-space:nowrap}
 .dt tr.pre td:nth-child(2){color:#3d4440}
+/* FFT Analyzer 웹앱: 높이는 앱이 내용에 맞춰 직접 조절(tools/fft-analyzer.html fit), 아래는 처음 값 */
+.appframe.fft iframe{height:820px}
