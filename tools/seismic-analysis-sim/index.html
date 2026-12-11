@@ -302,12 +302,87 @@ td.jg{white-space:nowrap}.jd{display:inline-block;min-width:62px;text-align:left
 .rstw{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:13px;padding:0 max(3vw,14px) 4px 0}.rstw button{font-size:13px;padding:3px 12px;min-height:0;width:auto}#rsty{background:#c62828;color:#fff;border-color:#c62828}#rstq{background:#fdecec;border:1px solid #c62828;border-radius:6px;padding:4px 10px}
 </style><meta name="robots" content="noindex">
 <link rel="stylesheet" href="sim.css">
+<style id="uixcss">
+﻿/* 실제 프로그램 화면에 맞춘 보강 (2026-12): 우클릭 메뉴, 노란 칸, File 화면, Quick Launch */
+.mech{position:relative}
+.mtabs .file{cursor:pointer}
+.mtabs .qlx{margin-left:auto;padding:0 6px 0 0;gap:6px;color:#555}
+.mtabs .qlx span{padding:0}
+.mtabs .qlx .qli{width:150px;height:16px;border:1px solid #c4c4c4;background:#fff;color:#8a8a8a;font-size:11.5px;padding:0 4px;align-items:center}
+.mtabs .qlx .qlb{width:16px;height:16px;justify-content:center;color:#2f7fd1;font-weight:700}
+#mdetb td.y{background:#ffff9c!important}
+#mdetb td.v.ed{cursor:pointer}
+#mdetb td.v .dda{float:right;font-weight:400;color:#333;font-size:9px;margin-left:4px}
+#mdetb td.k.sel{background:#3399ff;color:#fff}
+#mdetb td.ap{padding:0;background:#fff;white-space:nowrap}
+#mdetb td.ap span{display:inline-block;width:50%;text-align:center;border:1px solid #adadad;background:#e1e1e1;cursor:pointer;height:16px;line-height:14px;box-sizing:border-box}
+#mdetb td.ap span:hover{background:#e5f1fb;border-color:#0078d7}
+#mtabb td.y{background:#ffff9c}
+.tn .ck.q{color:#1d4fa8;font-weight:700;font-size:10.5px}
+#uxm{position:absolute;left:0;top:0;width:0;height:0;z-index:70}
+#uxm .cm{position:absolute;background:#fff;border:1px solid #a0a0a0;box-shadow:2px 2px 4px rgba(0,0,0,.28);font:12px "Segoe UI","Malgun Gothic",sans-serif;color:#000;padding:2px;min-width:170px}
+#uxm .mi{display:flex;align-items:center;height:21px;padding:0 10px 0 0;white-space:nowrap;cursor:default;border:1px solid transparent}
+#uxm .mi .mic{width:26px;display:flex;justify-content:center;flex:none}
+#uxm .mi .mic svg{width:15px;height:15px}
+#uxm .mi .ml{flex:1}
+#uxm .mi .mk{margin-left:28px;min-width:10px}
+#uxm .mi .ma{font-size:8px;margin-left:14px;color:#333}
+#uxm .mi:hover,#uxm .mi.hv{background:#cce8ff;border-color:#99d1ff}
+#uxm .mi.off{color:#9a9a9a}
+#uxm .mi.off svg{filter:grayscale(1);opacity:.55}
+#uxm .ms{height:1px;background:#dcdcdc;margin:2px 2px 2px 28px}
+#uxm .cm.dd{padding:0;min-width:120px}
+#uxm .cm.dd .mi{padding:0 6px;height:18px}
+#uxtip{position:fixed;z-index:75;background:#fff;border:1px solid #8a8a8a;box-shadow:2px 2px 4px rgba(0,0,0,.25);font:12px "Segoe UI",sans-serif;color:#222;padding:5px 9px;max-width:260px;pointer-events:none}
+#uxtip b{display:block;margin-bottom:4px}#uxtip .h{margin-top:6px;padding-top:4px;border-top:1px solid #ddd;color:#555}
+#mrib.solving{opacity:.45;pointer-events:none}
+#uxdlg{position:absolute;z-index:72;left:50%;top:38%;transform:translate(-50%,-50%);width:210px;background:#f0f0f0;border:1px solid #6b8fb8;box-shadow:3px 3px 10px rgba(0,0,0,.35);font:12px "Segoe UI",sans-serif;color:#000}
+#uxdlg[hidden]{display:none}
+#uxdlg .dt{background:#fff;padding:5px 8px;display:flex;justify-content:space-between}
+#uxdlg .dt b{font-weight:400;cursor:pointer}
+#uxdlg .db{padding:8px 10px 10px}
+#uxdlg input{width:100%;box-sizing:border-box;font:12px "Segoe UI",sans-serif;border:1px solid #7a7a7a;padding:2px 3px;margin-bottom:8px}
+#uxdlg label{display:flex;align-items:center;gap:6px;margin:4px 0}
+#uxdlg .ind{padding-left:16px}#uxdlg .sp2{margin-top:10px}
+#uxdlg .rd{width:11px;height:11px;border:1px solid #333;border-radius:50%;display:inline-block;background:#fff;position:relative}
+#uxdlg .rd.on::after{content:"";position:absolute;left:2.5px;top:2.5px;width:6px;height:6px;border-radius:50%;background:#222}
+#uxdlg .cbx{width:11px;height:11px;border:1px solid #333;display:inline-block;background:#fff}
+#uxdlg .bt{display:flex;justify-content:center;gap:10px;margin-top:10px}
+#uxdlg .bt span{border:1px solid #adadad;background:#e1e1e1;padding:2px 0;width:64px;text-align:center;cursor:pointer}
+#uxdlg .bt span:first-child{border-color:#0078d7}
+#mfile{position:absolute;left:0;right:0;top:24px;bottom:0;z-index:66;display:flex;background:#fff}
+#mfile[hidden]{display:none}
+#mfile .uxf-l{width:170px;flex:none;background:#1979ca;color:#fff;font:12.5px "Segoe UI",sans-serif;padding:4px 0;overflow:auto}
+#mfile .uxf-b{font-size:20px;padding:2px 14px 8px;cursor:pointer}
+#mfile .uxf-i{padding:5px 16px;color:#e8f1fb}
+#mfile .uxf-i.on{background:#3d93db;color:#fff}
+#mfile .uxf-s{height:1px;background:#5aa3e0;margin:5px 12px}
+#mfile .uxf-r{flex:1;padding:14px 26px;overflow:auto;font:12.5px "Segoe UI",sans-serif;color:#222}
+#mfile h2{font:300 26px "Segoe UI",sans-serif;margin:0 0 14px;color:#1979ca}
+#mfile .uxf-t{display:flex;gap:12px;flex-wrap:wrap}
+#mfile .uxf-c{border:1px solid #d2d2d2;background:#f7f7f7;padding:10px 12px;min-width:190px;line-height:1.6}
+#mfile .uxf-c b{display:block;font-size:13.5px;margin-bottom:4px}
+#mfile .uxf-g{color:#888}
+#mfile .uxf-p{margin-top:18px;border-collapse:collapse}
+#mfile .uxf-p td{padding:3px 14px 3px 0;color:#555}
+#mfile .uxf-p td:first-child{color:#222;width:110px}
+.rsm.rdd .dd{display:inline-block;min-width:82px;border:1px solid #ababab;background:#fff;padding:0 3px;height:15px;line-height:13px;margin-right:2px}
+.rsm .num{display:inline-block;width:26px;border:1px solid #ababab;background:#fff;text-align:right;padding:0 3px;height:15px;line-height:13px;margin-left:4px}
+body.compact #mfile .uxf-l{width:120px}body.compact #mfile .uxf-r{padding:10px}
+
+/* 페이지 전체의 .rb(범위 막대 회색 선)가 리본 묶음 .rb 에 겹쳐 그려지던 것 막기 */
+.mrib .rb{background:none;margin:0;height:auto}
+.tb>*{flex:none}
+
+@media (max-width:760px){.mtabs .qlx{display:none}}
+
+</style>
 <script src="sim_shim.js"></script>
 </head><body class="sim">
 <div id="stub" hidden><a id="tdat"></a><a id="tfit"></a><a id="tprog"></a><div id="axn"></div><div id="bc_sec"></div><div id="busy"></div><div id="busyb"></div><div id="busye"></div><div id="busyt"></div><input type="file" id="dfile"><button id="dload"></button><div id="dmsg"></div><div id="doe"></div><div id="doe2"></div><div id="doe2b"></div><input type="checkbox" id="doea"><div id="doectl"></div><div id="doeh"></div><div id="doei"></div><input id="doen"><input id="does"><input id="dpath"><button id="dpick"></button><div id="eta"></div><div id="figs"></div><div id="flinfo"></div><div id="flnote"></div><div id="flsel"></div><div id="frfinfo"></div><div id="fsum"></div><div id="fverd"></div><div id="gb"></div><div id="gp"></div><div id="hgm"></div><svg id="hist"></svg><div id="histb"></div><div id="hlpm"></div><canvas id="loc"></canvas><div id="loci"></div><div id="locrs"></div><div id="locw"></div><div id="mdw"></div><div id="mechrs"></div><div id="msg"></div><div id="node"></div><div id="pdat"></div><div id="pdatw"></div><div id="pfit"></div><div id="plan"></div><div id="plinfo"></div><div id="pprog"></div><div id="pprogb"></div><div id="rscale"></div><button id="rst"></button><button id="rstn"></button><div id="rstq"></div><button id="rsty"></button><button id="run"></button><button id="save"></button><div id="scr"></div><div id="st"></div><div id="step"></div><div id="stg1b"></div><button id="stop"></button><div id="tg"></div><div id="up"></div><input id="zeta"><input type="checkbox" id="zv"></div>
 <div id="pdatw"><div class="mech" id="mech">
 <div class="mtitle"><span id="qa"></span><span class="ctx">Context</span><span id="mttl">cabinet_example</span><span id="mshown"></span><span id="mshown2"></span><span class="wc nx"><span>─</span><span>❐</span><span>✕</span></span></div>
-<div class="mtabs"><span class="file nx">File</span><span data-rt="home">Home</span><span class="on" id="mctx" data-rt="ctx">Geometry</span><span data-rt="disp">Display</span><span class="nx">Selection</span><span class="nx">Automation</span><span class="nx">Add-ons</span><span class="nx">Learning and Support</span></div>
+<div class="mtabs"><span class="file">File</span><span data-rt="home">Home</span><span class="on" id="mctx" data-rt="ctx">Geometry</span><span data-rt="disp">Display</span><span data-rt="sel">Selection</span><span data-rt="auto">Automation</span><span data-rt="addon">Add-ons</span><span data-rt="learn">Learning and Support</span><span class="qlx"><span class="qli">Quick Launch</span><span class="qlb">?</span><span class="qlb">⌃</span></span></div>
 <div class="mrib" id="mrib"></div>
 <div class="mbody" id="mbody">
  <div class="pn" id="pOut"><div class="ph">Outline<span class="grip"></span><span class="pc">▾⊥</span><button class="px" data-close="pOut">✕</button></div>
@@ -1491,9 +1566,9 @@ function modalLines(){const L=modeList(),r=RSD;return ["Learning simulation (not
  " MODE   FREQ [Hz]   EFF.MASS X %   Y %     Z %"].concat(L.map(m=>`  ${String(m.n).padStart(2)}    ${m.f.toFixed(3).padStart(7)}     ${(m.meff[0]||0).toFixed(2).padStart(6)}  ${(m.meff[1]||0).toFixed(2).padStart(6)}  ${(m.meff[2]||0).toFixed(2).padStart(6)}`)).concat(["",r?" Cumulative eff. mass  X "+r.cum[0]+" %  Y "+r.cum[1]+" %  Z "+r.cum[2]+" %":"","  (rest is added as missing mass in the response spectrum step)","","*** "+L.length+" modes found · done ***"])}
 function rsLines(){const r=RSD;if(!r)return ["…"];return ["Learning simulation (not a real solver run) · fictional cabinet","","Input spectrum : RRS SSE = roof FRS, 3-story example, ±15 % broadened, 3 % damping","                 RRS OBE = ½ × RRS SSE, 2 % damping (example)","Directions     : X, Z = 1.0 × RRS   Y (vertical) = 2/3 × RRS (example)","Mode combination : Gupta method (RG 1.92 Rev.3) · periodic CQC, rigid algebraic sum","Rigid response   : f1 = "+(r.comb?r.comb.f1:"—")+" Hz, f2 = "+(r.comb?r.comb.f2:"—")+" Hz (example)   Direction combination : SRSS","Missing mass   : ZPA X "+r.zpa[0]+" g  Y "+r.zpa[1]+" g  Z "+r.zpa[2]+" g","",
  " MODE  FREQ [Hz]   Sa X [g]  Sa Y [g]  Sa Z [g]"].concat(r.modes.map(m=>`  ${String(m[0]).padStart(2)}   ${m[1].toFixed(2).padStart(6)}    ${m[3][0].toFixed(3)}     ${m[3][1].toFixed(3)}     ${m[3][2].toFixed(3)}`)).concat(["","Max total deformation   : "+r.umax_mm+" mm","Max equivalent stress   : "+r.smax+" MPa ("+r.smax_at+")","Bolt (per bolt)         : tension "+r.bolt.T+" N, shear "+r.bolt.V+" N","","*** solution done ***"])}
-async function solve(env,ms){await clickEl(document.querySelector('#mrib [data-act="solve"]'),()=>{});SIMS[env]="run";SIMV.status="Solving "+(env==="modal"?"Modal":"Response Spectrum")+" …";SIMV.pct=0;renderTree();
+async function solve(env,ms){{const sb=document.querySelector('#mrib [data-act="solve"]');await clickEl(sb,()=>{});if(sb){showTip(sb);await wait(1100);hideTip()}}SIMV.env=env;SIMS[env]="run";SIMV.status="Solving "+(env==="modal"?"Modal":"Response Spectrum")+" …";SIMV.pct=0;renderTree();
  await pick(env==="modal"?"msi":"rssi");await typeSol(env,env==="modal"?modalLines():rsLines(),ms);SIMS[env]="ok";SIMV.status="Ready";SIMV.pct=null;renderBusy();renderMech()}
-function reset(){stopAnim();SIMS.modal="no";SIMS.rs="no";SIMV.solTxt={modal:"",rs:""};SIMV.status="Ready";SIMV.pct=null;SIMV.frsN=99;$("smesh").checked=false;$("sface").checked=true;$("sedge").checked=true;
+function reset(){uixReset();stopAnim();SIMS.modal="no";SIMS.rs="no";SIMV.solTxt={modal:"",rs:""};SIMV.status="Ready";SIMV.pct=null;SIMV.frsN=99;$("smesh").checked=false;$("sface").checked=true;$("sedge").checked=true;
  VW={yaw:0,pit:0,zoom:ZB,off:[0,0],piv:null};$("simstamp").classList.remove("on");$("simdraw").classList.remove("on","go");OPEN={};trNodes().forEach(n=>{if(n.open!==false)OPEN[n.id]=true});trNodes().filter(n=>/^part\d+$/.test(n.id)).forEach(n=>OPEN[n.id]=false);["beams","ns0","cs"].forEach(k=>OPEN[k]=false);SEL="project";const tb=$("mtreeb");if(tb)tb.scrollTop=0;renderMech()}
 async function run(){
  for(;;){reset();
@@ -1501,7 +1576,7 @@ async function run(){
   /* 1 3D 형상 */step(1);await pick("geom");$("simdraw").classList.remove("on","go");VW={yaw:0,pit:0,zoom:ZB,off:[0,0],piv:null};drawMech();await tweenView({yaw:-0.6,pit:0.35},1400);
   for(const p of trNodes().filter(n=>/^part\d+$/.test(n.id)).map(n=>n.id)){await pick(p);await wait(600)}await pick("pm0");await wait(800);
   /* 2 Mesh */step(2);await pick("mesh");await clickEl(document.querySelector('#mtb [data-act="mesh"]'),()=>{$("smesh").checked=true;setAct();drawMech()});await tweenView({zoom:ZB*1.9,yaw:-0.75},1500);await wait(1200);await tweenView({zoom:ZB,yaw:-0.6},900);
-  /* 3 경계조건 */step(3);await pick("fix");await wait(1600);await pick("beam0");await wait(1400);$("smesh").checked=false;setAct();
+  /* 3 경계조건 */step(3);await animFix();await wait(1200);await pick("beam0");await wait(1400);$("smesh").checked=false;setAct();
   /* 4 Modal */step(4);await pick("modal");await wait(300);await solve("modal",3200);
   for(const [k,ms] of [[1,3400],[2,3000],[3,2600]]){const m=modeList().find(x=>x.n===k);await pick("md"+k);playAnim();sub(`Mode ${k} · ${m.f.toFixed(2)} Hz · ${((MODES&&MODES.list||[]).find(x=>+x.n===k)||{}).name?((MODES.list.find(x=>+x.n===k)).name+" · "):""}${["X","Y","Z"][m.meff.indexOf(Math.max(...m.meff))]} ${Math.max(...m.meff).toFixed(1)} %`);await wait(ms)}stopAnim();drawMech();
   /* 5 FRS */step(5);SIMV.frsN=0;await pick("rsx");for(let i=1;i<=7;i++){SIMV.frsN=i;renderBottom(selNode());await wait(380)}
@@ -1533,6 +1608,436 @@ function applySafe(){const cv=$("mcv"),w=$("mcvw");if(!cv||!w)return;const R=cv.
 addEventListener("resize",()=>setTimeout(applySafe,60));
 addEventListener("message",e=>{const d=e.data||{};if(d.src!=="home")return;if(d.lang&&SIML.indexOf(d.lang)>=0){SLANG=d.lang;simText();post()}if(d.cmd==="restart")simRestart();if(d.cmd==="pause")SIMP=true;if(d.cmd==="play")SIMP=false;if(d.cmd==="zin"||d.cmd==="zout"){VW.zoom=d.cmd==="zin"?Math.min(80,VW.zoom*1.25):Math.max(0.2,VW.zoom/1.25);drawMech()}if(d.cmd==="safe"){SAFE=Array.isArray(d.cards)?d.cards:[];applySafe()}if(d.cmd==="home"){VW={yaw:-0.6,pit:0.35,zoom:ZB,off:[0,0],piv:null};drawMech()}});
 addEventListener("storage",e=>{if(e.key==="lang"&&SIML.indexOf(e.newValue)>=0){SLANG=e.newValue;simText()}});
+﻿/* ===== 실제 해석 프로그램 화면에 맞춘 보강 (2026-12): 트리·화면 우클릭 메뉴, 노란 칸 → 고르기 → Apply,
+   응답스펙트럼 문맥 탭, 빈 탭 채우기, File 화면, 진행 막대, 직접 그린 아이콘.
+   나중의 '따라하기'에서 쓸 수 있게 메뉴 항목마다 data-mi, 리본 단추마다 data-act 를 붙임.
+   회색 항목 = 모사하지 않은 기능 (눌러도 아무 일 없음) */
+const UIX={hide:new Set(),ins:[],faces:[],pick:[],smode:"face",ed:null,fx:{sm:"Named Selection",geo:null,ns:"BCS"},dyn:0,v:0,file:false};
+function uixReset(){UIX.hide=new Set(["fix"]);UIX.ins=[];UIX.faces=[];UIX.pick=[];UIX.ed=null;UIX.fx={sm:"Geometry Selection",geo:null,ns:null};UIX.v++;if(GLS)GLS.hk=null;closeCtx();fileShow(false);hideTip();const d=$("uxdlg");if(d)d.hidden=true}
+/* ---- 트리: 실제와 같은 이름, 빠진 노드 ---- */
+const LBL={model:"Model (A4, B4)",modal:"Modal (A5)",msol:"Solution (A6)",rsa:"Response Spectrum (B5)",rssol:"Solution (B6)"};
+const XADD=[{id:"gimp",parent:"model",label:"Geometry Imports",kind:"gimp",at:"geom",open:false},{id:"gimp1",parent:"gimp",label:"Geometry Import (A3)",kind:"gimpi"},
+ {id:"pres",parent:"modal",label:"Pre-Stress (None)",kind:"pres",at:"modal_set"},{id:"rsmm",parent:"rsa",label:"Modal (Modal)",kind:"pres",at:"rsa_set"}];
+{const _tn=trNodes;let K=-1,O=null;trNodes=function(){const b=_tn();if(!b.length)return b;for(const n of b)if(LBL[n.id]&&n.label!==LBL[n.id])n.label=LBL[n.id];
+ if(O&&K===UIX.v&&O.b===b)return O.a;const a=b.filter(n=>!UIX.hide.has(n.id));
+ XADD.forEach(x=>{if(a.some(n=>n.id===x.id))return;const i=x.at?a.findIndex(n=>n.id===x.at):-1;a.splice(i<0?a.length:i,0,x)});
+ UIX.ins.forEach(x=>{const i=x.before?a.findIndex(n=>n.id===x.before):-1;a.splice(i<0?a.length:i,0,x)});O={a,b};K=UIX.v;return a}}
+const inRS=n=>{while(n){if(n.id==="rsa")return true;n=trNodes().find(x=>x.id===n.parent)}return false};
+{const _rt=renderTree;renderTree=function(){_rt();["rsa","rssol"].forEach(id=>{const e=tn(id);if(e)e.classList.add("b")})}}
+{const _dp=descPts;descPts=function(n,acc){if(n&&n.id==="fix"&&UIX.fx.ns!=="BCS"){acc.push({id:n.id,kind:n.kind});return acc}return _dp(n,acc)}}
+const needIn=n=>n.id==="fix"||n.dyn?detOf(n).some(g=>Array.isArray(g[1])&&g[1].some(r=>r[1]&&typeof r[1]==="object"&&r[1].y)):false;
+{const _ck=ckOf;ckOf=function(n){if(needIn(n))return '<span class="ck q">?</span>';if(n.kind==="newres")return BOLT_Y;return _ck(n)}}
+{const _ni=nodeIcon;nodeIcon=function(n){if(n.kind==="gimp")return ICN.geomimp;if(n.kind==="gimpi")return ICN.gimpi;if(n.kind==="pres")return ICN.pres;if(n.kind==="newres")return ICN.res;
+ if(n.kind==="ns"&&n.dyn)return ICN.nsface;if(n.kind==="mass")return ICN.mass;if(n.kind==="rsacc")return ICN.rsacc;if(n.kind==="set")return ICN.set;return _ni(n)}}
+{const _cx=ctxOf;ctxOf=function(n){if(n.kind==="pres")return "Environment";if(n.kind==="newres")return "Result";if(n.kind==="gimp"||n.kind==="gimpi")return "Model";return _cx(n)}}
+/* ---- Details: 실제 화면의 행 이름·순서 (값은 이 예제 모델의 값) ---- */
+const CLD=(n,...s)=>s.forEach(x=>{const k=n.id+"|"+x;if(!(k in DCL))DCL[k]=true});
+const dget=(n,sec,key)=>{const g=(n.details||[]).find(x=>x[0]===sec);const r=g&&g[1].find(x=>x[0]===key);return r?r[1]:null};
+const nsNames=()=>trNodes().filter(x=>x.kind==="ns"&&x.parent==="ns").map(x=>x.label);
+const ACC=v=>(v*9806.65).toPrecision(5).replace(/\.?0+$/,"");
+function elemsDet(f){return f.geo?f.geo:"No Selection"}
+{const _det=detOf;detOf=function(n){
+ if(n.id==="geom"){CLD(n,"Bounding Box","Properties","Statistics","Update Options","Basic Geometry Options","Advanced Geometry Options");
+  return [["Definition",[["Source","cabinet_example"],["Type","Imported"],["Length Unit",dget(n,"Definition","Length Unit")||"Millimeters"],["Element Control","Program Controlled"],["Display Style","Body Color"]]],["Bounding Box",((n.details||[]).find(x=>x[0]==="Bounding Box")||[0,[]])[1]],["Properties",[["Volume","—"],["Mass","338.0 kg"],["Scale Factor Value","1."]]],["Statistics",[["Bodies",36],["Active Bodies",36],["Nodes",7331],["Elements",5045]]],["Update Options",[["Assign Default Material","No"]]],["Basic Geometry Options",[["Solid Bodies","Yes"],["Surface Bodies","Yes"],["Line Bodies","Yes"]]],["Advanced Geometry Options",[["Use Associativity","Yes"]]]]}
+ if(n.kind==="geom"&&n.body!=null){CLD(n,"Bounding Box","Properties","Statistics");const rig=dget(n,"Definition","Stiffness Behavior")==="Rigid",th=dget(n,"Definition","Thickness");
+  return [["Graphics Properties",[["Visible","Yes"],["Transparency","1"]]],["Definition",[["Suppressed","No"],["Dimension","3D"],["Model Type","Shell"],["Stiffness Behavior",rig?"Rigid":"Flexible"]].concat(rig?[["Reference Temperature","By Environment"]]:[["Stiffness Option","Membrane and Bending"],["Coordinate System","Default Coordinate System"],["Reference Temperature","By Environment"],["Thickness",th||"—"],["Thickness Mode","Refresh on Update"],["Offset Type","Middle"],["Treatment","None"]])],
+   ["Material",[["Assignment",dget(n,"Material","Assignment")||"Structural Steel"],["Nonlinear Effects","Yes"],["Thermal Strain Effects","Yes"]]],["Bounding Box",[["Length X","—"],["Length Y","—"],["Length Z","—"]]],["Properties",[["Mass",dget(n,"Properties","Mass")||"—"]]],["Statistics",((n.details||[]).find(x=>x[0]==="Statistics")||[0,[]])[1]]]}
+ if(n.id==="pm0"){const c=pmCenter();return [["Scope",[["Scoping Method","Geometry Selection"],["Applied By","Remote Attachment"],["Geometry","16 Bodies"],["Coordinate System","Global Coordinate System"],["X Coordinate",c[0]],["Y Coordinate",c[1]],["Z Coordinate",c[2]],["Location","Click to Change"]]],
+   ["Definition",[["Mass","120. kg"],["Mass Moment of Inertia X","0. kg·mm²"],["Mass Moment of Inertia Y","0. kg·mm²"],["Mass Moment of Inertia Z","0. kg·mm²"],["Suppressed","No"],["Behavior","Deformable"],["Pinball Region","All"]]]]}
+ if(n.kind==="mass"&&n.dyn){const f=n.fx,c=f.geo?f.c:["","",""];return [["Scope",[["Scoping Method","Geometry Selection"],["Applied By","Remote Attachment"],["Geometry",{v:elemsDet(f),y:!f.geo,pick:"face",set:(v,es)=>{f.geo=v;f.el=es;f.c=cenOf(es)}}],["Coordinate System","Global Coordinate System"],["X Coordinate",c[0]],["Y Coordinate",c[1]],["Z Coordinate",c[2]],["Location","Click to Change"]]],
+   ["Definition",[["Mass","0. kg"],["Mass Moment of Inertia X","0. kg·mm²"],["Mass Moment of Inertia Y","0. kg·mm²"],["Mass Moment of Inertia Z","0. kg·mm²"],["Suppressed","No"],["Behavior","Deformable"],["Pinball Region","All"]]]]}
+ if(n.kind==="mesh"){CLD(n,"Sizing","Quality","Inflation","Batch Connections","Advanced","Statistics");return [["Display",[["Display Style","Use Geometry Setting"]]],["Defaults",[["Element Order",dget(n,"Defaults","Element Order")||"Program Controlled"],["Element Size",dget(n,"Defaults","Element Size")||"Default"]]],
+   ["Sizing",[["Use Adaptive Sizing","Yes"],["Resolution","Default (2)"]]],["Quality",[["Check Mesh Quality","Yes, Errors"],["Smoothing","Medium"]]],["Inflation",[["Use Automatic Inflation","None"]]],["Batch Connections",[["Mesh Based Connection","No"]]],["Advanced",[["Number of CPUs for Parallel Part Meshing","Program Controlled"]]],["Statistics",((n.details||[]).find(x=>x[0]==="Statistics")||[0,[]])[1]]]}
+ if(n.id==="conn")return [["Auto Detection",[["Generate Automatic Connection On Refresh","No"]]],["Transparency",[["Enabled","Yes"]]],["Statistics",[["Contacts","0"],["Active Contacts","0"],["Joints","3"],["Active Joints","3"],["Beams","4"],["Active Beams","4"],["Spot Welds","0"],["Springs","0"],["Bearings","0"]]]];
+ if(n.id==="modal"){CLD(n,"Options");return [["Definition",[["Physics Type","Structural"],["Analysis Type","Modal"]]],["Options",[["Environment Temperature","22. °C"],["Generate Input Only","No"]]]]}
+ if(n.id==="rsa")return [["Definition",[["Physics Type","Structural"],["Analysis Type","Response Spectrum"]]],["Options",[["Generate Input Only","No"]]]];
+ if(n.id==="pres")return [["Definition",[["Pre-Stress Environment","None"]]]];
+ if(n.id==="rsmm")return [["Definition",[["Modal Environment","Modal (A5)"]]]];
+ if(n.id==="modal_set"){CLD(n,"Rotordynamics Controls","Advanced","Output Controls","Analysis Data Management");return [["Options",[["Max Modes to Find",dget(n,"Options","Max Modes to Find")||"6"],["Limit Search to Range",dget(n,"Options","Limit Search to Range")||"No"],["Range Minimum",dget(n,"Options","Range Minimum")||"0. Hz"],["Range Maximum",dget(n,"Options","Range Maximum")||"50. Hz"],["On Demand Expansion Option","Program Controlled"],["On Demand Expansion","No"]]],
+   ["Solver Controls",[["Damped","No"],["Solver Type","Program Controlled"]]],["Rotordynamics Controls",[["Coriolis Effect","Off"],["Campbell Diagram","Off"]]],["Advanced",[["Save MAT File","No"]]],["Output Controls",[["Stress","Yes"],["Strain","Yes"],["Nodal Forces","No"],["Calculate Reactions","Yes"]]],["Analysis Data Management",[["Future Analysis","MSUP Analyses"],["Save Results On","Program Controlled"]]]]}
+ if(n.id==="rsa_set"){CLD(n,"Output Controls","Analysis Data Management");const nm=dget(n,"Options","Number Of Modes To Use")||"All";return [["Options",[["Number Of Modes To Use",nm.replace(/\s*\(.*\)/,"")],["Spectrum Type","Single Point"],["Modes Combination Type",dget(n,"Options","Modes Combination Type")||"SRSS"]]],["Damping Controls",[["Damping Ratio","3.e-002"]]],
+   ["Output Controls",[["Calculate Velocity","No"],["Calculate Acceleration","No"]]],["Analysis Data Management",[["Save Results On","Program Controlled"]]]]}
+ if(n.kind==="rsacc"&&!n.dyn){const d=n.dir,k="XYZ".indexOf(d),z=RSD?RSD.zpa[k]:null,c=RSD&&RSD.comb;return [["Scope",[["Boundary Condition","All Supports"]]],["Definition",[["Load Data","Tabular Data"],["Scale Factor",d==="Y"?"0.667":"1."],["Direction",d+" Axis"],["Missing Mass Effect","Yes"],["Missing Mass Effect ZPA",z!=null?ACC(z)+" mm/s²":"—"],["Rigid Response Effect","Yes"],["Rigid Response Effect Type","Gupta"],["Freq Begin",c?fx(c.f1,2)+" Hz":"—"],["Freq End",c?fx(c.f2,0)+" Hz":"—"],["Suppressed","No"]]]]}
+ if(n.kind==="rsacc"&&n.dyn){const f=n.fx;return [["Scope",[["Boundary Condition",{v:f.bc||"",y:!f.bc,dd:["All Supports"],set:v=>{f.bc=v}}]]],["Definition",[["Load Data","Tabular Data"],["Scale Factor","1."],["Direction",{v:f.dir||"",y:!f.dir,dd:["X Axis","Y Axis","Z Axis"],set:v=>{f.dir=v}}],["Missing Mass Effect",{v:f.mm||"No",dd:["No","Yes"],set:v=>{f.mm=v}}],["Rigid Response Effect",{v:f.rr||"No",dd:["No","Yes"],set:v=>{f.rr=v}}],["Suppressed","No"]]]]}
+ if(n.kind==="fix"){const f=n.dyn?n.fx:UIX.fx,sc=[["Scoping Method",{v:f.sm,dd:["Geometry Selection","Named Selection"],set:v=>{if(v!==f.sm){f.sm=v;f.geo=null;f.ns=null;f.el=null}}}]];
+  if(f.sm==="Named Selection")sc.push(["Named Selection",{v:f.ns||"",y:!f.ns,dd:nsNames(),set:v=>{f.ns=v}}]);else sc.push(["Geometry",{v:elemsDet(f),y:!f.geo,pick:"face",set:(v,es)=>{f.geo=v;f.el=es}}]);
+  return [["Scope",sc],["Definition",[["Type","Fixed Support"],["Suppressed","No"]]]]}
+ if(n.kind==="ns"&&n.dyn)return [["Scope",[["Scoping Method","Geometry Selection"],["Geometry",n.fx.geo]]],["Definition",[["Send to Solver","Yes"],["Protected","Program Controlled"],["Visible","Yes"],["Program Controlled Inflation","Exclude"]]],["Statistics",[["Type","Manual"],["Total Selection",n.fx.geo],["Surface Area",n.fx.area||"—"]]]];
+ if(n.kind==="newres"){CLD(n,"Information");return [["Scope",[["Scoping Method","Geometry Selection"],["Geometry","All Bodies"]]],["Definition",[["Type",n.rtype]].concat(n.env==="modal"?[["Mode","1."]]:[]).concat([["Identifier",""],["Suppressed","No"]])],["Results",[["Minimum",""],["Maximum",""],["Average",""]]],["Information",[["Load Step",""]]]]}
+ if(n.kind==="sol"&&n.env){CLD(n,"Adaptive Mesh Refinement","Post Processing");const s=SIMS[n.env],ok=s==="ok";return [["Adaptive Mesh Refinement",[["Max Refinement Loops","1."],["Refinement Depth","2."]]],
+   ["Information",[["Status",ok?"Done":s==="run"?"Solving":"Solve Required"],["Elapsed Time",ok?(n.env==="modal"?"4 s":"3 s"):""],["Memory Used",ok?(n.env==="modal"?"188 MB":"96 MB"):""],["Result File Size",ok?(n.env==="modal"?"33.75 MB":"6.12 MB"):""]]],["Post Processing",[["Beam Section Results","No"]]]]}
+ if(n.kind==="solinfo")return [["Solution Information",[["Solution Output","Solver Output"],["Newton-Raphson Residuals","0"],["Identify Element Violations","0"],["Update Interval","2.5 s"],["Display Points","All"]]],["FE Connection Visibility",[["Activate Visibility","Yes"],["Display","All FE Connectors"],["Draw Connections Attached To","All Nodes"],["Line Color","Connection Type"],["Visible on Results","No"],["Line Thickness","Single"],["Display Type","Lines"]]]];
+ if(n.kind==="res"&&!n.rs){const m=n.mode,d=MU[n.file]||{},st=resStats(n);CLD(n,"Information");return [["Scope",[["Scoping Method","Geometry Selection"],["Geometry","All Bodies"]]],["Definition",[["Type","Total Deformation"],["Mode",m.n+"."],["Separate Data by Entity","No"],["Identifier",""],["Suppressed","No"]]],
+   ["Results",[["Minimum",st?st.min:""],["Maximum",st?st.max:""],["Average",st?st.avg:""],["Minimum Occurs On",st?st.minOn:""],["Maximum Occurs On",st?st.maxOn:""]]],["Information",[["Reported Frequency",fx(m.f,3)+" Hz"]]]]}
+ return _det(n)}}
+function pmCenter(){if(!MESH||!MESH.q)return ["—","—","—"];return cenOf(null,new Set(Array.from({length:16},(_,i)=>21+i)))}
+function cenOf(es,bodies){if(!MESH||!MESH.q)return ["","",""];const q=MESH.q,v=MESH.v,b=MESH.b||[];let s=[0,0,0],c=0;const ne=q.length/4,use=es?new Set(es):null;
+ for(let e=0;e<ne;e++){if(use?!use.has(e):!bodies.has(b[e]))continue;for(let j=0;j<4;j++){const i=q[4*e+j];s[0]+=v[3*i];s[1]+=v[3*i+1];s[2]+=v[3*i+2];c++}}return c?s.map(x=>fx(x/c,1)+" mm"):["","",""]}
+function resStats(n){const d=MU[n.file];if(!d||!d.u||!MESH||!MESH.q)return null;if(d.st)return d.st;const u=d.u,nv=u.length/3,mag=new Float32Array(nv);let a=0,mn=0,mx=0;for(let i=0;i<nv;i++){mag[i]=Math.hypot(u[3*i],u[3*i+1],u[3*i+2]);a+=mag[i];if(mag[i]>mag[mx])mx=i;if(mag[i]<mag[mn])mn=i}
+ const q=MESH.q,b=MESH.b||[],bodyOf=i=>{for(let e=0;e<q.length/4;e++)if(q[4*e]===i||q[4*e+1]===i||q[4*e+2]===i||q[4*e+3]===i)return b[e];return null},nm=k=>{const x=trNodes().find(t=>t.body===k);return x?x.label:""},sc=d.umax!=null?+d.umax:0.001,f=v=>(v*sc).toPrecision(4)+" mm";
+ d.st={min:f(mag[mn]),max:f(mag[mx]),avg:f(a/nv),minOn:nm(bodyOf(mn)),maxOn:nm(bodyOf(mx))};return d.st}
+/* Details 그리기: 노란 칸, 고르기 칸(Apply | Cancel), 목록 칸(▾) */
+function dRow(n,r){const k=r[0],v=r[1];if(v&&typeof v==="object"){const key=esc(n.id+"|"+k);
+  if(UIX.ed&&UIX.ed.n===n.id&&UIX.ed.k===k)return `<tr><td class="pm"></td><td class="k sel">${esc(k)}</td><td class="v ap"><span data-ap="ok" data-dv="${key}">Apply</span><span data-ap="no" data-dv="${key}">Cancel</span></td></tr>`;
+  return `<tr><td class="pm"></td><td class="k${v.y?" y":""}">${esc(k)}</td><td class="v ed${v.y?" y":""}" data-dv="${key}">${esc(v.v)}${v.dd?'<b class="dda">▾</b>':""}</td></tr>`}
+ return `<tr><td class="pm"></td><td class="k">${esc(k)}</td><td class="v" title="${esc(v)}">${esc(v)}</td></tr>`}
+function detHtml(n){let rows="";const loose=[],det=detOf(n);const cat=(name,items)=>{const key=n.id+"|"+name,cl=DCL[key];rows+=`<tr class="cat" data-cat="${esc(key)}"><td class="pm">${cl?"⊞":"⊟"}</td><td colspan="2">${esc(name)}</td></tr>`;if(!cl)items.forEach(r=>rows+=dRow(n,r))};
+ det.forEach(g=>{if(Array.isArray(g)&&Array.isArray(g[1]))cat(g[0],g[1]);else if(Array.isArray(g))loose.push(g)});if(loose.length)cat("Definition",loose);if(n.count!=null&&!det.length)cat("Statistics",[["Count",n.count]]);return rows?`<table><tbody>${rows}</tbody></table>`:""}
+const fmtA=a=>a>=1e5||a<1e-2?a.toExponential(2).replace(/e([+-])(\d+)/,(m,s,d)=>"e"+s+d.padStart(3,"0")):a.toPrecision(4);
+function selTxt(){const k=UIX.faces.length;if(!k)return null;if(UIX.smode==="body")return `${k} Bod${k>1?"ies":"y"} Selected`;return `${k} Face${k>1?"s":""} Selected: Area = ${fmtA(areaOf(UIX.pick))} mm²`}
+{const _rd=renderDet;renderDet=function(){_rd();const n=selNode();if(!n)return;$("mdetb").innerHTML=detHtml(n);const s=selTxt();if(s)$("mst2").textContent=s}}
+/* ---- 고르기: 화면에서 면(같은 바디, 같은 방향으로 이어진 요소)·바디 ---- */
+let ADJ=null;
+function meshAdj(){if(ADJ&&ADJ.B===MESH.B)return ADJ;const q=MESH.q,ne=q.length/4,B=MESH.B,em=new Map(),ft=new Int32Array(ne).fill(-1);for(let i=0;i<B.fe.length;i+=3)if(ft[B.fe[i]]<0)ft[B.fe[i]]=i;
+ for(let e=0;e<ne;e++){const id=[q[4*e],q[4*e+1],q[4*e+2],q[4*e+3]],k=id[3]===id[2]?3:4;for(let j=0;j<k;j++){const a=id[j],b=id[(j+1)%k];if(a===b)continue;const key=a<b?a*1e6+b:b*1e6+a,r=em.get(key);if(r)r.push(e);else em.set(key,[e])}}
+ const nb=Array.from({length:ne},()=>[]);em.forEach(es=>{for(const a of es)for(const b of es)if(a!==b)nb[a].push(b)});ADJ={B,nb,ft};return ADJ}
+function elN(e){const A=meshAdj(),i=A.ft[e],N=MESH.B.nor;return [N[3*i],N[3*i+1],N[3*i+2]]}
+function faceOf(e0){const A=meshAdj(),bd=MESH.b||[],n0=elN(e0),out=[e0],seen=new Set(out);for(let h=0;h<out.length;h++)for(const f of A.nb[out[h]]){if(seen.has(f))continue;seen.add(f);if((bd[f]||0)!==(bd[e0]||0))continue;const m=elN(f);if(Math.abs(m[0]*n0[0]+m[1]*n0[1]+m[2]*n0[2])<0.985)continue;out.push(f)}return out}
+function bodyEls(b0){const bd=MESH.b||[],o=[];for(let e=0;e<bd.length;e++)if(bd[e]===b0)o.push(e);return o}
+function areaOf(es){const B=MESH.B,P=B.pos,S=new Set(es);let a=0;for(let i=0;i<B.fe.length;i+=3){if(!S.has(B.fe[i]))continue;const u=[P[3*i+3]-P[3*i],P[3*i+4]-P[3*i+1],P[3*i+5]-P[3*i+2]],w=[P[3*i+6]-P[3*i],P[3*i+7]-P[3*i+1],P[3*i+8]-P[3*i+2]];a+=Math.hypot(u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0])/2}return a}
+function hitElem(x,y){if(!MG||!MG.P||!MESH||!MESH.B)return -1;const B=MESH.B,P=B.pos,cy=Math.cos(VW.yaw),sy=Math.sin(VW.yaw),cp=Math.cos(VW.pit),sp=Math.sin(VW.pit),pv=VW.piv||[0,0,0];let best=-1,bz=-1e18;
+ const side=(p,a,b)=>(p[0]-b[0])*(a[1]-b[1])-(a[0]-b[0])*(p[1]-b[1]),pt=[x,y];
+ for(let i=0;i<B.fe.length;i+=3){const a=MG.P(P[3*i],P[3*i+1],P[3*i+2]),b=MG.P(P[3*i+3],P[3*i+4],P[3*i+5]),c=MG.P(P[3*i+6],P[3*i+7],P[3*i+8]);
+  if(x<Math.min(a[0],b[0],c[0])||x>Math.max(a[0],b[0],c[0])||y<Math.min(a[1],b[1],c[1])||y>Math.max(a[1],b[1],c[1]))continue;
+  const d1=side(pt,a,b),d2=side(pt,b,c),d3=side(pt,c,a);if((d1<0||d2<0||d3<0)&&(d1>0||d2>0||d3>0))continue;
+  const X=(P[3*i]+P[3*i+3]+P[3*i+6])/3-pv[0],Y=(P[3*i+1]+P[3*i+4]+P[3*i+7])/3-pv[1],Z=(P[3*i+2]+P[3*i+5]+P[3*i+8])/3-pv[2],z1=-X*sy+Z*cy,z=Y*sp+z1*cp;if(z>bz){bz=z;best=B.fe[i]}}return best}
+function setPick(faces){UIX.faces=faces;UIX.pick=[].concat(...faces);if(GLS)GLS.hk=null;drawMech();const s=selTxt(),m=$("mst2");if(m)m.textContent=s||"No Selection"}
+function doPick(x,y,add){const e=hitElem(x,y);if(e<0){if(!add)setPick([]);return}const f=UIX.smode==="body"?bodyEls((MESH.b||[])[e]):faceOf(e);
+ if(add){const i=UIX.faces.findIndex(g=>g.includes(e));const F=UIX.faces.slice();if(i>=0)F.splice(i,1);else F.push(f);setPick(F)}else setPick([f])}
+{const _hl=hlFaces;hlFaces=function(){const n=selNode(),es=UIX.pick.length?UIX.pick:n&&n.id==="fix"&&UIX.fx.el?UIX.fx.el:n&&n.fx&&n.fx.el?n.fx.el:null;
+ if(es&&es.length&&MESH&&MESH.B){const B=MESH.B,S=new Set(es),p=[],q=[];for(let i=0;i<B.fe.length;i++)if(S.has(B.fe[i])){p.push(B.pos[3*i],B.pos[3*i+1],B.pos[3*i+2]);q.push(B.nor[3*i],B.nor[3*i+1],B.nor[3*i+2])}return p.length?{p:new Float32Array(p),n:new Float32Array(q)}:null}return _hl()}}
+{const _gd=glDraw;glDraw=function(...a){const S=GLS;if(S&&S.hk!=null&&S.uxk!==UIX.v+"|"+UIX.pick.length){S.hk=null}if(S)S.uxk=UIX.v+"|"+UIX.pick.length;return _gd(...a)}}
+{const cv=$("mcv");let dn=null;cv.addEventListener("pointerdown",e=>{dn={x:e.clientX,y:e.clientY,b:e.button}},true);
+ cv.addEventListener("pointerup",e=>{if(!dn)return;const mv=Math.hypot(e.clientX-dn.x,e.clientY-dn.y),b=dn.b;dn=null;if(mv>4)return;const r=cv.getBoundingClientRect();
+  if(b===2){openCtx(gfxMenu(),e.clientX,e.clientY);return}if(b===0&&!LMODE&&!closeCtx())doPick(e.clientX-r.left,e.clientY-r.top,e.ctrlKey)})}
+/* ---- 우클릭 메뉴 ---- */
+/* 항목 문자열: "[#아이콘 ]이름[^단축키][>하위메뉴][@동작]", "-" = 구분선. @동작이 있는 것만 실제로 움직임 */
+const MS={
+ iModal:"Rotational Velocity|Thermal Condition|-|#fix Fixed Support@ins:fix|Displacement|Remote Displacement|Frictionless Support|Compression Only Support|Cylindrical Support|Simply Supported|Fixed Rotation|Elastic Support|-|Imported Load>none|-|Constraint Equation|Coupling|-|Nodal Displacement|Nodal Rotation|Nodal Orientation|-|Commands|Python Code",
+ iRS:"#rsacc RS Acceleration@ins:rsacc|RS Velocity|RS Displacement|-|Commands",
+ iGeom:"Element Orientation|#mass Point Mass@ins:pm|#distm Distributed Mass|#coat Surface Coating|#thick Thickness|#impf Imported Thickness|Imported Element Orientation|#layer Layered Section",
+ iMesh:"Mesh Workflows>none|-|Method|Sizing|Contact Sizing|Refinement|Face Meshing|Mesh Copy|Match Control|Pinch|Inflation|Geometry Fidelity|Weld|Repair Topology|Connect|Deviation|Quad Layer|-|Mesh Connection Group|Manual Mesh Connection|Mesh Edit|Mesh Numbering|Contact Match Group|Contact Match|Node Merge Group|Node Merge|Node Move|Pull>none",
+ iMSol:"Deformation>iDefM|Strain>none|Stress>none|Linearized Stress>none|Probe>none|Coordinate Systems>none|Contribution>none|-|Volume|User Defined Result|Python Result|User Defined Criteria>none|-|#chart Line Chart|-|Commands|Python Code",
+ iDefM:"#res Total@ins:tdef|#res Directional",
+ iRSol:"Deformation>iDefR|Stress>iStrR|Probe>none|Coordinate Systems>none|-|Volume|User Defined Result|Python Result|-|#chart Line Chart|-|Commands|Python Code",
+ iDefR:"#res Total@ins:tdef|#res Directional|#res Directional Velocity|#res Directional Acceleration",
+ iStrR:"#res Equivalent (von-Mises)@ins:seqv|#res Normal|#res Shear|#res Membrane Stress|#res Bending Stress|Bottom Peak Stress (Beta)|Top Peak Stress (Beta)",
+ none:"(Empty)"};
+const MENU={
+ modal:"Insert>iModal|-|#solve Solve@solve|Export Nastran File|-|#dup Duplicate|Clear Generated Data|Delete|Rename^F2|Group All Similar Children|Open Solver Files Directory|-|Filter Based on Environment (Beta)|Export CAERep Files (Beta)|Abandon RSM Jobs (Beta)",
+ rsenv:"Insert>iRS|-|#solve Solve@solve|#dup Duplicate|Clear Generated Data|Delete|Rename^F2|Group All Similar Children|Open Solver Files Directory|-|Filter Based on Environment (Beta)|Export CAERep Files (Beta)|Abandon RSM Jobs (Beta)",
+ geom:"Insert>iGeom|Preview>none|-|Rename^F2|Export>none|Update Geometry from Source|Reset Body Colors|Freeze Mesh on All Parts",
+ mesh:"Insert>iMesh|-|#solve Update|#showmesh Generate Mesh@genmesh|Preview>none|Show>none|Create Pinch Controls|-|Group All Similar Children|Clear Generated Data|Rename^F2|-|Start Recording|Force Update Mesh State (Beta)",
+ msol:"Insert>iMSol|-|Clear Generated Data|Rename^F2|Group All Similar Children|Open Solver Files Directory|Worksheet: Result Summary",
+ rssol:"Insert>iRSol|-|#solve Solve@solve|Evaluate All Results|Clear Generated Data|Rename^F2|Group All Similar Children|Open Solver Files Directory",
+ res:"Insert>@sol|-|Retrieve This Result|Evaluate All Results|-|Suppress|Duplicate Without Results|Rename Based on Definition|-|#dup Duplicate|Copy|Cut|Copy To Clipboard|Clear Generated Data|Delete@del|Rename^F2|Group^Ctrl+G|Group Similar Objects",
+ bc:"Insert>@env|-|Suppress|#dup Duplicate|Copy|Cut|Delete@del|Rename^F2|Group^Ctrl+G|Group Similar Objects",
+ other:"Insert>none|-|Rename^F2|Group All Similar Children",
+ gfx:"Insert>@cur|Go To>none|-|Hide Body^F9|Hide All Other Bodies^Ctrl+F9|Filter Tree Based On Visible Bodies|-|Suppress Body|Suppress All Other Bodies|-|Hide Face(s)^F8|-|#iso Isometric View@iso|Set|Restore Default^H@iso|#zfit Zoom To Fit^F7@fit|Zoom To Selection^Z|-|Image to Clipboard^Ctrl+C|-|Cursor Mode>none|View>none|Look At|-|#cs Create Coordinate System|#nsf Create Named Selection...^N@nsdlg|-|Select All^Ctrl+A|Select Mesh by ID...^M"};
+function insKey(n){if(!n)return "none";if(inRS(n))return n.kind==="sol"||n.kind==="solinfo"||n.kind==="res"||n.kind==="chk"||n.kind==="newres"?"iRSol":"iRS";
+ let m=n;while(m){if(m.id==="modal")return n.kind==="sol"||n.kind==="solinfo"||n.kind==="res"||n.kind==="newres"?"iMSol":"iModal";if(m.id==="geom")return "iGeom";if(m.id==="mesh")return "iMesh";m=trNodes().find(x=>x.id===m.parent)}return "none"}
+function menuKey(n){if(!n)return "other";if(n.id==="modal")return "modal";if(n.id==="rsa")return "rsenv";if(n.id==="geom")return "geom";if(n.id==="mesh")return "mesh";if(n.id==="msol")return "msol";if(n.id==="rssol")return "rssol";
+ if(n.kind==="res"||n.kind==="newres"||n.kind==="chk")return "res";if(["fix","rsacc","set","pres","mass"].includes(n.kind))return "bc";return "other"}
+function pM(s,n){return s.split("|").map(t=>{if(t==="-")return {sep:1};let ic=null,act=null,key="",sub=null;if(t[0]==="#"){const p=t.indexOf(" ");ic=t.slice(1,p);t=t.slice(p+1)}
+ let i=t.indexOf("@");if(i>=0){act=t.slice(i+1);t=t.slice(0,i)}i=t.indexOf(">");if(i>=0){sub=t.slice(i+1);t=t.slice(0,i)}i=t.indexOf("^");if(i>=0){key=t.slice(i+1);t=t.slice(0,i)}
+ if(act&&act[0]!=="i"&&!["solve","del","genmesh","iso","fit","nsdlg"].includes(act)&&!sub){/* @sol @env @cur = Insert 하위 메뉴 고르기 */sub=insKey(n);act=null}
+ if(act==="del"&&!(n&&n.dyn))act=null;return {lb:t,ic,act,key,sub}})}
+function menuHtml(items,lv){return items.map(it=>it.sep?'<div class="ms"></div>':`<div class="mi${it.act||it.sub?"":" off"}" data-mi="${esc(it.act||it.lb)}"${it.sub?` data-sub="${it.sub}"`:""} data-lv="${lv}"><span class="mic">${it.ic&&ICN[it.ic]?ICN[it.ic]:""}</span><span class="ml">${esc(it.lb)}</span><span class="mk">${esc(it.key)}</span>${it.sub?'<span class="ma">▶</span>':""}</div>`).join("")}
+let CTXN=null;
+function openCtx(spec,x,y){closeCtx();CTXN=selNode();const box=SEL_("uxm",$("mech"));box.innerHTML="";addPanel(pM(spec,CTXN),x,y,0)}
+function gfxMenu(){return MENU.gfx}
+/* 메뉴는 #mech 안에 절대 위치 (화면 좌표 x, y 를 #mech 기준으로 바꿈) */
+function placeAt(p,x,y){const o=$("mech").getBoundingClientRect(),r=p.getBoundingClientRect(),W=innerWidth,H=innerHeight;p.style.left=(Math.max(0,Math.min(x,W-r.width-2))-o.left)+"px";p.style.top=(Math.max(0,Math.min(y,H-r.height-2))-o.top)+"px"}
+function addPanel(items,x,y,lv){const box=$("uxm");[...box.querySelectorAll(".cm")].forEach(p=>{if(+p.dataset.lv>=lv)p.remove()});const p=document.createElement("div");p.className="cm";p.dataset.lv=lv;p.innerHTML=menuHtml(items,lv);box.appendChild(p);placeAt(p,x,y);return p}
+function openSub(el){const k=el.dataset.sub,lv=+el.dataset.lv+1;if(!k)return;el.parentNode.querySelectorAll(".mi.hv").forEach(x=>x.classList.remove("hv"));el.classList.add("hv");const r=el.getBoundingClientRect();addPanel(pM(MS[k]||MS.none,CTXN),r.right-3,r.top-3,lv)}
+function closeCtx(){const b=$("uxm");if(b&&b.firstChild){b.innerHTML="";return true}return false}
+$("mtreeb").addEventListener("contextmenu",e=>{const t=e.target.closest("[data-tn]");e.preventDefault();if(!t)return;SEL=t.dataset.tn;RT="ctx";renderMech();openCtx(MENU[menuKey(selNode())],e.clientX,e.clientY)});
+document.addEventListener("mouseover",e=>{const m=e.target.closest&&e.target.closest("#uxm .mi");if(!m)return;if(m.dataset.sub){openSub(m)}else{const lv=+m.dataset.lv;m.parentNode.querySelectorAll(".mi.hv").forEach(x=>x.classList.remove("hv"));[...$("uxm").querySelectorAll(".cm")].forEach(p=>{if(+p.dataset.lv>lv)p.remove()})}});
+/* ---- 동작 ---- */
+function nid(){return "dyn"+(++UIX.dyn)}
+function uniq(base,par){const L=trNodes().filter(x=>x.parent===par).map(x=>x.label);if(!L.includes(base))return base;let k=2;while(L.includes(base+" "+k))k++;return base+" "+k}
+function envNode(n){let m=n;while(m){if(m.id==="modal"||m.id==="rsa")return m;m=trNodes().find(x=>x.id===m.parent)}return null}
+function addNode(x){UIX.ins.push(Object.assign({dyn:1,state:"ok"},x));UIX.v++;OPEN[x.parent]=true;SEL=x.id;RT="ctx";renderMech()}
+function runAct(a){const n=CTXN||selNode();closeCtx();
+ if(a==="ins:fix"){if(UIX.hide.has("fix")){UIX.hide.delete("fix");UIX.fx={sm:"Geometry Selection",geo:null,ns:null};UIX.v++;OPEN.modal=true;SEL="fix";RT="ctx";renderMech()}else addNode({id:nid(),parent:"modal",label:uniq("Fixed Support","modal"),kind:"fix",before:"msol",fx:{sm:"Geometry Selection",geo:null,ns:null}});return true}
+ if(a==="ins:rsacc"){addNode({id:nid(),parent:"rsa",label:uniq("RS Acceleration","rsa"),kind:"rsacc",before:"rssol",fx:{}});return true}
+ if(a==="ins:pm"){addNode({id:nid(),parent:"geom",label:uniq("Point Mass","geom"),kind:"mass",fx:{geo:null}});return true}
+ if(a==="ins:tdef"||a==="ins:seqv"){const e=envNode(n),rs=e&&e.id==="rsa",par=rs?"rssol":"msol",base=a==="ins:tdef"?"Total Deformation":"Equivalent Stress";addNode({id:nid(),parent:par,label:uniq(base,par),kind:"newres",env:rs?"rs":"modal",rtype:a==="ins:tdef"?"Total Deformation":"Equivalent (von-Mises) Stress"});return true}
+ if(a==="del"&&n&&n.dyn){UIX.ins=UIX.ins.filter(x=>x.id!==n.id);UIX.v++;SEL=n.parent;renderMech();return true}
+ if(a==="genmesh"){$("smesh").checked=true;setAct();drawMech();return true}
+ if(a==="nsdlg"){nsDlg();return true}
+ if(a==="solve"||a==="iso"||a==="fit"){const b=document.querySelector(`#mech [data-act="${a}"]`);if(b)b.click();else if(a==="iso"){VW={yaw:-0.6,pit:0.35,zoom:1,off:[0,0],piv:null};drawMech()}return true}
+ if(a==="smface"||a==="smbody"){UIX.smode=a==="smface"?"face":"body";setPick([]);setAct();return true}
+ return false}
+/* Named Selection 만들기 창 */
+function nsDlg(){const d=SEL_("uxdlg",$("mech"));d.innerHTML=`<div class="dt">Selection Name<b data-dlg="no">✕</b></div><div class="db"><input id="uxnsn" value="Selection"><label><i class="rd on"></i>Apply selected geometry</label><label><i class="rd"></i>Apply geometry items of same:</label>
+ <div class="ind">${["Size","Type","Location X","Location Y","Location Z"].map(x=>`<label><i class="cbx"></i>${x}</label>`).join("")}</div><label class="sp2"><i class="cbx"></i>Apply To Corresponding Mesh Nodes</label><div class="bt"><span data-dlg="ok">OK</span><span data-dlg="no">Cancel</span></div></div>`;d.hidden=false;const i=$("uxnsn");i.focus();i.select()}
+function nsMake(name){if(!UIX.faces.length)return;const k=UIX.faces.length,g=`${k} Face${k>1?"s":""}`;addNode({id:nid(),parent:"ns",label:uniq(name||"Selection","ns"),kind:"ns",nstype:"face",fx:{geo:g,el:UIX.pick.slice(),area:fmtA(areaOf(UIX.pick))+" mm²"}});OPEN.ns=true}
+/* 노란 칸·목록 칸·Apply */
+function cellAct(el){const key=el.dataset.dv,n=selNode();if(!n)return;const k=key.slice(n.id.length+1),row=detOf(n).flatMap(g=>Array.isArray(g[1])?g[1]:[]).find(r=>r[0]===k),v=row&&row[1];if(!v||typeof v!=="object")return;
+ if(el.dataset.ap){if(el.dataset.ap==="ok"&&UIX.faces.length){const c=UIX.faces.length;v.set(`${c} ${v.pick==="body"?(c>1?"Bodies":"Body"):(c>1?"Faces":"Face")}`,UIX.pick.slice());UIX.ed=null;setPick([])}else UIX.ed=null;UIX.v++;renderMech();return}
+ if(v.pick){UIX.ed={n:n.id,k};renderMech();return}
+ if(v.dd){const r=el.getBoundingClientRect();closeCtx();const box=SEL_("uxm",$("mech"));const p=document.createElement("div");p.className="cm dd";p.dataset.lv=0;p.innerHTML=v.dd.map(x=>`<div class="mi" data-ddv="${esc(x)}" data-dvk="${esc(key)}">${esc(x)}</div>`).join("");box.appendChild(p);p.style.minWidth=r.width+"px";placeAt(p,r.left,r.bottom)}}
+document.addEventListener("click",e=>{const T=e.target;if(!T.closest)return;
+ const dl=T.closest("[data-dlg]");if(dl){const ok=dl.dataset.dlg==="ok";if(ok)nsMake($("uxnsn").value.trim());$("uxdlg").hidden=true;return}
+ const dv=T.closest("[data-ddv]");if(dv){const n=selNode(),key=dv.dataset.dvk,k=n?key.slice(n.id.length+1):"",row=n&&detOf(n).flatMap(g=>Array.isArray(g[1])?g[1]:[]).find(r=>r[0]===k);closeCtx();if(row&&row[1].set){row[1].set(dv.dataset.ddv);UIX.v++;renderMech()}return}
+ const mi=T.closest("#uxm .mi");if(mi){if(mi.dataset.sub){openSub(mi);return}if(!mi.classList.contains("off"))runAct(mi.dataset.mi);return}
+ const c=T.closest("#mdetb [data-dv]");if(c){cellAct(c);return}
+ if(!T.closest("#uxm"))closeCtx();
+ const f=T.closest(".mtabs .file");if(f){fileShow(true);return}if(T.closest("[data-fb]")){fileShow(false);return}
+ const a=T.closest("#mech [data-act]");if(a&&/^(ins:|nsc|smface|smbody|genmesh)/.test(a.dataset.act)){const x=a.dataset.act;if(x==="nsc"){if(UIX.faces.length)nsDlg()}else{CTXN=selNode();runAct(x)}}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeCtx();fileShow(false);const d=$("uxdlg");if(d)d.hidden=true}if(e.key==="Enter"&&$("uxdlg")&&!$("uxdlg").hidden){nsMake($("uxnsn").value.trim());$("uxdlg").hidden=true}});
+/* ---- File 화면 ---- */
+function fileShow(on){const el=$("mfile");if(!el)return;UIX.file=on;el.hidden=!on}
+{const f=SEL_("mfile",$("mech"));f.hidden=true;const L=["Info","What's New?","-","Save Project","Save Project As...","Archive Project...","Save Database","-","Refresh All Data","Clear Generated Data","-","Import...","Export...","-","Addins...","Options...","Solve Process Settings...","Variable Manager...","Licensing","-","Close"];
+ f.innerHTML=`<div class="uxf-l"><div class="uxf-b" data-fb="1">⮌</div>${L.map(x=>x==="-"?'<div class="uxf-s"></div>':`<div class="uxf-i${x==="Info"?" on":""}">${x}</div>`).join("")}</div><div class="uxf-r"><h2>Info</h2><div class="uxf-t"><div class="uxf-c"><b>Project</b><div>cabinet_example</div><div class="uxf-g">Learning simulation</div></div><div class="uxf-c"><b>Model Summary</b><div>Bodies 36 · Nodes 7331 · Elements 5045</div><div>Analyses: Modal (A5), Response Spectrum (B5)</div></div><div class="uxf-c"><b>Save History</b><div class="uxf-g">Not saved</div></div></div>
+ <table class="uxf-p">${[["Author",""],["Subject","Seismic analysis (example)"],["Prepared for",""],["First Saved",""],["Last Saved",""],["Unit System","Metric (mm, kg, N, s)"]].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("")}</table></div>`}
+/* ---- 리본: 문맥 탭 채우기 ---- */
+RB.Model=" ;; Prepare: B !reload=reload Reload, B gen Part<br>Transform, B tab Create<br>Table, B gen Body<br>Merge, B gen Symmetry, B conn Connections, B gen Cross<br>Sections ▾, B gen Virtual<br>Topology, B gen Construction<br>Geometry ▾ ;; Define: B fix Boundary<br>Conditions ▾, B gen Condensed<br>Geometry, B gen Fracture, B gen AM<br>Process, B gen Measures ;; Mesh: B mesh Mesh<br>Workflows ▾, B gen Mesh<br>Edit, B gen Mesh<br>Numbering ;; Results: B gen Solution<br>Combination, B gen Fatigue<br>Combination";
+RB.Geometry=" ;; Mass: B !ins:pm=mass Point, B distm Distributed ;; Modify: B coat Surface<br>Coating, B orient Element<br>Orientation, B impf Imported Element<br>Orientation, C gen Body Configure|gen Set|gen Revert ;; Shells: B thick Thickness, B impf Imported<br>Thickness, B layer Layered<br>Section";
+RB.Materials=" ;; Assignment: B mat Material<br>Assignment, B gen Material<br>Plot ;; Trace: B gen Imported<br>Trace ;; Combination: B gen Material<br>Combination ;; Tools: B gen Analyses<br>Selection";
+RB["Coordinate Systems"]=" ;; Create: B cs Coordinate<br>System ;; Tools: C gen Coordinate System at Center of Mass|gen Principal Axis Using Center of Mass|gen Set Origin at Center of Mass";
+RB.Mesh=RB.Mesh.replace("B gen Pull ;;","B gen Pull ▾, B gen Morph Control<br>(Beta) ;;").replace("C gen Probe|gen Max|gen Min","C gen Probe|gen Max|gen Min, C gen ☑ Snap");
+RB.Environment=RB.Environment.replace("C fix Fixed|","C !ins:fix=fix Fixed|");
+RB.EnvRS=" ;; Response Spectrum: B !ins:rsacc=rsacc RS<br>Acceleration, B gen RS<br>Velocity, B gen RS<br>Displacement ;; Tools: B gen Write Input<br>File..., B gen Analyses<br>Selection ;; Views: B !pv:pGr=chart Graph, B !pv:pTab=tab Tabular<br>Data";
+RB.Solution=RB.Solution.replace("B res Deformation","B !ins:tdef=res Deformation");
+RB.Result=RB.Result.replace("C gen Snap","C gen ☑ Snap");
+const SOLV="Solver: B !solve=solve Solve",SOLV2="Solve: C @dd:My Computer|gen ☑ Distributed|@num:Cores:4, B !solve=solve Solve";
+RB["@home"]=RB["@home"].replace("Solve: B !solve=solve Solve","Solve: C @dd:My Computer|gen ☑ Distributed|@num:Cores:4, B !solve=solve Solve");
+RB["@sel"]="Named Selections: B !nsc=nsf Create, C @dd:Named Selections|gen Hide|gen Show, C gen Hide Others|gen Suppress|gen Unsuppress, C gen Suppress Others ;; Extend To: C gen Adjacent|gen Limits, C gen Connection|gen Instances ;; Select: C gen Mesh by Id|gen Location|gen Size, C gen Invert|gen Common Edges|gen Cylindrical Faces, C gen Shared Topology ▾|gen Same Material|gen Grow Element, C gen Faces Connected to Edge (Beta) ;; Convert To: C selb Bodies|self Faces|gen ☐ Shared, C sele Edges|selv Vertices|nsnode Nodes, C showmesh Elements ;; Walk: B gen Start, C prev Previous|gen First|gen Reselect All, C next Next|gen Last ;; Tree Select: B gen GoTo ;; Tools: B gen Scoping<br>Wizard";
+RB["@auto"]="Tools: B gen Object<br>Generator, B gen Run<br>Macro ;; Program: B gen Scripting, B gen Python<br>Code ;; Support: B gen App<br>Store, B gen Scripting<br>Help ;; User Buttons: B gen Manage";
+RB["@addon"]="Extensions: B gen Manage<br>Extensions";
+RB["@learn"]="Learning: B gen Courses, B gen Learning<br>Hub, B gen Knowledge ;; Support: B gen Forum, B gen Customer<br>Portal ;; Documentation: B gen Help, B gen Scripting<br>Help, B gen What's<br>New?";
+{const _rh=ribHtml;ribHtml=function(src){src=src.replace(/@(dd|num):([^|,;]+)/g,(m,t,v)=>"gen §"+t.toUpperCase()+"§"+v.trim());
+ return _rh(src).replace(/<span class="rsm nx" title="§(DD|NUM)§([^"]*?) \(구현 안 함\)">[\s\S]*?<\/span><\/span>/g,(m,t,v)=>{const q=v.split(":");return t==="DD"?`<span class="rsm nx rdd" title="${q[0]}"><span class="dd">${q[0]}</span>▾</span>`:`<span class="rsm nx" title="${q[0]}"><span>${q[0]}</span><span class="num">${q[1]||""}</span></span>`})}}
+renderRib=function(ctx){document.querySelectorAll(".mtabs [data-rt]").forEach(t=>t.classList.toggle("on",t.dataset.rt===RT));const n=selNode(),rs=ctx==="Environment"&&n&&inRS(n);
+ const src=RT==="home"?RB["@home"]:RT==="disp"?RB["@disp"]:RB["@"+RT]?RB["@"+RT]:(ctx==="Solution"?RBC.replace(SOLV,SOLV2):RBC)+(rs?RB.EnvRS:(RB[ctx]||""));
+ const k=RT+"|"+ctx+"|"+(rs?1:0);if(k!==RIBK){RIBK=k;$("mrib").innerHTML=ribHtml(src)}const sc=$("rscale");if(sc){sc.innerHTML=scaleOpts();sc.value=String(RES.scale)}
+ $("mrib").classList.toggle("solving",SIMS.modal==="run"||SIMS.rs==="run");setAct();document.querySelectorAll('#mech [data-act="smface"],#mech [data-act="smbody"]').forEach(b=>b.classList.toggle("act",b.dataset.act==="sm"+UIX.smode))};
+{const _sa=setAct;setAct=function(){_sa();document.querySelectorAll('#mech [data-act="smface"],#mech [data-act="smbody"]').forEach(b=>b.classList.toggle("act",b.dataset.act==="sm"+UIX.smode))}}
+/* ---- 그래픽 도구줄: Extend · Select By · Convert, 면·바디 고르기 ---- */
+{const _bc=buildChrome;buildChrome=function(){_bc();const tb=$("mtb");tb.innerHTML=tb.innerHTML.replace(/<span class="t nx" title="Face[^"]*">[\s\S]*?<\/span>/,`<button data-act="smface" title="Face">${ICN.self}</button>`).replace(/<span class="t nx" title="Body[^"]*">[\s\S]*?<\/span>/,`<button data-act="smbody" title="Body">${ICN.selb}</button>`)
+  +X_(ICN.extend+"<span>&nbsp;Extend ▾</span>","t","Extend")+X_(ICN.selby+"<span>&nbsp;Select By ▾</span>","t","Select By")+X_(ICN.convert+"<span>&nbsp;Convert ▾</span>","t","Convert");
+  $("b1tb").innerHTML=[["mvnew","Create a View"],["mvdel","Delete"],["mvapply","Apply a View"],["mvrename","Rename"],["mvimport","Import"],["mvexport","Export"],["mvcopy","Copy to Clipboard"]].map(i=>X_(ICN[i[0]],"t",i[1])).join("");
+  $("b2tb").innerHTML=[["secnew","New Section Plane"],["secedit","Edit Section Plane"],["seccap","Show Section Plane"],["secdel","Delete"],["secw","Show Whole Elements"],["secc","Capping"]].map(i=>X_(ICN[i[0]],"t",i[1])).join("")}}
+/* ---- 풀기: 진행 막대 글자, 도움말 상자 ---- */
+renderBusy=function(){const m0=$("mst0");if(!m0)return;const p=SIMV.pct;if(p==null){m0.textContent=SIMV.status;return}const ph=p<12?"Writing input file...":p<88?"Solving...":SIMV.env==="rs"?"Combining modal responses...":"Expanding Modal Solution...";
+ m0.innerHTML=`<span class="sp"><i style="left:0;width:${p}%"></i></span><span style="color:#ff6b6b">■</span> (${Math.round(p)}%) ${esc(ph)}`};
+function showTip(el){const t=SEL_("uxtip",$("mech"));t.innerHTML="<b>Solve (F5)</b><div>Solve the simulation using the selected solve handler.</div><div class=\"h\">Press F1 for help.</div>";const r=el.getBoundingClientRect();t.style.left=(r.left+8)+"px";t.style.top=(r.bottom+4)+"px";t.hidden=false}
+function hideTip(){const t=$("uxtip");if(t)t.hidden=true}
+document.addEventListener("mouseover",e=>{const s=e.target.closest&&e.target.closest('#mrib [data-act="solve"]');if(s)showTip(s);else hideTip()});
+/* ---- 표: Modal 은 Mode | Frequency, RS Acceleration 은 입력 스펙트럼 (Frequency | Acceleration) ---- */
+{const _rb=renderBottom;renderBottom=function(n){const t=$("mtabb");
+ if(n&&n.kind==="rsacc"){const rows=n.dyn?[["",""],["",""],["",""]]:RSD?RSD.frs.map(p=>[fx(p[0],2),ACC(p[1])]):[];
+  t.innerHTML=`<table><thead><tr><th></th><th>Frequency [Hz]</th><th class="c1">☑ Acceleration [(mm/s²)]</th></tr></thead><tbody>${rows.map((r,i)=>`<tr><td>${i+1}</td><td class="${n.dyn?"y":""}">${r[0]}</td><td class="${n.dyn?"y":""}">${r[1]}</td></tr>`).join("")}</tbody></table>`;t.classList.remove("emp");$("grtb").style.visibility="hidden";if(n.dyn){const cv=$("mgr");cv.getContext("2d").clearRect(0,0,cv.width,cv.height)}else drawGraph();return}
+ _rb(n);const g=gData();if(g&&g.t==="bar"){t.innerHTML=`<table><thead><tr><th></th><th>Mode</th><th class="c1">☑ Frequency [Hz]</th></tr></thead><tbody>${g.L.map((m,i)=>`<tr data-sel="${pfx(n)}${m.n}" class="${m.n===g.cur?"cur":""}"><td>${i+1}</td><td>${m.n}.</td><td>${fx(m.f,3)}</td></tr>`).join("")}</tbody></table>`}}}
+/* ---- 직접 그린 아이콘 (선 굵기 .8, 같은 팔레트) ---- */
+{const S=(b)=>SV(b),k='stroke="#333" stroke-width=".8"',pg=(x)=>`<path d="M3.5 1.5h6l3 3v10h-9z" fill="#fff" ${k}/><path d="M9.5 1.5v3h3" fill="none" ${k}/>${x||""}`,ar=(d,c)=>`<path d="${d}" fill="none" stroke="${c||"#1c6dd0"}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>`,
+ win=(x)=>`<rect x="1.5" y="2.5" width="13" height="11" fill="#fff" ${k}/><rect x="1.5" y="2.5" width="13" height="2.5" fill="#6a9fd8" ${k}/>${x||""}`,bx=(c)=>`<path d="M8 2 13.5 5v6L8 14 2.5 11V5z" fill="${c}" ${k}/><path d="M2.5 5 8 8l5.5-3M8 8v6" fill="none" ${k}/>`;
+ Object.assign(ICN,{
+ cut:S(`<circle cx="4.5" cy="12" r="2" fill="none" ${k}/><circle cx="11.5" cy="12" r="2" fill="none" ${k}/><path d="M5.8 10.5 11 2M10.2 10.5 5 2" stroke="#555" stroke-width="1.2"/>`),
+ copy:S(`<rect x="2" y="2" width="8" height="9" fill="#fff" ${k}/><rect x="6" y="5" width="8" height="9" fill="#fff" ${k}/><path d="M8 8h4M8 10h4M8 12h3" stroke="#6a9fd8" stroke-width=".8"/>`),
+ paste:S(`<rect x="2.5" y="3" width="9" height="11" fill="#e8b84a" ${k}/><rect x="5" y="1.5" width="4" height="3" fill="#ccc" ${k}/><rect x="7" y="7" width="7" height="7.5" fill="#fff" ${k}/>`),
+ del:S(`<path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="#d22" stroke-width="2.2" stroke-linecap="round"/>`),
+ tree:S(`<rect x="1.5" y="1.5" width="5" height="3.5" fill="#f3c84b" ${k}/><rect x="8" y="6.5" width="6" height="3" fill="#9ed3f5" ${k}/><rect x="8" y="11.5" width="6" height="3" fill="#9ed3f5" ${k}/><path d="M4 5v8h4M4 8h4" fill="none" ${k}/>`),
+ rpoint:S(`<circle cx="8" cy="8" r="5.5" fill="none" stroke="#c33" stroke-width="1"/><circle cx="8" cy="8" r="2" fill="#c33"/><path d="M8 1v3M8 12v3M1 8h3M12 8h3" stroke="#c33"/>`),
+ cmd:S(`<rect x="1.5" y="2.5" width="13" height="11" fill="#223" ${k}/><path d="M4 6l2.5 2L4 10" fill="none" stroke="#7f7" stroke-width="1.1"/><path d="M8 10.5h4" stroke="#7f7" stroke-width="1.1"/>`),
+ comment:S(`<path d="M2 3h12v7H7l-3 3v-3H2z" fill="#fff6c8" ${k}/><path d="M4 5.5h8M4 7.5h6" stroke="#777" stroke-width=".7"/>`),
+ image:S(`<rect x="1.5" y="2.5" width="13" height="11" fill="#e6f2ff" ${k}/><path d="M2 12l4-5 3 3.5 2-2 3.5 3.5" fill="#6bb36b" stroke="#2c6e2c" stroke-width=".6"/><circle cx="11" cy="5.5" r="1.4" fill="#f5c400"/>`),
+ units:S(`<path d="M1.5 10.5 10.5 1.5l4 4-9 9z" fill="#f3d36b" ${k}/><path d="M4 8l1.5 1.5M6 6l1 1M8 4l1.5 1.5M10 2.5l1 1" stroke="#333" stroke-width=".7"/>`),
+ sheet:S(win(`<path d="M1.5 8h13M1.5 10.8h13M6 5v8.5M10 5v8.5" stroke="#999" stroke-width=".6"/>`)),
+ film:S(`<rect x="1.5" y="3" width="13" height="10" fill="#555" ${k}/><rect x="4" y="5" width="8" height="6" fill="#9cd"/><path d="M2.5 4h1M2.5 6h1M2.5 8h1M2.5 10h1M2.5 12h1M12.5 4h1M12.5 6h1M12.5 8h1M12.5 10h1M12.5 12h1" stroke="#fff" stroke-width=".8"/>`),
+ tag:S(`<path d="M1.5 8.5 8.5 1.5h6v6l-7 7z" fill="#ffd34d" ${k}/><circle cx="11.5" cy="4.5" r="1.2" fill="#fff" ${k}/>`),
+ wand:S(`<path d="M2 14 11 5" stroke="#6b4f2a" stroke-width="2"/><path d="M12 1l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z" fill="#f5c400" stroke="#a07800" stroke-width=".5"/>`),
+ warn:S(`<path d="M8 1.5 15 14H1z" fill="#ffd21a" stroke="#8a6a00" stroke-width=".8"/><path d="M8 5.5v4.5M8 11.5v1.2" stroke="#222" stroke-width="1.4"/>`),
+ info:S(`<circle cx="8" cy="8" r="6.5" fill="#2f7fd1" ${k}/><path d="M8 7v5M8 4.2v1.3" stroke="#fff" stroke-width="1.6"/>`),
+ convu:S(`<circle cx="8" cy="8" r="6.5" fill="#e9f4e9" ${k}/>${ar("M4 6.5h8M9.5 4.5l2.5 2-2.5 2","#2a8a2a")}${ar("M12 10h-8M6.5 8l-2.5 2 2.5 2","#c33")}`),
+ print:S(`<rect x="4" y="1.5" width="8" height="4" fill="#fff" ${k}/><rect x="1.5" y="5.5" width="13" height="6" rx="1" fill="#aab" ${k}/><rect x="4" y="9.5" width="8" height="5" fill="#fff" ${k}/>`),
+ report:S(pg(`<rect x="5" y="9" width="1.5" height="3.5" fill="#39c"/><rect x="7.5" y="7" width="1.5" height="5.5" fill="#e83"/><rect x="10" y="8.5" width="1.5" height="4" fill="#3b4"/>`)),
+ keys:S(`<rect x="1" y="4" width="14" height="8" rx="1" fill="#eee" ${k}/><path d="M3 6.5h1M5.5 6.5h1M8 6.5h1M10.5 6.5h1M3 9.5h10" stroke="#333" stroke-width="1"/>`),
+ layout:S(win(`<path d="M6 5v8.5M6 9h8.5" ${k}/>`)),
+ layoutu:S(win(`<path d="M8 6.5l1 2 2 .3-1.5 1.4.4 2.1L8 11.3l-1.9 1 .4-2.1L5 8.8l2-.3z" fill="#f5c400" stroke="#a07800" stroke-width=".5"/>`)),
+ reload:S(`${ar("M13 8a5 5 0 1 1-1.6-3.7","#2a8a2a")}<path d="M10.5 1.5 13.6 4.5 10 5.6z" fill="#2a8a2a"/>`),
+ move:S(bx("#9cd")+ar("M8 8h6.5M12.5 6l2 2-2 2","#c33")),
+ merge:S(`<rect x="1.5" y="4" width="6" height="6" fill="#9cd" ${k}/><rect x="8.5" y="4" width="6" height="6" fill="#9cd" ${k}/>${ar("M4.5 12.5h7","#c33")}<path d="M8 10.5v4" stroke="#c33" stroke-width="1.2"/>`),
+ sym:S(`<path d="M8 1v14" stroke="#c33" stroke-width="1.2" stroke-dasharray="2 1.2"/><path d="M7 3 2 8l5 5z" fill="#9cd" ${k}/><path d="M9 3l5 5-5 5z" fill="#fff" ${k}/>`),
+ xsec:S(`<path d="M3 2.5h10v2.5H9.3v6H13v2.5H3V11h3.7V5H3z" fill="#bbb" ${k}/>`),
+ vtopo:S(bx("#e6eef6")+`<path d="M5 3.5 5 12.5M11 3.5 11 12.5" stroke="#c33" stroke-width=".9" stroke-dasharray="1.4 1"/>`),
+ cgeo:S(`<path d="M2 12 14 4" stroke="#1c6dd0" stroke-width="1.3"/><circle cx="4" cy="4" r="1.8" fill="#c33"/><path d="M6 14h8v-3z" fill="#9cd" ${k}/>`),
+ cond:S(bx("#cfd8dc")+ar("M8 .8v4M6.5 3.5 8 5l1.5-1.5","#c33")),
+ crack:S(`<rect x="2" y="3" width="12" height="10" fill="#cfd8dc" ${k}/><path d="M2 8.5 5 7.5 6.5 9.5 9 7l1.5 1.5L12 7.5" fill="none" stroke="#c33" stroke-width="1.2"/>`),
+ am:S(`<path d="M2 12.5h12M3 10.5h10M4 8.5h8M5 6.5h6" stroke="#e08a1e" stroke-width="1.5"/><path d="M8 1.5v3" stroke="#c33" stroke-width="1.4"/><path d="M6.5 3.5 8 5.5l1.5-2z" fill="#c33"/>`),
+ measure:S(`<path d="M2 4.5h12v4H2z" fill="#f3d36b" ${k}/><path d="M4 4.5v2M6 4.5v1.3M8 4.5v2M10 4.5v1.3M12 4.5v2" stroke="#333" stroke-width=".7"/>${ar("M2 12.5h12","#1c6dd0")}`),
+ meshw:S(bx("#d9d9d9")+`<path d="M5 3.5v9M11 3.5v9" stroke="#555" stroke-width=".5"/>${ar("M10 13.5h5M13 11.5l2 2-2 2","#2a8a2a")}`),
+ meshed:S(bx("#d9d9d9")+`<path d="M11 1.5 14.5 5 8 11.5 5.5 12l.5-2.5z" fill="#f3d36b" ${k}/>`),
+ meshnum:S(`<rect x="1.5" y="2.5" width="13" height="11" fill="#fff" ${k}/><text x="8" y="11" font-size="6.5" text-anchor="middle" font-family="Arial" font-weight="700" fill="#1c6dd0">123</text>`),
+ sigma:S(`<path d="M12.5 3H4l4.5 5L4 13h8.5" fill="none" stroke="#1c6dd0" stroke-width="1.6" stroke-linejoin="round"/>`),
+ fatigue:S(`<path d="M1.5 8q1.6-5 3.2 0t3.2 0 3.2 0 3.2 0" fill="none" stroke="#c33" stroke-width="1.4"/><path d="M1.5 14h13" ${k}/>`),
+ joint2:S(`<path d="M2 12.5h4.5M9.5 12.5H14" stroke="#555" stroke-width="2"/><circle cx="8" cy="12.5" r="2" fill="#f3c84b" ${k}/>${ar("M8 1.5v6M6 5.5l2 2 2-2","#1c6dd0")}`),
+ setic:S(`<path d="M3 13 13 3" stroke="#555" stroke-width="1.6"/><circle cx="12" cy="4" r="2.3" fill="#2a8a2a" ${k}/><path d="M11 4l.8.8 1.4-1.6" fill="none" stroke="#fff" stroke-width=".9"/>`),
+ revert:S(`${ar("M3 6h7a3.5 3.5 0 0 1 0 7H5")}<path d="M5.5 3 2.5 6l3 3z" fill="#1c6dd0"/>`),
+ weld:S(`<rect x="1.5" y="9" width="6" height="5" fill="#bbb" ${k}/><rect x="8.5" y="9" width="6" height="5" fill="#bbb" ${k}/><path d="M6.5 9 8 6.5 9.5 9z" fill="#e8742a" ${k}/><path d="M8 1v4" stroke="#e8742a" stroke-width="1.4"/>`),
+ spring:S(`<path d="M2 8h2l1-3 2 6 2-6 2 6 1-3h2" fill="none" stroke="#1c6dd0" stroke-width="1.3" stroke-linejoin="round"/>`),
+ bearing:S(`<circle cx="8" cy="8" r="6" fill="#ddd" ${k}/><circle cx="8" cy="8" r="3" fill="#fff" ${k}/><circle cx="8" cy="3.5" r=".9" fill="#555"/><circle cx="12.5" cy="8" r=".9" fill="#555"/><circle cx="8" cy="12.5" r=".9" fill="#555"/><circle cx="3.5" cy="8" r=".9" fill="#555"/>`),
+ spot:S(`<rect x="1.5" y="4" width="13" height="3" fill="#bbb" ${k}/><rect x="1.5" y="9" width="13" height="3" fill="#bbb" ${k}/><circle cx="5" cy="8" r="1.6" fill="#e8742a"/><circle cx="11" cy="8" r="1.6" fill="#e8742a"/>`),
+ release:S(`<path d="M2 12.5h5M9 12.5h5" stroke="#555" stroke-width="2"/><circle cx="8" cy="12.5" r="1.6" fill="#fff" ${k}/>${ar("M8 9.5a3.5 3.5 0 1 1 3.4-4.3","#c33")}`),
+ interact:S(`<rect x="1.5" y="6" width="6" height="6" fill="#9cd" ${k}/><rect x="8.5" y="4" width="6" height="6" fill="#f3c84b" ${k}/>${ar("M6 3.5h4M8.5 2l1.5 1.5L8.5 5","#c33")}`),
+ bond:S(`<path d="M2 13.5h12" stroke="#555" stroke-width="1.6"/><path d="M4 12.5h8M5 10.5h6M6 8.5h4" stroke="#e08a1e" stroke-width="1.4"/><circle cx="8" cy="4" r="2.2" fill="#2a8a2a"/>`),
+ stage:S(`<path d="M8 1.5 14 8 8 14.5 2 8z" fill="#e6eef6" ${k}/><path d="M8 1.5v13" stroke="#c33" stroke-width=".9"/>`),
+ ctool:S(`<rect x="2" y="2" width="12" height="12" fill="#fff" ${k}/><path d="M4 6h3.5v3.5H4z" fill="#e55"/><path d="M8.5 6H12v3.5H8.5z" fill="#55c"/><path d="M4 11.5h8" stroke="#2a8a2a" stroke-width="1.2"/>`),
+ cfg:S(`<circle cx="8" cy="8" r="2.4" fill="#fff" ${k}/><path d="M8 1.5v2.2M8 12.3v2.2M1.5 8h2.2M12.3 8h2.2M3.4 3.4l1.6 1.6M11 11l1.6 1.6M3.4 12.6 5 11M11 5l1.6-1.6" stroke="#555" stroke-width="1.6"/>`),
+ asm:S(`<rect x="2" y="7" width="5" height="6" fill="#9cd" ${k}/><rect x="9" y="7" width="5" height="6" fill="#9cd" ${k}/>${ar("M4.5 5V3h7v2","#2a8a2a")}`),
+ delta:S(`<path d="M8 2 14 13.5H2z" fill="none" stroke="#1c6dd0" stroke-width="1.5" stroke-linejoin="round"/>`),
+ anasel:S(`<rect x="2" y="1.5" width="10" height="13" fill="#fff" ${k}/><path d="M4 5l1 1 2-2M4 9l1 1 2-2M4 13l1 1" fill="none" stroke="#2a8a2a" stroke-width="1"/><path d="M8.5 5h2M8.5 9h2" stroke="#777"/><path d="M12 9l3 3-1.5 1.5-3-3z" fill="#f3d36b" ${k}/>`),
+ bviews:S(`<rect x="1.5" y="3" width="6" height="10" fill="#fff" ${k}/><rect x="8.5" y="3" width="6" height="10" fill="#fff" ${k}/><path d="M3 9.5 4.5 6.5 6 9.5z" fill="#9cd"/><path d="M10 9.5l1.5-3 1.5 3z" fill="#f3c84b"/>`),
+ sync:S(`${ar("M3 6.5a5 5 0 0 1 9-1.5")}<path d="M12.8 2v3.8H9z" fill="#1c6dd0"/>${ar("M13 9.5a5 5 0 0 1-9 1.5")}<path d="M3.2 14v-3.8H7z" fill="#1c6dd0"/>`),
+ feat:S(bx("#e6eef6")+`<path d="M2.5 5 8 8l5.5-3" fill="none" stroke="#c33" stroke-width="1.4"/>`),
+ method:S(bx("#d9d9d9")+`<circle cx="12" cy="12" r="3" fill="#2a8a2a"/><path d="M10.6 12l1 1 1.8-2" fill="none" stroke="#fff" stroke-width=".9"/>`),
+ sizing:S(bx("#d9d9d9")+ar("M2 15h12M3.5 13.5 2 15l1.5 1.5M12.5 13.5 14 15l-1.5 1.5","#c33")),
+ fmesh:S(`<rect x="2" y="2" width="12" height="12" fill="#e6eef6" ${k}/><path d="M2 6h12M2 10h12M6 2v12M10 2v12" stroke="#1c6dd0" stroke-width=".7"/>`),
+ mcopy:S(`<rect x="1.5" y="1.5" width="8" height="8" fill="#e6eef6" ${k}/><path d="M1.5 5.5h8M5.5 1.5v8" stroke="#1c6dd0" stroke-width=".6"/><rect x="6.5" y="6.5" width="8" height="8" fill="#e6eef6" ${k}/><path d="M6.5 10.5h8M10.5 6.5v8" stroke="#1c6dd0" stroke-width=".6"/>`),
+ match:S(`<path d="M2 3v10M14 3v10" stroke="#333" stroke-width="1"/><path d="M2 5h3M2 8h3M2 11h3M11 5h3M11 8h3M11 11h3" stroke="#1c6dd0" stroke-width="1"/>${ar("M6 8h4","#2a8a2a")}`),
+ csize:S(`<path d="M2 6h5.5v8H2z" fill="#e55" ${k}/><path d="M8.5 6H14v8H8.5z" fill="#55c" ${k}/>${ar("M2 3h12","#2a8a2a")}`),
+ refine:S(`<rect x="2" y="2" width="12" height="12" fill="#fff" ${k}/><path d="M2 8h12M8 2v12" ${k}/><path d="M2 5h6M5 2v6" stroke="#c33" stroke-width=".7"/>`),
+ pinch:S(`<path d="M2 3h12M2 13h12" ${k}/>${ar("M8 4v3M6.5 5.5 8 7l1.5-1.5","#c33")}${ar("M8 12V9M6.5 10.5 8 9l1.5 1.5","#c33")}`),
+ inflate:S(`<path d="M2 14h12" stroke="#333" stroke-width="1.4"/><path d="M2 12.5h12M2 11h12M2 9.2h12M2 7h12" stroke="#1c6dd0" stroke-width=".8"/>`),
+ gasket:S(`<rect x="2" y="3" width="12" height="3.5" fill="#bbb" ${k}/><rect x="2" y="7" width="12" height="2" fill="#333"/><rect x="2" y="9.5" width="12" height="3.5" fill="#bbb" ${k}/>`),
+ fsup:S(bx("#e6eef6")+`<circle cx="11.5" cy="11.5" r="3" fill="#fff" stroke="#c33" stroke-width="1"/><path d="M9.5 13.5l4-4" stroke="#c33" stroke-width="1"/>`),
+ fidel:S(`<path d="M2 12q3-9 6-4t6-4" fill="none" stroke="#1c6dd0" stroke-width="1.3"/><path d="M2 12 5 6l3 2 3-3.5 3-.5" fill="none" stroke="#c33" stroke-width=".8" stroke-dasharray="1.4 .8"/>`),
+ connect:S(`<rect x="1.5" y="4" width="5" height="8" fill="#9cd" ${k}/><rect x="9.5" y="4" width="5" height="8" fill="#9cd" ${k}/><path d="M6.5 6h3M6.5 10h3" stroke="#2a8a2a" stroke-width="1.3"/>`),
+ dev:S(`<path d="M2 12q6-12 12 0" fill="none" stroke="#1c6dd0" stroke-width="1.3"/><path d="M2 12 6 5.3 10 5.3 14 12" fill="none" stroke="#333" stroke-width=".8"/>`),
+ qlayer:S(`<rect x="2" y="3" width="12" height="10" fill="#fff" ${k}/><path d="M2 6h12" stroke="#1c6dd0" stroke-width="1"/><path d="M5 3v3M8 3v3M11 3v3" stroke="#1c6dd0" stroke-width=".7"/>`),
+ cgroup:S(folder(`<path d="M5 10.5h6" stroke="#2a8a2a" stroke-width="1.6"/>`)),
+ nmerge:S(`<circle cx="4" cy="5" r="1.8" fill="#1c6dd0"/><circle cx="4" cy="11" r="1.8" fill="#1c6dd0"/>${ar("M6 5l4 3M6 11l4-3","#555")}<circle cx="12" cy="8" r="2.2" fill="#c33"/>`),
+ nmove:S(`<path d="M2 13 8 9l6 4" fill="none" ${k}/><circle cx="8" cy="9" r="1.8" fill="#c33"/>${ar("M8 7V2M6.3 3.7 8 2l1.7 1.7","#1c6dd0")}`),
+ pull:S(`<rect x="2" y="9" width="12" height="5" fill="#9cd" ${k}/>${ar("M8 8V2M6 4l2-2 2 2","#c33")}`),
+ morph:S(`<path d="M2 12 5 5h6l3 7z" fill="#e6eef6" ${k}/><path d="M5 5q3 4 6 0" fill="none" stroke="#c33" stroke-width="1"/>`),
+ quality:S(pg(`<path d="M5 9l1.5 1.5L10 7" fill="none" stroke="#2a8a2a" stroke-width="1.3"/>`)),
+ probe:S(`<path d="M2 14 8.5 7.5" stroke="#555" stroke-width="1.6"/><circle cx="11" cy="5" r="3.2" fill="#fff" stroke="#c33" stroke-width="1.2"/><circle cx="11" cy="5" r="1" fill="#c33"/>`),
+ maxi:S(`<path d="M2 4h9l3 4-3 4H2z" fill="#e33" ${k}/><text x="6.5" y="10.4" font-size="6" text-anchor="middle" font-family="Arial" font-weight="700" fill="#fff">MX</text>`),
+ mini:S(`<path d="M2 4h9l3 4-3 4H2z" fill="#26c" ${k}/><text x="6.5" y="10.4" font-size="6" text-anchor="middle" font-family="Arial" font-weight="700" fill="#fff">MN</text>`),
+ snap:S(`<path d="M3 13V6a5 5 0 0 1 10 0v7h-3V6a2 2 0 0 0-4 0v7z" fill="#c33" ${k}/><path d="M3 11h3M10 11h3" stroke="#ddd" stroke-width="1.6"/>`),
+ inertial:S(`<circle cx="8" cy="5" r="3.5" fill="#bbb" ${k}/>${ar("M8 9v5.5M6 12.5l2 2 2-2","#c33")}`),
+ load:S(`<rect x="2" y="11" width="12" height="3" fill="#bbb" ${k}/>${ar("M8 1.5v8M5.8 7.5 8 9.7l2.2-2.2","#c33")}`),
+ force:S(ar("M2 8h10M9.5 5.5 12 8l-2.5 2.5","#c33")+`<rect x="12.5" y="3" width="2" height="10" fill="#bbb" ${k}/>`),
+ moment:S(`${ar("M12.5 8a4.5 4.5 0 1 1-1.5-3.4","#c33")}<path d="M9 2.5h3.5V6z" fill="#c33"/>`),
+ press:S(`<path d="M2 13.5h12" stroke="#333" stroke-width="1.4"/>${ar("M4 2v8M2.8 8.5 4 10l1.2-1.5M8 2v8M6.8 8.5 8 10l1.2-1.5M12 2v8M10.8 8.5 12 10l1.2-1.5","#c33")}`),
+ frict:S(`<path d="M2 12.5h12" stroke="#333" stroke-width="1.2"/><circle cx="5" cy="14" r="1.2" fill="#555"/><circle cx="11" cy="14" r="1.2" fill="#555"/><rect x="3" y="5" width="10" height="6" fill="#9cd" ${k}/>`),
+ disp:S(`<rect x="2" y="6" width="7" height="7" fill="#fff" stroke="#888" stroke-dasharray="1.2 .8" stroke-width=".8"/><rect x="7" y="3" width="7" height="7" fill="#9cd" ${k}/>${ar("M4 10l4-3","#c33")}`),
+ cond2:S(`<circle cx="8" cy="8" r="6" fill="#fff" ${k}/><path d="M8 4v4l3 2" fill="none" stroke="#1c6dd0" stroke-width="1.3"/>`),
+ dfe:S(`<rect x="2" y="2" width="12" height="12" fill="#fff" ${k}/><path d="M2 8h12M8 2v12" ${k}/><circle cx="8" cy="8" r="1.8" fill="#c33"/>`),
+ wfile:S(pg(`<path d="M6 13.5 12 7.5l1.5 1.5-6 6H6z" fill="#f3d36b" stroke="#333" stroke-width=".6"/>`)),
+ export:S(pg(ar("M6 9h7M11 7l2 2-2 2","#2a8a2a"))),
+ extm:S(`<rect x="1.5" y="3" width="8" height="10" fill="#fff" ${k}/><path d="M3.5 6h4M3.5 8h4M3.5 10h3" stroke="#777"/>${ar("M10 8h5M13 6l2 2-2 2","#1c6dd0")}`),
+ lstep:S(`<rect x="1.5" y="2.5" width="13" height="11" fill="#fff" ${k}/><path d="M1.5 6h13M6 2.5v11" ${k}/><path d="M8 9.5l1 1 2.5-2.5" fill="none" stroke="#2a8a2a" stroke-width="1.2"/>`),
+ strain:S(`<rect x="2" y="5" width="12" height="6" fill="#35c435" ${k}/>${ar("M1 8h3M3 6.5 1 8l2 1.5M15 8h-3M13 6.5 15 8l-2 1.5","#c33")}`),
+ energy:S(`<path d="M9.5 1 4 9h3.5L6 15l6-8.5H8.5z" fill="#35c435" stroke="#155015" stroke-width=".7"/>`),
+ volume:S(bx("#f03030")),
+ contrib:S(`<circle cx="8" cy="8" r="6" fill="#9cd" ${k}/><path d="M8 8V2a6 6 0 0 1 5.2 9z" fill="#f03030" ${k}/>`),
+ udr:S(`<path d="M8 1.5 14 4.5v7L8 14.5 2 11.5v-7z" fill="#35c435" ${k}/><text x="8" y="11" font-size="6.5" text-anchor="middle" font-family="Arial" font-weight="700" fill="#fff">U</text>`),
+ py:S(`<path d="M8 1.5 14 4.5v7L8 14.5 2 11.5v-7z" fill="#35c435" ${k}/><text x="8" y="11" font-size="6" text-anchor="middle" font-family="Arial" font-weight="700" fill="#fff">Py</text>`),
+ crit:S(`<path d="M8 1.5 14 4.5v7L8 14.5 2 11.5v-7z" fill="#f3c84b" ${k}/><path d="M5 8.5l2 2 4-4" fill="none" stroke="#155015" stroke-width="1.3"/>`),
+ crit2:S(`<path d="M8 1.5 14 4.5v7L8 14.5 2 11.5v-7z" fill="#f3c84b" ${k}/><path d="M4.5 8h7M8 4.5v7" stroke="#155015" stroke-width="1.3"/>`),
+ toolbox:S(`<rect x="1.5" y="5.5" width="13" height="8" fill="#c33" ${k}/><path d="M5.5 5.5V3.5h5v2" fill="none" ${k}/><path d="M1.5 8.5h13" ${k}/>`),
+ readres:S(folder(ar("M5 10.5h5M8 8.5l2 2-2 2","#2a8a2a"))),
+ retr:S(`<rect x="2" y="9" width="12" height="5" fill="#bbb" ${k}/>${ar("M8 1.5v6M5.8 5.5 8 7.7l2.2-2.2","#2a8a2a")}`),
+ geomd:S(bx("#e6eef6")),
+ vec:S(ar("M2 13 7 8M5 10.5 7 8l-.7 3M8 13 13 6M11 7.3 13 6l-.3 2.7","#c33")),
+ iso2:S(`<path d="M8 2 14 5v6l-6 3-6-3V5z" fill="#35c435" ${k}/><path d="M2 8 8 11l6-3" fill="none" stroke="#f03030" stroke-width="1.4"/>`),
+ cap:S(`<path d="M2 6 8 3l6 3-6 3z" fill="#f03030" ${k}/><path d="M2 6v5l6 3 6-3V6" fill="#9cd" ${k}/>`),
+ cap2:S(`<path d="M2 10 8 13l6-3-6-3z" fill="#2060f0" ${k}/><path d="M2 10V5l6-3 6 3v5" fill="none" ${k}/>`),
+ lookat:S(`<path d="M1 8q7-7 14 0-7 7-14 0z" fill="#fff" ${k}/><circle cx="8" cy="8" r="2.5" fill="#1c6dd0"/>`),
+ views:S(`<rect x="1.5" y="2" width="6" height="5" fill="#9cd" ${k}/><rect x="8.5" y="2" width="6" height="5" fill="#fff" ${k}/><rect x="1.5" y="9" width="6" height="5" fill="#fff" ${k}/><rect x="8.5" y="9" width="6" height="5" fill="#fff" ${k}/>`),
+ angle:S(`<path d="M2 14h12M2 14 12 4" ${k}/>${ar("M7 14a5 5 0 0 0-1.5-3.5","#c33")}`),
+ random:S(`<rect x="1.5" y="1.5" width="6" height="6" fill="#f03030" ${k}/><rect x="8.5" y="1.5" width="6" height="6" fill="#35c435" ${k}/><rect x="1.5" y="8.5" width="6" height="6" fill="#2060f0" ${k}/><rect x="8.5" y="8.5" width="6" height="6" fill="#f3c84b" ${k}/>`),
+ rescale:S(`<rect x="2" y="2" width="12" height="12" fill="#fff" ${k}/>${ar("M5 11l6-6M8 5h3v3","#1c6dd0")}`),
+ pref:S(`<rect x="2" y="2" width="12" height="12" fill="#fff" ${k}/><path d="M4 5.5h8M4 8h8M4 10.5h8" stroke="#777"/><circle cx="6" cy="5.5" r="1.2" fill="#1c6dd0"/><circle cx="10" cy="8" r="1.2" fill="#1c6dd0"/><circle cx="7" cy="10.5" r="1.2" fill="#1c6dd0"/>`),
+ thickd:S(`<path d="M2 5 8 2l6 3-6 3z" fill="#9cd" ${k}/><path d="M2 5v5l6 3 6-3V5" fill="#5a9fd8" ${k}/>`),
+ xsecd:S(`<path d="M3 2.5h10v2.5H9.3v6H13v2.5H3V11h3.7V5H3z" fill="#9cd" ${k}/>`),
+ rpcon:S(`<circle cx="3.5" cy="12.5" r="1.8" fill="#c33"/><path d="M3.5 12.5 13 3M3.5 12.5 13 8M3.5 12.5l6 1.5" stroke="#555" stroke-width=".8"/>`),
+ dstyle:S(`<rect x="1.5" y="1.5" width="6" height="13" fill="#9cd" ${k}/><rect x="8.5" y="1.5" width="6" height="13" fill="#f3c84b" ${k}/>`),
+ vshow:S(bx("#fff")+`<circle cx="8" cy="2" r="1.3" fill="#c33"/><circle cx="2.5" cy="5" r="1.3" fill="#c33"/><circle cx="13.5" cy="5" r="1.3" fill="#c33"/>`),
+ vclose:S(`<circle cx="6" cy="8" r="1.6" fill="#c33"/><circle cx="10" cy="8" r="1.6" fill="#c33"/><circle cx="8" cy="8" r="5.5" fill="none" stroke="#1c6dd0" stroke-dasharray="1.5 1"/>`),
+ edir:S(ar("M2 13 13 3M9 3h4v4","#1c6dd0")),
+ emc:S(`<rect x="2" y="2" width="12" height="12" fill="#fff" ${k}/><path d="M2 8h12M8 2v12" stroke="#c33" stroke-width="1.2"/>`),
+ ethick:S(`<path d="M2 13 13 2" stroke="#333" stroke-width="3"/>`),
+ ecolor:S(`<path d="M2 13 13 2" stroke="#f03030" stroke-width="2"/><path d="M2 8 8 2" stroke="#2060f0" stroke-width="2"/><path d="M8 14 14 8" stroke="#35c435" stroke-width="2"/>`),
+ expl:S(`<rect x="1.5" y="1.5" width="5" height="5" fill="#9cd" ${k}/><rect x="9.5" y="9.5" width="5" height="5" fill="#9cd" ${k}/>${ar("M7.5 7.5l2 2","#c33")}`),
+ center:S(`<circle cx="8" cy="8" r="5.5" fill="none" ${k}/><path d="M8 1v14M1 8h14" stroke="#c33" stroke-width=".9"/>`),
+ vports:S(`<rect x="1.5" y="2" width="13" height="12" fill="#fff" ${k}/><path d="M8 2v12M1.5 8h13" ${k}/>`),
+ vsync:S(`<rect x="1.5" y="2" width="13" height="12" fill="#fff" ${k}/><path d="M8 2v12" ${k}/>${ar("M3.5 8h9M10.5 6l2 2-2 2","#2a8a2a")}`),
+ manage:S(win(`<path d="M3.5 7h5M3.5 9h5M3.5 11h5" stroke="#777"/><rect x="10" y="6.5" width="3" height="5" fill="#9cd"/>`)),
+ objgen:S(`<rect x="1.5" y="1.5" width="5" height="5" fill="#9cd" ${k}/><rect x="9.5" y="1.5" width="5" height="5" fill="#9cd" ${k}/><rect x="1.5" y="9.5" width="5" height="5" fill="#9cd" ${k}/><path d="M12 9.5v5M9.5 12h5" stroke="#2a8a2a" stroke-width="1.6"/>`),
+ macro:S(`<rect x="1.5" y="2.5" width="13" height="11" fill="#fff" ${k}/><path d="M6 5.5 11 8 6 10.5z" fill="#2a8a2a"/>`),
+ script:S(pg(`<path d="M5.5 8 4.5 9.5l1 1.5M10.5 8l1 1.5-1 1.5M8.5 7.5 7.5 11.5" fill="none" stroke="#1c6dd0" stroke-width=".9"/>`)),
+ pycode:S(pg(`<text x="8" y="12.3" font-size="5.6" text-anchor="middle" font-family="Arial" font-weight="700" fill="#1c6dd0">Py</text>`)),
+ store:S(`<path d="M2 6h12l-1 8H3z" fill="#f3c84b" ${k}/><path d="M5.5 6V4a2.5 2.5 0 0 1 5 0v2" fill="none" ${k}/>`),
+ helpq:S(`<circle cx="8" cy="8" r="6.5" fill="#2f7fd1" ${k}/><path d="M6 6.3a2 2 0 1 1 2.6 1.9c-.5.2-.6.6-.6 1.3" fill="none" stroke="#fff" stroke-width="1.4"/><circle cx="8" cy="11.8" r=".9" fill="#fff"/>`),
+ book:S(`<path d="M2 3q3-1 6 1 3-2 6-1v10q-3-1-6 1-3-2-6-1z" fill="#fff" ${k}/><path d="M8 4v10" ${k}/>`),
+ cap3:S(`<path d="M1 6 8 3l7 3-7 3z" fill="#1c6dd0" ${k}/><path d="M4 7.5v3.5q4 2.5 8 0V7.5" fill="#9cd" ${k}/>`),
+ hub:S(`<circle cx="8" cy="8" r="2.4" fill="#1c6dd0"/><circle cx="2.8" cy="3.5" r="1.6" fill="#9cd" ${k}/><circle cx="13.2" cy="3.5" r="1.6" fill="#9cd" ${k}/><circle cx="8" cy="14" r="1.6" fill="#9cd" ${k}/><path d="M4 4.5 6.4 6.6M12 4.5 9.6 6.6M8 10.4v2" ${k}/>`),
+ bulb:S(`<path d="M8 1.5a4.5 4.5 0 0 0-2.6 8.2V12h5.2V9.7A4.5 4.5 0 0 0 8 1.5z" fill="#ffe066" ${k}/><path d="M5.6 13.5h4.8" ${k}/>`),
+ forum:S(`<path d="M1.5 2.5h9v6H5l-2.5 2v-2h-1z" fill="#9cd" ${k}/><path d="M6 9.5v1.5h5l2.5 2v-2h1v-6H11.5" fill="#fff" ${k}/>`),
+ portal:S(`<circle cx="8" cy="8" r="6.5" fill="#e6f2ff" ${k}/><path d="M1.5 8h13M8 1.5q-4 6.5 0 13M8 1.5q4 6.5 0 13" fill="none" ${k}/>`),
+ newd:S(pg(`<path d="M8 8v5M5.5 10.5h5" stroke="#2a8a2a" stroke-width="1.4"/>`)),
+ ext:S(`<path d="M3 6h3V4a2 2 0 0 1 4 0v2h3v3h-1.5a2 2 0 0 0 0 4H13v2H3z" fill="#9cd" ${k}/>`),
+ start:S(`<path d="M3 2v12" stroke="#333" stroke-width="1.4"/><path d="M5 3l8 5-8 5z" fill="#2a8a2a" ${k}/>`),
+ first:S(`<path d="M3 3v10" stroke="#333" stroke-width="1.4"/><path d="M13 3 5 8l8 5z" fill="#1c6dd0" ${k}/>`),
+ last:S(`<path d="M13 3v10" stroke="#333" stroke-width="1.4"/><path d="M3 3l8 5-8 5z" fill="#1c6dd0" ${k}/>`),
+ reselect:S(`${ar("M13 8a5 5 0 1 1-1.6-3.7","#1c6dd0")}<path d="M10.5 1.5 13.6 4.5 10 5.6z" fill="#1c6dd0"/><circle cx="8" cy="8" r="1.6" fill="#1c1"/>`),
+ adj:S(`<rect x="1.5" y="4.5" width="6" height="7" fill="#1c1" ${k}/><rect x="7.5" y="4.5" width="7" height="7" fill="#bfe8bf" ${k}/>`),
+ limits:S(`<rect x="1.5" y="1.5" width="13" height="13" fill="#bfe8bf" ${k}/><rect x="5" y="5" width="6" height="6" fill="#1c1" ${k}/>`),
+ instances:S(`<rect x="1.5" y="4" width="4" height="8" fill="#1c1" ${k}/><rect x="6" y="4" width="4" height="8" fill="#1c1" ${k}/><rect x="10.5" y="4" width="4" height="8" fill="#1c1" ${k}/>`),
+ meshid:S(`<rect x="1.5" y="2.5" width="13" height="11" fill="#fff" ${k}/><text x="8" y="11" font-size="7" text-anchor="middle" font-family="Arial" font-weight="700" fill="#1c6dd0">#</text>`),
+ loc:S(`<path d="M8 15s-5-5.3-5-9a5 5 0 0 1 10 0c0 3.7-5 9-5 9z" fill="#c33" ${k}/><circle cx="8" cy="6" r="1.8" fill="#fff"/>`),
+ sizeq:S(ar("M2 8h12M4 6 2 8l2 2M12 6l2 2-2 2","#1c6dd0")+`<path d="M2 3v10M14 3v10" ${k}/>`),
+ invert:S(`<rect x="1.5" y="1.5" width="6.5" height="13" fill="#1c1" ${k}/><rect x="8" y="1.5" width="6.5" height="13" fill="#fff" ${k}/>${ar("M4 8h8","#c33")}`),
+ cedge:S(`<path d="M2 5 8 2l6 3-6 3z" fill="#fff" ${k}/><path d="M2 5v6l6 3 6-3V5" fill="#fff" ${k}/><path d="M8 8v6" stroke="#1c1" stroke-width="2"/>`),
+ cyl:S(`<ellipse cx="8" cy="4" rx="5" ry="2" fill="#bfe8bf" ${k}/><path d="M3 4v8a5 2 0 0 0 10 0V4" fill="#1c1" ${k}/>`),
+ stopo:S(`<rect x="1.5" y="4" width="6.5" height="8" fill="#9cd" ${k}/><rect x="8" y="4" width="6.5" height="8" fill="#9cd" ${k}/><path d="M8 4v8" stroke="#1c1" stroke-width="2"/>`),
+ smat:S(`<circle cx="5" cy="8" r="3.2" fill="#e9eef5" ${k}/><circle cx="11" cy="8" r="3.2" fill="#e9eef5" ${k}/><path d="M3.5 7.5h3M9.5 7.5h3" stroke="#c33" stroke-width=".8"/>`),
+ grow:S(`<rect x="5" y="5" width="6" height="6" fill="#1c1" ${k}/><path d="M2 2h12v12H2z" fill="none" stroke="#1c1" stroke-dasharray="1.5 1"/>`),
+ wiz:S(`<path d="M2 14 11 5" stroke="#6b4f2a" stroke-width="2"/><path d="M12 1l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z" fill="#1c1" stroke="#0a600a" stroke-width=".5"/>`),
+ goto:S(`<rect x="1.5" y="1.5" width="5" height="3.5" fill="#f3c84b" ${k}/><rect x="8" y="10.5" width="6.5" height="3.5" fill="#1c1" ${k}/>${ar("M4 5.5v6.5h3.5M6 10l2 2-2 2","#1c6dd0")}`),
+ nshide:S(`<path d="M1 8q7-7 14 0-7 7-14 0z" fill="#fff" ${k}/><circle cx="8" cy="8" r="2.5" fill="#777"/><path d="M2.5 13.5l11-11" stroke="#c33" stroke-width="1.4"/>`),
+ nsshow:S(`<path d="M1 8q7-7 14 0-7 7-14 0z" fill="#fff" ${k}/><circle cx="8" cy="8" r="2.5" fill="#1c6dd0"/>`),
+ nssup:S(`<rect x="2" y="2" width="12" height="12" fill="#fff" ${k}/><path d="M4 4l8 8M12 4l-8 8" stroke="#c33" stroke-width="1.4"/>`),
+ nsunsup:S(`<rect x="2" y="2" width="12" height="12" fill="#fff" ${k}/><path d="M4.5 8.5l2.5 2.5 4.5-5.5" fill="none" stroke="#2a8a2a" stroke-width="1.5"/>`),
+ extend:S(`<rect x="2" y="5" width="6" height="6" fill="#1c1" ${k}/>${ar("M9 8h5M12 6l2 2-2 2","#1c6dd0")}`),
+ selby:S(`<path d="M3 2v11l3-2.6 2 4.6 2-.9-2-4.4h4z" fill="#fff" ${k}/><path d="M11 2h4M13 0v4" stroke="#2a8a2a" stroke-width="1.2"/>`),
+ convert:S(`<rect x="1.5" y="5" width="5" height="6" fill="#1c1" ${k}/><rect x="9.5" y="5" width="5" height="6" fill="#fff" ${k}/>${ar("M6.5 8h3","#c33")}`),
+ mvnew:S(win(`<path d="M8 6.5v5M5.5 9h5" stroke="#2a8a2a" stroke-width="1.4"/>`)),mvdel:SV(`<path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="#d22" stroke-width="2"/>`),mvapply:S(win(`<path d="M5 9l2 2 4-4" fill="none" stroke="#2a8a2a" stroke-width="1.4"/>`)),
+ mvrename:S(`<rect x="1.5" y="4.5" width="13" height="7" fill="#fff" ${k}/><path d="M4 6v4M3 6h2M3 10h2" stroke="#333"/>`),mvimport:S(folder(ar("M10 10.5H5M7 8.5l-2 2 2 2","#1c6dd0"))),mvexport:S(folder(ar("M5 10.5h5M8 8.5l2 2-2 2","#2a8a2a"))),mvcopy:S(`<rect x="3" y="3" width="10" height="11" fill="#f3c84b" stroke="#8a6a12" stroke-width=".8"/><rect x="5.5" y="1.5" width="5" height="3" fill="#ccc" ${k}/><rect x="5" y="7" width="6" height="5" fill="#9cd"/>`),
+ secnew:S(cube("#f5a623")+`<path d="M1 9 15 6" stroke="#2a8a2a" stroke-width="1.2"/>`),secedit:S(cube("#f5a623")+`<path d="M9 14 14 9l1 1-5 5H9z" fill="#f3d36b" ${k}/>`),seccap:S(cube("#f5a623")+`<path d="M1 9 15 6" stroke="#333" stroke-width="1.6"/>`),secdel:SV(`<path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="#d22" stroke-width="2"/>`),
+ secw:S(`<path d="M2 3h12v10H2z" fill="#9cd" ${k}/><path d="M2 6.3h12M2 9.6h12M6 3v10M10 3v10" stroke="#333" stroke-width=".5"/><path d="M1 12 15 4" stroke="#c33" stroke-width="1"/>`),secc:S(`<path d="M2 6 8 3l6 3-6 3z" fill="#f5a623" ${k}/><path d="M2 6v5l6 3 6-3V6" fill="none" ${k}/>`),
+ gimpi:S(`<path d="M5 9.5 8 8l3 1.5v3L8 14l-3-1.5z" fill="#4aa3e0" stroke="#124" stroke-width=".5"/>`+ar("M8 1.5v5M6 4.5l2 2 2-2","#2a8a2a")),
+ pres:S(`<rect x="1.5" y="3" width="13" height="10" fill="#fff" ${k}/><text x="8" y="10.8" font-size="6.2" text-anchor="middle" font-family="Arial" font-weight="700" fill="#1c6dd0">T=0</text>`),
+ rsacc:S(`<path d="M2 14V2M2 14h12" ${k}/><path d="M3 12q2-1 3-6t3-2 4 6" fill="none" stroke="#c33" stroke-width="1.3"/>`)});}
+/* 라벨 → 아이콘 (gen 자리 대신) */
+const GENIC=[[/^Cut$/,"cut"],[/^Copy$/,"copy"],[/^Paste$/,"paste"],[/^Delete$|✕/,"del"],[/^Tree/,"tree"],[/Remote Point$/,"rpoint"],[/^Commands$/,"cmd"],[/^Comment$/,"comment"],[/^Images/,"image"],[/^Units$/,"units"],[/^Worksheet$/,"sheet"],[/Keyframe/,"film"],[/^Tags$/,"tag"],[/^Wizard$/,"wand"],[/Show Errors/,"warn"],[/Selection Information/,"info"],[/Unit Converter/,"convu"],[/Print Preview/,"print"],[/Report Preview/,"report"],[/Key Assignments/,"keys"],[/^Manage/,"layout"],[/^User Defined ▾/,"layoutu"],
+ [/Part Transform/,"move"],[/Body Merge/,"merge"],[/^Symmetry$/,"sym"],[/Cross Sections/,"xsec"],[/Virtual Topology/,"vtopo"],[/Construction Geometry/,"cgeo"],[/Condensed/,"cond"],[/^Fracture$/,"crack"],[/AM Process/,"am"],[/^Measures$/,"measure"],[/^Mesh Edit$/,"meshed"],[/^Mesh Numbering$/,"meshnum"],[/Solution Combination/,"sigma"],[/Fatigue/,"fatigue"],
+ [/Body Configure|^Configure$/,"cfg"],[/^Set$/,"setic"],[/^Revert$/,"revert"],[/Weld Group|^Weld$/,"weld"],[/^Spring$/,"spring"],[/^Bearing/,"bearing"],[/Spot Weld/,"spot"],[/End Release/,"release"],[/Body Interaction/,"interact"],[/AM Bond/,"bond"],[/^Interstage$/,"stage"],[/Contact Tool/,"ctool"],[/^Assemble$/,"asm"],[/^Delta$/,"delta"],[/Analyses Selection/,"anasel"],[/Body Views/,"bviews"],[/Sync Views/,"sync"],
+ [/Feature Detection/,"feat"],[/^Method$/,"method"],[/^Sizing$/,"sizing"],[/Face Meshing/,"fmesh"],[/Mesh Copy/,"mcopy"],[/Match Control/,"match"],[/Contact Sizing/,"csize"],[/^Refinement$/,"refine"],[/^Pinch$/,"pinch"],[/^Inflation$/,"inflate"],[/^Gasket$/,"gasket"],[/Feature Suppress/,"fsup"],[/Geometry Fidelity/,"fidel"],[/^Connect$/,"connect"],[/^Deviation$/,"dev"],[/Quad Layer/,"qlayer"],[/Group$/,"cgroup"],[/Manual Mesh Connection/,"connect"],[/Contact Match/,"match"],[/Node Merge/,"nmerge"],[/Node Move/,"nmove"],[/^Pull/,"pull"],[/Morph/,"morph"],[/Quality Worksheet/,"quality"],[/^Probe$/,"probe"],[/^Max$|^Maximum$/,"maxi"],[/^Min$|^Minimum$/,"mini"],[/Snap/,"snap"],
+ [/^Inertial$/,"inertial"],[/^Loads$/,"load"],[/^Force$/,"force"],[/^Moment$/,"moment"],[/^Pressure$/,"press"],[/^Frictionless$/,"frict"],[/^Displacement$/,"disp"],[/^Conditions$/,"cond2"],[/Direct FE/,"dfe"],[/Write Input/,"wfile"],[/Export Nastran/,"export"],[/External Model/,"extm"],[/Load Step/,"lstep"],
+ [/^Strain$/,"strain"],[/^Energy$/,"energy"],[/^Volume$/,"volume"],[/^Contribution$/,"contrib"],[/User Defined Result/,"udr"],[/Python Result/,"py"],[/Primary Criterion/,"crit"],[/Composite Criterion/,"crit2"],[/^Toolbox$/,"toolbox"],[/Read Result/,"readres"],[/^Retrieve$/,"retr"],[/^Geometry$/,"geomd"],[/^Vectors$/,"vec"],[/^Proportional$|^Uniform$|Aligned$|Form$|^Origin$|Axis$/,"vec"],[/^Iso$/,"iso2"],[/^Top$/,"cap"],[/^Bottom$/,"cap2"],
+ [/^Look At$/,"lookat"],[/^Views$/,"views"],[/^Angle/,"angle"],[/^Random$/,"random"],[/^Rescale$/,"rescale"],[/^Preferences$/,"pref"],[/Thick Shells/,"thickd"],[/^Cross Section$/,"xsecd"],[/Remote Point Connections/,"rpcon"],[/Display Style/,"dstyle"],[/Show Vertices/,"vshow"],[/Close Vertices/,"vclose"],[/^Direction$/,"edir"],[/Mesh Connection$/,"emc"],[/^Thicken$/,"ethick"],[/^Color$/,"ecolor"],[/^Reset$/,"expl"],[/Assembly Center/,"center"],[/^Viewports$/,"vports"],[/Sync Viewports/,"vsync"],[/^Show$/,"manage"],
+ [/Object Generator/,"objgen"],[/Run Macro/,"macro"],[/^Scripting$/,"script"],[/Python Code/,"pycode"],[/App Store/,"store"],[/Scripting Help|^Help$/,"helpq"],[/^Courses$/,"cap3"],[/Learning Hub/,"hub"],[/^Knowledge$/,"bulb"],[/^Forum$/,"forum"],[/Customer Portal/,"portal"],[/What's New/,"newd"],[/Manage Extensions/,"ext"],[/^Manage$/,"manage"],
+ [/^Start$/,"start"],[/^First$/,"first"],[/^Last$/,"last"],[/Reselect All/,"reselect"],[/^Adjacent$/,"adj"],[/^Limits$/,"limits"],[/^Connection$/,"stopo"],[/^Instances$/,"instances"],[/Mesh by Id/,"meshid"],[/^Location$/,"loc"],[/^Size$/,"sizeq"],[/^Invert$/,"invert"],[/Common Edges/,"cedge"],[/Cylindrical Faces/,"cyl"],[/Shared Topology/,"stopo"],[/Same Material/,"smat"],[/Grow Element/,"grow"],[/Faces Connected/,"cedge"],[/Scoping Wizard/,"wiz"],[/^GoTo$/,"goto"],
+ [/^Hide Others$/,"nshide"],[/^Hide$/,"nshide"],[/^Suppress Others$|^Suppress$/,"nssup"],[/^Unsuppress$/,"nsunsup"],[/^☐ Shared$/,"stopo"],[/^Export Video$/,"film"],[/Mesh Workflows/,"meshw"],[/Physics/,"cfg"],[/^Gasket/,"gasket"]];
+const genIcon=lab=>{const t=lab.replace(/<br>/g," ").replace(/&nbsp;/g,"").replace(/\s+/g," ").trim();for(const [re,k] of GENIC)if(re.test(t)&&ICN[k])return k;return null};
+{const _rh2=ribHtml;ribHtml=function(src){src=src.replace(/(^|[,|]\s*|[BC] )(!\w[\w:.-]*=)?gen ([^,|;]+)/g,(m,p,a,lab)=>{const k=genIcon(lab);return p+(a||"")+(k||"gen")+" "+lab});return _rh2(src)}}
+{const _g=gData;gData=function(){const n=selNode();if(n&&n.kind==="rsacc"&&n.dyn)return null;return _g()}}
+/* ---- 자동 재생: Modal (A5) 우클릭 → Insert → Fixed Support → 노란 칸 채우기 ---- */
+async function animFix(){await pick("modal");await wait(300);const el=tn("modal");
+ await clickEl(el,()=>{const r=el.getBoundingClientRect();openCtx(MENU.modal,r.left+40,r.bottom-2)});await wait(550);
+ const ins=document.querySelector('#uxm .mi[data-mi="Insert"]');await clickEl(ins,()=>{if(ins)openSub(ins)});await wait(500);
+ const fi=document.querySelector('#uxm .mi[data-mi="ins:fix"]');await clickEl(fi,()=>runAct("ins:fix"));await wait(1000);
+ const q=k=>document.querySelector(`#mdetb [data-dv="fix|${k}"]`);
+ let c=q("Scoping Method");await clickEl(c,()=>{if(c)cellAct(c)});await wait(450);
+ let o=document.querySelector('#uxm [data-ddv="Named Selection"]');await clickEl(o,()=>{if(o)o.click();else{UIX.fx.sm="Named Selection";renderMech()}});await wait(650);
+ c=q("Named Selection");await clickEl(c,()=>{if(c)cellAct(c)});await wait(450);
+ o=document.querySelector('#uxm [data-ddv="BCS"]');await clickEl(o,()=>{if(o)o.click();else{UIX.fx.ns="BCS";UIX.v++;renderMech()}});await wait(300)}
+buildChrome();
 (function boot(){if(!TR||!MESH||!MODES||!RSD||!$("mtreeb")||!document.querySelector("#mtreeb [data-tn]")){setTimeout(boot,120);return}simDom();simLayout();setTimeout(applySafe,80);simRestart()})();
 
 }
