@@ -315,7 +315,7 @@
         <p class="l1"><i class="ln" style="background:#3f6fb5"></i>${L('Roof FRS (raw)', '지붕 FRS (원본)')}</p>
         <p class="l2"><i class="ln dash"></i>${L('Roof FRS (±15 %)', '지붕 FRS (±15 %)')}</p>
         <p class="l3"><i class="ln" style="background:#8f99a2"></i>${L('Ground RS', '지반 RS')}</p></div>
-      <div class="fx-tag"><b>SDOF</b> ${L('mass m · spring k · damping c', '질량 m · 스프링 k · 감쇠 c')}<br><i class="fx-eq">m ü + c u̇ + k u = − m ü<sub>${L('roof', '지붕')}</sub></i><br><i class="fx-eq">f = (1/2π) √(k/m)</i><br><span>f = 0.5 ~ 50 Hz, ${L('81 oscillators', '81개')}</span></div>
+      <svg class="fx-ld" viewBox="0 0 ${W} ${H}"><line stroke="#2e3a31" stroke-width="2.5"/><circle r="5" fill="none" stroke="#2e3a31" stroke-width="2.5"/></svg><div class="fx-tag"><b>SDOF</b> ${L('mass m · spring k · damping c', '질량 m · 스프링 k · 감쇠 c')}<br><i class="fx-eq">m ü + c u̇ + k u = − m ü<sub>${L('roof', '지붕')}</sub></i><br><i class="fx-eq">f = (1/2π) √(k/m)</i><br><span>f = 0.5 ~ 50 Hz, ${L('81 oscillators', '81개')}</span></div>
       <div class="fx-pk"></div><div class="fx-br"></div><div class="fx-z fx-z1"></div><div class="fx-z fx-z2"></div><div class="fx-pk fx-z3"></div>
       <div class="fx-spd"></div><button type="button" class="fx-home" aria-label="Reset view">⌂</button><div class="fx-hint">⟲ ${L('Drag to rotate', '드래그해서 돌려 보기')}</div>`;
     function mount(gui) {
@@ -402,8 +402,12 @@
       const thOn = ss((t - 5.2) / 1) * (1 - ss((t - 10.6) / 1)); on(gui0.querySelector('.fx-th'), thOn);
       if (thOn > .01) drawTH(ta);
       /* SDOF 설명 꼬리표: 4.24 Hz 진동자 */
-      const tg = ss((t - 10.8) / .6) * (1 - ss((t - 14.2) / .6)); on(tag, tg);
-      if (tg > .01) { const o = S.osc[J424], p = proj(o.ball.position.x, o.ball.position.y, .5); tag.style.left = (p[0] + 120) + 'px'; tag.style.top = (p[1] - 10) + 'px' }
+      const tg = ss((t - 10.8) / .6) * (1 - ss((t - 14.2) / .6)); on(tag, tg); const ld = gui0.querySelector('.fx-ld'); on(ld, tg);
+      if (tg > .01) { /* 글자 = 진동자 제자리(흔들림 없음), 지시선 = 지금 질량 위치 */
+        const o = S.osc[J424], p = proj(o.x, YS[3] + .07 + o.L + .045, .5), bp = new S.T3.Vector3(); o.ball.getWorldPosition(bp); const q = proj(bp.x, bp.y, bp.z);
+        const tx = p[0] + 150, ty = p[1] - 200; tag.style.left = tx + 'px'; tag.style.top = ty + 'px';
+        const ln = ld.querySelector('line'), ci = ld.querySelector('circle'), ax = tx + 30, ay = ty + (tag.offsetHeight || 100), dx = q[0] - ax, dy = q[1] - ay, dd = Math.hypot(dx, dy) || 1, rr = 26;
+        ln.setAttribute('x1', ax); ln.setAttribute('y1', ay); ln.setAttribute('x2', q[0] - dx / dd * rr); ln.setAttribute('y2', q[1] - dy / dd * rr); ci.setAttribute('cx', q[0]); ci.setAttribute('cy', q[1]); ci.setAttribute('r', rr) }
       const po = ss((t - T_RAW1) / .8) * (1 - ss((t - 55.4) / 1.5)); on(pk, po);
       if (po > .01) { const p = proj(XB(FR[J424]), BY0 + c.raw[J424] * GY, BZ); pk.style.left = p[0] + 'px'; pk.style.top = p[1] + 'px'; pk.innerHTML = `<b>${FR[J424].toFixed(2)} Hz · ${c.raw[J424].toFixed(2)} g</b>` + (t >= T_GR + 1 ? `<span>${L('ground', '지반')} ${c.GRS[J424].toFixed(2)} g · ×${(c.raw[J424] / c.GRS[J424]).toFixed(1)}</span>` : '') }
       { const z1 = gui0.querySelector('.fx-z1'), z2 = gui0.querySelector('.fx-z2'), z3 = gui0.querySelector('.fx-z3'), zL = ss((t - 61) / .7) * (1 - ss((t - 63.6) / .7)), zB = ss((t - 65) / .7) * (1 - ss((t - 67.4) / 1));
@@ -413,7 +417,7 @@
         if (zB > .01) { const p = proj(XB(50), BY0 + c.raw[NO - 1] * GY, BZ); z3.style.left = p[0] + 'px'; z3.style.top = p[1] + 'px'; z3.innerHTML = `<b>ZPA ${a80} g</b><span>≈ ${L('Roof peak acceleration', '지붕 최대 가속도')} ${pf} g</span>` } }
       const br = gui0.querySelector('.fx-br'), bvis = ss((t - T_BR0) / .6) * (1 - ss((t - T_GR + .5) / .8)); on(br, bvis);
       if (bvis > .01) { const yy = BY0 + c.raw[J424] * GY + .3, a = proj(XB(FR[J424] / 1.15), yy, BZ), b = proj(XB(FR[J424] * 1.15), yy, BZ); br.style.left = a[0] + 'px'; br.style.top = a[1] + 'px'; br.style.width = (b[0] - a[0]) + 'px'; br.innerHTML = '<span>±15 %</span>' }
-      on(gui0.querySelector('.fx-home'), Math.abs(UA.ty) + Math.abs(UA.tp) > .02 ? 1 : 0); on(gui0.querySelector('.fx-hint'), ss((t - 11.5) / .6) * (1 - ss((t - 16.5) / .6)) * (Math.abs(UA.ty) + Math.abs(UA.tp) > .02 ? 0 : 1));
+      on(gui0.querySelector('.fx-home'), Math.abs(UA.ty) + Math.abs(UA.tp) > .02 ? 1 : 0); on(gui0.querySelector('.fx-hint'), ss((t - 14.6) / .6) * (1 - ss((t - 19.5) / .6)) * (Math.abs(UA.ty) + Math.abs(UA.tp) > .02 ? 0 : 1));
       { const nt = NT(t), sp = (tau(OT(nt + .05)) - tau(OT(nt - .05))) / .1; spd.textContent = ta > 0 && ta < 20 ? '× ' + (Math.round(sp * 10) / 10).toFixed(1) : '' } on(spd, ta > 0 && ta < 20 ? 1 : 0);
     }
     function drawTH(ta) {
