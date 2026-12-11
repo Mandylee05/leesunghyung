@@ -17,6 +17,29 @@
   const TQ0 = 6, TQ1 = 34, TQ2 = 38, T_RAW0 = 38.4, T_RAW1 = 41.2, T_BR0 = 43, T_BR1 = 47.5, T_GR = 50, T_END = 58;
   const tau = t => t < TQ0 ? 0 : t < TQ1 ? (t - TQ0) * .5 : t < TQ2 ? 14 + (t - TQ1) * 1.5 : 20;
 
+  /* 진동자 하나의 스프링·댐퍼 조각 위치 (전단 변형: 높이 비율만큼 옆으로 밀림) */
+  const _q = { v: null };
+  function oscDraw(S, j, x0, y0, off, H, r, sel) {
+    const T3 = S.T3; if (!_q.v) _q.v = { m: new T3.Matrix4(), q: new T3.Quaternion(), up: new T3.Vector3(0, 1, 0), d: new T3.Vector3(), p: new T3.Vector3(), s: new T3.Vector3() };
+    const V = _q.v; let n = j * S.NSEG;
+    let bx = 0; const P = (s, dx, z) => [x0 + bx + off * s + dx, y0 + H * s, z];
+    const seg = (a, b, rr) => { V.d.set(b[0] - a[0], b[1] - a[1], b[2] - a[2]); const l = V.d.length() || 1e-4; V.d.multiplyScalar(1 / l);
+      V.q.setFromUnitVectors(V.up, V.d); V.p.set((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2); V.s.set(rr || r, l + (rr || r) * .6, rr || r);
+      V.m.compose(V.p, V.q, V.s); S.sim.setMatrixAt(n++, V.m) };
+    if (!sel) { seg(P(0, 0, .5), P(1, 0, .5)); while (n < (j + 1) * S.NSEG) { V.m.makeScale(0, 0, 0); S.sim.setMatrixAt(n++, V.m) } return }
+    const zs = .5, zd = .5, xs = -.034, xd = .036, a = .022;
+    /* 스프링: 아래 짧은 선 → 지그재그 7번 → 위 짧은 선 */
+    bx = xs; let prev = P(0, 0, zs), q = P(.14, 0, zs); seg(prev, q); prev = q;
+    for (let i = 1; i <= 7; i++) { const s = .14 + .66 * i / 8; q = P(s, (i % 2 ? 1 : -1) * a, zs); seg(prev, q); prev = q }
+    q = P(.8, 0, zs); seg(prev, q); seg(q, P(1, 0, zs));
+    /* 댐퍼: 아래 막대 → 통(양옆·바닥) → 피스톤 판 → 위 막대 */
+    bx = xd; const w = .02; seg(P(0, 0, zd), P(.3, 0, zd)); seg(P(.3, -w, zd), P(.3, w, zd)); seg(P(.3, -w, zd), P(.66, -w, zd)); seg(P(.3, w, zd), P(.66, w, zd));
+    seg(P(.52, -w * .7, zd), P(.52, w * .7, zd), r * 1.3); seg(P(.52, 0, zd), P(1, 0, zd));
+    /* 위·아래 가로대 (질량·바닥에 연결) */
+    bx = 0; seg(P(1, xs - .01, .5), P(1, xd + .01, .5), r * 1.2); seg(P(0, xs - .01, .5), P(0, xd + .01, .5), r * 1.2);
+    while (n < (j + 1) * S.NSEG) { V.m.makeScale(0, 0, 0); S.sim.setMatrixAt(n++, V.m) }
+  }
+
   /* ---------- 계산 (한 번만) ---------- */
   let C = null;
   function sdofCoef(f, z) {
@@ -154,16 +177,20 @@
     const mlab = [800, 800, 600].map((v, i) => label(v + ' t', 6.35, YS[i + 1] - .15, 0, .5, bld));
     /* 진동자(풍선) 81개: 받침 + 막대(스프링·감쇠) + 공(질량) */
     const osc = [];
-    const stickG = new T3.CylinderGeometry(.014, .014, 1, 6), ballG = new T3.SphereGeometry(.058, 16, 12), baseG = new T3.CylinderGeometry(.04, .045, .07, 10);
+    const ballG = new T3.SphereGeometry(.058, 16, 12), baseG = new T3.BoxGeometry(.11, .05, .1);
+    /* 스프링(지그재그)·댐퍼(피스톤) 기호: 가는 막대 조각을 InstancedMesh 하나로 (진동자마다 NSEG 조각) */
+    const NSEG = 19, sim = new T3.InstancedMesh(new T3.BoxGeometry(1, 1, 1), new T3.MeshStandardMaterial({ color: 0xffffff, roughness: .6, metalness: .05 }), NO * NSEG);
+    sim.castShadow = true; sim.frustumCulled = false; bld.add(sim);
     for (let j = 0; j < NO; j++) {
       const f = FR[j], L = .42 + .82 * (1 - Math.log(f / .5) / Math.log(100)), c = col3(f), cc = new T3.Color(c[0], c[1], c[2]);
-      const base = new T3.Mesh(baseG, M(0x5a625c)); base.position.set(X(f), YS[3] + .035, .5); bld.add(base);
-      const st = new T3.Mesh(stickG, M(0x6f7a72)); st.castShadow = true; bld.add(st);
-      const sel = SEL.includes(j), c0 = sel ? cc : new T3.Color(0xb3bcb0);
+      const base = new T3.Mesh(baseG, M(0x5a625c)); base.position.set(X(f), YS[3] + .025, .5); bld.add(base);
+      const sel = SEL.includes(j), c0 = sel ? cc : new T3.Color(0xb3bcb0), lc = sel ? new T3.Color(0x3e4a41) : new T3.Color(0x7d877f);
+      for (let k = 0; k < NSEG; k++) sim.setColorAt(j * NSEG + k, lc);
       const bm = new T3.MeshStandardMaterial({ color: c0, roughness: .45, metalness: .05, emissive: c0, emissiveIntensity: 0 });
       const ball = new T3.Mesh(ballG, bm); ball.castShadow = true; if (sel) ball.scale.setScalar(1.55); bld.add(ball);
-      osc.push({ f, L, st, ball, bm, x: X(f), sel });
+      osc.push({ f, L, ball, bm, x: X(f), sel });
     }
+    sim.instanceColor.needsUpdate = true;
     /* 그래프판 (세상에 고정, 흔들리지 않음) */
     const board = new T3.Group(); sc.add(board);
     const bw = 11.8, bh = 4.75, bcx = 0, bcy = BY0 + 1.62;
@@ -195,7 +222,7 @@
       const tl = new T3.Line(new T3.BufferGeometry().setFromPoints([new T3.Vector3(), new T3.Vector3()]), new T3.LineDashedMaterial({ color: 0x7d8a80, dashSize: .08, gapSize: .08, transparent: true, opacity: .7 }));
       sc.add(pl); sc.add(tl); waves.push({ j, x: X(FR[j]), m: band(X(FR[j]), C0.WMN[i], C0.WMX[i], cc), b0: base0(X(FR[j]), cc), pk, pl, tl }) });
     const win = band(XIN, C0.IMN, C0.IMX, new T3.Color(0xd6453d)), b0in = base0(XIN, 0xd6453d);
-    SC = { T3, sc, cam, sun, site, bld, slabs, cols, osc, board, bpl, bmat, bars, dots, lnRaw, lnBr, lnG, tex, mlab, bw, bh, bcx, bcy, waves, win, b0in };
+    SC = { T3, sc, cam, sun, site, bld, slabs, cols, osc, sim, NSEG, board, bpl, bmat, bars, dots, lnRaw, lnBr, lnG, tex, mlab, bw, bh, bcx, bcy, waves, win, b0in };
     return SC;
   }
   /* 리본 선: 점 [x,y] 목록 → 폭 w 삼각형 띠. dash = [선, 빈칸] 길이 */
@@ -238,7 +265,7 @@
 
   /* ---------- 카메라 (재생 초, 위치, 바라보는 곳) ---------- */
   /* 건물 전체 → 왼쪽 앞 위에서 비스듬히(파형이 뒤로 뻗는 모습) → 정면(파형이 그래프판에 겹쳐 보임) → 건물 전체 */
-  const CK = [[0, [10.5, 7.2, 20.5], [0, 4.4, 0]], [6, [8.4, 6.6, 21], [0, 4.4, 0]], [9.4, [8.4, 6.6, 21], [0, 4.4, 0]], [12.8, [10.4, 14.0, 7.6], [-1.1, 8.8, -4.1]],
+  const CK = [[0, [10.5, 7.2, 20.5], [0, 4.4, 0]], [6, [8.4, 6.6, 21], [0, 4.4, 0]], [9.0, [8.4, 6.6, 21], [0, 4.4, 0]], [10.6, [.15, 7.35, 3.6], [-.25, 6.85, .5]], [13.4, [.05, 7.3, 3.45], [-.25, 6.85, .5]], [15.6, [10.4, 14.0, 7.6], [-1.1, 8.8, -4.1]],
     [36.5, [9.2, 13.4, 8.8], [-1.1, 8.8, -4.1]], [41, [0, 11.8, 3.6], [0, 11.3, -9.4]], [55.2, [0, 11.8, 3.6], [0, 11.3, -9.4]], [58, [10.5, 7.2, 20.5], [0, 4.4, 0]]];
   function camAt(t) {
     for (let i = 0; i < CK.length - 1; i++) { const a = CK[i], b = CK[i + 1]; if (t <= b[0]) { const u = ss((t - a[0]) / (b[0] - a[0])); return [0, 1, 2].map(k => [lerp(a[1][k], b[1][k], u), lerp(a[2][k], b[2][k], u)]) } }
@@ -262,7 +289,7 @@
         <p class="l1"><i class="ln" style="background:#3f6fb5"></i>${L('Roof FRS (raw)', '지붕 FRS (원본)')}</p>
         <p class="l2"><i class="ln dash"></i>${L('Roof FRS (±15 %)', '지붕 FRS (±15 %)')}</p>
         <p class="l3"><i class="ln" style="background:#8f99a2"></i>${L('Ground RS', '지반 RS')}</p></div>
-      <div class="fx-tag"><b>SDOF</b> ${L('mass m · spring k · damping c', '질량 m · 스프링 k · 감쇠 c')}<br><span>f = 0.5 ~ 50 Hz, ${L('81 oscillators', '81개')}</span></div>
+      <div class="fx-tag"><b>SDOF</b> ${L('mass m · spring k · damping c', '질량 m · 스프링 k · 감쇠 c')}<br><i class="fx-eq">m ü + c u̇ + k u = − m ü<sub>${L('roof', '지붕')}</sub></i><br><i class="fx-eq">f = (1/2π) √(k/m)</i><br><span>f = 0.5 ~ 50 Hz, ${L('81 oscillators', '81개')}</span></div>
       <div class="fx-pk"></div><div class="fx-br"></div>
       <div class="fx-spd"></div><button type="button" class="fx-home" aria-label="Reset view">⌂</button><div class="fx-hint">⟲ ${L('Drag to rotate', '드래그해서 돌려 보기')}</div>`;
     function mount(gui) {
@@ -291,8 +318,8 @@
         const hh = YS[i + 1] - .28 - y0; cl.scale.y = Math.hypot(hh, d); cl.position.set(x + (uf[i] + uf[i + 1]) / 2, y0 + hh / 2, cl.userData.z); cl.rotation.z = -Math.atan2(d, hh) }
       for (let j = 0; j < NO; j++) {
         const o = S.osc[j], u = li(c.UO, j), off = o.L * .36 * Math.tanh(u / .04), bx0 = o.x + uf[3], by0 = YS[3] + .07;
-        const bxp = bx0 + off, byp = by0 + Math.sqrt(Math.max(.01, o.L * o.L - off * off));
-        o.ball.position.set(bxp, byp, .5); o.st.position.set((bx0 + bxp) / 2, (by0 + byp) / 2, .5); o.st.scale.y = o.L; o.st.rotation.z = -Math.atan2(off, byp - by0);
+        const byp = by0 + o.L, bxp = bx0 + off; o.ball.position.set(bxp, byp + .045, .5);
+        oscDraw(S, j, bx0, by0, off, o.L, o.sel ? .011 : .012, o.sel);
         o.bm.emissiveIntensity = o.sel ? Math.min(1.3, li(c.AO, j) / 1.6) * (ta > 0 && ta < 20 ? 1 : 0) : 0;
       }
       /* 그래프판: 보이기, 막대·점 = 누적 최대 */
@@ -313,7 +340,7 @@
         const v = t >= TQ2 ? c.raw[w.j] : li(c.RM, w.j), tp = c.RTN[i][Math.min(NF, t >= TQ2 ? NF : i0)], y = BY0 + v * GY, z = ZT(tp), on1 = wo > .01 && v > .004;
         w.pk.visible = w.pl.visible = on1; w.pk.position.set(w.x, y, z); w.pk.material.opacity = wo;
         if (on1) { const a = w.pl.geometry.attributes.position; a.setXYZ(0, w.x, y, z); a.setXYZ(1, w.x, y, BZ + .06); a.needsUpdate = true; w.pl.computeLineDistances(); w.pl.material.opacity = wo * (t >= TQ2 ? .55 : .9) }
-        S.osc[w.j].ball.getWorldPosition(wp); w.tl.visible = wo > .01; if (w.tl.visible) { const a = w.tl.geometry.attributes.position; a.setXYZ(0, wp.x, wp.y + .09, wp.z); a.setXYZ(1, w.x, BY0, ZW0); a.needsUpdate = true; w.tl.computeLineDistances(); w.tl.material.opacity = .7 * wo } });
+        S.osc[w.j].ball.getWorldPosition(wp); w.tl.visible = wo > .01; if (w.tl.visible) { const a = w.tl.geometry.attributes.position; a.setXYZ(0, wp.x, wp.y + .09, wp.z); a.setXYZ(1, w.x, BY0, ZW0); a.needsUpdate = true; w.tl.computeLineDistances(); w.tl.material.opacity = .7 * wo * (t < 10 || t > 15 ? 1 : ss((t - 13.6) / 1)) } });
       /* 원 FRS 선: 왼쪽부터 그려짐 */
       const nR = Math.floor(rawOn * (NO - 1)), ptsR = [];
       for (let j = 0; j <= nR; j++) ptsR.push([XB(FR[j]), BY0 + c.raw[j] * GY]);
@@ -337,8 +364,8 @@
       const thOn = ss((t - 5.2) / 1) * (1 - ss((t - 10.6) / 1)); on(gui0.querySelector('.fx-th'), thOn);
       if (thOn > .01) drawTH(ta);
       /* SDOF 설명 꼬리표: 4.24 Hz 진동자 */
-      const tg = ss((t - 11.2) / .8) * (1 - ss((t - 17) / .8)); on(tag, tg);
-      if (tg > .01) { const o = S.osc[J424], p = proj(o.ball.position.x, o.ball.position.y, .5); tag.style.left = (p[0] - 40) + 'px'; tag.style.top = (p[1] + 70) + 'px' }
+      const tg = ss((t - 10.8) / .6) * (1 - ss((t - 14.2) / .6)); on(tag, tg);
+      if (tg > .01) { const o = S.osc[J424], p = proj(o.ball.position.x, o.ball.position.y, .5); tag.style.left = (p[0] + 120) + 'px'; tag.style.top = (p[1] - 10) + 'px' }
       const po = ss((t - T_RAW1) / .8) * (1 - ss((t - 55.4) / 1.5)); on(pk, po);
       if (po > .01) { const p = proj(XB(FR[J424]), BY0 + c.raw[J424] * GY, BZ); pk.style.left = p[0] + 'px'; pk.style.top = p[1] + 'px'; pk.innerHTML = `<b>${FR[J424].toFixed(2)} Hz · ${c.raw[J424].toFixed(2)} g</b>` + (t >= T_GR + 1 ? `<span>${L('ground', '지반')} ${c.GRS[J424].toFixed(2)} g · ×${(c.raw[J424] / c.GRS[J424]).toFixed(1)}</span>` : '') }
       const br = gui0.querySelector('.fx-br'), bvis = ss((t - T_BR0) / .6) * (1 - ss((t - T_GR + .5) / .8)); on(br, bvis);
