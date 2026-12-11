@@ -1,0 +1,22 @@
+# বাংলা 메뉴 (bn). menu-en.txt 와 줄·링크·순서를 똑같이 맞춥니다. 이름만 번역
+হোম | ./
+পরিচিতি | About.html
+পটভূমি
+  - সিসমিক বিশ্লেষণ | Seismic-Analysis.html
+  - ফ্লোর রেসপন্স স্পেকট্রাম | Floor-Response-Spectrum.html
+Spectrum টুলস
+  - Coherence | Coherence.html
+  - SRS Analysis Transfer | SRS-Analysis-Transfer.html
+  - FFT Analyzer | FFT-Analyzer.html
+  - RRS Verification | RRS-Verification.html
+ANSYS টুলস
+  - Ansys Scripts | Ansys-Scripts.html
+  - APDL Seismic Analysis | APDL-Seismic-Analysis.html
+  - Extract Nodal Load | Extract-Nodal-Load.html
+  - Modal to Word | Modal-to-Word.html
+গণনা টুলস
+  - ওয়েল্ডের জড়তার ভ্রামক | Weld-Moment-of-Inertia.html
+  - AutoPlot Excel to Word | AutoPlot-Excel-to-Word.html
+  - PyMathcad Worksheet | PyMathcad-Worksheet.html
+  - আধুনিক পোর্টফোলিও তত্ত্ব | Modern-Portfolio-Theory.html
+ডাউনলোড | Download.html

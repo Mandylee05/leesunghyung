@@ -90,7 +90,7 @@
   /* 시험 단계 표시 */
   $('mSeg').innerHTML = '<i></i>'.repeat(7);
   function mkSteps() { $('steps').querySelectorAll('.st').forEach(e => e.remove()); $('steps').insertAdjacentHTML('beforeend', T.steps.map((s, i) => `<div class="st" id="st${i}"><i>${s[0]}</i>${s[1]}</div>`).join('')) }
-  /* 언어 바꾸기: 한 페이지 안에서 10개 언어 (선택은 브라우저에 기억). 번역이 없는 글은 영어로 보임 */
+  /* 언어 바꾸기: 한 페이지 안에서 13개 언어 (선택은 브라우저에 기억). 번역이 없는 글은 영어로 보임 */
   const ZT = [['Zoom in', '확대'], ['Zoom out', '축소'], ['Replay', '다시 재생'], ['Reset view', '시점 초기화']];
   function setLang(l) {
     if (LANGS.indexOf(l) < 0) l = 'en';
