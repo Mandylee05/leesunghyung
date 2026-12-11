@@ -33,8 +33,9 @@
   /* 프로젝트 목록 (홈 오른쪽 아래 카드). 그림은 images/home/ */
   const mkLists = () => ({
     projects: [
-      { web: 1, name: P('Weld Moment of Inertia', '용접부 단면2차모멘트'), href: 'Weld-Moment-of-Inertia.html' },
-      { ic: 'fft', name: P('FFT Analyzer', 'FFT 분석기'), sub: 'Spectrum · Python', href: 'FFT-Analyzer.html' },
+      { web: 1, name: P('Weld Moment of Inertia', '용접부 단면2차모멘트'), href: 'Weld-Moment-of-Inertia.html#block-5' },
+      { web: 1, ic: 'fft', name: P('FFT Analyzer', 'FFT 분석기'), href: 'FFT-Analyzer.html#webapp' },
+      { web: 1, ic: 'coh', name: 'Coherence', href: 'Coherence.html#webapp' },
       { ic: 'rrs', name: P('RRS Verification', 'RRS 검증'), sub: 'Spectrum · Python', href: 'RRS-Verification.html' },
       { ic: 'apdl', name: P('APDL Seismic Analysis', 'APDL 내진해석'), sub: 'ANSYS · APDL', href: 'APDL-Seismic-Analysis.html' },
       { ic: 'nodal', name: P('Extract Nodal Load', 'Nodal Load 추출'), sub: 'ANSYS · Python', href: 'Extract-Nodal-Load.html' },
@@ -54,7 +55,7 @@
     ]
   });
   const row = t => t.web
-    ? `<a class="trow web" href="${t.href}"><span class="wi">⌗</span><div><b>${t.name}</b><small>${T.web}</small></div><em>${T.open}</em></a>`
+    ? `<a class="trow web" href="${t.href}">${t.ic ? `<img src="images/home/ic_${t.ic}.png" alt="">` : '<span class="wi">⌗</span>'}<div><b>${t.name}</b><small>${T.web}</small></div><em>${T.open}</em></a>`
     : `<a class="trow" href="${t.href}">${t.ic ? `<img src="images/home/ic_${t.ic}.png" alt="">` : `<span class="wi sym">${t.sym}</span>`}<div><b>${t.name}</b><small>${t.sub}</small></div><em>${T.read}</em></a>`;
   let showTab = function (k) { $('tl').innerHTML = LISTS[k].map(row).join(''); document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.k === k)) }
   document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => showTab(b.dataset.k));
