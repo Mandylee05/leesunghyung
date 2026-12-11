@@ -176,3 +176,7 @@ html[dir=rtl] .sec.pol>p{text-align:right}
 /* 휴대폰: 넓은 표(다운로드 목록 등)는 머리글 줄바꿈 + 옆으로 더 있다는 그림자 표시 (밀어서 보기) */
 @media(max-width:700px){.tw .dt th{white-space:normal}
 .tw{background:linear-gradient(to right,var(--surface) 30%,rgba(245,247,241,0)) left/40px 100% no-repeat local,linear-gradient(to left,var(--surface) 30%,rgba(245,247,241,0)) right/40px 100% no-repeat local,radial-gradient(farthest-side at 0 50%,#3a4a3c66,transparent) left/16px 100% no-repeat scroll,radial-gradient(farthest-side at 100% 50%,#3a4a3c66,transparent) right/16px 100% no-repeat scroll}}
+/* 다운로드 표: 웹앱이 있는 프로그램은 다운로드 대신 'Web App' 표시 (그 프로그램 페이지 Web App 칸으로) */
+.dt a.wa{display:inline-flex;align-items:center;gap:7px;padding:3px 11px;border-radius:8px;border:1px solid var(--pri);background:var(--surface);color:var(--pri);font-size:12.5px;font-weight:600;white-space:nowrap;text-decoration:none;margin:2px 0}
+.dt a.wa i{width:7px;height:7px;border-radius:50%;background:var(--led);box-shadow:0 0 5px var(--led-glow)}
+.dt a.wa:hover{background:var(--soft)}
