@@ -58,7 +58,8 @@ python build.py
 ## 광고 (Google AdSense)
 
 - 게시자 ID는 `_common/seo.txt` `[사이트]` 의 `adsense = ca-pub-…` 에 있고, `python build.py` 를 실행하면 모든 페이지 `<head>` 에 애드센스 소유권 표시(meta)와 광고 코드가 들어갑니다. 비우면 광고 코드를 모두 뺍니다.
-- 이 코드만으로는 광고가 보이지 않습니다. 애드센스 화면에서 '자동 광고'를 켜거나, 광고 단위 코드를 페이지에 넣은 곳에만 광고가 나옵니다.
+- 광고는 내부 페이지 본문 끝 한 곳에만 나옵니다('다음' 버튼 위, 프로그램 페이지는 '자세한 설명 보기' 아래). `seo.txt` 의 `adsense-slot =`(광고 단위 번호)으로 `build.py` 가 `<!-- [광고 시작] -->` 칸을 채웁니다. 홈은 늘 빠지고, `adsense-skip =` 에 적은 페이지(소개·다운로드·개인정보처리방침)도 빠집니다. 광고가 안 채워지면 칸이 보이지 않습니다.
+- 애드센스 화면의 '자동 광고'는 꺼 둡니다(켜면 홈 등 아무 데나 광고가 붙습니다).
 - `ads.txt`(맨 위 폴더)에 같은 게시자 ID가 있어야 합니다. `leesunghyung.com/ads.txt` 는 GitHub Pages가 `www.leesunghyung.com/ads.txt` 로 넘겨줍니다.
 - 개인정보처리방침은 `Privacy.html`(10개 언어)이고, 모든 페이지 바닥글 © 옆에 링크가 있습니다. 내용 원본·생성기는 프로젝트 파일 `site-conversion/privacy_gen.py` 입니다.
 - 유럽(EEA·영국·스위스) 방문자 동의 창은 애드센스 화면 [개인 정보 보호 및 메시지 → 유럽 규정] 에서 만듭니다(사이트 코드 변경 없음, 개인정보처리방침 주소 = `https://www.leesunghyung.com/Privacy.html`).

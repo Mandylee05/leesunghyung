@@ -159,3 +159,8 @@ html[dir=rtl] .crumb>*,html[dir=rtl] .crumb>a>span{unicode-bidi:isolate}
 .sec.pol>p{text-align:left;max-width:760px}
 .sec.pol a{color:inherit;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
 html[dir=rtl] .sec.pol>p{text-align:right}
+/* 본문 끝 광고 칸(애드센스). 광고가 실제로 채워졌을 때만 '광고' 글자가 보이고, 못 채우면 칸 전체를 숨깁니다 */
+.adwrap{display:block;max-width:922px;margin:18px auto;text-align:center}
+.adwrap .adlb{display:none;font-size:11px;letter-spacing:.04em;color:var(--mute);margin:0 0 4px}
+.adwrap:has(ins[data-ad-status="filled"]) .adlb{display:block}
+.adwrap:has(ins[data-ad-status="unfilled"]){display:none}

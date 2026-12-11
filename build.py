@@ -180,6 +180,45 @@ def apply_seo(text, name, seo):
         text = re.sub(r'<link rel="canonical"[^>]*>\n?', "", text)
     return replace_region(text, "검색·공유", render_seo(name, text, seo), name)
 
+# ── 2-3. 본문 끝 광고 칸 (구글 애드센스) ───────────────────────────
+AD_START = "<!-- [광고 시작] 이 사이는 _common/seo.txt 의 adsense-slot 으로 build.py 가 자동으로 채웁니다. 직접 고치지 마세요 -->"
+AD_END = "<!-- [광고 끝] -->"
+AD_LABEL = {"en": "Advertisement", "ko": "광고", "zh": "广告", "ja": "広告", "es": "Publicidad", "fr": "Publicité",
+            "de": "Anzeige", "vi": "Quảng cáo", "hi": "विज्ञापन", "ar": "إعلان"}
+
+def apply_ad(text, name, seo):
+    """내부 페이지 본문 맨 끝에 애드센스 광고 단위 하나를 넣습니다.
+    - '다음' 버튼 줄(.cta)이 있으면 그 위, 프로그램 페이지처럼 '자세한 설명 보기'(접힌 details)로 끝나면 그 아래, 아니면 본문 맨 끝
+    - seo.txt [사이트] adsense-slot 이 비었거나, adsense-skip 에 적힌 페이지, 홈(index.html)은 칸을 넣지 않습니다
+    - 실행할 때마다 예전 칸을 지우고 다시 넣으므로 여러 번 실행해도 같습니다"""
+    site = seo.get("사이트", {})
+    pub, slot = site.get("adsense", ""), site.get("adsense-slot", "")
+    skip = set(site.get("adsense-skip", "").split()) | {"index.html"}
+    text = re.sub(r"<!-- \[광고 시작\][^>]*-->.*?<!-- \[광고 끝\] -->\n?", "", text, flags=re.S)
+    if not (pub and slot and name not in skip):
+        return text
+    m = re.search(r"<!-- 본문 끝 -->", text)
+    if not m:
+        return text
+    body_end = m.start()
+    a_end = text.rfind("</article>", 0, body_end)
+    if a_end < 0:
+        print(f"  [경고] {name}: 본문에 </article> 이 없어 광고 칸을 건너뜀")
+        return text
+    d_end = text.rfind("</details>", 0, body_end)
+    if d_end > a_end:                       # 접힌 '자세한 설명' 아래 (접힌 칸 안에 넣으면 광고 폭이 0이 됨)
+        at = d_end + len("</details>")
+        at = at + 1 if text[at:at + 1] == "\n" else at
+    else:
+        cta = text.rfind('<div class="cta">', 0, a_end)
+        at = cta if cta > text.rfind("</section>", 0, a_end) else a_end
+    a = lambda x: html.escape(x, quote=True)
+    label = "".join(f'<span class="l-{l}">{AD_LABEL[l]}</span>' for l in LANGS)
+    ad = (AD_START + f'\n<aside class="adwrap"><span class="adlb">{label}</span>'
+          f'<ins class="adsbygoogle" style="display:block" data-ad-client="{a(pub)}" data-ad-slot="{a(slot)}" data-ad-format="auto" data-full-width-responsive="true"></ins>'
+          '<script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>\n' + AD_END + "\n")
+    return text[:at] + ad + text[at:]
+
 # ── 2-2. sitemap.xml (검색 사이트가 읽는 페이지 목록) ───────────────
 def git_date(path):
     try:
@@ -250,6 +289,7 @@ def main():
             print(f"  [경고] {name}: [홈 메뉴] 표시가 없어 건너뜀")
         if 'http-equiv="refresh"' not in old:
             new = apply_seo(new, name, seo)
+            new = apply_ad(new, name, seo)
         new = add_versions(new)
         if new != old:
             with open(p, "w", encoding="utf-8", newline="") as f:
