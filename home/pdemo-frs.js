@@ -11,31 +11,31 @@
   const FR = []; for (let k = 0; k < 80; k++) FR.push(.5 * Math.pow(2, k / 12)); FR.push(50);
   const NO = FR.length, J424 = 37, ZS = .03;
   /* 파형을 그리는 대표 진동자 8개 (나머지 73개는 최대값 점만) */
-  const SEL = [1, 13, 25, 33, 37, 45, 57, 73], COLW = 500;
+  const SEL = [1, 13, 25, 33, 37, 45, 57, 80], COLW = 500;
   const W = 1200, H = 720;
   /* 시간표 (재생 초) */
-  const TQ0 = 6, TQ1 = 34, TQ2 = 38, T_RAW0 = 38.4, T_RAW1 = 41.2, T_BR0 = 43, T_BR1 = 47.5, T_GR = 50, T_END = 58;
+  const TQ0 = 6, TQ1 = 34, TQ2 = 38, T_RAW0 = 38.4, T_RAW1 = 41.2, T_BR0 = 43, T_BR1 = 47.5, T_GR = 50, T_END = 70, Z0 = 55.2;   // Z0~67.2 = ZPA 장면
   const tau = t => t < TQ0 ? 0 : t < TQ1 ? (t - TQ0) * .5 : t < TQ2 ? 14 + (t - TQ1) * 1.5 : 20;
   /* 장면 안 글자 14개 언어 (영어 원문 → 언어별). 공학 용어(FRS·SDOF·RS·Damping)와 식은 영어 그대로 */
-  const TX = {"3-story shear building": {"zh": "三层剪切型建筑", "zt": "三層剪力型建築", "ja": "3階建てせん断型建物", "es": "Edificio de cortante de 3 plantas", "fr": "Bâtiment à cisaillement de 3 étages", "de": "3-geschossiges Schubgebäude", "vi": "Nhà khung cắt 3 tầng", "hi": "3-मंज़िला शियर भवन", "bn": "৩-তলা শিয়ার ভবন", "id": "Gedung geser 3 lantai", "ms": "Bangunan ricih 3 tingkat", "ar": "مبنى قصّ من 3 طوابق"}, "81 oscillators": {"zh": "81 个振子", "zt": "81 個振子", "ja": "振動子 81 個", "es": "81 osciladores", "fr": "81 oscillateurs", "de": "81 Schwinger", "vi": "81 bộ dao động", "hi": "81 ऑसिलेटर", "bn": "81টি অসিলেটর", "id": "81 osilator", "ms": "81 pengayun", "ar": "81 مذبذبًا"}, "Acceleration time history": {"zh": "加速度时程", "zt": "加速度時間歷程", "ja": "加速度時刻歴", "es": "Historia temporal de aceleración", "fr": "Historique d’accélération", "de": "Beschleunigungszeitverlauf", "vi": "Lịch sử thời gian gia tốc", "hi": "त्वरण time history", "bn": "ত্বরণ time history", "id": "Riwayat waktu percepatan", "ms": "Sejarah masa pecutan", "ar": "السجل الزمني للتسارع"}, "Drag to rotate": {"zh": "拖动旋转", "zt": "拖曳旋轉", "ja": "ドラッグで回転", "es": "Arrastre para girar", "fr": "Faites glisser pour tourner", "de": "Zum Drehen ziehen", "vi": "Kéo để xoay", "hi": "घुमाने के लिए खींचें", "bn": "ঘোরাতে টানুন", "id": "Seret untuk memutar", "ms": "Seret untuk memutar", "ar": "اسحب للتدوير"}, "Ground RS": {"zh": "地面 RS", "zt": "地表 RS", "ja": "地盤 RS", "es": "RS del suelo", "fr": "RS du sol", "de": "Boden-RS", "vi": "RS nền", "hi": "भूमि RS", "bn": "ভূমি RS", "id": "RS tanah", "ms": "RS tanah", "ar": "RS الأرض"}, "Ground": {"zh": "地面", "zt": "地表", "ja": "地盤", "es": "Suelo", "fr": "Sol", "de": "Boden", "vi": "Nền", "hi": "भूमि", "bn": "ভূমি", "id": "Tanah", "ms": "Tanah", "ar": "الأرض"}, "Peak of each SDOF (3 %)": {"zh": "各 SDOF 的最大值 (3 %)", "zt": "各 SDOF 的最大值 (3 %)", "ja": "各 SDOF の最大値 (3 %)", "es": "Máximo de cada SDOF (3 %)", "fr": "Maximum de chaque SDOF (3 %)", "de": "Maximum jedes SDOF (3 %)", "vi": "Giá trị lớn nhất của mỗi SDOF (3 %)", "hi": "हर SDOF का अधिकतम (3 %)", "bn": "প্রতিটি SDOF-এর সর্বোচ্চ (3 %)", "id": "Puncak tiap SDOF (3 %)", "ms": "Puncak setiap SDOF (3 %)", "ar": "قمة كل SDOF (<bdi>3 %</bdi>)"}, "Roof FRS (raw)": {"zh": "屋顶 FRS（原始）", "zt": "屋頂 FRS（原始）", "ja": "屋上 FRS（元）", "es": "FRS de cubierta (original)", "fr": "FRS de toiture (brut)", "de": "Dach-FRS (roh)", "vi": "FRS mái (gốc)", "hi": "छत FRS (मूल)", "bn": "ছাদ FRS (মূল)", "id": "FRS atap (asli)", "ms": "FRS bumbung (asal)", "ar": "FRS السطح (الأصلي)"}, "Roof FRS (±15 %)": {"zh": "屋顶 FRS（±15 %）", "zt": "屋頂 FRS（±15 %）", "ja": "屋上 FRS（±15 %）", "es": "FRS de cubierta (±15 %)", "fr": "FRS de toiture (±15 %)", "de": "Dach-FRS (±15 %)", "vi": "FRS mái (±15 %)", "hi": "छत FRS (±15 %)", "bn": "ছাদ FRS (±15 %)", "id": "FRS atap (±15 %)", "ms": "FRS bumbung (±15 %)", "ar": "FRS السطح (<bdi>±15 %</bdi>)"}, "Roof input / SDOF responses": {"zh": "屋顶输入 / SDOF 响应", "zt": "屋頂輸入 / SDOF 反應", "ja": "屋上入力 / SDOF 応答", "es": "Entrada en cubierta / respuestas SDOF", "fr": "Entrée en toiture / réponses SDOF", "de": "Dachanregung / SDOF-Antworten", "vi": "Đầu vào mái / phản ứng SDOF", "hi": "छत इनपुट / SDOF प्रतिक्रिया", "bn": "ছাদ ইনপুট / SDOF প্রতিক্রিয়া", "id": "Input atap / respons SDOF", "ms": "Input bumbung / tindak balas SDOF", "ar": "مدخل السطح / استجابات SDOF"}, "Roof": {"zh": "屋顶", "zt": "屋頂", "ja": "屋上", "es": "Cubierta", "fr": "Toiture", "de": "Dach", "vi": "Mái", "hi": "छत", "bn": "ছাদ", "id": "Atap", "ms": "Bumbung", "ar": "السطح"}, "ground": {"zh": "地面", "zt": "地表", "ja": "地盤", "es": "suelo", "fr": "sol", "de": "Boden", "vi": "nền", "hi": "भूमि", "bn": "ভূমি", "id": "tanah", "ms": "tanah", "ar": "الأرض"}, "mass m · spring k · damping c": {"zh": "质量 m · 弹簧 k · 阻尼 c", "zt": "質量 m · 彈簧 k · 阻尼 c", "ja": "質量 m · ばね k · 減衰 c", "es": "masa m · resorte k · amortiguamiento c", "fr": "masse m · ressort k · amortissement c", "de": "Masse m · Feder k · Dämpfung c", "vi": "khối lượng m · lò xo k · cản c", "hi": "द्रव्यमान m · स्प्रिंग k · डैम्पिंग c", "bn": "ভর m · স্প্রিং k · ড্যাম্পিং c", "id": "massa m · pegas k · redaman c", "ms": "jisim m · spring k · redaman c", "ar": "الكتلة m · النابض k · التخميد c"}, "roof": {"zh": "屋顶", "zt": "屋頂", "ja": "屋上", "es": "cubierta", "fr": "toiture", "de": "Dach", "vi": "mái", "hi": "छत", "bn": "ছাদ", "id": "atap", "ms": "bumbung", "ar": "السطح"}, "Roof FRS · Damping 3 %": {"zh": "屋顶 FRS · Damping 3 %", "zt": "屋頂 FRS · Damping 3 %", "ja": "屋上 FRS · Damping 3 %", "es": "FRS de cubierta · Damping 3 %", "fr": "FRS de toiture · Damping 3 %", "de": "Dach-FRS · Damping 3 %", "vi": "FRS mái · Damping 3 %", "hi": "छत FRS · Damping 3 %", "bn": "ছাদ FRS · Damping 3 %", "id": "FRS atap · Damping 3 %", "ms": "FRS bumbung · Damping 3 %", "ar": "FRS السطح · Damping 3 %"}, "Roof input": {"zh": "屋顶输入", "zt": "屋頂輸入", "ja": "屋上入力", "es": "Entrada en cubierta", "fr": "Entrée en toiture", "de": "Dachanregung", "vi": "Đầu vào mái", "hi": "छत इनपुट", "bn": "ছাদ ইনপুট", "id": "Input atap", "ms": "Input bumbung", "ar": "مدخل السطح"}, "time →": {"zh": "时间 →", "zt": "時間 →", "ja": "時間 →", "es": "tiempo →", "fr": "temps →", "de": "Zeit →", "vi": "thời gian →", "hi": "समय →", "bn": "সময় →", "id": "waktu →", "ms": "masa →", "ar": "الزمن →"}};
+  const TX = {"3-story shear building": {"zh": "三层剪切型建筑", "zt": "三層剪力型建築", "ja": "3階建てせん断型建物", "es": "Edificio de cortante de 3 plantas", "fr": "Bâtiment à cisaillement de 3 étages", "de": "3-geschossiges Schubgebäude", "vi": "Nhà khung cắt 3 tầng", "hi": "3-मंज़िला शियर भवन", "bn": "৩-তলা শিয়ার ভবন", "id": "Gedung geser 3 lantai", "ms": "Bangunan ricih 3 tingkat", "ar": "مبنى قصّ من 3 طوابق"}, "81 oscillators": {"zh": "81 个振子", "zt": "81 個振子", "ja": "振動子 81 個", "es": "81 osciladores", "fr": "81 oscillateurs", "de": "81 Schwinger", "vi": "81 bộ dao động", "hi": "81 ऑसिलेटर", "bn": "81টি অসিলেটর", "id": "81 osilator", "ms": "81 pengayun", "ar": "81 مذبذبًا"}, "Acceleration time history": {"zh": "加速度时程", "zt": "加速度時間歷程", "ja": "加速度時刻歴", "es": "Historia temporal de aceleración", "fr": "Historique d’accélération", "de": "Beschleunigungszeitverlauf", "vi": "Lịch sử thời gian gia tốc", "hi": "त्वरण time history", "bn": "ত্বরণ time history", "id": "Riwayat waktu percepatan", "ms": "Sejarah masa pecutan", "ar": "السجل الزمني للتسارع"}, "Drag to rotate": {"zh": "拖动旋转", "zt": "拖曳旋轉", "ja": "ドラッグで回転", "es": "Arrastre para girar", "fr": "Faites glisser pour tourner", "de": "Zum Drehen ziehen", "vi": "Kéo để xoay", "hi": "घुमाने के लिए खींचें", "bn": "ঘোরাতে টানুন", "id": "Seret untuk memutar", "ms": "Seret untuk memutar", "ar": "اسحب للتدوير"}, "Ground RS": {"zh": "地面 RS", "zt": "地表 RS", "ja": "地盤 RS", "es": "RS del suelo", "fr": "RS du sol", "de": "Boden-RS", "vi": "RS nền", "hi": "भूमि RS", "bn": "ভূমি RS", "id": "RS tanah", "ms": "RS tanah", "ar": "RS الأرض"}, "Ground": {"zh": "地面", "zt": "地表", "ja": "地盤", "es": "Suelo", "fr": "Sol", "de": "Boden", "vi": "Nền", "hi": "भूमि", "bn": "ভূমি", "id": "Tanah", "ms": "Tanah", "ar": "الأرض"}, "Peak of each SDOF (3 %)": {"zh": "各 SDOF 的最大值 (3 %)", "zt": "各 SDOF 的最大值 (3 %)", "ja": "各 SDOF の最大値 (3 %)", "es": "Máximo de cada SDOF (3 %)", "fr": "Maximum de chaque SDOF (3 %)", "de": "Maximum jedes SDOF (3 %)", "vi": "Giá trị lớn nhất của mỗi SDOF (3 %)", "hi": "हर SDOF का अधिकतम (3 %)", "bn": "প্রতিটি SDOF-এর সর্বোচ্চ (3 %)", "id": "Puncak tiap SDOF (3 %)", "ms": "Puncak setiap SDOF (3 %)", "ar": "قمة كل SDOF (<bdi>3 %</bdi>)"}, "Roof FRS (raw)": {"zh": "屋顶 FRS（原始）", "zt": "屋頂 FRS（原始）", "ja": "屋上 FRS（元）", "es": "FRS de cubierta (original)", "fr": "FRS de toiture (brut)", "de": "Dach-FRS (roh)", "vi": "FRS mái (gốc)", "hi": "छत FRS (मूल)", "bn": "ছাদ FRS (মূল)", "id": "FRS atap (asli)", "ms": "FRS bumbung (asal)", "ar": "FRS السطح (الأصلي)"}, "Roof FRS (±15 %)": {"zh": "屋顶 FRS（±15 %）", "zt": "屋頂 FRS（±15 %）", "ja": "屋上 FRS（±15 %）", "es": "FRS de cubierta (±15 %)", "fr": "FRS de toiture (±15 %)", "de": "Dach-FRS (±15 %)", "vi": "FRS mái (±15 %)", "hi": "छत FRS (±15 %)", "bn": "ছাদ FRS (±15 %)", "id": "FRS atap (±15 %)", "ms": "FRS bumbung (±15 %)", "ar": "FRS السطح (<bdi>±15 %</bdi>)"}, "Roof input / SDOF responses": {"zh": "屋顶输入 / SDOF 响应", "zt": "屋頂輸入 / SDOF 反應", "ja": "屋上入力 / SDOF 応答", "es": "Entrada en cubierta / respuestas SDOF", "fr": "Entrée en toiture / réponses SDOF", "de": "Dachanregung / SDOF-Antworten", "vi": "Đầu vào mái / phản ứng SDOF", "hi": "छत इनपुट / SDOF प्रतिक्रिया", "bn": "ছাদ ইনপুট / SDOF প্রতিক্রিয়া", "id": "Input atap / respons SDOF", "ms": "Input bumbung / tindak balas SDOF", "ar": "مدخل السطح / استجابات SDOF"}, "Roof": {"zh": "屋顶", "zt": "屋頂", "ja": "屋上", "es": "Cubierta", "fr": "Toiture", "de": "Dach", "vi": "Mái", "hi": "छत", "bn": "ছাদ", "id": "Atap", "ms": "Bumbung", "ar": "السطح"}, "ground": {"zh": "地面", "zt": "地表", "ja": "地盤", "es": "suelo", "fr": "sol", "de": "Boden", "vi": "nền", "hi": "भूमि", "bn": "ভূমি", "id": "tanah", "ms": "tanah", "ar": "الأرض"}, "mass m · spring k · damping c": {"zh": "质量 m · 弹簧 k · 阻尼 c", "zt": "質量 m · 彈簧 k · 阻尼 c", "ja": "質量 m · ばね k · 減衰 c", "es": "masa m · resorte k · amortiguamiento c", "fr": "masse m · ressort k · amortissement c", "de": "Masse m · Feder k · Dämpfung c", "vi": "khối lượng m · lò xo k · cản c", "hi": "द्रव्यमान m · स्प्रिंग k · डैम्पिंग c", "bn": "ভর m · স্প্রিং k · ড্যাম্পিং c", "id": "massa m · pegas k · redaman c", "ms": "jisim m · spring k · redaman c", "ar": "الكتلة m · النابض k · التخميد c"}, "roof": {"zh": "屋顶", "zt": "屋頂", "ja": "屋上", "es": "cubierta", "fr": "toiture", "de": "Dach", "vi": "mái", "hi": "छत", "bn": "ছাদ", "id": "atap", "ms": "bumbung", "ar": "السطح"}, "Roof FRS · Damping 3 %": {"zh": "屋顶 FRS · Damping 3 %", "zt": "屋頂 FRS · Damping 3 %", "ja": "屋上 FRS · Damping 3 %", "es": "FRS de cubierta · Damping 3 %", "fr": "FRS de toiture · Damping 3 %", "de": "Dach-FRS · Damping 3 %", "vi": "FRS mái · Damping 3 %", "hi": "छत FRS · Damping 3 %", "bn": "ছাদ FRS · Damping 3 %", "id": "FRS atap · Damping 3 %", "ms": "FRS bumbung · Damping 3 %", "ar": "FRS السطح · Damping 3 %"}, "Roof input": {"zh": "屋顶输入", "zt": "屋頂輸入", "ja": "屋上入力", "es": "Entrada en cubierta", "fr": "Entrée en toiture", "de": "Dachanregung", "vi": "Đầu vào mái", "hi": "छत इनपुट", "bn": "ছাদ ইনপুট", "id": "Input atap", "ms": "Input bumbung", "ar": "مدخل السطح"}, "time →": {"zh": "时间 →", "zt": "時間 →", "ja": "時間 →", "es": "tiempo →", "fr": "temps →", "de": "Zeit →", "vi": "thời gian →", "hi": "समय →", "bn": "সময় →", "id": "waktu →", "ms": "masa →", "ar": "الزمن →"}, "Roof peak acceleration": {"zh": "屋顶最大加速度", "zt": "屋頂最大加速度", "ja": "屋上の最大加速度", "es": "Aceleración máx. de cubierta", "fr": "Accél. max. de toiture", "de": "Max. Dachbeschleunigung", "vi": "Gia tốc lớn nhất của mái", "hi": "छत का अधिकतम त्वरण", "bn": "ছাদের সর্বোচ্চ ত্বরণ", "id": "Percepatan puncak atap", "ms": "Pecutan puncak bumbung", "ar": "أقصى تسارع للسطح"}, "peak": {"zh": "最大值", "zt": "最大值", "ja": "最大値", "es": "máx.", "fr": "max.", "de": "Max.", "vi": "lớn nhất", "hi": "अधिकतम", "bn": "সর্বোচ্চ", "id": "puncak", "ms": "puncak", "ar": "القيمة القصوى"}};
   const TL = (en, ko, lg) => lg === 'ko' ? ko : lg === 'en' ? en : (TX[en] && TX[en][lg]) || en;
-  /* 30초 재생: 화면 시각(새) → 장면 시각(원래 58초 기준) 구간별 선형 변환 */
-  const TM = [[0, 0], [3, 6], [4, 9], [4.8, 10.6], [7.6, 13.4], [9, 15.6], [16.5, 34], [18, 38], [20, 41.2], [22.5, 47.5], [24, 50.5], [27.6, 55.2], [29, 58]];
-  const OT = t => { if (t <= 0) return 0; for (let i = 1; i < TM.length; i++) if (t <= TM[i][0]) { const [a0, b0] = TM[i - 1], [a1, b1] = TM[i]; return b0 + (b1 - b0) * (t - a0) / (a1 - a0) } return 58 };
-  const NT = o => { for (let i = 1; i < TM.length; i++) if (o <= TM[i][1]) { const [a0, b0] = TM[i - 1], [a1, b1] = TM[i]; return a0 + (a1 - a0) * (o - b0) / (b1 - b0) } return 29 };
+  /* 44초 재생: 화면 시각(새) → 장면 시각(70초 기준) 구간별 선형 변환 */
+  const TM = [[0, 0], [4, 6], [5.5, 9], [6.3, 10.6], [9.5, 13.4], [11, 15.6], [19.5, 34], [21, 38], [23, 41.2], [26, 47.5], [27.5, 50.5], [30, 55.2], [42, 67.2], [44, 70]];
+  const OT = t => { if (t <= 0) return 0; for (let i = 1; i < TM.length; i++) if (t <= TM[i][0]) { const [a0, b0] = TM[i - 1], [a1, b1] = TM[i]; return b0 + (b1 - b0) * (t - a0) / (a1 - a0) } return 70 };
+  const NT = o => { for (let i = 1; i < TM.length; i++) if (o <= TM[i][1]) { const [a0, b0] = TM[i - 1], [a1, b1] = TM[i]; return a0 + (a1 - a0) * (o - b0) / (b1 - b0) } return 44 };
 
   /* 진동자 하나의 스프링·댐퍼 조각 위치 (전단 변형: 높이 비율만큼 옆으로 밀림) */
   const _q = { v: null };
   function oscDraw(S, j, x0, y0, off, H, r, sel) { sdDraw(S.T3, S.sim, j * S.NSEG, S.NSEG, x0, y0, off, H, r, sel, 1) }
   /* 스프링(지그재그)·댐퍼(피스톤) 한 쌍: 아래 (x0,y0) → 위 (x0+off, y0+H), k = 크기 배율 */
-  function sdDraw(T3, mesh, n0, NS, x0, y0, off, H, r, sel, k) {
+  function sdDraw(T3, mesh, n0, NS, x0, y0, off, H, r, sel, k, zz) {
     if (!_q.v) _q.v = { m: new T3.Matrix4(), q: new T3.Quaternion(), up: new T3.Vector3(0, 1, 0), d: new T3.Vector3(), p: new T3.Vector3(), s: new T3.Vector3() };
     const V = _q.v; let n = n0;
     let bx = 0; const P = (s, dx, z) => [x0 + bx + off * s + dx, y0 + H * s, z];
     const seg = (a, b, rr) => { V.d.set(b[0] - a[0], b[1] - a[1], b[2] - a[2]); const l = V.d.length() || 1e-4; V.d.multiplyScalar(1 / l);
       V.q.setFromUnitVectors(V.up, V.d); V.p.set((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2); V.s.set(rr || r, l + (rr || r) * .6, rr || r);
       V.m.compose(V.p, V.q, V.s); mesh.setMatrixAt(n++, V.m) };
-    const zc = k > 1 ? 0 : .5;
+    const zc = zz !== undefined ? zz : k > 1 ? 0 : .5;
     if (!sel) { seg(P(0, 0, zc), P(1, 0, zc)); while (n < n0 + NS) { V.m.makeScale(0, 0, 0); mesh.setMatrixAt(n++, V.m) } return }
     const zs = zc, zd = zc, xs = -.034 * k, xd = .036 * k, a = .022 * k;
     bx = xs; let prev = P(0, 0, zs), q = P(.14, 0, zs); seg(prev, q); prev = q;
@@ -276,12 +276,23 @@
     (S.lab2 || []).forEach(sp => { S.sc.remove(sp); sp.material.map.dispose() });
     S.lab2 = [mk(TL('Roof input', '지붕 입력', lang), '#c0392f', XIN - .1, BY0 + .3, ZW0 + 1.1, .42),
       mk(TL('time →', '시간 →', lang), '#707e73', XIN - .5, BY0 - .9, ZW1 + 2.6, .36)];
+    /* ZPA 장면 글자·점선 */
+    const cs = f => { const c = col3(f); return `rgb(${c.map(v => Math.round(v * 255 * .85)).join(',')})` };
+    (S.zlab || []).forEach(sp => { S.sc.remove(sp); sp.material.map.dispose() });
+    S.zlab = [mk('50 Hz', cs(50), X(50) - .3, BY0 + .75, ZW0 - .3, .42), mk('4.24 Hz', cs(FR[J424]), X(FR[J424]) - .5, BY0 + 3.35, ZW0 - .3, .42)];
+    if (!S.zl) { const T3 = S.T3, C = calc(), dl = (col) => { const l = new T3.Line(new T3.BufferGeometry().setFromPoints([new T3.Vector3(), new T3.Vector3()]), new T3.LineDashedMaterial({ color: col, dashSize: .16, gapSize: .1, transparent: true, depthTest: false })); l.renderOrder = 9; S.sc.add(l); return l };
+      const set = (l, a, b) => { l.geometry.setFromPoints([new T3.Vector3(...a), new T3.Vector3(...b)]); l.computeLineDistances() };
+      const yP = BY0 + C.pfa * GY, yN = BY0 - C.pfa * GY;
+      S.zl = [dl(0xc0392f), dl(0xc0392f), dl(0xc0392f), dl(0xc0392f), dl(0xc0392f)];
+      set(S.zl[0], [XIN + .06, yP, ZW0], [XIN + .06, yP, ZW1]); set(S.zl[1], [XIN + .06, yN, ZW0], [XIN + .06, yN, ZW1]); set(S.zl[2], [XB(FR[73]), yP, BZ + .05], [XB(50) + .35, yP, BZ + .05]); set(S.zl[3], [XIN - .4, yP, ZW0], [XIN - .4, yP, ZW1]); set(S.zl[4], [XIN - .4, yN, ZW0], [XIN - .4, yN, ZW1]);
+      let kp = 0, vp = 0; for (let k = 0; k < COLW; k++) { const v = Math.max(Math.abs(C.IMN[k]), Math.abs(C.IMX[k])); if (v > vp) { vp = v; kp = k } }
+      S.zpk = [XIN, BY0 + (Math.abs(C.IMX[kp]) >= Math.abs(C.IMN[kp]) ? 1 : -1) * C.pfa * GY, ZT((kp + .5) * 20 / COLW)] }
   }
 
   /* ---------- 카메라 (재생 초, 위치, 바라보는 곳) ---------- */
   /* 건물 전체 → 왼쪽 앞 위에서 비스듬히(파형이 뒤로 뻗는 모습) → 정면(파형이 그래프판에 겹쳐 보임) → 건물 전체 */
   const CK = [[0, [10.5, 7.2, 20.5], [0, 4.4, 0]], [1.5, [6.4, 5.6, 13.2], [0, 3.5, 0]], [5.0, [6.4, 5.6, 13.2], [0, 3.5, 0]], [6, [8.4, 6.6, 21], [0, 4.4, 0]], [9.0, [8.4, 6.6, 21], [0, 4.4, 0]], [10.6, [.15, 7.35, 3.6], [-.25, 6.85, .5]], [13.4, [.05, 7.3, 3.45], [-.25, 6.85, .5]], [15.6, [10.4, 14.0, 7.6], [-1.1, 8.8, -4.1]],
-    [36.5, [9.2, 13.4, 8.8], [-1.1, 8.8, -4.1]], [41, [0, 11.8, 3.6], [0, 11.3, -9.4]], [55.2, [0, 11.8, 3.6], [0, 11.3, -9.4]], [58, [10.5, 7.2, 20.5], [0, 4.4, 0]]];
+    [36.5, [9.2, 13.4, 8.8], [-1.1, 8.8, -4.1]], [41, [0, 11.8, 3.6], [0, 11.3, -9.4]], [55.2, [0, 11.8, 3.6], [0, 11.3, -9.4]], [57.6, [11.6, 13.6, 5.2], [2.0, 9.9, -4.6]], [59.6, [11.6, 13.6, 5.2], [2.0, 9.9, -4.6]], [61, [11.6, 13.1, 3.6], [4.5, 9.9, -4.4]], [63.4, [11.6, 13.1, 3.6], [4.5, 9.9, -4.4]], [65, [4.6, 11.0, -2.6], [3.4, 10.4, -9.4]], [67.2, [4.6, 11.0, -2.6], [3.4, 10.4, -9.4]], [70, [10.5, 7.2, 20.5], [0, 4.4, 0]]];
   function camAt(t) {
     for (let i = 0; i < CK.length - 1; i++) { const a = CK[i], b = CK[i + 1]; if (t <= b[0]) { const u = ss((t - a[0]) / (b[0] - a[0])); return [0, 1, 2].map(k => [lerp(a[1][k], b[1][k], u), lerp(a[2][k], b[2][k], u)]) } }
     const l = CK[CK.length - 1]; return [0, 1, 2].map(k => [l[1][k], l[2][k]]);
@@ -305,7 +316,7 @@
         <p class="l2"><i class="ln dash"></i>${L('Roof FRS (±15 %)', '지붕 FRS (±15 %)')}</p>
         <p class="l3"><i class="ln" style="background:#8f99a2"></i>${L('Ground RS', '지반 RS')}</p></div>
       <div class="fx-tag"><b>SDOF</b> ${L('mass m · spring k · damping c', '질량 m · 스프링 k · 감쇠 c')}<br><i class="fx-eq">m ü + c u̇ + k u = − m ü<sub>${L('roof', '지붕')}</sub></i><br><i class="fx-eq">f = (1/2π) √(k/m)</i><br><span>f = 0.5 ~ 50 Hz, ${L('81 oscillators', '81개')}</span></div>
-      <div class="fx-pk"></div><div class="fx-br"></div>
+      <div class="fx-pk"></div><div class="fx-br"></div><div class="fx-z fx-z1"></div><div class="fx-z fx-z2"></div><div class="fx-pk fx-z3"></div>
       <div class="fx-spd"></div><button type="button" class="fx-home" aria-label="Reset view">⌂</button><div class="fx-hint">⟲ ${L('Drag to rotate', '드래그해서 돌려 보기')}</div>`;
     function mount(gui) {
       gui0 = gui; gui.querySelector('.fxv').appendChild(R.domElement);
@@ -333,7 +344,7 @@
           S.smass.forEach((m, i) => m.position.x = uf[i + 1]);
           for (let i = 0; i < 3; i++) sdDraw(S.T3, S.ssim, i * 19, 19, uf[i], YS[i] + (i ? .23 : .14), uf[i + 1] - uf[i], YS[i + 1] - YS[i] - (i ? .46 : .37), .06, true, 5.2);
           S.ssim.instanceMatrix.needsUpdate = true } }
-      const mo = 1 - ss((t - 8.4) / 1.4) + ss((t - 56) / 1.5); S.mlab.forEach((s, i) => { s.position.x = 6.35 + uf[i + 1]; s.material.opacity = Math.min(1, mo); s.visible = mo > .01 });
+      const mo = 1 - ss((t - 8.4) / 1.4) + ss((t - 68) / 1.5); S.mlab.forEach((s, i) => { s.position.x = 6.35 + uf[i + 1]; s.material.opacity = Math.min(1, mo); s.visible = mo > .01 });
       for (const cl of S.cols) { const { i, x } = cl.userData, h = YS[i + 1] - YS[i] - .28, d = uf[i + 1] - uf[i], y0 = YS[i] + (i ? 0 : .14);
         const hh = YS[i + 1] - .28 - y0; cl.scale.y = Math.hypot(hh, d); cl.position.set(x + (uf[i] + uf[i + 1]) / 2, y0 + hh / 2, cl.userData.z); cl.rotation.z = -Math.atan2(d, hh) }
       for (let j = 0; j < NO; j++) {
@@ -344,7 +355,7 @@
       }
       S.sim.instanceMatrix.needsUpdate = true;
       /* 그래프판: 보이기, 막대·점 = 누적 최대 */
-      const bo = ss((t - 8.6) / 2) * (1 - ss((t - 55.4) / 1.8)); S.bmat.opacity = bo; S.board.visible = bo > .01;
+      const bo = ss((t - 8.6) / 2) * (1 - ss((t - 67.4) / 1.8)); S.bmat.opacity = bo; S.board.visible = bo > .01;
       const rawOn = ss((t - T_RAW0) / (T_RAW1 - T_RAW0)), brU = (t - T_BR0) / (T_BR1 - T_BR0), grOn = ss((t - T_GR) / 1.6);
       for (let j = 0; j < NO; j++) {
         const v = t >= TQ2 ? c.raw[j] : li(c.RM, j), y = BY0 + v * GY;
@@ -352,16 +363,20 @@
         S.dots[j].position.y = y; S.dots[j].material.opacity = bo;
       }
       /* 파형: 재생 시간만큼 뒤쪽으로 그려지고, 지금까지의 최대값 점 → 점선으로 그래프판까지 */
-      const wf = 1 - .9 * ss((t - 38.8) / 2), wo = ss((t - 9.6) / 1.4) * (1 - ss((t - 55.4) / 1.5)) * wf, ncol = Math.floor(Math.min(1, ta / 20) * COLW), T3 = S.T3;
-      const setW = (m) => { m.visible = wo > .01 && ncol > 1; m.material.opacity = .92 * wo; m.geometry.setDrawRange(0, Math.max(0, ncol - 1) * 6) };
-      (S.lab2 || []).forEach(sp => { sp.visible = wo > .01; sp.material.opacity = wo });
-      setW(S.win); S.b0in.visible = wo > .01; S.b0in.material.opacity = .35 * wo;
+      const wf = 1 - .9 * ss((t - 38.8) / 2), wo = ss((t - 9.6) / 1.4) * (1 - ss((t - 67.4) / 1.5)) * wf, ncol = Math.floor(Math.min(1, ta / 20) * COLW), T3 = S.T3;
+      /* ZPA 장면: 4.24 Hz(공진)·50 Hz·지붕 입력만 다시 진하게, 50 Hz 파형은 입력 파형 위로 옮겨 겹침 */
+      const zIn = ss((t - Z0 - .3) / 1.2) * (1 - ss((t - 63.6) / .8)), z424 = zIn * (1 - ss((t - 59.2) / .8)), zSl = ss((t - 59.2) / 1.6) * (1 - ss((t - 66.6) / .5));
+      const wOf = j => j === NO - 1 ? Math.max(wo, zIn) : j === J424 ? Math.max(wo, z424) : wo * (1 - zIn * .85);
+      const setW = (m, o) => { m.visible = o > .01 && ncol > 1; m.material.opacity = .92 * o; m.geometry.setDrawRange(0, Math.max(0, ncol - 1) * 6) };
+      const wIn = Math.max(wo, zIn); (S.lab2 || []).forEach(sp => { sp.visible = wIn > .01; sp.material.opacity = wIn });
+      setW(S.win, wIn); S.b0in.visible = wIn > .01; S.b0in.material.opacity = .35 * wIn;
+      S.zlab.forEach((sp, k) => { const o = (k ? z424 : zIn) * ss((t - 57.1) / .6); sp.visible = o > .01; sp.material.opacity = o; if (!k) sp.position.x = X(50) - .3 + (XIN - .42 - X(50)) * zSl });
       const wp = new T3.Vector3();
-      S.waves.forEach((w, i) => { setW(w.m); w.b0.visible = wo > .01; w.b0.material.opacity = .35 * wo;
-        const v = t >= TQ2 ? c.raw[w.j] : li(c.RM, w.j), tp = c.RTN[i][Math.min(NF, t >= TQ2 ? NF : i0)], y = BY0 + v * GY, z = ZT(tp), on1 = wo > .01 && v > .004;
-        w.pk.visible = w.pl.visible = on1; w.pk.position.set(w.x, y, z); w.pk.material.opacity = wo;
-        if (on1) { const a = w.pl.geometry.attributes.position; a.setXYZ(0, w.x, y, z); a.setXYZ(1, w.x, y, BZ + .06); a.needsUpdate = true; w.pl.computeLineDistances(); w.pl.material.opacity = wo * (t >= TQ2 ? .55 : .9) }
-        S.osc[w.j].ball.getWorldPosition(wp); w.tl.visible = wo > .01; if (w.tl.visible) { const a = w.tl.geometry.attributes.position; a.setXYZ(0, wp.x, wp.y + .09, wp.z); a.setXYZ(1, w.x, BY0, ZW0); a.needsUpdate = true; w.tl.computeLineDistances(); w.tl.material.opacity = .7 * wo * (t < 10 || t > 15 ? 1 : ss((t - 13.6) / 1)) } });
+      S.waves.forEach((w, i) => { const wo2 = wOf(w.j), dx = w.j === NO - 1 ? (XIN - .42 - w.x) * zSl : 0; setW(w.m, wo2); w.m.position.x = dx; w.b0.visible = wo2 > .01; w.b0.material.opacity = .35 * wo2;
+        const v = t >= TQ2 ? c.raw[w.j] : li(c.RM, w.j), tp = c.RTN[i][Math.min(NF, t >= TQ2 ? NF : i0)], y = BY0 + v * GY, z = ZT(tp), on1 = wo2 > .01 && v > .004;
+        w.pk.visible = w.pl.visible = on1; w.pk.position.set(w.x + dx, y, z); w.pk.material.opacity = wo2;
+        if (on1) { const a = w.pl.geometry.attributes.position; a.setXYZ(0, w.x + dx, y, z); a.setXYZ(1, w.x + dx, y, BZ + .06); a.needsUpdate = true; w.pl.computeLineDistances(); w.pl.material.opacity = wo2 * (t >= TQ2 ? .55 : .9) * (1 - zIn * .7) }
+        S.osc[w.j].ball.getWorldPosition(wp); w.tl.visible = wo > .01 && t < Z0; if (w.tl.visible) { const a = w.tl.geometry.attributes.position; a.setXYZ(0, wp.x, wp.y + .09, wp.z); a.setXYZ(1, w.x, BY0, ZW0); a.needsUpdate = true; w.tl.computeLineDistances(); w.tl.material.opacity = .7 * wo * (t < 10 || t > 15 ? 1 : ss((t - 13.6) / 1)) } });
       /* 원 FRS 선: 왼쪽부터 그려짐 */
       const nR = Math.floor(rawOn * (NO - 1)), ptsR = [];
       for (let j = 0; j <= nR; j++) ptsR.push([XB(FR[j]), BY0 + c.raw[j] * GY]);
@@ -372,6 +387,8 @@
       if (S.lnBr.visible) { const u = Math.min(1, Math.max(0, brU)) * 2, a = u < 1 ? c.raw : c.b1, b = u < 1 ? c.b1 : c.b2, w = ss(u < 1 ? u : u - 1);
         ribbon(S.lnBr, FR.map((f, j) => [XB(f), BY0 + lerp(a[j], b[j], w) * GY]), .05, [.16, .1]); S.lnBr.material.opacity = bo }
       S.lnG.visible = grOn > 0 && bo > .01; if (S.lnG.visible) { ribbon(S.lnG, FR.map((f, j) => [XB(f), BY0 + c.GRS[j] * GY]), .035); S.lnG.material.opacity = grOn * bo }
+      { const zL = ss((t - 60.8) / .8) * (1 - ss((t - 63.6) / .8)), zB = ss((t - 64.6) / .8) * (1 - ss((t - 67.4) / 1));
+        S.zl.forEach((l, k) => { const o = k === 2 ? zB : zL; l.visible = o > .01; l.material.opacity = o }) }
       /* 카메라 */
       const cm = camAt(t); UA.yaw += (UA.ty - UA.yaw) * .25; UA.pit += (UA.tp - UA.pit) * .25; if (Math.abs(UA.ty - UA.yaw) + Math.abs(UA.tp - UA.pit) < 1e-3) { UA.yaw = UA.ty; UA.pit = UA.tp }
       { const q = [cm[0][1], cm[1][1], cm[2][1]], v = [cm[0][0] - q[0], cm[1][0] - q[1], cm[2][0] - q[2]], r = Math.hypot(...v), az = Math.atan2(v[0], v[2]) + UA.yaw, el = Math.min(1.25, Math.max(.03, Math.asin(v[1] / r) + UA.pit));
@@ -380,7 +397,7 @@
       R.render(S.sc, S.cam);
       /* 겹침 글자 */
       const on = (e, v) => { e.style.opacity = v; e.style.visibility = v > .01 ? 'visible' : 'hidden' };
-      on(info, 1 - ss((t - 8.6) / 1.2) + ss((t - 56.4) / 1.2)); on(leg, ss((t - 15.5) / 1.2) * (1 - ss((t - 55.4) / 1.5)));
+      on(info, 1 - ss((t - 8.6) / 1.2) + ss((t - 68.4) / 1.2)); on(leg, ss((t - 15.5) / 1.2) * (1 - ss((t - Z0 - .2) / 1.2)));
       leg.querySelector('.l1').style.opacity = rawOn > 0 ? 1 : .25; leg.querySelector('.l2').style.opacity = brU > 0 ? 1 : .25; leg.querySelector('.l3').style.opacity = grOn > 0 ? 1 : .25;
       const thOn = ss((t - 5.2) / 1) * (1 - ss((t - 10.6) / 1)); on(gui0.querySelector('.fx-th'), thOn);
       if (thOn > .01) drawTH(ta);
@@ -389,6 +406,11 @@
       if (tg > .01) { const o = S.osc[J424], p = proj(o.ball.position.x, o.ball.position.y, .5); tag.style.left = (p[0] + 120) + 'px'; tag.style.top = (p[1] - 10) + 'px' }
       const po = ss((t - T_RAW1) / .8) * (1 - ss((t - 55.4) / 1.5)); on(pk, po);
       if (po > .01) { const p = proj(XB(FR[J424]), BY0 + c.raw[J424] * GY, BZ); pk.style.left = p[0] + 'px'; pk.style.top = p[1] + 'px'; pk.innerHTML = `<b>${FR[J424].toFixed(2)} Hz · ${c.raw[J424].toFixed(2)} g</b>` + (t >= T_GR + 1 ? `<span>${L('ground', '지반')} ${c.GRS[J424].toFixed(2)} g · ×${(c.raw[J424] / c.GRS[J424]).toFixed(1)}</span>` : '') }
+      { const z1 = gui0.querySelector('.fx-z1'), z2 = gui0.querySelector('.fx-z2'), z3 = gui0.querySelector('.fx-z3'), zL = ss((t - 61) / .7) * (1 - ss((t - 63.6) / .7)), zB = ss((t - 65) / .7) * (1 - ss((t - 67.4) / 1));
+        on(z1, zL); on(z2, zL); on(z3, zB); const a80 = c.raw[NO - 1].toFixed(2), pf = c.pfa.toFixed(2);
+        if (zL > .01) { const p = proj(...S.zpk); for (const z of [z1, z2]) { z.style.left = p[0] + 'px'; z.style.top = p[1] + 'px' }
+          z1.innerHTML = `${L('Roof peak acceleration', '지붕 최대 가속도')} <b>${pf} g</b>`; z2.innerHTML = `50 Hz SDOF ${L('peak', '최대')} <b>${a80} g</b>` }
+        if (zB > .01) { const p = proj(XB(50), BY0 + c.raw[NO - 1] * GY, BZ); z3.style.left = p[0] + 'px'; z3.style.top = p[1] + 'px'; z3.innerHTML = `<b>ZPA ${a80} g</b><span>≈ ${L('Roof peak acceleration', '지붕 최대 가속도')} ${pf} g</span>` } }
       const br = gui0.querySelector('.fx-br'), bvis = ss((t - T_BR0) / .6) * (1 - ss((t - T_GR + .5) / .8)); on(br, bvis);
       if (bvis > .01) { const yy = BY0 + c.raw[J424] * GY + .3, a = proj(XB(FR[J424] / 1.15), yy, BZ), b = proj(XB(FR[J424] * 1.15), yy, BZ); br.style.left = a[0] + 'px'; br.style.top = a[1] + 'px'; br.style.width = (b[0] - a[0]) + 'px'; br.innerHTML = '<span>±15 %</span>' }
       on(gui0.querySelector('.fx-home'), Math.abs(UA.ty) + Math.abs(UA.tp) > .02 ? 1 : 0); on(gui0.querySelector('.fx-hint'), ss((t - 11.5) / .6) * (1 - ss((t - 16.5) / .6)) * (Math.abs(UA.ty) + Math.abs(UA.tp) > .02 ? 0 : 1));
