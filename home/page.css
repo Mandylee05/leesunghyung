@@ -192,3 +192,4 @@ html[dir=rtl] .sec.pol>p{text-align:right}
 [dir=rtl] .eqb>div:not(.wh),[dir=rtl] table.ext td{direction:ltr}[dir=rtl] .eqb .wh{direction:rtl}
 .sec p sub{font-size:.75em}
 @media(max-width:700px){.eqb{font-size:17px;padding:10px 12px}}
+/* 내진해석 이론 수식 칸 끝 */
