@@ -1,0 +1,1046 @@
+{
+ "ar": {
+  "index.html": {
+   "desc": "شرح كيفية التأهيل الزلزالي للمعدات النووية وفق IEEE 344 (KEPIC END 2000): طيف استجابة الطابق، والتحليل الزلزالي، واختبار طاولة الاهتزاز، مع أدوات Python وANSYS.",
+   "title": "التأهيل الزلزالي للمعدات النووية"
+  },
+  "Privacy.html": {
+   "desc": "سياسة الخصوصية لموقع leesunghyung.com: إحصاءات الزوار دون ملفات تعريف الارتباط (GoatCounter)، وملفات Google AdSense الإعلانية، وموافقة الزوار في أوروبا، وطريقة إيقاف الإعلانات المخصصة."
+  },
+  "About.html": {
+   "desc": "المشاريع الشخصية وملف أعمال Lee Sunghyung، مهندس التأهيل الزلزالي للمعدات النووية، مع البرامج التي أنشأها أثناء عمله."
+  },
+  "Seismic-Analysis.html": {
+   "desc": "التأهيل الزلزالي للمعدات النووية المتعلقة بالأمان وفق IEEE 344، وخطوات تحليل Modal وResponse Spectrum في ANSYS Mechanical."
+  },
+  "Floor-Response-Spectrum.html": {
+   "desc": "كيفية إنشاء طيف استجابة الطابق (FRS) من تحليل Newmark-β للتاريخ الزمني للمبنى، وتوسيع القمم بنسبة ±15% وفق RG 1.122، مع مثال لمبنى من 3 طوابق."
+  },
+  "Coherence.html": {
+   "desc": "برنامج Python يحسب Coherence بين إشارتين عبر FFT وPSD وCSD، مع النظرية وخطوات الحساب وطريقة الاستخدام."
+  },
+  "Coherence-Calculation.html": {
+   "desc": "خطوات الحساب في برنامج Coherence: معادلات FFT وPSD وCSD وCoherence، مع التحقق منها بمثال لمدخل زلزالي ثلاثي الاتجاهات."
+  },
+  "SRS-Analysis-Transfer.html": {
+   "desc": "برنامج Python يحسب طيف استجابة الصدمة (SRS) للتاريخ الزمني للتسارع بطريقة التكامل المباشر وطريقة دالة النقل."
+  },
+  "SRS-Analysis-Calculation.html": {
+   "desc": "خطوات الحساب في برنامج SRS: التكامل المباشر لمعادلة حركة SDOF وطريقة دالة النقل باستخدام FFT، مع التحقق منها بمثال لمدخل زلزالي."
+  },
+  "FFT-Analyzer.html": {
+   "desc": "أداة تحوّل التاريخ الزمني للتسارع إلى طيف سعة أحادي الجانب بواسطة FFT وتبحث تلقائيا عن الترددات السائدة."
+  },
+  "FFT-Analyzer-Calculation.html": {
+   "desc": "خطوات الحساب في FFT Analyzer: فحص أخذ العينات، وتردد Nyquist، وFFT، وكشف القمم، مع التحقق منها بمثال لطيف تسارع الطابق."
+  },
+  "RRS-Verification.html": {
+   "desc": "أداة ترسم RRS لاختبار التأهيل فوق صور رسوم FRS، وتقرأ تسمية الاتجاه بتقنية OCR وتجد الشبكة اللوغاريتمية تلقائيا."
+  },
+  "RRS-Verification-Calculation.html": {
+   "desc": "خطوات الحساب في RRS Verification: التعرف على الاتجاه بتقنية OCR، والتعرف على الشبكة، والتحويل اللوغاريتمي، وفحص التطابق، مع مثال لإعادة اختبار حامل أجهزة القياس."
+  },
+  "Ansys-Scripts.html": {
+   "desc": "Smart Imprint هو سكربت ANSYS يؤتمت Imprint لشبكات Hexa/Rectangle Mesh بنقرة واحدة لتقليل حجم الحسابات في نماذج العناصر المحدودة."
+  },
+  "APDL-Seismic-Analysis.html": {
+   "desc": "أداة تنشئ ملف إدخال ANSYS APDL للتحليل الزلزالي للمعدات من ملف .dat في Workbench، وتشغّل تحليلي Modal وResponse Spectrum دفعة واحدة، وتجمع نتائج X وY وZ بطريقة SRSS."
+  },
+  "APDL-Seismic-Calculation.html": {
+   "desc": "خطوات الحساب في APDL Seismic Analysis: قراءة النموذج، وتحليل Modal، وResponse Spectrum، وتوليف الأحمال، مع مثال لتغيير الحمولة العلوية."
+  },
+  "Extract-Nodal-Load.html": {
+   "desc": "أداة تجمع ردود الأفعال من مخرجات PRRSOL في ANSYS APDL في جداول Excel منسقة، جاهزة لفحص أحمال المراسي والدعامات."
+  },
+  "Extract-Nodal-Load-Calculation.html": {
+   "desc": "خطوات الحساب في Extract Nodal Load: قراءة الملف، والقيم الإجمالية، ونتائج العقد، وإخراج Excel، مع مثال لحمل المرساة."
+  },
+  "Modal-to-Word.html": {
+   "desc": "أداة تحوّل مخرجات Modal Participation Factor من ANSYS إلى جدول Word جاهز للتقرير وتجد النمط المهيمن في كل اتجاه."
+  },
+  "Modal-to-Word-Calculation.html": {
+   "desc": "خطوات الحساب في Modal to Word: تحليل النص، والنمط المهيمن، واختيار الأنماط، وإنشاء جدول Word، مع مثال لحمولة ثقيلة."
+  },
+  "Weld-Moment-of-Inertia.html": {
+   "desc": "حاسبة ويب لعزم القصور الذاتي ومعامل المقطع لمجموعات لحامات الزاوية بطريقة Line Method، للحامات المستمرة والمتقطعة."
+  },
+  "Weld-Inertia-Calculation.html": {
+   "desc": "خطوات الحساب في حاسبة اللحام: سماكة الحلق، وخصائص الخطوط، واللحامات المتقطعة، وخصائص المقطع، مع مثال لإطار دعم مضخة."
+  },
+  "AutoPlot-Excel-to-Word.html": {
+   "desc": "برنامج يحوّل النتائج الزلزالية في Excel إلى مخططات Word جاهزة للتقرير، ويرسم RRS وIERS الاختباري معا، وينشئ New RRS من نسب التجاوز."
+  },
+  "AutoPlot-Excel-Calculation.html": {
+   "desc": "خطوات الحساب في AutoPlot Excel to Word: فحص البيانات، وIERS التحليلي، ومقارنة الاختبار بالتحليل، مع مثال للتنبؤ بالاختبار."
+  },
+  "PyMathcad-Worksheet.html": {
+   "desc": "برنامج أوراق حساب بأسلوب Mathcad Prime مكتوب بلغة Python (PyQt5 وpint) يدعم الوحدات والدوال وفحوص if، ويفتح ملفات .mcdx ويطبع تقارير PDF بحجم A4."
+  },
+  "PyMathcad-Calculation.html": {
+   "desc": "خطوات الحساب في PyMathcad Worksheet: الوحدات والتقييم، والدوال والمنطق، والمصفوفات والمجاميع، وإخراج PDF، مع مثال لفحص مسمار مراسي."
+  },
+  "Modern-Portfolio-Theory.html": {
+   "desc": "لماذا نحتفظ بالأسهم والسندات بنسبة 60:40؟ نظرية المحفظة الحديثة محسوبة في Excel: العائد المتوقع، والتباين المشترك، والحد الكفء، ونسبة Sharpe."
+  },
+  "Download.html": {
+   "desc": "تنزيل برامج Windows الثلاثة Coherence Function وSRS Analysis Transfer وFFT Analyzer، بنسختين إنجليزية وكورية."
+  }
+ },
+ "bn": {
+  "Privacy.html": {
+   "desc": "leesunghyung.com-এর গোপনীয়তা নীতি: কুকি ছাড়া ভিজিটর পরিসংখ্যান (GoatCounter), Google AdSense বিজ্ঞাপন কুকি, ইউরোপের ভিজিটরদের সম্মতি এবং অপ্ট-আউট করার উপায়।"
+  },
+  "About.html": {
+   "desc": "পারমাণবিক যন্ত্রপাতির সিসমিক কোয়ালিফিকেশন প্রকৌশলী Lee Sunghyung-এর ব্যক্তিগত প্রজেক্ট ও পোর্টফোলিও, সঙ্গে কাজের ফাঁকে তৈরি করা অ্যাপগুলো।"
+  },
+  "Seismic-Analysis.html": {
+   "desc": "IEEE 344 অনুযায়ী পারমাণবিক নিরাপত্তা-সংক্রান্ত যন্ত্রপাতির সিসমিক কোয়ালিফিকেশন এবং ANSYS Mechanical-এ Modal ও Response Spectrum বিশ্লেষণের ধাপ।"
+  },
+  "Floor-Response-Spectrum.html": {
+   "desc": "ভবনের Newmark-β টাইম হিস্ট্রি বিশ্লেষণ থেকে ফ্লোর রেসপন্স স্পেকট্রাম (FRS) কীভাবে তৈরি হয় এবং RG 1.122 অনুযায়ী ±15% প্রশস্ত করা হয়, ৩ তলা ভবনের উদাহরণসহ।"
+  },
+  "Coherence.html": {
+   "desc": "FFT, PSD ও CSD দিয়ে দুটি সিগন্যালের মধ্যে Coherence হিসাব করার একটি Python অ্যাপ, তত্ত্ব, গণনার ধাপ ও ব্যবহারের নিয়মসহ।"
+  },
+  "Coherence-Calculation.html": {
+   "desc": "Coherence অ্যাপের গণনা ধাপে ধাপে: FFT, PSD, CSD ও Coherence-এর সমীকরণ, তিন দিকের সিসমিক ইনপুটের উদাহরণ দিয়ে যাচাই করা।"
+  },
+  "SRS-Analysis-Transfer.html": {
+   "desc": "একটি Python অ্যাপ যা ত্বরণের টাইম হিস্ট্রির শক রেসপন্স স্পেকট্রাম (SRS) ডাইরেক্ট ইন্টিগ্রেশন ও ট্রান্সফার ফাংশন পদ্ধতিতে হিসাব করে।"
+  },
+  "SRS-Analysis-Calculation.html": {
+   "desc": "SRS অ্যাপের গণনা: SDOF গতি সমীকরণের ডাইরেক্ট ইন্টিগ্রেশন এবং FFT ট্রান্সফার ফাংশন পদ্ধতি, সিসমিক ইনপুটের উদাহরণ দিয়ে যাচাই করা।"
+  },
+  "FFT-Analyzer.html": {
+   "desc": "একটি টুল যা ত্বরণের টাইম হিস্ট্রিকে FFT দিয়ে একমুখী অ্যামপ্লিটিউড স্পেকট্রামে রূপান্তর করে এবং প্রধান কম্পাঙ্কগুলো স্বয়ংক্রিয়ভাবে খুঁজে বের করে।"
+  },
+  "FFT-Analyzer-Calculation.html": {
+   "desc": "FFT Analyzer-এর গণনা: স্যাম্পলিং যাচাই, Nyquist কম্পাঙ্ক, FFT ও পিক শনাক্তকরণ, ফ্লোর ত্বরণ স্পেকট্রামের উদাহরণ দিয়ে যাচাই করা।"
+  },
+  "RRS-Verification.html": {
+   "desc": "একটি টুল যা কোয়ালিফিকেশন পরীক্ষার প্রয়োজনীয় রেসপন্স স্পেকট্রাম (RRS)-কে FRS গ্রাফ ইমেজের ওপর ওভারলে করে, দিক OCR দিয়ে পড়ে এবং log-log গ্রিড খুঁজে নেয়।"
+  },
+  "RRS-Verification-Calculation.html": {
+   "desc": "RRS Verification-এর গণনা: OCR দিয়ে দিক শনাক্তকরণ, গ্রিড শনাক্তকরণ, log ম্যাপিং ও ওভারলে যাচাই, ইনস্ট্রুমেন্ট র‍্যাকের পুনঃপরীক্ষার উদাহরণসহ।"
+  },
+  "Ansys-Scripts.html": {
+   "desc": "Smart Imprint, একটি ANSYS স্ক্রিপ্ট যা Hexa ও Rectangle Mesh-এর জন্য ইম্প্রিন্টিং এক ক্লিকে স্বয়ংক্রিয় করে, যাতে FE মডেলের গণনার ভার কমে।"
+  },
+  "APDL-Seismic-Analysis.html": {
+   "desc": "একটি টুল যা Workbench .dat ফাইল থেকে যন্ত্রপাতির সিসমিক বিশ্লেষণের ANSYS APDL ইনপুট লেখে, Modal ও Response Spectrum বিশ্লেষণ ব্যাচে চালায় এবং X, Y, Z-কে SRSS দিয়ে যুক্ত করে।"
+  },
+  "APDL-Seismic-Calculation.html": {
+   "desc": "APDL Seismic Analysis-এর গণনা: মডেল লোড, Modal বিশ্লেষণ, রেসপন্স স্পেকট্রাম ও লোড কম্বিনেশন, উপরের পেলোড বদলের উদাহরণসহ।"
+  },
+  "Extract-Nodal-Load.html": {
+   "desc": "একটি টুল যা ANSYS APDL-এর PRRSOL তালিকা থেকে বিক্রিয়া বল সাজানো Excel শিটে সংগ্রহ করে, অ্যাঙ্কর ও সাপোর্ট লোড যাচাইয়ের জন্য প্রস্তুত।"
+  },
+  "Extract-Nodal-Load-Calculation.html": {
+   "desc": "Extract Nodal Load-এর গণনা: ফাইল পড়া, মোট মান, নোডের ফলাফল ও Excel আউটপুট, অ্যাঙ্কর লোডের উদাহরণসহ।"
+  },
+  "Modal-to-Word.html": {
+   "desc": "একটি টুল যা ANSYS-এর modal participation factor আউটপুটকে রিপোর্টের উপযোগী Word টেবিলে রূপান্তর করে এবং প্রতিটি দিকের প্রধান মোড খুঁজে বের করে।"
+  },
+  "Modal-to-Word-Calculation.html": {
+   "desc": "Modal to Word-এর গণনা: টেক্সট পার্সিং, প্রধান মোড, মোড নির্বাচন ও Word টেবিল, ভারী পেলোডের উদাহরণসহ।"
+  },
+  "Weld-Moment-of-Inertia.html": {
+   "desc": "Line Method দিয়ে ফিলেট ওয়েল্ড গ্রুপের জড়তার ভ্রামক ও সেকশন মডুলাস হিসাব করার একটি ওয়েব ক্যালকুলেটর, ধারাবাহিক ও বিচ্ছিন্ন ওয়েল্ডের জন্য।"
+  },
+  "Weld-Inertia-Calculation.html": {
+   "desc": "ওয়েল্ড ক্যালকুলেটরের গণনা: থ্রোট পুরুত্ব, লাইন বৈশিষ্ট্য, বিচ্ছিন্ন ওয়েল্ড ও সেকশন বৈশিষ্ট্য, পাম্প সাপোর্ট ফ্রেমের উদাহরণসহ।"
+  },
+  "AutoPlot-Excel-to-Word.html": {
+   "desc": "একটি টুল যা Excel-এ রাখা সিসমিক ফলাফলকে রিপোর্টের উপযোগী Word চার্টে রূপান্তর করে, RRS ও পরীক্ষার IERS ওভারলে করে এবং অতিক্রম অনুপাত থেকে New RRS তৈরি করে।"
+  },
+  "AutoPlot-Excel-Calculation.html": {
+   "desc": "AutoPlot Excel to Word-এর গণনা: ডেটা যাচাই, বিশ্লেষণ IERS এবং পরীক্ষা বনাম বিশ্লেষণের তুলনা, পরীক্ষার পূর্বাভাসের উদাহরণসহ।"
+  },
+  "PyMathcad-Worksheet.html": {
+   "desc": "Python-এ (PyQt5, pint) তৈরি Mathcad Prime ধাঁচের একটি হিসাব শিট, যেখানে ইউনিট, ফাংশন ও if যাচাই আছে; এটি .mcdx ফাইল খোলে এবং A4 PDF রিপোর্ট প্রিন্ট করে।"
+  },
+  "PyMathcad-Calculation.html": {
+   "desc": "PyMathcad Worksheet-এর গণনা: ইউনিট ও মূল্যায়ন, ফাংশন ও লজিক, অ্যারে ও যোগফল এবং PDF আউটপুট, অ্যাঙ্কর বোল্ট যাচাইয়ের উদাহরণসহ।"
+  },
+  "Modern-Portfolio-Theory.html": {
+   "desc": "স্টক ও বন্ড ৬০:৪০ অনুপাতে কেন রাখবেন? Excel-এ করা আধুনিক পোর্টফোলিও তত্ত্ব: প্রত্যাশিত রিটার্ন, সহভেদাঙ্ক, এফিশিয়েন্ট ফ্রন্টিয়ার ও Sharpe অনুপাত।"
+  },
+  "Download.html": {
+   "desc": "Windows অ্যাপ Coherence Function, SRS Analysis Transfer ও FFT Analyzer ডাউনলোড করুন, ইংরেজি ও কোরিয়ান সংস্করণে।"
+  },
+  "index.html": {
+   "desc": "IEEE 344 (KEPIC END 2000) অনুযায়ী পারমাণবিক যন্ত্রপাতির সিসমিক কোয়ালিফিকেশন কীভাবে হয়: ফ্লোর রেসপন্স স্পেকট্রাম, বিশ্লেষণ, শেক টেবিল পরীক্ষা এবং Python ও ANSYS টুল।",
+   "title": "পারমাণবিক যন্ত্রপাতির সিসমিক কোয়ালিফিকেশন"
+  }
+ },
+ "de": {
+  "index.html": {
+   "desc": "Wie nukleare Ausrüstung nach IEEE 344 (KEPIC END 2000) erdbebenqualifiziert wird: Etagenantwortspektren, Analyse, Rütteltischversuch sowie Python- und ANSYS-Werkzeuge.",
+   "title": "Erdbebenqualifizierung nuklearer Ausrüstung"
+  },
+  "Privacy.html": {
+   "desc": "Datenschutzerklärung von leesunghyung.com: Besucherstatistik ohne Cookies (GoatCounter), Werbe-Cookies von Google AdSense, Einwilligung für Besucher aus Europa und Widerspruchsmöglichkeiten."
+  },
+  "About.html": {
+   "desc": "Persönliche Projekte und Portfolio von Lee Sunghyung, Ingenieur für die Erdbebenqualifizierung nuklearer Ausrüstung, mit den dabei entstandenen Anwendungen."
+  },
+  "Seismic-Analysis.html": {
+   "desc": "Erdbebenqualifizierung sicherheitsrelevanter nuklearer Ausrüstung nach IEEE 344 und der Ablauf der Modal- und Response-Spectrum-Analyse in ANSYS Mechanical."
+  },
+  "Floor-Response-Spectrum.html": {
+   "desc": "Wie ein Etagenantwortspektrum (FRS) aus einer Newmark-β-Zeitverlaufsanalyse des Gebäudes entsteht und nach RG 1.122 um ±15 % verbreitert wird, mit einem Beispiel eines dreigeschossigen Gebäudes."
+  },
+  "Coherence.html": {
+   "desc": "Eine Python-Anwendung, die die Coherence zweier Signale über FFT, PSD und CSD berechnet, mit Theorie, Berechnungsschritten und Bedienung."
+  },
+  "Coherence-Calculation.html": {
+   "desc": "Die Berechnung hinter der Coherence-Anwendung Schritt für Schritt: Gleichungen für FFT, PSD, CSD und Coherence, geprüft an einem Beispiel mit dreiachsiger Erdbebenanregung."
+  },
+  "SRS-Analysis-Transfer.html": {
+   "desc": "Eine Python-Anwendung, die das Stoßantwortspektrum (SRS) einer Beschleunigungszeitreihe durch direkte Integration und mit der Übertragungsfunktionsmethode berechnet."
+  },
+  "SRS-Analysis-Calculation.html": {
+   "desc": "Die Berechnung hinter der SRS-Anwendung: direkte Integration der SDOF-Bewegungsgleichung und Übertragungsfunktionsmethode mit FFT, geprüft an einem Erdbebenbeispiel."
+  },
+  "FFT-Analyzer.html": {
+   "desc": "Ein Werkzeug, das eine Beschleunigungszeitreihe per FFT in ein einseitiges Amplitudenspektrum umwandelt und die dominanten Frequenzen automatisch findet."
+  },
+  "FFT-Analyzer-Calculation.html": {
+   "desc": "Die Berechnung hinter dem FFT Analyzer: Prüfung der Abtastung, Nyquist-Frequenz, FFT und Spitzenerkennung, geprüft an einem Beispiel mit Etagenbeschleunigungsspektrum."
+  },
+  "RRS-Verification.html": {
+   "desc": "Ein Werkzeug, das das RRS eines Qualifizierungsversuchs über FRS-Diagrammbilder legt, die Richtung per OCR liest und das doppeltlogarithmische Gitter findet."
+  },
+  "RRS-Verification-Calculation.html": {
+   "desc": "Die Berechnung hinter RRS Verification: Richtungserkennung per OCR, Gittererkennung, logarithmische Abbildung und Überlagerungsprüfung, mit einem Beispiel für den Wiederholungsversuch eines Instrumentenracks."
+  },
+  "Ansys-Scripts.html": {
+   "desc": "Smart Imprint, ein ANSYS-Skript, das das Imprinting für Hexa/Rectangle Mesh mit einem Klick automatisiert und so den Rechenaufwand von FE-Modellen senkt."
+  },
+  "APDL-Seismic-Analysis.html": {
+   "desc": "Ein Werkzeug, das aus einer Workbench-.dat-Datei die ANSYS-APDL-Eingabe für die Erdbebenanalyse von Ausrüstung erzeugt, Modal- und Response-Spectrum-Analysen im Batch ausführt und X, Y, Z per SRSS kombiniert."
+  },
+  "APDL-Seismic-Calculation.html": {
+   "desc": "Die Berechnung hinter APDL Seismic Analysis: Modelleinlesen, Modalanalyse, Antwortspektrum und Lastkombination, mit einem Beispiel zur Änderung der oberen Zusatzlast."
+  },
+  "Extract-Nodal-Load.html": {
+   "desc": "Ein Werkzeug, das Reaktionskräfte aus ANSYS-APDL-PRRSOL-Listings in formatierte Excel-Blätter überträgt, bereit für die Prüfung von Anker- und Auflagerlasten."
+  },
+  "Extract-Nodal-Load-Calculation.html": {
+   "desc": "Die Berechnung hinter Extract Nodal Load: Dateieinlesen, Gesamtwerte, Knotenergebnisse und Excel-Ausgabe, mit einem Beispiel zur Ankerlast."
+  },
+  "Modal-to-Word.html": {
+   "desc": "Ein Werkzeug, das die ANSYS-Ausgabe der modalen Beteiligungsfaktoren in eine berichtsfertige Word-Tabelle umwandelt und in jeder Richtung die maßgebende Mode findet."
+  },
+  "Modal-to-Word-Calculation.html": {
+   "desc": "Die Berechnung hinter Modal to Word: Textauswertung, maßgebende Mode, Modenauswahl und Word-Tabelle, mit einem Beispiel einer schweren Zusatzlast."
+  },
+  "Weld-Moment-of-Inertia.html": {
+   "desc": "Ein Web-Rechner für Flächenträgheitsmoment und Widerstandsmoment von Kehlnahtgruppen nach dem Line Method, für durchgehende und unterbrochene Nähte."
+  },
+  "Weld-Inertia-Calculation.html": {
+   "desc": "Die Berechnung hinter dem Schweißnaht-Rechner: Kehlnahtdicke, Linieneigenschaften, unterbrochene Nähte und Querschnittswerte, mit einem Beispiel eines Pumpentragrahmens."
+  },
+  "AutoPlot-Excel-to-Word.html": {
+   "desc": "Ein Werkzeug, das Erdbebenergebnisse aus Excel in berichtsfertige Word-Diagramme umsetzt, das RRS und das Versuchs-IERS überlagert und aus den Überschreitungsverhältnissen ein New RRS erstellt."
+  },
+  "AutoPlot-Excel-Calculation.html": {
+   "desc": "Die Berechnung hinter AutoPlot Excel to Word: Datenprüfung, Analyse-IERS und Vergleich von Versuch und Analyse, mit einem Beispiel zur Versuchsvorhersage."
+  },
+  "PyMathcad-Worksheet.html": {
+   "desc": "Ein Berechnungsblatt im Stil von Mathcad Prime in Python (PyQt5, pint) mit Einheiten, Funktionen und if-Prüfungen, das .mcdx-Dateien öffnet und PDF-Berichte im A4-Format ausgibt."
+  },
+  "PyMathcad-Calculation.html": {
+   "desc": "Die Berechnung hinter PyMathcad Worksheet: Einheiten und Auswertung, Funktionen und Logik, Arrays und Summen sowie PDF-Ausgabe, mit einem Beispiel zum Nachweis von Ankerschrauben."
+  },
+  "Modern-Portfolio-Theory.html": {
+   "desc": "Warum Aktien und Anleihen im Verhältnis 60:40 halten? Die moderne Portfoliotheorie in Excel: erwartete Rendite, Kovarianz, effiziente Grenze und Sharpe-Ratio."
+  },
+  "Download.html": {
+   "desc": "Download der Windows-Anwendungen Coherence Function, SRS Analysis Transfer und FFT Analyzer in englischer und koreanischer Version."
+  }
+ },
+ "es": {
+  "index.html": {
+   "desc": "Cómo se califica sísmicamente un equipo nuclear según IEEE 344 (KEPIC END 2000): espectros de respuesta de piso, análisis, ensayo en mesa vibratoria y herramientas en Python y ANSYS.",
+   "title": "Calificación sísmica de equipos nucleares"
+  },
+  "Privacy.html": {
+   "desc": "Política de privacidad de leesunghyung.com: estadísticas de visitas sin cookies (GoatCounter), cookies publicitarias de Google AdSense, consentimiento para visitantes de Europa y cómo darse de baja."
+  },
+  "About.html": {
+   "desc": "Proyectos personales y portafolio de Lee Sunghyung, ingeniero de calificación sísmica de equipos nucleares, con las aplicaciones creadas en el camino."
+  },
+  "Seismic-Analysis.html": {
+   "desc": "Calificación sísmica de equipos nucleares relacionados con la seguridad según IEEE 344, y el procedimiento de análisis Modal y Response Spectrum en ANSYS Mechanical."
+  },
+  "Floor-Response-Spectrum.html": {
+   "desc": "Cómo se obtiene un espectro de respuesta de piso (FRS) a partir de un análisis temporal Newmark-β del edificio y se ensancha ±15 % según RG 1.122, con un ejemplo de edificio de 3 plantas."
+  },
+  "Coherence.html": {
+   "desc": "Aplicación en Python que calcula la Coherence entre dos señales mediante FFT, PSD y CSD, con la teoría, los pasos de cálculo y el modo de uso."
+  },
+  "Coherence-Calculation.html": {
+   "desc": "El cálculo de la aplicación Coherence paso a paso: ecuaciones de FFT, PSD, CSD y Coherence, verificadas con un ejemplo de entrada sísmica en tres direcciones."
+  },
+  "SRS-Analysis-Transfer.html": {
+   "desc": "Aplicación en Python que calcula el espectro de respuesta al choque (SRS) de un acelerograma por integración directa y por el método de la función de transferencia."
+  },
+  "SRS-Analysis-Calculation.html": {
+   "desc": "El cálculo de la aplicación SRS: integración directa de la ecuación de movimiento SDOF y método de la función de transferencia con FFT, verificados con un ejemplo sísmico."
+  },
+  "FFT-Analyzer.html": {
+   "desc": "Herramienta que convierte un acelerograma en un espectro de amplitud unilateral con la FFT y encuentra automáticamente las frecuencias dominantes."
+  },
+  "FFT-Analyzer-Calculation.html": {
+   "desc": "El cálculo de FFT Analyzer: comprobación del muestreo, frecuencia de Nyquist, FFT y detección de picos, verificados con un ejemplo de espectro de aceleración de piso."
+  },
+  "RRS-Verification.html": {
+   "desc": "Herramienta que superpone el RRS de un ensayo de calificación sobre imágenes de gráficos FRS, lee la dirección por OCR y localiza la cuadrícula logarítmica."
+  },
+  "RRS-Verification-Calculation.html": {
+   "desc": "El cálculo de RRS Verification: reconocimiento de la dirección por OCR, detección de la cuadrícula, mapeo logarítmico y comprobación de la superposición, con un ejemplo de reensayo de un bastidor de instrumentos."
+  },
+  "Ansys-Scripts.html": {
+   "desc": "Smart Imprint, un script de ANSYS que automatiza el imprint para mallas Hexa/Rectangle Mesh con un clic y reduce la carga de cálculo de los modelos FE."
+  },
+  "APDL-Seismic-Analysis.html": {
+   "desc": "Herramienta que genera el archivo de entrada ANSYS APDL para el análisis sísmico de equipos a partir de un archivo .dat de Workbench, ejecuta análisis Modal y Response Spectrum por lotes y combina X, Y, Z por SRSS."
+  },
+  "APDL-Seismic-Calculation.html": {
+   "desc": "El cálculo de APDL Seismic Analysis: carga del modelo, análisis Modal, espectro de respuesta y combinación de cargas, con un ejemplo de cambio de carga superior."
+  },
+  "Extract-Nodal-Load.html": {
+   "desc": "Herramienta que recoge las fuerzas de reacción de los listados PRRSOL de ANSYS APDL en hojas de Excel con formato, listas para revisar cargas de anclajes y soportes."
+  },
+  "Extract-Nodal-Load-Calculation.html": {
+   "desc": "El cálculo de Extract Nodal Load: lectura de archivos, valores totales, resultados por nodo y salida a Excel, con un ejemplo de carga de anclaje."
+  },
+  "Modal-to-Word.html": {
+   "desc": "Herramienta que convierte la salida de factores de participación modal de ANSYS en una tabla de Word lista para el informe y encuentra el modo dominante en cada dirección."
+  },
+  "Modal-to-Word-Calculation.html": {
+   "desc": "El cálculo de Modal to Word: análisis del texto, modo dominante, selección de modos y tabla de Word, con un ejemplo de carga útil pesada."
+  },
+  "Weld-Moment-of-Inertia.html": {
+   "desc": "Calculadora web del momento de inercia y del módulo resistente de grupos de soldaduras en ángulo mediante el Line Method, para soldaduras continuas e intermitentes."
+  },
+  "Weld-Inertia-Calculation.html": {
+   "desc": "El cálculo de la calculadora de soldaduras: espesor de garganta, propiedades de línea, soldaduras intermitentes y propiedades de la sección, con un ejemplo de bastidor de soporte de bomba."
+  },
+  "AutoPlot-Excel-to-Word.html": {
+   "desc": "Herramienta que convierte resultados sísmicos de Excel en gráficos de Word listos para el informe, superponiendo el RRS y el IERS del ensayo y generando un New RRS a partir de las relaciones de excedencia."
+  },
+  "AutoPlot-Excel-Calculation.html": {
+   "desc": "El cálculo de AutoPlot Excel to Word: comprobación de datos, IERS del análisis y comparación entre ensayo y análisis, con un ejemplo de predicción de ensayo."
+  },
+  "PyMathcad-Worksheet.html": {
+   "desc": "Una hoja de cálculo al estilo de Mathcad Prime en Python (PyQt5, pint), con unidades, funciones y comprobaciones if, que abre archivos .mcdx e imprime informes PDF en A4."
+  },
+  "PyMathcad-Calculation.html": {
+   "desc": "El cálculo de PyMathcad Worksheet: unidades y evaluación, funciones y lógica, matrices y sumas, y salida a PDF, con un ejemplo de comprobación de pernos de anclaje."
+  },
+  "Modern-Portfolio-Theory.html": {
+   "desc": "¿Por qué mantener acciones y bonos en proporción 60:40? La teoría moderna de carteras con Excel: rentabilidad esperada, covarianza, frontera eficiente y ratio de Sharpe."
+  },
+  "Download.html": {
+   "desc": "Descarga de las aplicaciones de Windows Coherence Function, SRS Analysis Transfer y FFT Analyzer, en versiones en inglés y coreano."
+  }
+ },
+ "fr": {
+  "index.html": {
+   "desc": "Comment qualifier sismiquement un équipement nucléaire selon IEEE 344 (KEPIC END 2000) : spectres de réponse de plancher, analyse, essai sur table vibrante et outils Python et ANSYS.",
+   "title": "Qualification sismique des équipements nucléaires"
+  },
+  "Privacy.html": {
+   "desc": "Politique de confidentialité de leesunghyung.com : statistiques de visites sans cookies (GoatCounter), cookies publicitaires Google AdSense, consentement des visiteurs européens et désactivation."
+  },
+  "About.html": {
+   "desc": "Projets personnels et portfolio de Lee Sunghyung, ingénieur en qualification sismique d'équipements nucléaires, avec les applications créées en chemin."
+  },
+  "Seismic-Analysis.html": {
+   "desc": "Qualification sismique des équipements nucléaires importants pour la sûreté selon IEEE 344, et procédure d'analyse Modal et Response Spectrum dans ANSYS Mechanical."
+  },
+  "Floor-Response-Spectrum.html": {
+   "desc": "Comment un spectre de réponse de plancher (FRS) est établi à partir d'une analyse temporelle Newmark-β du bâtiment, puis élargi de ±15 % selon RG 1.122, avec un exemple de bâtiment à 3 niveaux."
+  },
+  "Coherence.html": {
+   "desc": "Application Python qui calcule la Coherence entre deux signaux par FFT, PSD et CSD, avec la théorie, les étapes de calcul et le mode d'emploi."
+  },
+  "Coherence-Calculation.html": {
+   "desc": "Le calcul de l'application Coherence pas à pas : équations de FFT, PSD, CSD et Coherence, vérifiées avec un exemple d'entrée sismique dans trois directions."
+  },
+  "SRS-Analysis-Transfer.html": {
+   "desc": "Application Python qui calcule le spectre de réponse au choc (SRS) d'un accélérogramme par intégration directe et par la méthode de la fonction de transfert."
+  },
+  "SRS-Analysis-Calculation.html": {
+   "desc": "Le calcul de l'application SRS : intégration directe de l'équation du mouvement SDOF et méthode de la fonction de transfert par FFT, vérifiés avec un exemple sismique."
+  },
+  "FFT-Analyzer.html": {
+   "desc": "Outil qui convertit un accélérogramme en spectre d'amplitude unilatéral par FFT et détecte automatiquement les fréquences dominantes."
+  },
+  "FFT-Analyzer-Calculation.html": {
+   "desc": "Le calcul de FFT Analyzer : vérification de l'échantillonnage, fréquence de Nyquist, FFT et détection des pics, vérifiés avec un exemple de spectre d'accélération de plancher."
+  },
+  "RRS-Verification.html": {
+   "desc": "Outil qui superpose le RRS d'un essai de qualification aux images de graphiques FRS, lit la direction par OCR et repère la grille log-log."
+  },
+  "RRS-Verification-Calculation.html": {
+   "desc": "Le calcul de RRS Verification : reconnaissance de la direction par OCR, détection de la grille, conversion logarithmique et contrôle de la superposition, avec un exemple de nouvel essai d'un rack d'instrumentation."
+  },
+  "Ansys-Scripts.html": {
+   "desc": "Smart Imprint, un script ANSYS qui automatise l'imprint pour les maillages Hexa/Rectangle Mesh en un clic afin de réduire le temps de calcul des modèles FE."
+  },
+  "APDL-Seismic-Analysis.html": {
+   "desc": "Outil qui génère le fichier d'entrée ANSYS APDL pour l'analyse sismique d'équipements à partir d'un fichier .dat de Workbench, lance les analyses Modal et Response Spectrum en lot et combine X, Y, Z par SRSS."
+  },
+  "APDL-Seismic-Calculation.html": {
+   "desc": "Le calcul d'APDL Seismic Analysis : lecture du modèle, analyse Modal, spectre de réponse et combinaison de charges, avec un exemple de changement de charge en partie haute."
+  },
+  "Extract-Nodal-Load.html": {
+   "desc": "Outil qui rassemble les forces de réaction des listings PRRSOL d'ANSYS APDL dans des feuilles Excel mises en forme, prêtes pour la vérification des charges d'ancrages et de supports."
+  },
+  "Extract-Nodal-Load-Calculation.html": {
+   "desc": "Le calcul d'Extract Nodal Load : lecture des fichiers, valeurs totales, résultats par nœud et sortie Excel, avec un exemple de charge d'ancrage."
+  },
+  "Modal-to-Word.html": {
+   "desc": "Outil qui transforme la sortie des facteurs de participation modale d'ANSYS en tableau Word prêt pour le rapport et trouve le mode dominant dans chaque direction."
+  },
+  "Modal-to-Word-Calculation.html": {
+   "desc": "Le calcul de Modal to Word : analyse du texte, mode dominant, sélection des modes et tableau Word, avec un exemple de charge embarquée lourde."
+  },
+  "Weld-Moment-of-Inertia.html": {
+   "desc": "Calculateur web du moment d'inertie et du module de section de groupes de soudures d'angle par le Line Method, pour soudures continues et discontinues."
+  },
+  "Weld-Inertia-Calculation.html": {
+   "desc": "Le calcul du calculateur de soudures : épaisseur de gorge, propriétés de ligne, soudures discontinues et propriétés de la section, avec un exemple de châssis de support de pompe."
+  },
+  "AutoPlot-Excel-to-Word.html": {
+   "desc": "Outil qui transforme des résultats sismiques Excel en graphiques Word prêts pour le rapport, en superposant le RRS et l'IERS d'essai et en construisant un New RRS à partir des rapports de dépassement."
+  },
+  "AutoPlot-Excel-Calculation.html": {
+   "desc": "Le calcul d'AutoPlot Excel to Word : vérification des données, IERS d'analyse et comparaison essai-analyse, avec un exemple de prédiction d'essai."
+  },
+  "PyMathcad-Worksheet.html": {
+   "desc": "Une feuille de calcul de type Mathcad Prime en Python (PyQt5, pint), avec unités, fonctions et tests if, qui ouvre les fichiers .mcdx et imprime des rapports PDF A4."
+  },
+  "PyMathcad-Calculation.html": {
+   "desc": "Le calcul de PyMathcad Worksheet : unités et évaluation, fonctions et logique, tableaux et sommes, et sortie PDF, avec un exemple de vérification de boulons d'ancrage."
+  },
+  "Modern-Portfolio-Theory.html": {
+   "desc": "Pourquoi détenir actions et obligations à 60:40 ? La théorie moderne du portefeuille avec Excel : rendement espéré, covariance, frontière efficiente et ratio de Sharpe."
+  },
+  "Download.html": {
+   "desc": "Téléchargement des applications Windows Coherence Function, SRS Analysis Transfer et FFT Analyzer, en versions anglaise et coréenne."
+  }
+ },
+ "hi": {
+  "Privacy.html": {
+   "desc": "leesunghyung.com की गोपनीयता नीति: कुकी के बिना विज़िटर आँकड़े (GoatCounter), Google AdSense विज्ञापन कुकी, यूरोप के विज़िटरों की सहमति, और ऑप्ट-आउट करने का तरीका।"
+  },
+  "About.html": {
+   "desc": "परमाणु उपकरणों के भूकंपीय क्वालिफ़िकेशन के इंजीनियर Lee Sunghyung के निजी प्रोजेक्ट और पोर्टफ़ोलियो, साथ में इस दौरान बनाए गए ऐप।"
+  },
+  "Seismic-Analysis.html": {
+   "desc": "IEEE 344 के अंतर्गत परमाणु सुरक्षा-संबंधी उपकरणों का भूकंपीय क्वालिफ़िकेशन, और ANSYS Mechanical में Modal व Response Spectrum विश्लेषण की प्रक्रिया।"
+  },
+  "Floor-Response-Spectrum.html": {
+   "desc": "इमारत के Newmark-β टाइम हिस्ट्री विश्लेषण से फ़्लोर रिस्पॉन्स स्पेक्ट्रम (FRS) कैसे बनता है और RG 1.122 के अनुसार ±15% कैसे चौड़ा किया जाता है, 3 मंज़िला इमारत के उदाहरण के साथ।"
+  },
+  "Coherence.html": {
+   "desc": "FFT, PSD और CSD के माध्यम से दो सिग्नल के बीच Coherence की गणना करने वाला Python ऐप, सिद्धांत, गणना के चरण और उपयोग की विधि के साथ।"
+  },
+  "Coherence-Calculation.html": {
+   "desc": "Coherence ऐप के पीछे की गणना चरण दर चरण: FFT, PSD, CSD और Coherence के समीकरण, तीन दिशाओं वाले भूकंपीय इनपुट के उदाहरण से जाँचे गए।"
+  },
+  "SRS-Analysis-Transfer.html": {
+   "desc": "एक Python ऐप जो त्वरण टाइम हिस्ट्री का शॉक रिस्पॉन्स स्पेक्ट्रम (SRS) डायरेक्ट इंटीग्रेशन और ट्रांसफ़र फ़ंक्शन विधि से निकालता है।"
+  },
+  "SRS-Analysis-Calculation.html": {
+   "desc": "SRS ऐप के पीछे की गणना: SDOF गति समीकरण का डायरेक्ट इंटीग्रेशन और FFT ट्रांसफ़र फ़ंक्शन विधि, भूकंपीय इनपुट के उदाहरण से जाँची गई।"
+  },
+  "FFT-Analyzer.html": {
+   "desc": "एक टूल जो त्वरण टाइम हिस्ट्री को FFT से एकपक्षीय एम्प्लीट्यूड स्पेक्ट्रम में बदलता है और प्रमुख आवृत्तियाँ अपने आप खोज देता है।"
+  },
+  "FFT-Analyzer-Calculation.html": {
+   "desc": "FFT Analyzer के पीछे की गणना: सैंपलिंग जाँच, Nyquist आवृत्ति, FFT और पीक डिटेक्शन, फ़्लोर त्वरण स्पेक्ट्रम के उदाहरण से जाँची गई।"
+  },
+  "RRS-Verification.html": {
+   "desc": "एक टूल जो क्वालिफ़िकेशन परीक्षण के आवश्यक रिस्पॉन्स स्पेक्ट्रम (RRS) को FRS ग्राफ़ इमेज पर ओवरले करता है, दिशा OCR से पढ़ता है और log-log ग्रिड खोजता है।"
+  },
+  "RRS-Verification-Calculation.html": {
+   "desc": "RRS Verification के पीछे की गणना: OCR से दिशा की पहचान, ग्रिड की पहचान, log मैपिंग और ओवरले जाँच, इंस्ट्रूमेंट रैक के पुनः परीक्षण के उदाहरण सहित।"
+  },
+  "Ansys-Scripts.html": {
+   "desc": "Smart Imprint, एक ANSYS स्क्रिप्ट जो Hexa और Rectangle Mesh के लिए इम्प्रिंटिंग को एक क्लिक में स्वचालित करती है, ताकि FE मॉडल का गणना-भार घटे।"
+  },
+  "APDL-Seismic-Analysis.html": {
+   "desc": "एक टूल जो Workbench .dat फ़ाइल से उपकरण के भूकंपीय विश्लेषण के लिए ANSYS APDL इनपुट बनाता है, Modal व Response Spectrum विश्लेषण बैच में चलाता है और X, Y, Z को SRSS से जोड़ता है।"
+  },
+  "APDL-Seismic-Calculation.html": {
+   "desc": "APDL Seismic Analysis के पीछे की गणना: मॉडल लोडिंग, Modal विश्लेषण, रिस्पॉन्स स्पेक्ट्रम और लोड कॉम्बिनेशन, ऊपरी पेलोड बदलने के उदाहरण सहित।"
+  },
+  "Extract-Nodal-Load.html": {
+   "desc": "एक टूल जो ANSYS APDL की PRRSOL लिस्टिंग से रिएक्शन फ़ोर्स को फ़ॉर्मैट की गई Excel शीट में इकट्ठा करता है, एंकर व सपोर्ट लोड जाँच के लिए तैयार।"
+  },
+  "Extract-Nodal-Load-Calculation.html": {
+   "desc": "Extract Nodal Load के पीछे की गणना: फ़ाइल पढ़ना, कुल मान, नोड परिणाम और Excel आउटपुट, एंकर लोड के उदाहरण सहित।"
+  },
+  "Modal-to-Word.html": {
+   "desc": "एक टूल जो ANSYS के modal participation factor आउटपुट को रिपोर्ट-योग्य Word तालिका में बदलता है और हर दिशा का प्रमुख मोड खोजता है।"
+  },
+  "Modal-to-Word-Calculation.html": {
+   "desc": "Modal to Word के पीछे की गणना: टेक्स्ट पार्सिंग, प्रमुख मोड, मोड चयन और Word तालिका, भारी पेलोड के उदाहरण सहित।"
+  },
+  "Weld-Moment-of-Inertia.html": {
+   "desc": "Line Method से फ़िलेट वेल्ड समूहों के जड़त्व आघूर्ण और सेक्शन मॉड्यूलस की गणना करने वाला वेब कैलकुलेटर, सतत और रुक-रुक कर किए गए वेल्ड दोनों के लिए।"
+  },
+  "Weld-Inertia-Calculation.html": {
+   "desc": "वेल्ड कैलकुलेटर के पीछे की गणना: थ्रोट मोटाई, लाइन गुण, रुक-रुक कर किए गए वेल्ड और सेक्शन गुण, पंप सपोर्ट फ़्रेम के उदाहरण सहित।"
+  },
+  "AutoPlot-Excel-to-Word.html": {
+   "desc": "एक टूल जो Excel में रखे भूकंपीय परिणामों को रिपोर्ट-योग्य Word चार्ट में बदलता है, RRS और परीक्षण IERS को ओवरले करता है और अतिक्रमण अनुपात से New RRS बनाता है।"
+  },
+  "AutoPlot-Excel-Calculation.html": {
+   "desc": "AutoPlot Excel to Word के पीछे की गणना: डेटा जाँच, विश्लेषण IERS और परीक्षण बनाम विश्लेषण की तुलना, परीक्षण पूर्वानुमान के उदाहरण सहित।"
+  },
+  "PyMathcad-Worksheet.html": {
+   "desc": "Python (PyQt5, pint) में बनी Mathcad Prime शैली की गणना शीट, जिसमें यूनिट, फ़ंक्शन और if जाँच हैं; यह .mcdx फ़ाइलें खोलती है और A4 PDF रिपोर्ट प्रिंट करती है।"
+  },
+  "PyMathcad-Calculation.html": {
+   "desc": "PyMathcad Worksheet के पीछे की गणना: यूनिट और मूल्यांकन, फ़ंक्शन और लॉजिक, ऐरे और योग, तथा PDF आउटपुट, एंकर बोल्ट जाँच के उदाहरण सहित।"
+  },
+  "Modern-Portfolio-Theory.html": {
+   "desc": "स्टॉक और बॉन्ड 60:40 में क्यों रखें? Excel में हल किया गया आधुनिक पोर्टफोलियो सिद्धांत: अपेक्षित रिटर्न, सहप्रसरण, एफ़िशिएंट फ्रंटियर और Sharpe अनुपात।"
+  },
+  "Download.html": {
+   "desc": "Windows ऐप Coherence Function, SRS Analysis Transfer और FFT Analyzer डाउनलोड करें, अंग्रेज़ी और कोरियाई संस्करणों में।"
+  },
+  "index.html": {
+   "desc": "IEEE 344 (KEPIC END 2000) के अनुसार परमाणु उपकरणों का भूकंपीय क्वालिफ़िकेशन कैसे होता है: फ़्लोर रिस्पॉन्स स्पेक्ट्रम, विश्लेषण, शेक टेबल परीक्षण, और Python व ANSYS टूल।",
+   "title": "परमाणु उपकरणों का भूकंपीय क्वालिफ़िकेशन"
+  }
+ },
+ "id": {
+  "Privacy.html": {
+   "desc": "Kebijakan privasi leesunghyung.com: statistik pengunjung tanpa cookie (GoatCounter), cookie iklan Google AdSense, persetujuan pengunjung Eropa, dan cara menolaknya."
+  },
+  "About.html": {
+   "desc": "Proyek pribadi dan portofolio Lee Sunghyung, insinyur kualifikasi seismik peralatan nuklir, beserta aplikasi yang dibuat selama bekerja."
+  },
+  "Seismic-Analysis.html": {
+   "desc": "Kualifikasi seismik peralatan nuklir terkait keselamatan menurut IEEE 344, serta prosedur analisis Modal dan Response Spectrum di ANSYS Mechanical."
+  },
+  "Floor-Response-Spectrum.html": {
+   "desc": "Cara spektrum respons lantai (FRS) dibuat dari analisis riwayat waktu Newmark-β pada bangunan dan diperlebar ±15% menurut RG 1.122, dengan contoh bangunan 3 lantai."
+  },
+  "Coherence.html": {
+   "desc": "Aplikasi Python yang menghitung Coherence antara dua sinyal melalui FFT, PSD dan CSD, lengkap dengan teori, langkah perhitungan, dan cara penggunaan."
+  },
+  "Coherence-Calculation.html": {
+   "desc": "Perhitungan di balik aplikasi Coherence langkah demi langkah: persamaan FFT, PSD, CSD dan Coherence, diperiksa dengan contoh input seismik tiga arah."
+  },
+  "SRS-Analysis-Transfer.html": {
+   "desc": "Aplikasi Python yang menghitung spektrum respons guncangan (SRS) dari riwayat waktu percepatan dengan integrasi langsung dan metode fungsi transfer."
+  },
+  "SRS-Analysis-Calculation.html": {
+   "desc": "Perhitungan di balik aplikasi SRS: integrasi langsung persamaan gerak SDOF dan metode fungsi transfer FFT, diperiksa dengan contoh input seismik."
+  },
+  "FFT-Analyzer.html": {
+   "desc": "Alat yang mengubah riwayat waktu percepatan menjadi spektrum amplitudo satu sisi dengan FFT dan menemukan frekuensi dominan secara otomatis."
+  },
+  "FFT-Analyzer-Calculation.html": {
+   "desc": "Perhitungan di balik FFT Analyzer: pemeriksaan sampling, frekuensi Nyquist, FFT dan deteksi puncak, diperiksa dengan contoh spektrum percepatan lantai."
+  },
+  "RRS-Verification.html": {
+   "desc": "Alat yang menumpangkan spektrum respons yang disyaratkan (RRS) pada pengujian kualifikasi di atas gambar grafik FRS, membaca arah dengan OCR dan menemukan grid log-log."
+  },
+  "RRS-Verification-Calculation.html": {
+   "desc": "Perhitungan di balik RRS Verification: pengenalan arah dengan OCR, deteksi grid, pemetaan log dan pemeriksaan tumpang tindih, dengan contoh uji ulang rak instrumen."
+  },
+  "Ansys-Scripts.html": {
+   "desc": "Smart Imprint, skrip ANSYS yang mengotomatiskan imprinting untuk Hexa dan Rectangle Mesh dalam satu klik agar beban komputasi model FE berkurang."
+  },
+  "APDL-Seismic-Analysis.html": {
+   "desc": "Alat yang menulis input ANSYS APDL untuk analisis seismik peralatan dari file Workbench .dat, menjalankan analisis Modal dan Response Spectrum secara batch, dan menggabungkan X, Y, Z dengan SRSS."
+  },
+  "APDL-Seismic-Calculation.html": {
+   "desc": "Perhitungan di balik APDL Seismic Analysis: pemuatan model, analisis Modal, spektrum respons dan kombinasi beban, dengan contoh perubahan payload bagian atas."
+  },
+  "Extract-Nodal-Load.html": {
+   "desc": "Alat yang mengumpulkan gaya reaksi dari listing PRRSOL ANSYS APDL ke lembar Excel berformat, siap untuk pemeriksaan beban angkur dan tumpuan."
+  },
+  "Extract-Nodal-Load-Calculation.html": {
+   "desc": "Perhitungan di balik Extract Nodal Load: pembacaan file, nilai total, hasil node dan keluaran Excel, dengan contoh beban angkur."
+  },
+  "Modal-to-Word.html": {
+   "desc": "Alat yang mengubah keluaran modal participation factor ANSYS menjadi tabel Word siap laporan dan menemukan mode dominan pada setiap arah."
+  },
+  "Modal-to-Word-Calculation.html": {
+   "desc": "Perhitungan di balik Modal to Word: parsing teks, mode dominan, pemilihan mode dan tabel Word, dengan contoh payload berat."
+  },
+  "Weld-Moment-of-Inertia.html": {
+   "desc": "Kalkulator web untuk momen inersia dan modulus penampang kelompok las sudut dengan Line Method, untuk las menerus dan las putus-putus."
+  },
+  "Weld-Inertia-Calculation.html": {
+   "desc": "Perhitungan di balik kalkulator las: tebal throat, properti garis, las putus-putus dan properti penampang, dengan contoh rangka penyangga pompa."
+  },
+  "AutoPlot-Excel-to-Word.html": {
+   "desc": "Alat yang mengubah hasil seismik di Excel menjadi grafik Word siap laporan, menumpangkan RRS dan IERS uji, serta membuat New RRS dari rasio kelebihan."
+  },
+  "AutoPlot-Excel-Calculation.html": {
+   "desc": "Perhitungan di balik AutoPlot Excel to Word: pemeriksaan data, IERS analisis dan perbandingan uji dengan analisis, dengan contoh prediksi uji."
+  },
+  "PyMathcad-Worksheet.html": {
+   "desc": "Lembar perhitungan bergaya Mathcad Prime dalam Python (PyQt5, pint) dengan satuan, fungsi dan pemeriksaan if, yang membuka file .mcdx dan mencetak laporan PDF A4."
+  },
+  "PyMathcad-Calculation.html": {
+   "desc": "Perhitungan di balik PyMathcad Worksheet: satuan dan evaluasi, fungsi dan logika, array dan penjumlahan, serta keluaran PDF, dengan contoh pemeriksaan baut angkur."
+  },
+  "Modern-Portfolio-Theory.html": {
+   "desc": "Mengapa memegang saham dan obligasi dengan rasio 60:40? Teori portofolio modern dihitung di Excel: return yang diharapkan, kovarians, efficient frontier, dan rasio Sharpe."
+  },
+  "Download.html": {
+   "desc": "Unduh aplikasi Windows Coherence Function, SRS Analysis Transfer dan FFT Analyzer, dalam versi bahasa Inggris dan Korea."
+  },
+  "index.html": {
+   "desc": "Cara peralatan nuklir dikualifikasi secara seismik menurut IEEE 344 (KEPIC END 2000): spektrum respons lantai, analisis, pengujian shake table, serta alat Python dan ANSYS.",
+   "title": "Kualifikasi Seismik Peralatan Nuklir"
+  }
+ },
+ "ja": {
+  "index.html": {
+   "desc": "IEEE 344(KEPIC END 2000)に基づく原子力機器の耐震検証の流れを紹介します。床応答スペクトル、解析、振動台試験、Python と ANSYS のツールを扱います。",
+   "title": "原子力機器の耐震検証"
+  },
+  "Privacy.html": {
+   "desc": "leesunghyung.com のプライバシーポリシーです。Cookie を使わない訪問者統計(GoatCounter)、Google AdSense の広告 Cookie、欧州の訪問者の同意、オプトアウトの方法を説明します。"
+  },
+  "About.html": {
+   "desc": "原子力機器の耐震検証を担当するエンジニア、Lee Sunghyung の個人プロジェクトとポートフォリオです。作成したアプリも紹介します。"
+  },
+  "Seismic-Analysis.html": {
+   "desc": "IEEE 344 に基づく原子力安全関連機器の耐震検証と、ANSYS Mechanical での Modal 解析および Response Spectrum 解析の手順をまとめました。"
+  },
+  "Floor-Response-Spectrum.html": {
+   "desc": "建物の Newmark-β 時刻歴解析から床応答スペクトル(FRS)を作成し、RG 1.122 に従ってピークを ±15% 拡幅する方法を、3 階建ての例で説明します。"
+  },
+  "Coherence.html": {
+   "desc": "FFT、PSD、CSD により 2 つの信号の Coherence を計算する Python アプリです。理論、計算手順、使い方を説明します。"
+  },
+  "Coherence-Calculation.html": {
+   "desc": "Coherence アプリの計算過程を段階的に説明します。FFT、PSD、CSD、Coherence の式を、3 方向の地震入力の例で確認します。"
+  },
+  "SRS-Analysis-Transfer.html": {
+   "desc": "加速度時刻歴の衝撃応答スペクトル(SRS)を、直接積分法と伝達関数法で計算する Python アプリです。計算方法と使い方を説明します。"
+  },
+  "SRS-Analysis-Calculation.html": {
+   "desc": "SRS アプリの計算過程です。SDOF 運動方程式の直接積分法と FFT による伝達関数法を説明し、地震入力の例で確認します。"
+  },
+  "FFT-Analyzer.html": {
+   "desc": "加速度時刻歴を FFT で片側振幅スペクトルに変換し、支配的な周波数を自動で検出するツールです。"
+  },
+  "FFT-Analyzer-Calculation.html": {
+   "desc": "FFT Analyzer の計算過程です。サンプリングの確認、Nyquist 周波数、FFT、ピーク検出を、床加速度スペクトルの例で確認します。"
+  },
+  "RRS-Verification.html": {
+   "desc": "検証試験の RRS を FRS グラフ画像に重ねて描くツールです。方向表記を OCR で読み取り、格子を検出して対数軸に描画します。"
+  },
+  "RRS-Verification-Calculation.html": {
+   "desc": "RRS Verification の計算過程です。OCR による方向認識、格子検出、対数変換、重ね合わせの確認を、計装ラック再試験の例で説明します。"
+  },
+  "Ansys-Scripts.html": {
+   "desc": "Hexa/Rectangle Mesh 用の Imprint をワンクリックで自動化する ANSYS スクリプト(Smart Imprint)です。FE モデルの計算量を減らすために使います。"
+  },
+  "APDL-Seismic-Analysis.html": {
+   "desc": "Workbench の .dat ファイルから機器耐震解析用の ANSYS APDL 入力ファイルを作成し、Modal 解析と Response Spectrum 解析をバッチ実行して、X、Y、Z 方向を SRSS で組み合わせるツールです。"
+  },
+  "APDL-Seismic-Calculation.html": {
+   "desc": "APDL Seismic Analysis の計算過程です。モデルの読み込み、Modal 解析、Response Spectrum、荷重組合せを、上部搭載物変更の例で説明します。"
+  },
+  "Extract-Nodal-Load.html": {
+   "desc": "ANSYS APDL の反力(PRRSOL 出力)を書式付きの Excel シートにまとめるツールです。アンカーや支持部の荷重確認にそのまま使えます。"
+  },
+  "Extract-Nodal-Load-Calculation.html": {
+   "desc": "Extract Nodal Load の計算過程です。ファイル読み込み、合計値、節点結果、Excel 出力を、アンカー荷重の例で説明します。"
+  },
+  "Modal-to-Word.html": {
+   "desc": "ANSYS の Modal Participation Factor 出力を、報告書向けの Word 表に変換し、各方向の支配モードを見つけるツールです。"
+  },
+  "Modal-to-Word-Calculation.html": {
+   "desc": "Modal to Word の計算過程です。テキスト解析、支配モード、モード選択、Word 表の作成を、重い搭載物の例で説明します。"
+  },
+  "Weld-Moment-of-Inertia.html": {
+   "desc": "隅肉溶接群の断面二次モーメントと断面係数を Line Method で計算する Web 計算機です。連続溶接と断続溶接を扱います。"
+  },
+  "Weld-Inertia-Calculation.html": {
+   "desc": "溶接計算機の計算過程です。のど厚、線の特性、断続溶接、断面特性を、ポンプ支持フレームの例で説明します。"
+  },
+  "AutoPlot-Excel-to-Word.html": {
+   "desc": "Excel にまとめた耐震解析結果を、報告書向けの Word グラフにするツールです。RRS と試験の IERS を重ね、超過比から New RRS を作成します。"
+  },
+  "AutoPlot-Excel-Calculation.html": {
+   "desc": "AutoPlot Excel to Word の計算過程です。データ確認、解析 IERS、試験と解析の比較を、試験予測の例で説明します。"
+  },
+  "PyMathcad-Worksheet.html": {
+   "desc": "PyQt5 と pint で作った、Mathcad Prime 方式の Python 計算書アプリです。単位、関数、if 判定を使え、.mcdx ファイルを開いて A4 の PDF を出力します。"
+  },
+  "PyMathcad-Calculation.html": {
+   "desc": "PyMathcad Worksheet の計算過程です。単位と評価、関数と論理、配列と合計、PDF 出力を、アンカーボルト確認の例で説明します。"
+  },
+  "Modern-Portfolio-Theory.html": {
+   "desc": "なぜ株式と債券を 60:40 で持つのか。現代ポートフォリオ理論を Excel で計算しながら説明します。期待収益率、共分散、効率的フロンティア、シャープ・レシオを扱います。"
+  },
+  "Download.html": {
+   "desc": "Windows アプリ Coherence Function、SRS Analysis Transfer、FFT Analyzer を、英語版と韓国語版でダウンロードできます。"
+  }
+ },
+ "ms": {
+  "Privacy.html": {
+   "desc": "Dasar privasi leesunghyung.com: statistik pelawat tanpa kuki (GoatCounter), kuki iklan Google AdSense, persetujuan pelawat Eropah, dan cara menolaknya."
+  },
+  "About.html": {
+   "desc": "Projek peribadi dan portfolio Lee Sunghyung, jurutera kelayakan seismik peralatan nuklear, beserta aplikasi yang dibuat sepanjang bekerja."
+  },
+  "Seismic-Analysis.html": {
+   "desc": "Kelayakan seismik peralatan nuklear berkaitan keselamatan mengikut IEEE 344, serta prosedur analisis Modal dan Response Spectrum dalam ANSYS Mechanical."
+  },
+  "Floor-Response-Spectrum.html": {
+   "desc": "Cara spektrum tindak balas lantai (FRS) dibuat daripada analisis sejarah masa Newmark-β bagi bangunan dan dilebarkan ±15% mengikut RG 1.122, dengan contoh bangunan 3 tingkat."
+  },
+  "Coherence.html": {
+   "desc": "Aplikasi Python yang mengira Coherence antara dua isyarat melalui FFT, PSD dan CSD, lengkap dengan teori, langkah pengiraan dan cara penggunaan."
+  },
+  "Coherence-Calculation.html": {
+   "desc": "Pengiraan di sebalik aplikasi Coherence langkah demi langkah: persamaan FFT, PSD, CSD dan Coherence, disemak dengan contoh input seismik tiga arah."
+  },
+  "SRS-Analysis-Transfer.html": {
+   "desc": "Aplikasi Python yang mengira spektrum tindak balas kejutan (SRS) bagi sejarah masa pecutan dengan kamiran terus dan kaedah fungsi pindah."
+  },
+  "SRS-Analysis-Calculation.html": {
+   "desc": "Pengiraan di sebalik aplikasi SRS: kamiran terus persamaan gerakan SDOF dan kaedah fungsi pindah FFT, disemak dengan contoh input seismik."
+  },
+  "FFT-Analyzer.html": {
+   "desc": "Alat yang menukar sejarah masa pecutan kepada spektrum amplitud satu sisi menggunakan FFT dan mencari frekuensi dominan secara automatik."
+  },
+  "FFT-Analyzer-Calculation.html": {
+   "desc": "Pengiraan di sebalik FFT Analyzer: semakan pensampelan, frekuensi Nyquist, FFT dan pengesanan puncak, disemak dengan contoh spektrum pecutan lantai."
+  },
+  "RRS-Verification.html": {
+   "desc": "Alat yang menindih spektrum tindak balas yang diperlukan (RRS) bagi ujian kelayakan pada imej graf FRS, membaca arah dengan OCR dan mencari grid log-log."
+  },
+  "RRS-Verification-Calculation.html": {
+   "desc": "Pengiraan di sebalik RRS Verification: pengecaman arah dengan OCR, pengesanan grid, pemetaan log dan semakan tindihan, dengan contoh ujian semula rak instrumen."
+  },
+  "Ansys-Scripts.html": {
+   "desc": "Smart Imprint, skrip ANSYS yang mengautomasikan imprinting untuk Hexa dan Rectangle Mesh dengan satu klik bagi mengurangkan beban pengiraan model FE."
+  },
+  "APDL-Seismic-Analysis.html": {
+   "desc": "Alat yang menulis input ANSYS APDL untuk analisis seismik peralatan daripada fail Workbench .dat, menjalankan analisis Modal dan Response Spectrum secara kelompok, dan menggabungkan X, Y, Z dengan SRSS."
+  },
+  "APDL-Seismic-Calculation.html": {
+   "desc": "Pengiraan di sebalik APDL Seismic Analysis: pemuatan model, analisis Modal, spektrum tindak balas dan gabungan beban, dengan contoh perubahan muatan bahagian atas."
+  },
+  "Extract-Nodal-Load.html": {
+   "desc": "Alat yang mengumpulkan daya tindak balas daripada senarai PRRSOL ANSYS APDL ke dalam helaian Excel berformat, sedia untuk semakan beban sauh dan sokongan."
+  },
+  "Extract-Nodal-Load-Calculation.html": {
+   "desc": "Pengiraan di sebalik Extract Nodal Load: pembacaan fail, nilai jumlah, hasil nod dan output Excel, dengan contoh beban sauh."
+  },
+  "Modal-to-Word.html": {
+   "desc": "Alat yang menukar output modal participation factor ANSYS kepada jadual Word sedia laporan dan mencari mod dominan bagi setiap arah."
+  },
+  "Modal-to-Word-Calculation.html": {
+   "desc": "Pengiraan di sebalik Modal to Word: penghuraian teks, mod dominan, pemilihan mod dan jadual Word, dengan contoh muatan berat."
+  },
+  "Weld-Moment-of-Inertia.html": {
+   "desc": "Kalkulator web untuk momen inersia dan modulus keratan kumpulan kimpalan sudut dengan Line Method, bagi kimpalan berterusan dan berselang."
+  },
+  "Weld-Inertia-Calculation.html": {
+   "desc": "Pengiraan di sebalik kalkulator kimpalan: ketebalan throat, sifat garisan, kimpalan berselang dan sifat keratan, dengan contoh rangka sokongan pam."
+  },
+  "AutoPlot-Excel-to-Word.html": {
+   "desc": "Alat yang menukar keputusan seismik dalam Excel kepada carta Word sedia laporan, menindih RRS dan IERS ujian, serta membina New RRS daripada nisbah melebihi."
+  },
+  "AutoPlot-Excel-Calculation.html": {
+   "desc": "Pengiraan di sebalik AutoPlot Excel to Word: semakan data, IERS analisis dan perbandingan ujian dengan analisis, dengan contoh ramalan ujian."
+  },
+  "PyMathcad-Worksheet.html": {
+   "desc": "Helaian pengiraan gaya Mathcad Prime dalam Python (PyQt5, pint) dengan unit, fungsi dan semakan if, yang membuka fail .mcdx dan mencetak laporan PDF A4."
+  },
+  "PyMathcad-Calculation.html": {
+   "desc": "Pengiraan di sebalik PyMathcad Worksheet: unit dan penilaian, fungsi dan logik, tatasusunan dan jumlah, serta output PDF, dengan contoh semakan bolt sauh."
+  },
+  "Modern-Portfolio-Theory.html": {
+   "desc": "Mengapa memegang saham dan bon pada nisbah 60:40? Teori portfolio moden dikira dalam Excel: pulangan dijangka, kovarians, efficient frontier dan nisbah Sharpe."
+  },
+  "Download.html": {
+   "desc": "Muat turun aplikasi Windows Coherence Function, SRS Analysis Transfer dan FFT Analyzer, dalam versi bahasa Inggeris dan Korea."
+  },
+  "index.html": {
+   "desc": "Cara peralatan nuklear dilayakkan secara seismik mengikut IEEE 344 (KEPIC END 2000): spektrum tindak balas lantai, analisis, ujian shake table, serta alat Python dan ANSYS.",
+   "title": "Kelayakan Seismik Peralatan Nuklear"
+  }
+ },
+ "vi": {
+  "index.html": {
+   "desc": "Giới thiệu cách thẩm định kháng chấn thiết bị hạt nhân theo IEEE 344 (KEPIC END 2000): phổ phản ứng sàn, phân tích kháng chấn, thử nghiệm bàn rung, cùng các công cụ Python và ANSYS.",
+   "title": "Thẩm định kháng chấn thiết bị hạt nhân"
+  },
+  "Privacy.html": {
+   "desc": "Chính sách quyền riêng tư của leesunghyung.com: thống kê lượt truy cập không dùng cookie (GoatCounter), cookie quảng cáo Google AdSense, sự đồng ý của khách truy cập châu Âu và cách tắt quảng cáo được cá nhân hóa."
+  },
+  "About.html": {
+   "desc": "Các dự án cá nhân và hồ sơ năng lực của Lee Sunghyung, kỹ sư thẩm định kháng chấn thiết bị hạt nhân, cùng các chương trình được làm trong quá trình làm việc."
+  },
+  "Seismic-Analysis.html": {
+   "desc": "Thẩm định kháng chấn thiết bị liên quan đến an toàn hạt nhân theo IEEE 344, và quy trình phân tích Modal và Response Spectrum trong ANSYS Mechanical."
+  },
+  "Floor-Response-Spectrum.html": {
+   "desc": "Cách tạo phổ phản ứng sàn (FRS) từ phân tích lịch sử thời gian Newmark-β của tòa nhà và mở rộng ±15% theo RG 1.122, kèm ví dụ tòa nhà 3 tầng."
+  },
+  "Coherence.html": {
+   "desc": "Chương trình Python tính Coherence giữa hai tín hiệu bằng FFT, PSD và CSD, kèm lý thuyết, các bước tính toán và cách sử dụng."
+  },
+  "Coherence-Calculation.html": {
+   "desc": "Các bước tính toán của chương trình Coherence: công thức FFT, PSD, CSD và Coherence, được kiểm tra bằng ví dụ đầu vào động đất ba phương."
+  },
+  "SRS-Analysis-Transfer.html": {
+   "desc": "Chương trình Python tính phổ phản ứng xung (SRS) của lịch sử gia tốc theo thời gian bằng phương pháp tích phân trực tiếp và phương pháp hàm truyền."
+  },
+  "SRS-Analysis-Calculation.html": {
+   "desc": "Các bước tính toán của chương trình SRS: tích phân trực tiếp phương trình chuyển động SDOF và phương pháp hàm truyền dùng FFT, được kiểm tra bằng ví dụ đầu vào động đất."
+  },
+  "FFT-Analyzer.html": {
+   "desc": "Công cụ dùng FFT để chuyển lịch sử gia tốc theo thời gian thành phổ biên độ một phía và tự động tìm các tần số chủ đạo."
+  },
+  "FFT-Analyzer-Calculation.html": {
+   "desc": "Các bước tính toán của FFT Analyzer: kiểm tra lấy mẫu, tần số Nyquist, FFT và phát hiện đỉnh, được kiểm tra bằng ví dụ phổ gia tốc sàn."
+  },
+  "RRS-Verification.html": {
+   "desc": "Công cụ vẽ chồng RRS của thử nghiệm thẩm định lên ảnh đồ thị FRS, đọc ký hiệu hướng bằng OCR và tự tìm lưới log-log."
+  },
+  "RRS-Verification-Calculation.html": {
+   "desc": "Các bước tính toán của RRS Verification: nhận dạng hướng bằng OCR, nhận dạng lưới, ánh xạ log và kiểm tra chồng khớp, kèm ví dụ thử nghiệm lại giá đỡ thiết bị đo."
+  },
+  "Ansys-Scripts.html": {
+   "desc": "Smart Imprint là script ANSYS tự động hóa Imprint cho Hexa/Rectangle Mesh chỉ bằng một cú nhấp chuột, giúp giảm khối lượng tính toán của mô hình phần tử hữu hạn."
+  },
+  "APDL-Seismic-Analysis.html": {
+   "desc": "Công cụ tạo tệp đầu vào ANSYS APDL cho phân tích kháng chấn thiết bị từ tệp .dat của Workbench, chạy hàng loạt phân tích Modal và Response Spectrum, rồi tổ hợp kết quả X, Y, Z bằng SRSS."
+  },
+  "APDL-Seismic-Calculation.html": {
+   "desc": "Các bước tính toán của APDL Seismic Analysis: đọc mô hình, phân tích Modal, Response Spectrum và tổ hợp tải trọng, kèm ví dụ thay đổi tải trọng phía trên."
+  },
+  "Extract-Nodal-Load.html": {
+   "desc": "Công cụ tổng hợp phản lực từ kết quả PRRSOL của ANSYS APDL vào các trang Excel đã định dạng, dùng ngay cho việc kiểm tra tải trọng bu lông neo và gối đỡ."
+  },
+  "Extract-Nodal-Load-Calculation.html": {
+   "desc": "Các bước tính toán của Extract Nodal Load: đọc tệp, giá trị tổng, kết quả nút và xuất Excel, kèm ví dụ tải trọng bu lông neo."
+  },
+  "Modal-to-Word.html": {
+   "desc": "Công cụ chuyển kết quả Modal Participation Factor của ANSYS thành bảng Word dùng cho báo cáo và tìm mode chi phối theo từng hướng."
+  },
+  "Modal-to-Word-Calculation.html": {
+   "desc": "Các bước tính toán của Modal to Word: phân tích văn bản, mode chi phối, chọn mode và tạo bảng Word, kèm ví dụ tải trọng nặng."
+  },
+  "Weld-Moment-of-Inertia.html": {
+   "desc": "Máy tính web tính mômen quán tính và mô đun mặt cắt của nhóm mối hàn góc bằng Line Method, cho mối hàn liên tục và mối hàn ngắt quãng."
+  },
+  "Weld-Inertia-Calculation.html": {
+   "desc": "Các bước tính toán của máy tính mối hàn: chiều dày cổ hàn, đặc trưng đường, mối hàn ngắt quãng và đặc trưng mặt cắt, kèm ví dụ khung đỡ bơm."
+  },
+  "AutoPlot-Excel-to-Word.html": {
+   "desc": "Chương trình chuyển kết quả kháng chấn trong Excel thành biểu đồ Word dùng cho báo cáo, vẽ chồng RRS và IERS thử nghiệm, rồi tạo New RRS từ tỷ lệ vượt."
+  },
+  "AutoPlot-Excel-Calculation.html": {
+   "desc": "Các bước tính toán của AutoPlot Excel to Word: kiểm tra dữ liệu, IERS phân tích và so sánh thử nghiệm với phân tích, kèm ví dụ dự đoán thử nghiệm."
+  },
+  "PyMathcad-Worksheet.html": {
+   "desc": "Chương trình bảng tính kiểu Mathcad Prime viết bằng Python (PyQt5, pint), hỗ trợ đơn vị, hàm và kiểm tra if, mở tệp .mcdx và xuất báo cáo PDF khổ A4."
+  },
+  "PyMathcad-Calculation.html": {
+   "desc": "Các bước tính toán của PyMathcad Worksheet: đơn vị và tính toán, hàm và logic, mảng và tổng, cùng xuất PDF, kèm ví dụ kiểm tra bu lông neo."
+  },
+  "Modern-Portfolio-Theory.html": {
+   "desc": "Vì sao nên nắm giữ cổ phiếu và trái phiếu theo tỷ lệ 60:40? Lý thuyết danh mục đầu tư hiện đại được tính bằng Excel: lợi suất kỳ vọng, hiệp phương sai, đường biên hiệu quả và hệ số Sharpe."
+  },
+  "Download.html": {
+   "desc": "Tải xuống các chương trình Windows Coherence Function, SRS Analysis Transfer và FFT Analyzer, có phiên bản tiếng Anh và tiếng Hàn."
+  }
+ },
+ "zh": {
+  "index.html": {
+   "desc": "介绍依据 IEEE 344(KEPIC END 2000)进行核设备抗震鉴定的方法:楼层反应谱、抗震分析、振动台试验,以及 Python 和 ANSYS 工具。",
+   "title": "核设备抗震鉴定"
+  },
+  "Privacy.html": {
+   "desc": "leesunghyung.com 的隐私政策:不使用 Cookie 的访客统计(GoatCounter)、Google AdSense 广告 Cookie、欧洲访客的同意方式,以及如何关闭个性化广告。"
+  },
+  "About.html": {
+   "desc": "核设备抗震鉴定工程师 Lee Sunghyung 的个人项目与作品集,以及工作中开发的程序。"
+  },
+  "Seismic-Analysis.html": {
+   "desc": "依据 IEEE 344 对核安全相关设备进行抗震鉴定,并介绍在 ANSYS Mechanical 中进行 Modal 分析和 Response Spectrum 分析的步骤。"
+  },
+  "Floor-Response-Spectrum.html": {
+   "desc": "介绍如何通过建筑物的 Newmark-β 时程分析生成楼层反应谱(FRS),并按 RG 1.122 将谱峰加宽 ±15%,附 3 层建筑示例。"
+  },
+  "Coherence.html": {
+   "desc": "一款用 Python 编写的程序,通过 FFT、PSD 和 CSD 计算两个信号之间的 Coherence,并介绍相关理论、计算步骤和使用方法。"
+  },
+  "Coherence-Calculation.html": {
+   "desc": "Coherence 程序的计算过程:逐步说明 FFT、PSD、CSD 和 Coherence 公式,并用三向地震输入示例进行验证。"
+  },
+  "SRS-Analysis-Transfer.html": {
+   "desc": "一款 Python 程序,用直接积分法和传递函数法计算加速度时程的冲击响应谱(SRS)。"
+  },
+  "SRS-Analysis-Calculation.html": {
+   "desc": "SRS 程序的计算过程:SDOF 运动方程的直接积分法和基于 FFT 的传递函数法,并用地震输入示例进行验证。"
+  },
+  "FFT-Analyzer.html": {
+   "desc": "一款工具,用 FFT 将加速度时程转换为单边幅值谱,并自动找出主导频率。"
+  },
+  "FFT-Analyzer-Calculation.html": {
+   "desc": "FFT Analyzer 的计算过程:采样检查、Nyquist 频率、FFT 计算和峰值检测,并用楼层加速度谱示例进行验证。"
+  },
+  "RRS-Verification.html": {
+   "desc": "一款在 FRS 图像上叠加鉴定试验 RRS 的程序,通过 OCR 读取方向标注,并自动识别网格,绘制在双对数坐标上。"
+  },
+  "RRS-Verification-Calculation.html": {
+   "desc": "RRS Verification 的计算过程:OCR 方向识别、网格识别、对数映射和叠加检查,并用仪表机架重新试验的示例进行验证。"
+  },
+  "Ansys-Scripts.html": {
+   "desc": "Smart Imprint 是一个 ANSYS 脚本,可一键自动完成 Hexa/Rectangle Mesh 所需的 Imprint,以减少有限元模型的计算量。"
+  },
+  "APDL-Seismic-Analysis.html": {
+   "desc": "一款程序,根据 Workbench 的 .dat 文件生成设备抗震分析用的 ANSYS APDL 输入文件,批量运行 Modal 和 Response Spectrum 分析,并用 SRSS 组合 X、Y、Z 方向结果。"
+  },
+  "APDL-Seismic-Calculation.html": {
+   "desc": "APDL Seismic Analysis 的计算过程:读取模型、Modal 分析、Response Spectrum 和载荷组合,并用上部载荷变更示例进行验证。"
+  },
+  "Extract-Nodal-Load.html": {
+   "desc": "一款工具,将 ANSYS APDL 的 PRRSOL 反力输出整理成带格式的 Excel 表,可直接用于锚栓和支承载荷校核。"
+  },
+  "Extract-Nodal-Load-Calculation.html": {
+   "desc": "Extract Nodal Load 的计算过程:文件读取、合计值、节点结果和 Excel 输出,并用锚栓载荷示例进行验证。"
+  },
+  "Modal-to-Word.html": {
+   "desc": "一款工具,将 ANSYS 的 Modal Participation Factor 输出转换为报告用 Word 表格,并找出各方向的主导模态。"
+  },
+  "Modal-to-Word-Calculation.html": {
+   "desc": "Modal to Word 的计算过程:文本解析、主导模态、模态选择和 Word 表格生成,并用重型载荷示例进行验证。"
+  },
+  "Weld-Moment-of-Inertia.html": {
+   "desc": "一款网页计算器,用 Line Method 计算角焊缝组的惯性矩和截面模量,适用于连续焊缝和间断焊缝。"
+  },
+  "Weld-Inertia-Calculation.html": {
+   "desc": "焊缝惯性矩计算器的计算过程:有效厚度、线特性、间断焊缝和截面特性,并用泵支承框架示例进行验证。"
+  },
+  "AutoPlot-Excel-to-Word.html": {
+   "desc": "一款将 Excel 中的抗震结果转换为报告用 Word 图表的程序,可叠加绘制 RRS 和试验 IERS,并根据超出比例生成 New RRS。"
+  },
+  "AutoPlot-Excel-Calculation.html": {
+   "desc": "AutoPlot Excel to Word 的计算过程:数据检查、分析 IERS 以及试验与分析的对比,并用试验预测示例进行验证。"
+  },
+  "PyMathcad-Worksheet.html": {
+   "desc": "一款用 Python(PyQt5、pint)编写的 Mathcad Prime 风格计算书程序,支持单位、函数和 if 判定,可打开 .mcdx 文件并输出 A4 PDF 报告。"
+  },
+  "PyMathcad-Calculation.html": {
+   "desc": "PyMathcad Worksheet 的计算过程:单位与求值、函数与逻辑、数组与求和以及 PDF 输出,并用锚栓校核示例进行验证。"
+  },
+  "Modern-Portfolio-Theory.html": {
+   "desc": "为什么股票和债券要按 60:40 持有?用 Excel 演算现代投资组合理论:预期收益率、协方差、有效前沿和夏普比率。"
+  },
+  "Download.html": {
+   "desc": "提供 Windows 程序 Coherence Function、SRS Analysis Transfer 和 FFT Analyzer 的下载,有英文版和韩文版。"
+  }
+ },
+ "zt": {
+  "index.html": {
+   "desc": "介紹依據 IEEE 344(KEPIC END 2000)進行核能設備耐震驗證的方法:樓層反應譜、耐震分析、振動台試驗,以及 Python 和 ANSYS 工具。",
+   "title": "核能設備耐震驗證"
+  },
+  "Privacy.html": {
+   "desc": "leesunghyung.com 的隱私權政策:不使用 Cookie 的訪客統計(GoatCounter)、Google AdSense 廣告 Cookie、歐洲訪客的同意方式,以及如何關閉個人化廣告。"
+  },
+  "About.html": {
+   "desc": "核能設備耐震驗證工程師 Lee Sunghyung 的個人專案與作品集,以及工作中開發的程式。"
+  },
+  "Seismic-Analysis.html": {
+   "desc": "依據 IEEE 344 對核能安全相關設備進行耐震驗證,並介紹在 ANSYS Mechanical 中進行 Modal 分析與 Response Spectrum 分析的步驟。"
+  },
+  "Floor-Response-Spectrum.html": {
+   "desc": "介紹如何透過建築物的 Newmark-β 時間歷時分析產生樓層反應譜(FRS),並依 RG 1.122 將譜峰加寬 ±15%,附 3 層建築範例。"
+  },
+  "Coherence.html": {
+   "desc": "一套以 Python 撰寫的程式,透過 FFT、PSD 與 CSD 計算兩個訊號之間的 Coherence,並介紹相關理論、計算步驟與使用方法。"
+  },
+  "Coherence-Calculation.html": {
+   "desc": "Coherence 程式的計算過程:逐步說明 FFT、PSD、CSD 與 Coherence 公式,並以三向地震輸入範例進行驗證。"
+  },
+  "SRS-Analysis-Transfer.html": {
+   "desc": "一套 Python 程式,以直接積分法與傳遞函數法計算加速度時間歷時的衝擊反應譜(SRS)。"
+  },
+  "SRS-Analysis-Calculation.html": {
+   "desc": "SRS 程式的計算過程:SDOF 運動方程式的直接積分法,以及以 FFT 為基礎的傳遞函數法,並以地震輸入範例進行驗證。"
+  },
+  "FFT-Analyzer.html": {
+   "desc": "一項工具,以 FFT 將加速度時間歷時轉換為單邊振幅譜,並自動找出主要頻率。"
+  },
+  "FFT-Analyzer-Calculation.html": {
+   "desc": "FFT Analyzer 的計算過程:取樣檢查、Nyquist 頻率、FFT 計算與峰值偵測,並以樓層加速度譜範例進行驗證。"
+  },
+  "RRS-Verification.html": {
+   "desc": "一套在 FRS 圖像上疊繪驗證試驗 RRS 的程式,以 OCR 讀取方向標示,並自動辨識格線,繪製於雙對數座標上。"
+  },
+  "RRS-Verification-Calculation.html": {
+   "desc": "RRS Verification 的計算過程:OCR 方向辨識、格線辨識、對數對應與疊圖檢查,並以儀控機櫃重新試驗的範例進行驗證。"
+  },
+  "Ansys-Scripts.html": {
+   "desc": "Smart Imprint 是一支 ANSYS 腳本,可一鍵自動完成 Hexa/Rectangle Mesh 所需的 Imprint,以減少有限元素模型的計算量。"
+  },
+  "APDL-Seismic-Analysis.html": {
+   "desc": "一套程式,依據 Workbench 的 .dat 檔產生設備耐震分析用的 ANSYS APDL 輸入檔,批次執行 Modal 與 Response Spectrum 分析,並以 SRSS 組合 X、Y、Z 方向結果。"
+  },
+  "APDL-Seismic-Calculation.html": {
+   "desc": "APDL Seismic Analysis 的計算過程:讀取模型、Modal 分析、Response Spectrum 與載重組合,並以上部載重變更範例進行驗證。"
+  },
+  "Extract-Nodal-Load.html": {
+   "desc": "一項工具,將 ANSYS APDL 的 PRRSOL 反力輸出整理成已設定格式的 Excel 工作表,可直接用於錨栓與支承載重檢核。"
+  },
+  "Extract-Nodal-Load-Calculation.html": {
+   "desc": "Extract Nodal Load 的計算過程:檔案讀取、合計值、節點結果與 Excel 輸出,並以錨栓載重範例進行驗證。"
+  },
+  "Modal-to-Word.html": {
+   "desc": "一項工具,將 ANSYS 的 Modal Participation Factor 輸出轉換為報告用 Word 表格,並找出各方向的主要模態。"
+  },
+  "Modal-to-Word-Calculation.html": {
+   "desc": "Modal to Word 的計算過程:文字解析、主要模態、模態選擇與 Word 表格製作,並以重型負載範例進行驗證。"
+  },
+  "Weld-Moment-of-Inertia.html": {
+   "desc": "一個網頁計算器,以 Line Method 計算填角銲道群的慣性矩與斷面模數,適用於連續銲道與間斷銲道。"
+  },
+  "Weld-Inertia-Calculation.html": {
+   "desc": "銲道慣性矩計算器的計算過程:有效喉厚、線特性、間斷銲道與斷面特性,並以泵浦支撐框架範例進行驗證。"
+  },
+  "AutoPlot-Excel-to-Word.html": {
+   "desc": "一套將 Excel 中的耐震結果轉換為報告用 Word 圖表的程式,可疊繪 RRS 與試驗 IERS,並依超出比例產生 New RRS。"
+  },
+  "AutoPlot-Excel-Calculation.html": {
+   "desc": "AutoPlot Excel to Word 的計算過程:資料檢查、分析 IERS 以及試驗與分析的比較,並以試驗預測範例進行驗證。"
+  },
+  "PyMathcad-Worksheet.html": {
+   "desc": "一套以 Python(PyQt5、pint)撰寫、Mathcad Prime 風格的計算書程式,支援單位、函數與 if 判斷,可開啟 .mcdx 檔並輸出 A4 PDF 報告。"
+  },
+  "PyMathcad-Calculation.html": {
+   "desc": "PyMathcad Worksheet 的計算過程:單位與運算、函數與邏輯、陣列與加總以及 PDF 輸出,並以錨栓檢核範例進行驗證。"
+  },
+  "Modern-Portfolio-Theory.html": {
+   "desc": "為什麼股票與債券要以 60:40 持有?以 Excel 演算現代投資組合理論:預期報酬率、共變異數、效率前緣與夏普比率。"
+  },
+  "Download.html": {
+   "desc": "提供 Windows 程式 Coherence Function、SRS Analysis Transfer 與 FFT Analyzer 的下載,有英文版與韓文版。"
+  }
+ }
+}

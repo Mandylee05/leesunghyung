@@ -108,7 +108,7 @@
     document.querySelectorAll('.modesw button').forEach(b => { b.classList.toggle('on', b.dataset.m === m); b.setAttribute('aria-selected', b.dataset.m === m) });
     if (ana && !loaded) { loaded = true; ifr.src = SIMURL + '?embed=1&lang=' + lang() }
     post({ cmd: ana ? 'play' : 'pause' });
-    if (push) { try { history.replaceState(null, '', ana ? '#analysis' : location.pathname + location.search) } catch (e) {} }
+    if (push) { try { history.replaceState(null, '', location.pathname + location.search + (ana ? '#analysis' : '')) } catch (e) {} }
     requestAnimationFrame(() => { fit(); paint() });
   }
   document.querySelectorAll('.modesw button').forEach(b => b.onclick = () => setMode(b.dataset.m, true));

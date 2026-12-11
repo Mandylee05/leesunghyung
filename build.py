@@ -7,6 +7,7 @@ leesunghyung.com 메뉴 반영 + 링크 검사 스크립트
     메뉴 파일이 없는 언어는 건너뜁니다(그 언어에선 영어 메뉴가 보임).
   - home/ 폴더 파일(js·css) 주소 끝에 ?v=지문 을 붙여 휴대폰 캐시에 예전 파일이 남지 않게 합니다.
   - _common/seo.txt 로 페이지마다 검색·공유 정보(제목, 설명, 공유 미리보기 그림)와 방문자 수 집계(GoatCounter) 스크립트를 <head>에 넣고 sitemap.xml 을 만듭니다.
+  - 영어 페이지(맨 위 폴더)로 13개 언어 사본(/ko/, /ja/ … 폴더)을 만들어 언어마다 검색에 따로 잡히게 합니다(hreflang). 사본은 직접 고치지 마세요.
   - 끝나면 깨진 링크·없는 이미지가 있는지 검사해서 알려줍니다.
   - 파이썬 기본 기능만 씁니다(설치할 것 없음). 인터넷·AI 사용 안 함.
 
@@ -108,20 +109,55 @@ def read_seo(path):
 def page_url(name):
     return SITE if name == "index.html" else SITE + name
 
-def render_seo(name, text, seo):
-    """<title>, 설명, canonical, 공유 미리보기(og·twitter) 태그. 영어·한국어 둘 다 넣어 구글·네이버 모두 잡히게 합니다."""
+# ── 2-0. 언어별 주소 (검색 사이트가 언어마다 따로 찾을 수 있게) ─────────────
+# 영어는 맨 위 폴더(지금 주소 그대로), 다른 언어는 폴더에 사본을 만듭니다: /ko/Floor-Response-Spectrum.html, /ja/ …
+# 사본은 build.py 가 영어 페이지에서 통째로 만들어 덮어쓰므로 직접 고치지 마세요(원본 = 맨 위 폴더 .html).
+LANG_DIR = {"ko": "ko", "zh": "zh", "zt": "zh-tw", "ja": "ja", "es": "es", "fr": "fr", "de": "de", "vi": "vi",
+            "hi": "hi", "ar": "ar", "bn": "bn", "id": "id", "ms": "ms"}
+HREFLANG = {"en": "en", "ko": "ko", "zh": "zh-Hans", "zt": "zh-Hant", "ja": "ja", "es": "es", "fr": "fr", "de": "de",
+            "vi": "vi", "hi": "hi", "ar": "ar", "bn": "bn", "id": "id", "ms": "ms"}
+OG_LOCALE = {"en": "en_US", "ko": "ko_KR", "zh": "zh_CN", "zt": "zh_TW", "ja": "ja_JP", "es": "es_ES", "fr": "fr_FR",
+             "de": "de_DE", "vi": "vi_VN", "hi": "hi_IN", "ar": "ar_AR", "bn": "bn_BD", "id": "id_ID", "ms": "ms_MY"}
+
+def lang_url(name, lang="en"):
+    """페이지의 언어별 전체 주소"""
+    path = "" if name == "index.html" else name
+    return SITE + (LANG_DIR[lang] + "/" if lang != "en" else "") + path
+
+def read_i18n_seo():
+    """_common/seo-i18n.json: 한국어·영어 외 12개 언어 설명(desc)과 홈 제목(title). 미리 번역해 둔 고정 문구"""
+    import json
+    f = os.path.join(COMMON, "seo-i18n.json")
+    return json.load(open(f, encoding="utf-8")) if os.path.isfile(f) else {}
+
+def home_titles():
+    """홈 탭 제목: home/l10n.js 의 'Lee Sunghyung · Nuclear Equipment Seismic Qualification' 번역(화면에서 home.js 가 쓰는 것과 같게)"""
+    key = "Lee Sunghyung · Nuclear Equipment Seismic Qualification"
+    out = {"en": key, "ko": "이성형 · 원자력 기기 내진검증"}
+    f = os.path.join(ROOT, "home", "l10n.js")
+    if os.path.isfile(f):
+        js = open(f, encoding="utf-8").read()
+        for m in re.finditer(r"\n\s*(\w+): \{(.*)", js):
+            t = re.search(re.escape('"' + key + '": "') + r'([^"]*)"', m.group(2))
+            if t:
+                out.setdefault(m.group(1), t.group(1))
+    return out
+
+def render_seo(name, text, seo, lang="en"):
+    """<title>, 설명, canonical, 언어별 주소(hreflang), 공유 미리보기(og·twitter) 태그. 언어마다 그 언어 제목·설명만 넣습니다."""
     info, site = seo.get(name, {}), seo.get("사이트", {})
     a = lambda x: html.escape(x, quote=True)
     if name == "index.html":
-        en, ko = info.get("title-en", "Lee Sunghyung"), info.get("title-ko", "이성형")
-        title, og_title = f"Lee Sunghyung 이성형 | {en} · {ko}", f"{en} · {ko} | Lee Sunghyung"
+        title = HOME_TITLES.get(lang) or HOME_TITLES["en"]
+        og_title = title
     else:
-        h = re.search(r'<html[^>]*data-title-en="([^"]*)"[^>]*data-title-ko="([^"]*)"', text)
-        en = html.unescape(h.group(1)).replace(" · Lee Sunghyung", "") if h else name[:-5]
-        ko = html.unescape(h.group(2)).replace(" · 이성형", "") if h else en
-        both = en if en == ko else f"{en} · {ko}"
-        title, og_title = f"{both} | Lee Sunghyung 이성형", both
-    desc = " ".join(x for x in (info.get("en", ""), info.get("ko", "")) if x)
+        h = re.search(r'data-title-' + lang + r'="([^"]*)"', text) or re.search(r'data-title-en="([^"]*)"', text)
+        title = html.unescape(h.group(1)) if h else name[:-5]
+        og_title = re.sub(r" · (Lee Sunghyung|이성형)$", "", title)
+    if lang in ("en", "ko"):
+        desc = info.get(lang, "") or info.get("en", "")
+    else:
+        desc = I18N_SEO.get(lang, {}).get(name, {}).get("desc", "") or info.get("en", "")
     if not desc:
         print(f"  [경고] {name}: seo.txt 에 설명이 없습니다")
     img = "images/og/" + name[:-5] + ".jpg"
@@ -129,11 +165,14 @@ def render_seo(name, text, seo):
         img = "images/og/index.jpg"
     v = file_ver(img)
     img_url = SITE + img + (f"?v={v}" if v else "")
-    url = page_url(name)
+    url = lang_url(name, lang)
     out = [f"<title>{html.escape(title, quote=False)}</title>",
            f'<meta name="description" content="{a(desc)}">',
-           f'<link rel="canonical" href="{url}">',
-           f'<meta property="og:type" content="{"website" if name == "index.html" else "article"}">',
+           f'<link rel="canonical" href="{url}">']
+    # 언어별 주소: 같은 글의 다른 언어 판을 검색 사이트에 알려줌 (언어 메뉴도 이 목록으로 해당 주소로 이동)
+    out.append("".join(f'<link rel="alternate" hreflang="{HREFLANG[l]}" data-l="{l}" href="{lang_url(name, l)}">' for l in LANG_ORDER if l in LANGS)
+               + f'<link rel="alternate" hreflang="x-default" href="{lang_url(name)}">')
+    out += [f'<meta property="og:type" content="{"website" if name == "index.html" else "article"}">',
            '<meta property="og:site_name" content="Lee Sunghyung · 이성형">',
            f'<meta property="og:title" content="{a(og_title)}">',
            f'<meta property="og:description" content="{a(desc)}">',
@@ -141,10 +180,10 @@ def render_seo(name, text, seo):
            f'<meta property="og:image" content="{img_url}">',
            '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">',
            f'<meta property="og:image:alt" content="{a(og_title)}">',
-           '<meta property="og:locale" content="en_US">' + "".join(f'<meta property="og:locale:alternate" content="{c}">' for c in ("ko_KR", "zh_CN", "ja_JP", "es_ES", "fr_FR", "de_DE", "vi_VN", "hi_IN", "ar_AR")),
+           f'<meta property="og:locale" content="{OG_LOCALE[lang]}">' + "".join(f'<meta property="og:locale:alternate" content="{OG_LOCALE[l]}">' for l in LANG_ORDER if l in LANGS and l != lang),
            '<meta name="twitter:card" content="summary_large_image">']
     if site.get("goatcounter"):
-        # 방문자 수 집계 (GoatCounter). 쿠키를 쓰지 않고, 같은 페이지의 ?lang= 주소는 canonical 주소 하나로 묶여 집계됩니다
+        # 방문자 수 집계 (GoatCounter). 쿠키를 쓰지 않고, canonical 주소(언어별 주소) 단위로 집계됩니다
         out.append(f'<script data-goatcounter="https://{a(site["goatcounter"])}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>')
         out.append('<script src="home/visits.js" defer></script>')   # 바닥글에 오늘·전체 방문자 수 표시
     if site.get("adsense"):
@@ -153,17 +192,26 @@ def render_seo(name, text, seo):
         pub = a(site["adsense"])
         out.append(f'<meta name="google-adsense-account" content="{pub}">')
         out.append(f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={pub}" crossorigin="anonymous"></script>')
-    if name == "index.html":
+    if name == "index.html" and lang == "en":
         if site.get("google"):
             out.append(f'<meta name="google-site-verification" content="{a(site["google"])}">')
         if site.get("naver"):
             out.append(f'<meta name="naver-site-verification" content="{a(site["naver"])}">')
+        if site.get("bing"):
+            out.append(f'<meta name="msvalidate.01" content="{a(site["bing"])}">')
+    if name == "index.html":
         out.append('<script type="application/ld+json">{"@context":"https://schema.org","@graph":['
-                   '{"@type":"WebSite","name":"Lee Sunghyung","alternateName":"이성형","url":"' + SITE + '","inLanguage":["en","ko"]},'
+                   '{"@type":"WebSite","name":"Lee Sunghyung","alternateName":"이성형","url":"' + SITE + '","inLanguage":' + json_list([HREFLANG[l] for l in LANG_ORDER if l in LANGS]) + '},'
                    '{"@type":"Person","name":"Lee Sunghyung","alternateName":"이성형","url":"' + SITE + '",'
                    '"jobTitle":"Seismic Qualification Engineer","knowsAbout":["Seismic qualification of nuclear equipment","Floor response spectrum","ANSYS","Python"],'
                    '"sameAs":["https://github.com/Mandylee05"]}]}</script>')
     return "\n" + "\n".join(out) + "\n"
+
+HOME_TITLES, I18N_SEO = {}, {}
+
+def json_list(xs):
+    import json
+    return json.dumps(xs, ensure_ascii=False)
 
 SEO_START = "<!-- [검색·공유 시작] 이 사이는 _common/seo.txt 로 build.py 가 자동으로 채웁니다. 직접 고치지 마세요 -->"
 SEO_END = "<!-- [검색·공유 끝] -->"
@@ -260,6 +308,75 @@ def apply_lang(text, name):
         print(f"  [경고] {name}: 언어 칸({n1})·언어 스크립트({n2})를 못 찾음")
     return text
 
+# ── 2-5. 언어별 사본 만들기 (/ko/…, /ja/… ) ───────────────────────────
+def render_lang_boot_fixed(lang):
+    """언어 폴더 사본: 주소의 언어로 고정 (검색에서 들어온 사람·검색 로봇 모두 그 언어로 봄)"""
+    t = "var t=h.getAttribute('data-title-" + lang + "');if(t)document.title=t;" 
+    return ("<script>/* 언어: 이 페이지는 언어 폴더 사본이라 언어가 정해져 있습니다. build.py 가 만듭니다 */"
+            "(function(){var h=document.documentElement;h.lang='" + lang + "';h.dir='" + ("rtl" if lang == "ar" else "ltr") + "';" + t + "})();</script>")
+
+def make_copy(text, name, lang, seo, page_names):
+    """영어 페이지(완성본)에서 언어 사본을 만듭니다.
+    - <base href="../"> 로 그림·스크립트·웹앱 주소는 맨 위 폴더 것을 그대로 씀
+    - 사이트 안 페이지 링크(메뉴·다음 버튼 등)는 같은 언어 폴더로, 페이지 안 #목차 링크는 이 페이지로"""
+    d = LANG_DIR[lang] + "/"
+    here = d + ("" if name == "index.html" else name)
+    text = re.sub(r'<html lang="en"', f'<html lang="{lang}"' + (' dir="rtl"' if lang == "ar" else "") + f' data-lp="{d}"', text, count=1)
+    text = re.sub(r'(<meta charset="[^"]*">)', r'\1<base href="../">', text, count=1)
+    text = replace_region(text, "검색·공유", render_seo(name, text, seo, lang), name)
+    text = re.sub(r'<script>/\* 언어: [^\n]*?</script>', lambda m: render_lang_boot_fixed(lang), text, count=1)
+    def fix(m):
+        h = m.group(2)
+        if h.startswith("#"):
+            h = here + h
+        else:
+            mm = re.match(r'^(?:\./|index\.html)?((?:\?[^"#]*)?(?:#[^"]*)?)$', h)
+            if mm:
+                h = d + mm.group(1)
+            else:
+                mm = re.match(r'^([\w-]+\.html)([?#][^"]*)?$', h)
+                if mm and mm.group(1) in page_names:
+                    h = d + h
+        return m.group(1) + h + '"'
+    text = re.sub(r'(<a\b[^>]*?\shref=")([^"]*)"', fix, text)
+    return text
+
+def write_copies(pages, seo):
+    names = {os.path.basename(p) for p in pages}
+    made = 0
+    for p in pages:
+        name = os.path.basename(p)
+        text = open(p, encoding="utf-8").read()
+        if 'http-equiv="refresh"' in text:
+            continue
+        for l in LANGS:
+            if l == "en":
+                continue
+            out = os.path.join(ROOT, LANG_DIR[l], name)
+            new = make_copy(text, name, l, seo, names)
+            old = open(out, encoding="utf-8", newline="").read() if os.path.isfile(out) else None
+            if new != old:
+                os.makedirs(os.path.dirname(out), exist_ok=True)
+                open(out, "w", encoding="utf-8", newline="").write(new)
+                made += 1
+    print(f"언어별 사본: {len(LANGS) - 1}개 언어, {made}개 갱신")
+
+def fix_old_ko(pages):
+    """예전 한국어 주소(KO-….html)는 새 한국어 주소(/ko/…)로 넘겨줌"""
+    for p in glob.glob(os.path.join(ROOT, "KO-*.html")):
+        text = open(p, encoding="utf-8").read()
+        m = re.search(r'url=(?:\./|ko/)?([\w-]*\.html|)(?:\?lang=ko)?"', text)
+        if not m:
+            continue
+        target = "ko/" + m.group(1)
+        full = SITE + target
+        new = re.sub(r'url=[^"]*"', f'url={target}"', text)
+        new = re.sub(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{full}">', new)
+        new = re.sub(r"location\.replace\('[^']*'", f"location.replace('{target}'", new)
+        new = re.sub(r'<a href="[^"]*">', f'<a href="{target}">', new)
+        if new != text:
+            open(p, "w", encoding="utf-8", newline="").write(new)
+
 # ── 2-2. sitemap.xml (검색 사이트가 읽는 페이지 목록) ───────────────
 def git_date(path):
     try:
@@ -281,11 +398,12 @@ def write_sitemap(pages):
         if 'http-equiv="refresh"' in text:   # 예전 주소를 넘겨주는 짧은 파일은 넣지 않음
             continue
         d = git_date(p) or old_dates.get(page_url(name))   # git 이 없는 PC에서는 예전 날짜 유지
-        rows.append((0 if name == "index.html" else 1, name,
-                     f"  <url><loc>{page_url(name)}</loc>" + (f"<lastmod>{d}</lastmod>" if d else "") + "</url>"))
+        for k, l in enumerate(l for l in LANG_ORDER if l in LANGS):   # 언어별 주소 모두
+            rows.append((0 if name == "index.html" else 1, name, k,
+                         f"  <url><loc>{lang_url(name, l)}</loc>" + (f"<lastmod>{d}</lastmod>" if d else "") + "</url>"))
     xml = ('<?xml version="1.0" encoding="UTF-8"?>\n'
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-           + "\n".join(r[2] for r in sorted(rows)) + "\n</urlset>\n")
+           + "\n".join(r[3] for r in sorted(rows)) + "\n</urlset>\n")
     if old != xml:
         open(path, "w", encoding="utf-8", newline="\n").write(xml)
     print(f"sitemap.xml: 페이지 {len(rows)}개")
@@ -313,6 +431,7 @@ def main():
     pages = sorted(p for p in glob.glob(os.path.join(ROOT, "*.html")) if os.path.basename(p) not in SKIP)
     version_css()   # css 안 그림 주소 먼저 (css 지문이 이걸 반영하도록)
     seo = read_seo(os.path.join(COMMON, "seo.txt"))
+    HOME_TITLES.update(home_titles()); I18N_SEO.update(read_i18n_seo())
     changed = 0
     for p in pages:
         name = os.path.basename(p)
@@ -338,6 +457,8 @@ def main():
                 f.write(new)
             changed += 1
     print(f"페이지 {len(pages)}개 확인, {changed}개 갱신")
+    fix_old_ko(pages)
+    write_copies(pages, seo)
     write_sitemap(pages)
     check_links(pages)
 
