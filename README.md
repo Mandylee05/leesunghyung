@@ -55,6 +55,14 @@ python build.py
 - 바닥글에 오늘(한국 시간)·전체 방문자 수가 나옵니다(`home/visits.js`, GoatCounter 설정 "Allow adding visitor counts" 켜져 있어야 함, 숫자는 최대 4시간 늦게 반영).
 - 통계는 `https://계정이름.goatcounter.com` 에서 로그인해서 봅니다(휴대폰 브라우저도 됨). `?lang=` 언어 주소는 같은 페이지로 묶여 집계됩니다.
 
+## 광고 (Google AdSense)
+
+- 게시자 ID는 `_common/seo.txt` `[사이트]` 의 `adsense = ca-pub-…` 에 있고, `python build.py` 를 실행하면 모든 페이지 `<head>` 에 애드센스 소유권 표시(meta)와 광고 코드가 들어갑니다. 비우면 광고 코드를 모두 뺍니다.
+- 이 코드만으로는 광고가 보이지 않습니다. 애드센스 화면에서 '자동 광고'를 켜거나, 광고 단위 코드를 페이지에 넣은 곳에만 광고가 나옵니다.
+- `ads.txt`(맨 위 폴더)에 같은 게시자 ID가 있어야 합니다. `leesunghyung.com/ads.txt` 는 GitHub Pages가 `www.leesunghyung.com/ads.txt` 로 넘겨줍니다.
+- 개인정보처리방침은 `Privacy.html`(10개 언어)이고, 모든 페이지 바닥글 © 옆에 링크가 있습니다. 내용 원본·생성기는 프로젝트 파일 `site-conversion/privacy_gen.py` 입니다.
+- 유럽(EEA·영국·스위스) 방문자 동의 창은 애드센스 화면 [개인 정보 보호 및 메시지 → 유럽 규정] 에서 만듭니다(사이트 코드 변경 없음, 개인정보처리방침 주소 = `https://www.leesunghyung.com/Privacy.html`).
+
 ## 언어 (10개)
 
 - 사이트 언어는 영어(en, 기본), 한국어(ko), 중국어 간체(zh), 일본어(ja), 스페인어(es), 프랑스어(fr), 독일어(de), 베트남어(vi), 힌디어(hi), 아랍어(ar)입니다.
