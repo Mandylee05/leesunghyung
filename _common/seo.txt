@@ -11,7 +11,7 @@
 [사이트]
 # 검색 등록 확인 코드. Google Search Console·네이버 서치어드바이저에서 'HTML 태그' 방식으로 받은 content="…" 안의 값만 넣습니다.
 google = AiP6P-BFLetFOqZz2Pb9SvTgHwdfiy3A9sC11JWgEMw
-naver =
+naver = b19025415226cc5ef48fdcceda3042d08a72dada
 # Bing 웹마스터 확인 코드(msvalidate.01). 2026-12-12 구글 Search Console 가져오기로 등록해서 지금은 비워 둠
 bing =
 # 방문자 수 집계(GoatCounter, 무료·쿠키 없음). 계정 이름만 넣습니다 → https://계정이름.goatcounter.com 에서 통계 확인. 비우면 집계 안 함
