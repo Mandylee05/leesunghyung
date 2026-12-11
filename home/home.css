@@ -109,7 +109,7 @@ body.menu .sheet{display:block}
  .top{position:sticky;top:8px;z-index:50!important;height:54px;padding:0 8px 0 12px;gap:8px}
  .search,.zoom,.track,.side .stat{display:none}
  .mbtn{display:grid}.lang{margin-left:auto}
- .hello{background:none;border:0;box-shadow:none;backdrop-filter:none;padding:10px 6px 0;max-width:640px}
+ .hello{background:none;border:0;box-shadow:none;backdrop-filter:none;padding:10px 6px 0;max-width:none}
  .hello h1{font-size:clamp(28px,6.4vw,42px)}
  #v3d{position:relative;inset:auto;height:min(64vh,620px);min-height:340px;border-radius:20px;overflow:hidden;box-shadow:0 14px 40px -22px #1b2b4a80;border:1px solid #fff}
  .sov{display:block}
