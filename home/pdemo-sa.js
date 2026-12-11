@@ -6,7 +6,7 @@
    1·2·3단계의 단자유도 진동자와 모드 흔들림은 보기 쉽게 크게, 느리게(표시용 진동수) 그렸습니다. */
 (function () {
   const P = window.PDEMO; if (!P) return;
-  const W = 1200, H = 720, T_END = 66, G = 9.81;
+  const W = 1200, H = 720, T_END = 66, G = 9.81, BWID = 540;
   /* 장면 안 글자 14개 언어 (영어 원문 → 언어별). 공학 용어·식은 영어 그대로 */
   const TX = {"relative displacement": {"zt": "相對位移", "bn": "আপেক্ষিক সরণ", "id": "perpindahan relatif", "ms": "anjakan relatif", "zh": "相对位移", "ja": "相対変位", "es": "desplazamiento relativo", "fr": "déplacement relatif", "de": "Relativverschiebung", "vi": "chuyển vị tương đối", "hi": "सापेक्ष विस्थापन", "ar": "الإزاحة النسبية"}, "pull and release": {"zt": "拉動後放手", "bn": "টেনে ছেড়ে দেওয়া", "id": "tarik dan lepas", "ms": "tarik dan lepas", "zh": "拉动后松手", "ja": "引いて放す", "es": "tirar y soltar", "fr": "tirer et lâcher", "de": "auslenken und loslassen", "vi": "kéo rồi thả", "hi": "खींचकर छोड़ना", "ar": "اسحب ثم اترك"}, "Cabinet 550 kg": {"zt": "機櫃 550 kg", "bn": "ক্যাবিনেট 550 kg", "id": "Kabinet 550 kg", "ms": "Kabinet 550 kg", "zh": "机柜 550 kg", "ja": "キャビネット 550 kg", "es": "Armario 550 kg", "fr": "Armoire 550 kg", "de": "Schrank 550 kg", "vi": "Tủ 550 kg", "hi": "कैबिनेट 550 kg", "ar": "خزانة 550 kg"}, "rigid": {"zt": "剛體", "bn": "অনমনীয়", "id": "kaku", "ms": "tegar", "zh": "刚体", "ja": "剛体", "es": "rígido", "fr": "rigide", "de": "starr", "vi": "cứng", "hi": "कठोर", "ar": "صلب"}, "Design FRS · SSE · Damping 3 %": {"zt": "設計 FRS · SSE · Damping 3 %", "bn": "ডিজাইন FRS · SSE · Damping 3 %", "id": "FRS desain · SSE · Damping 3 %", "ms": "FRS reka bentuk · SSE · Damping 3 %", "zh": "设计 FRS · SSE · Damping 3 %", "ja": "設計 FRS · SSE · Damping 3 %", "es": "FRS de diseño · SSE · Damping 3 %", "fr": "FRS de conception · SSE · Damping 3 %", "de": "Bemessungs-FRS · SSE · Damping 3 %", "vi": "FRS thiết kế · SSE · Damping 3 %", "hi": "डिज़ाइन FRS · SSE · Damping 3 %", "ar": "FRS التصميمي · SSE · Damping 3 %"}, "Base shear, X direction (N)": {"zt": "X 方向底部剪力 (N)", "bn": "X দিকের ভিত্তি শিয়ার (N)", "id": "Geser dasar, arah X (N)", "ms": "Ricih tapak, arah X (N)", "zh": "X 方向底部剪力 (N)", "ja": "X 方向の基部せん断力 (N)", "es": "Cortante en la base, dirección X (N)", "fr": "Effort tranchant à la base, direction X (N)", "de": "Fußschubkraft, X-Richtung (N)", "vi": "Lực cắt chân đế, phương X (N)", "hi": "आधार अपरूपण बल, X दिशा (N)", "ar": "قوة القص عند القاعدة، اتجاه X (N)"}, "X total": {"zt": "X 合計", "bn": "X মোট", "id": "Total X", "ms": "Jumlah X", "zh": "X 合计", "ja": "X 合計", "es": "Total X", "fr": "Total X", "de": "Summe X", "vi": "Tổng X", "hi": "X कुल", "ar": "مجموع X"}, "3 directions": {"zt": "三個方向", "bn": "তিন দিক", "id": "3 arah", "ms": "3 arah", "zh": "三个方向", "ja": "3方向", "es": "3 direcciones", "fr": "3 directions", "de": "3 Richtungen", "vi": "3 phương", "hi": "3 दिशाएँ", "ar": "3 اتجاهات"}, "each mode = independent SDOF": {"zt": "每個 Mode = 獨立的 SDOF", "bn": "প্রতিটি Mode = স্বাধীন SDOF", "id": "tiap Mode = SDOF mandiri", "ms": "setiap Mode = SDOF bebas", "zh": "每个 Mode = 独立的 SDOF", "ja": "モードごとに独立した SDOF", "es": "cada modo = SDOF independiente", "fr": "chaque mode = SDOF indépendant", "de": "jede Mode = unabhängiger SDOF", "vi": "mỗi Mode = SDOF độc lập", "hi": "हर Mode = स्वतंत्र SDOF", "ar": "كل Mode = SDOF مستقل"}, "no damping": {"zt": "無阻尼", "bn": "ড্যাম্পিং নেই", "id": "tanpa redaman", "ms": "tanpa redaman", "zh": "无阻尼", "ja": "減衰なし", "es": "sin amortiguamiento", "fr": "sans amortissement", "de": "ohne Dämpfung", "vi": "không cản", "hi": "अवमंदन नहीं", "ar": "بلا تخميد"}, "inertia force": {"zt": "慣性力", "bn": "জড়তা বল", "id": "gaya inersia", "ms": "daya inersia", "zh": "惯性力", "ja": "慣性力", "es": "fuerza de inercia", "fr": "force d’inertie", "de": "Trägheitskraft", "vi": "lực quán tính", "hi": "जड़त्व बल", "ar": "قوة القصور الذاتي"}, "floor": {"zt": "地板", "bn": "মেঝে", "id": "lantai", "ms": "lantai", "zh": "地面", "ja": "床", "es": "suelo", "fr": "sol", "de": "Boden", "vi": "sàn", "hi": "फ़र्श", "ar": "الأرضية"}, "mass m · spring k · damping c": {"zh": "质量 m · 弹簧 k · 阻尼 c", "zt": "質量 m · 彈簧 k · 阻尼 c", "ja": "質量 m · ばね k · 減衰 c", "es": "masa m · resorte k · amortiguamiento c", "fr": "masse m · ressort k · amortissement c", "de": "Masse m · Feder k · Dämpfung c", "vi": "khối lượng m · lò xo k · cản c", "hi": "द्रव्यमान m · स्प्रिंग k · डैम्पिंग c", "bn": "ভর m · স্প্রিং k · ড্যাম্পিং c", "id": "massa m · pegas k · redaman c", "ms": "jisim m · spring k · redaman c", "ar": "الكتلة m · النابض k · التخميد c"}, "Drag to rotate": {"zh": "拖动旋转", "zt": "拖曳旋轉", "ja": "ドラッグで回転", "es": "Arrastre para girar", "fr": "Faites glisser pour tourner", "de": "Zum Drehen ziehen", "vi": "Kéo để xoay", "hi": "घुमाने के लिए खींचें", "bn": "ঘোরাতে টানুন", "id": "Seret untuk memutar", "ms": "Seret untuk memutar", "ar": "اسحب للتدوير"}, "time →": {"zh": "时间 →", "zt": "時間 →", "ja": "時間 →", "es": "tiempo →", "fr": "temps →", "de": "Zeit →", "vi": "thời gian →", "hi": "समय →", "bn": "সময় →", "id": "waktu →", "ms": "masa →", "ar": "الزمن →"}};
   const KO = { 'relative displacement': '상대변위', 'pull and release': '당겼다 놓기', 'Cabinet 550 kg': '캐비닛 550 kg', 'rigid': '강체', 'Design FRS · SSE · Damping 3 %': '설계 FRS · SSE · Damping 3 %',
@@ -229,14 +229,58 @@
   const fmt = (v, lg) => { const s = Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ','); return lg === 'fr' ? s.replace(/,/g, ' ') : ['de', 'id', 'vi', 'es'].includes(lg) ? s.replace(/,/g, '.') : s };
   const dec = (v, n, lg) => { const s = v.toFixed(n); return ['de', 'fr', 'id', 'vi', 'es'].includes(lg) ? s.replace('.', ',') : s };
 
+  /* ---------- 칠판(식 유도): 화면 시각(새) ↔ 장면 시각(원래 66초) ----------
+     유도 구간(HOLD)마다 3D 장면은 느리게(rate) 흘러가고, 칠판에 식이 한 줄씩 쌓입니다 */
+  const HOLD = [[2.0, 13, .3], [11.0, 12.5, .3], [20.0, 13.5, .3], [31.9, 13, 0], [44.2, 12.5, .3]];
+  const HS = []; { let n = 0, o = 0; for (const [ho, d, r] of HOLD) { n += ho - o; HS.push(n); n += d; o = ho + r * d } }
+  const OT = tn => { let n = 0, o = 0; for (const [ho, d, r] of HOLD) { if (tn < n + ho - o) return o + tn - n; n += ho - o; o = ho; if (tn < n + d) return o + r * (tn - n); n += d; o += r * d } return o + tn - n };
+  const NT = to => { let n = 0, o = 0; for (const [ho, d, r] of HOLD) { if (to <= ho) return n + to - o; n += ho - o; o = ho; if (to <= ho + r * d && r > 0) return n + (to - ho) / r; n += d; o += r * d } return n + to - o };
+  const TT = 66 + HOLD.reduce((s, h) => s + h[1] * (1 - h[2]), 0);
+  /* 칠판 줄: [유도 번호(또는 null = 원래 시각), 나오는 시각, 메모(영어, 한국어), 토큰들, 옵션]
+     토큰 "id:글자" — 같은 id 는 앞줄에서 날아와 이동(이항·치환), 없던 id 는 새로 나타나고, 다음 줄에 없는 id 는 앞줄에서 지워집니다(빨간 줄)
+     글자 표기: _abc → 아래첨자, !sin → 바로 쓴 글자, *M* → 굵은 행렬, ~ → 띄어쓰기, br: → 줄바꿈 */
+  const SDOF = 'm:m xr:ẍ_rel p1:+ c:c xd:ẋ_rel p2:+ k:k x:x_rel eq:= mn:− m2:m xb:ẍ_base';
+  const MDOF = 'M:*M* xx:ẍ p1:+ C:*C* xd:ẋ p2:+ K:*K* x:x eq:= mn:− M2:*M* r:r xb:ẍ_base';
+  const BL = [
+    [0, .6, ['Forces on the mass (Newton\'s 2nd law)', '질량에 걸리는 힘 (Newton 제2법칙)'], 'm:m xa:ẍ_abs eq:= s1:− c:c xd:ẋ_rel s2:− k:k x:x_rel'],
+    [0, 3.0, ['Move the terms to the left', '이항'], 'm:m xa:ẍ_abs p1:+ c:c xd:ẋ_rel p2:+ k:k x:x_rel eq:= z:0'],
+    [0, 5.4, ['Substitute ẍ_abs = ẍ_rel + ẍ_base', '치환: ẍ_abs = ẍ_rel + ẍ_base'], 'm:m lp:( xr:ẍ_rel pb:+ xb:ẍ_base rp:) p1:+ c:c xd:ẋ_rel p2:+ k:k x:x_rel eq:= z:0'],
+    [0, 7.8, ['Expand', '전개'], 'm:m xr:ẍ_rel p1:+ c:c xd:ẋ_rel p2:+ k:k x:x_rel pb:+ m2:m xb:ẍ_base eq:= z:0'],
+    [0, 10.2, ['Move to the right: floor acceleration becomes a force', '이항: 바닥 가속도가 힘(관성력)이 됩니다'], SDOF, { box: 1 }],
+    [1, .6, ['Free vibration: c = 0, ẍ_base = 0', '자유진동: c = 0, ẍ_base = 0'], 'm:m xr:ẍ_rel p2:+ k:k x:x_rel eq:= z:0'],
+    [1, 3.0, ['Divide both sides by m', '양변 ÷ m'], 'xr:ẍ_rel p2:+ lp:( k:k sl:/ m:m rp:) x:x_rel eq:= z:0'],
+    [1, 5.4, ['Let k / m = ωₙ²', 'k / m = ωₙ² 로 둡니다'], 'xr:ẍ_rel p2:+ w2:ωₙ² x:x_rel eq:= z:0'],
+    [1, 7.8, ['Solution: it keeps swinging', '해: 같은 크기로 계속 흔들립니다'], 'x:x_rel eq:= A:A cs:!cos wt:ωₙt', { keep: 1 }],
+    [1, 10.2, ['Natural frequency and period', '고유진동수와 주기'], 'wn:ωₙ e1:= sq:√(k~/~m) cm:, fn:fₙ e2:= w3:ωₙ~/~2π cm2:, T:T e3:= iT:1~/~fₙ', { box: 1, keep: 1 }],
+    [2, .6, ['Back to the equation of motion', '다시 운동방정식에서'], SDOF, { fresh: 1 }],
+    [2, 3.2, ['Substitute c = 2ζωₙm, k = ωₙ²m', '치환: c = 2ζωₙm , k = ωₙ²m'], 'm:m xr:ẍ_rel p1:+ c2:2ζωₙ mc:m xd:ẋ_rel p2:+ k2:ωₙ² mk:m x:x_rel eq:= mn:− m2:m xb:ẍ_base'],
+    [2, 5.8, ['Divide both sides by m: standard form', '양변 ÷ m : 표준형'], 'xr:ẍ_rel p1:+ c2:2ζωₙ xd:ẋ_rel p2:+ k2:ωₙ² x:x_rel eq:= mn:− xb:ẍ_base', { box: 1 }],
+    [2, 8.6, ['Let x₁ = x_rel, x₂ = ẋ_rel: first-order system', 'x₁ = x_rel , x₂ = ẋ_rel 로 치환: 1차 연립식'], 'd1:ẋ₁ e1:= x2a:x₂ br: d2:ẋ₂ eq:= n1:− c2:2ζωₙ x2:x₂ n2:− k2:ωₙ² x1:x₁ mn:− xb:ẍ_base'],
+    [null, 25.0, ['MDOF: m, c, k become matrices M, C, K', '다자유도: m, c, k → 행렬 M, C, K'], MDOF, { fresh: 1, box: 1 }],
+    [3, .6, ['Free vibration: C = 0, ẍ_base = 0', '자유진동: C = 0, ẍ_base = 0'], 'M:*M* xx:ẍ p2:+ K:*K* x:x eq:= z:0'],
+    [3, 3.0, ['Substitute x = φ sin ωt (ẍ = −ω² φ sin ωt)', 'x = φ sin ωt 대입 (ẍ = −ω² φ sin ωt)'], 'nw:− w2:ω² M:*M* ph1:φ sn1:!sin~ωt p2:+ K:*K* ph2:φ sn2:!sin~ωt eq:= z:0'],
+    [3, 5.6, ['Factor out, divide by sin ωt: eigenvalue problem', '묶고 sin ωt 로 나누기: 고유치 문제'], 'lp:( K:*K* nw2:− w2:ω² M:*M* rp:) ph1:φ eq:= z:0', { box: 1 }],
+    [3, 8.2, ['For φ ≠ 0', 'φ ≠ 0 이려면'], 'dt:!det lp:( K:*K* nw2:− w2:ω² M:*M* rp:) eq:= z:0 ar:→ ws:ω₁,~ω₂,~ω₃,~ω₄'],
+    [4, .6, ['Back to the MDOF equation', '다시 다자유도 식에서'], MDOF, { fresh: 1 }],
+    [4, 3.0, ['Substitute x = Σ φⱼ qⱼ (modal coordinates)', 'x = Σ φⱼ qⱼ 대입 (모드 좌표)'], 'M:*M* s1:Σφⱼq̈ⱼ p1:+ C:*C* s2:Σφⱼq̇ⱼ p2:+ K:*K* s3:Σφⱼqⱼ eq:= mn:− M2:*M* r:r xb:ẍ_base'],
+    [4, 5.6, ['Multiply by φᵢᵀ (orthogonality: terms with j ≠ i = 0)', '앞에 φᵢᵀ 곱하기 (직교성: j ≠ i 항 = 0)'], 't1:φᵢᵀ M:*M* f1:φᵢ q1:q̈ᵢ p1:+ t2:φᵢᵀ C:*C* f2:φᵢ q2:q̇ᵢ p2:+ t3:φᵢᵀ K:*K* f3:φᵢ q3:qᵢ br: eq:= mn:− t4:φᵢᵀ M2:*M* r:r xb:ẍ_base'],
+    [4, 8.2, ['Divide by φᵢᵀMφᵢ: an independent SDOF for each mode', '÷ φᵢᵀMφᵢ : 모드마다 독립된 SDOF'], 'q1:q̈ᵢ p1:+ cz:2ζωᵢ q2:q̇ᵢ p2:+ kw:ωᵢ² q3:qᵢ eq:= mn:− G:Γᵢ xb:ẍ_base', { box: 1 }],
+    [4, 10.4, ['Participation factor and effective mass', '참여계수와 Effective Mass'], 'G:Γᵢ e1:= gn:φᵢᵀ*M*r~/~φᵢᵀ*M*φᵢ cm:, me:M_eff,i e2:= g2:Γᵢ²~φᵢᵀ*M*φᵢ'],
+  ].map(([d, at, note, s, o = {}]) => ({ t: d === null ? NT(at) : HS[d] + at, note, toks: s.split(' ').map(w => { const i = w.indexOf(':'); return { id: w.slice(0, i), h: w.slice(i + 1) } }), ...o }));
+  const BV = tn => { const e3 = HS[3] + HOLD[3][1], e4 = HS[4] + HOLD[4][1]; return ss((tn - 1.2) / .8) * (1 - ss((tn - e3 - .2) / .9)) + ss((tn - NT(42.4)) / .9) * (1 - ss((tn - e4 - .2) / .9)) };
+  const tokHtml = h => h.replace(/~/g, '&nbsp;').replace(/\*([^*]+)\*/g, '<span class="mb">$1</span>').replace(/^!(.*)$/, '<span class="up">$1</span>').replace(/_([^<]+)$/, '<sub>$1</sub>');
+  const noteHtml = s => s.replace(/_(abs|rel|base)/g, '<sub>$1</sub>');
+
   P.register('sa', function (P) {
-    const lang = P.lang(), L = en => lang === 'ar' ? '<bdi dir="rtl">' + TL(en, lang) + '</bdi>' : TL(en, lang), c = calc(), S = scene3(), T3 = S.T3;
+    const lang = P.lang(), L = (en, ko) => { const v = ko && lang === 'ko' ? ko : TL(en, lang); return lang === 'ar' ? '<bdi dir="rtl">' + v + '</bdi>' : v }, c = calc(), S = scene3(), T3 = S.T3;
     drawBoard(lang);
     const M = c.modes;
     let gui0, k0 = 0, eqs, lbs = {}, bars;
     const barRow = (id, lab, v, col) => `<div class="sa-br" data-b="${id}"><span>${lab}</span><i><b style="background:${col}"></b></i><em>${fmt(v, lang)} N</em></div>`;
     const html = () => `
       <div class="fxv"></div>
+      <div class="sa-bd" dir="ltr"><div class="sa-bw"><div class="sa-bi">${BL.map((l, k) => `<div class="sa-nt" data-k="${k}">${noteHtml(L(l.note[0], l.note[1]))}</div><div class="sa-bx" data-k="${k}"></div>` + l.toks.filter(o => o.id !== 'br').map(o => `<span class="sa-tk" data-k="${k}" data-id="${o.id}">${tokHtml(o.h)}</span>`).join('')).join('')}</div></div></div>
+      <div class="sa-bm" dir="ltr"></div>
       ${EQ.map((e, i) => `<div class="sa-eq" dir="ltr" data-i="${i}"><div>${e[2]}</div><small>${e[3].replace('{rd}', L('relative displacement'))}</small></div>`).join('')}
       <div class="fxc sa-info" data-i="0"><b>SDOF</b><p>${L('mass m · spring k · damping c')}</p></div>
       <div class="fxc sa-info" data-i="1"><b>4-DOF · ${dec(c.Mt, 0, lang)} kg</b><p>m = 250 · 120 · 100 · 80 kg</p><p>k = 2.5E7 · 1.2E6 · 8.0E5 · 5.0E5 N/m</p></div>
@@ -258,17 +302,58 @@
       ${M.map((m, i) => `<div class="sa-lb sa" data-l="sa${i}" style="--c:${['#5c9e70', '#3f6fb5', '#e07b39', '#c8553d'][i]}"><b>${dec(m.sa, 2, lang)} g</b>${m.rigid ? ' <span>' + L('rigid') + '</span>' : ''}<em>${fmt(m.F, lang)} N</em></div>`).join('')}
       <div class="sa-lb chip" data-l="ind">${L('each mode = independent SDOF')}</div>
       <button type="button" class="fx-home" aria-label="Reset view">⌂</button><div class="fx-hint">⟲ ${L('Drag to rotate')}</div>`;
+    /* 칠판 배치: 줄마다 토큰 위치를 숨은 칸에서 재고(글꼴 그대로), 그리기는 위치만 옮김 */
+    let BD = null;
+    function boardInit(gui) {
+      BD = { el: gui.querySelector('.sa-bd'), inner: gui.querySelector('.sa-bi'), meas: gui.querySelector('.sa-bm'), tk: [], nt: [], bx: [], L: [] };
+      gui.querySelectorAll('.sa-tk').forEach(e => { const k = +e.dataset.k; (BD.tk[k] = BD.tk[k] || {})[e.dataset.id] = e });
+      gui.querySelectorAll('.sa-nt').forEach(e => BD.nt[+e.dataset.k] = e); gui.querySelectorAll('.sa-bx').forEach(e => BD.bx[+e.dataset.k] = e);
+      boardMeasure();
+    }
+    function boardMeasure() {
+      const m = BD.meas; m.innerHTML = BL.map(l => '<div class="ml">' + l.toks.reduce((a, o) => { if (o.id === 'br') a.push([]); else a[a.length - 1].push(o); return a }, [[]])
+        .map(r => '<div class="mr">' + r.map(o => `<span class="sa-tk" data-id="${o.id}">${tokHtml(o.h)}</span>`).join('') + '</div>').join('') + '</div>').join('');
+      const IW = BWID - 34, NH = 24, GAP = 16; let y = 6;
+      [...m.querySelectorAll('.ml')].forEach((ml, k) => {
+        const rows = [...ml.querySelectorAll('.mr')], rw = Math.max(...rows.map(r => r.scrollWidth)), sc = Math.min(1, IW / rw), pos = {};
+        let ry = 0; rows.forEach(r => { r.querySelectorAll('.sa-tk').forEach(e => pos[e.dataset.id] = [e.offsetLeft * sc, y + NH + (ry + e.offsetTop) * sc]); ry += r.offsetHeight });
+        const h = NH + ry * sc; BD.L[k] = { y, h, pos, sc, w: rw * sc, eh: ry * sc }; y += h + GAP;
+      });
+    }
+    function boardDraw(tn, bv) {
+      if (!BD) return; const { el, inner } = BD, on = (e, v) => { e.style.opacity = v; e.style.visibility = v > .01 ? 'visible' : 'hidden' };
+      on(el, bv); el.style.transform = `translateX(${-(1 - bv) * 60}px)`; if (bv < .01) return;
+      const WH = el.clientHeight - 28; let c = -1; BL.forEach((l, k) => { if (tn >= l.t) c = k });
+      const S_ = k => k < 0 ? 0 : Math.max(0, BD.L[k].y + BD.L[k].h - WH + 8);
+      const uc = c < 0 ? 0 : ss((tn - BL[c].t) / 1.1); inner.style.transform = `translateY(${-lerp(S_(c - 1), S_(c), uc)}px)`;
+      BL.forEach((l, k) => {
+        const G = BD.L[k], vis = tn >= l.t - .01, u = ss((tn - l.t) / 1.1), nx = BL[k + 1], dn = nx && tn >= nx.t ? ss((tn - nx.t) / .8) : 0;
+        const src = k > 0 && !l.fresh ? BD.L[k - 1] : null, dim = 1 - .55 * dn;
+        on(BD.nt[k], vis ? u * dim : 0); BD.nt[k].style.transform = `translateY(${G.y}px)`;
+        const bx = BD.bx[k]; on(bx, vis && l.box ? ss((tn - l.t - 1) / .5) * dim : 0);
+        if (l.box) { bx.style.transform = `translate(-7px,${G.y + 24 - 4}px)`; bx.style.width = Math.min(G.w + 14, BWID - 50) + 'px'; bx.style.height = (G.eh + 8) + 'px' }
+        for (const o of l.toks) { if (o.id === 'br') continue;
+          const e = BD.tk[k][o.id], p = G.pos[o.id], f = src && src.pos[o.id];
+          if (!vis) { on(e, 0); continue }
+          const x = f ? lerp(f[0], p[0], u) : p[0], y = f ? lerp(f[1], p[1], u) : p[1] + 10 * (1 - u), sc = f ? lerp(src.sc, G.sc, u) : G.sc;
+          const gone = nx && !nx.fresh && !nx.keep && dn > .02 && !nx.toks.some(q => q.id === o.id);
+          e.style.transform = `translate(${x}px,${y}px) scale(${sc})`; on(e, (f ? 1 : u) * dim * (gone ? 1 - .25 * dn : 1));
+          e.classList.toggle('mv', !!f && u < .999 && Math.hypot(f[0] - p[0], f[1] - p[1] - (G.y - src.y)) > 6); e.classList.toggle('nw', !f && !l.fresh && u < .999 && k > 0); e.classList.toggle('x', gone);
+        }
+      });
+    }
     function mount(gui) {
       gui0 = gui; gui.querySelector('.fxv').appendChild(R.domElement);
       gui.querySelector('.fx-home').onclick = e => { e.stopPropagation(); UA.ty = UA.tp = 0; UA.redraw && UA.redraw() };
-      eqs = [...gui.querySelectorAll('.sa-eq')]; gui.querySelectorAll('.sa-lb').forEach(e => lbs[e.dataset.l] = e); bars = gui.querySelector('.sa-bars');
+      eqs = [...gui.querySelectorAll('.sa-eq')]; boardInit(gui); document.fonts && document.fonts.ready.then(() => { boardMeasure(); render(lastT) });
+      gui.querySelectorAll('.sa-lb').forEach(e => lbs[e.dataset.l] = e); bars = gui.querySelector('.sa-bars');
     }
     const V3 = new T3.Vector3(), proj = (x, y, z) => { V3.set(x, y, z).project(S.cam); return [(V3.x + 1) / 2 * W, (1 - V3.y) / 2 * H] };
     let lastT = 0, rq = 0;
     UA.redraw = () => { if (!rq) rq = requestAnimationFrame(() => { rq = 0; render(lastT); if (Math.abs(UA.ty - UA.yaw) + Math.abs(UA.tp - UA.pit) > 1e-3) UA.redraw() }) };
     const vis = (o, v) => { o.visible = v > .01; if (o.material) { o.material.opacity = v } };
     function render(t) {
-      lastT = t;
+      lastT = t; const tn = t; t = OT(tn); const bv = BV(tn);
       const k = (gui0.getBoundingClientRect().width / W) * (window.devicePixelRatio || 1), pr = Math.max(.6, Math.min(2, k));
       if (Math.abs(pr - k0) > .08) { k0 = pr; R.setPixelRatio(pr); R.setSize(W, H, false) }
       const LB = [];   // [이름, x, y, z, 보이기, dx, dy]
@@ -361,13 +446,15 @@
       { const v = ss((t - 47.6) / 1); S.board.visible = v > .01; S.bmat.opacity = v; S.crv.material.opacity = v; S.zmat.opacity = .1 * v * ss((t - 54.6) / .6) + .04 * v }
       /* 카메라 */
       const cm = camAt(t); UA.yaw += (UA.ty - UA.yaw) * .25; UA.pit += (UA.tp - UA.pit) * .25; if (Math.abs(UA.ty - UA.yaw) + Math.abs(UA.tp - UA.pit) < 1e-3) { UA.yaw = UA.ty; UA.pit = UA.tp }
-      { const q = [cm[0][1], cm[1][1], cm[2][1]], v = [cm[0][0] - q[0], cm[1][0] - q[1], cm[2][0] - q[2]], r = Math.hypot(...v), az = Math.atan2(v[0], v[2]) + UA.yaw, el = Math.min(1.25, Math.max(.03, Math.asin(v[1] / r) + UA.pit));
+      { const q = [cm[0][1], cm[1][1], cm[2][1]], v = [cm[0][0] - q[0], cm[1][0] - q[1], cm[2][0] - q[2]], r = Math.hypot(...v) * (1 + bv * (t > 30.4 ? .62 + .1 * ss((t - 42.4) / 1) : .42)), az = Math.atan2(v[0], v[2]) + UA.yaw, el = Math.min(1.25, Math.max(.03, Math.asin(v[1] / r) + UA.pit));
         S.cam.position.set(q[0] + r * Math.cos(el) * Math.sin(az), q[1] + r * Math.sin(el), q[2] + r * Math.cos(el) * Math.cos(az)); S.cam.lookAt(q[0], q[1], q[2]) }
+      { const off = Math.round(bv * (BWID + 18) / 2); if (off > 0) S.cam.setViewOffset(W, H, -off, 0, W, H); else S.cam.clearViewOffset() }
       S.cam.updateMatrixWorld(); R.render(S.sc, S.cam);
       /* 겹침 글자 */
       const on = (e, v) => { e.style.opacity = v; e.style.visibility = v > .01 ? 'visible' : 'hidden' };
-      eqs.forEach((e, i) => { const [a, b] = EQ[i]; on(e, win(t, a + .25, b - .15, .45)) });
-      gui0.querySelectorAll('.sa-info').forEach(e => on(e, e.dataset.i === '0' ? win(t, .3, 6.8) : win(t, 25, 42.3)));
+      eqs.forEach((e, i) => { const [a, b] = EQ[i]; on(e, win(t, a + .25, b - .15, .45) * (1 - bv)) });
+      boardDraw(tn, bv);
+      gui0.querySelectorAll('.sa-info').forEach(e => on(e, (e.dataset.i === '0' ? win(t, .3, 6.8) : win(t, 25, 42.3)) * (1 - bv)));
       const shown = new Set();
       for (const [n, x, y, z, v, dx = 0, dy = 0] of LB) { const e = lbs[n]; if (!e) continue; shown.add(n); on(e, v); if (v > .01) { const p = proj(x, y, z); e.style.left = (p[0] + dx) + 'px'; e.style.top = (p[1] + dy) + 'px' } }
       for (const n in lbs) if (!shown.has(n)) on(lbs[n], 0);
@@ -378,8 +465,8 @@
         r.style.opacity = g > .01 ? 1 : .18; r.querySelector('b').style.width = (g * v / mx * 100) + '%'; r.querySelector('em').style.opacity = ss((t - bt[id] - .5) / .4) });
       on(bars.querySelector('.sa-dir'), ss((t - 63.4) / .5)); on(bars.querySelector('.sa-tot'), ss((t - 64.2) / .5));
       on(gui0.querySelector('.fx-home'), Math.abs(UA.ty) + Math.abs(UA.tp) > .02 ? 1 : 0);
-      on(gui0.querySelector('.fx-hint'), win(t, 2.5, 6) * (Math.abs(UA.ty) + Math.abs(UA.tp) > .02 ? 0 : 1));
+      on(gui0.querySelector('.fx-hint'), win(t, 2.5, 6) * (Math.abs(UA.ty) + Math.abs(UA.tp) > .02 ? 0 : 1)); gui0.querySelector('.fx-hint').style.left = (W / 2 + bv * (BWID + 18) / 2) + 'px'; gui0.querySelector('.fx-home').style.left = (W / 2 + bv * (BWID + 18) / 2) + 'px';
     }
-    return { W, H, T: T_END, poster: 64.6, html, mount, render, cursor: [[0, -60, -60]], clicks: [], keys: [] };
+    return { W, H, T: TT, poster: NT(64.6), html, mount, render, cursor: [[0, -60, -60]], clicks: [], keys: [] };
   });
 })();
