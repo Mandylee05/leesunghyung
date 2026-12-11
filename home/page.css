@@ -89,6 +89,8 @@ html[lang=ko] .sec p,html[lang=ko] .lead,html[lang=ko] ol.howto li{word-break:ke
 .lbx img{max-width:100%;max-height:100%;background:#fff;border-radius:10px;box-shadow:0 20px 60px #0008}
 @media(max-width:1100px){.steps{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:1024px){.shot{max-width:640px}.appframe iframe{height:2020px}}
+/* Coherence 웹앱: 높이는 앱이 내용에 맞춰 직접 조절(tools/coherence-calculator.html fit), 아래는 처음 값 */
+.appframe.coh iframe{height:760px}
 @media(max-width:700px){.steps{grid-template-columns:1fr}.hbtn .btn{flex:1 1 auto;justify-content:center}.eqs{grid-template-columns:1fr}.figs{grid-template-columns:1fr}ol.howto li{font-size:14.5px}.sec p.where{font-size:13.5px}}
 .tline{display:grid;gap:14px;margin-top:6px}.tline div{display:grid;grid-template-columns:90px 1fr;gap:14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff}
 .tline b{font:600 20px "Inter Tight";color:var(--ink)}.tline span{font-size:15px;line-height:1.65;color:#3f4851}
