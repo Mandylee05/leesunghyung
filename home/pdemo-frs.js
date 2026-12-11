@@ -16,29 +16,34 @@
   /* 시간표 (재생 초) */
   const TQ0 = 6, TQ1 = 34, TQ2 = 38, T_RAW0 = 38.4, T_RAW1 = 41.2, T_BR0 = 43, T_BR1 = 47.5, T_GR = 50, T_END = 58;
   const tau = t => t < TQ0 ? 0 : t < TQ1 ? (t - TQ0) * .5 : t < TQ2 ? 14 + (t - TQ1) * 1.5 : 20;
+  /* 30초 재생: 화면 시각(새) → 장면 시각(원래 58초 기준) 구간별 선형 변환 */
+  const TM = [[0, 0], [3, 6], [4, 9], [4.8, 10.6], [7.6, 13.4], [9, 15.6], [16.5, 34], [18, 38], [20, 41.2], [22.5, 47.5], [24, 50.5], [27.6, 55.2], [29, 58]];
+  const OT = t => { if (t <= 0) return 0; for (let i = 1; i < TM.length; i++) if (t <= TM[i][0]) { const [a0, b0] = TM[i - 1], [a1, b1] = TM[i]; return b0 + (b1 - b0) * (t - a0) / (a1 - a0) } return 58 };
+  const NT = o => { for (let i = 1; i < TM.length; i++) if (o <= TM[i][1]) { const [a0, b0] = TM[i - 1], [a1, b1] = TM[i]; return a0 + (a1 - a0) * (o - b0) / (b1 - b0) } return 29 };
 
   /* 진동자 하나의 스프링·댐퍼 조각 위치 (전단 변형: 높이 비율만큼 옆으로 밀림) */
   const _q = { v: null };
-  function oscDraw(S, j, x0, y0, off, H, r, sel) {
-    const T3 = S.T3; if (!_q.v) _q.v = { m: new T3.Matrix4(), q: new T3.Quaternion(), up: new T3.Vector3(0, 1, 0), d: new T3.Vector3(), p: new T3.Vector3(), s: new T3.Vector3() };
-    const V = _q.v; let n = j * S.NSEG;
+  function oscDraw(S, j, x0, y0, off, H, r, sel) { sdDraw(S.T3, S.sim, j * S.NSEG, S.NSEG, x0, y0, off, H, r, sel, 1) }
+  /* 스프링(지그재그)·댐퍼(피스톤) 한 쌍: 아래 (x0,y0) → 위 (x0+off, y0+H), k = 크기 배율 */
+  function sdDraw(T3, mesh, n0, NS, x0, y0, off, H, r, sel, k) {
+    if (!_q.v) _q.v = { m: new T3.Matrix4(), q: new T3.Quaternion(), up: new T3.Vector3(0, 1, 0), d: new T3.Vector3(), p: new T3.Vector3(), s: new T3.Vector3() };
+    const V = _q.v; let n = n0;
     let bx = 0; const P = (s, dx, z) => [x0 + bx + off * s + dx, y0 + H * s, z];
     const seg = (a, b, rr) => { V.d.set(b[0] - a[0], b[1] - a[1], b[2] - a[2]); const l = V.d.length() || 1e-4; V.d.multiplyScalar(1 / l);
       V.q.setFromUnitVectors(V.up, V.d); V.p.set((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2); V.s.set(rr || r, l + (rr || r) * .6, rr || r);
-      V.m.compose(V.p, V.q, V.s); S.sim.setMatrixAt(n++, V.m) };
-    if (!sel) { seg(P(0, 0, .5), P(1, 0, .5)); while (n < (j + 1) * S.NSEG) { V.m.makeScale(0, 0, 0); S.sim.setMatrixAt(n++, V.m) } return }
-    const zs = .5, zd = .5, xs = -.034, xd = .036, a = .022;
-    /* 스프링: 아래 짧은 선 → 지그재그 7번 → 위 짧은 선 */
+      V.m.compose(V.p, V.q, V.s); mesh.setMatrixAt(n++, V.m) };
+    const zc = k > 1 ? 0 : .5;
+    if (!sel) { seg(P(0, 0, zc), P(1, 0, zc)); while (n < n0 + NS) { V.m.makeScale(0, 0, 0); mesh.setMatrixAt(n++, V.m) } return }
+    const zs = zc, zd = zc, xs = -.034 * k, xd = .036 * k, a = .022 * k;
     bx = xs; let prev = P(0, 0, zs), q = P(.14, 0, zs); seg(prev, q); prev = q;
     for (let i = 1; i <= 7; i++) { const s = .14 + .66 * i / 8; q = P(s, (i % 2 ? 1 : -1) * a, zs); seg(prev, q); prev = q }
     q = P(.8, 0, zs); seg(prev, q); seg(q, P(1, 0, zs));
-    /* 댐퍼: 아래 막대 → 통(양옆·바닥) → 피스톤 판 → 위 막대 */
-    bx = xd; const w = .02; seg(P(0, 0, zd), P(.3, 0, zd)); seg(P(.3, -w, zd), P(.3, w, zd)); seg(P(.3, -w, zd), P(.66, -w, zd)); seg(P(.3, w, zd), P(.66, w, zd));
+    bx = xd; const w = .02 * k; seg(P(0, 0, zd), P(.3, 0, zd)); seg(P(.3, -w, zd), P(.3, w, zd)); seg(P(.3, -w, zd), P(.66, -w, zd)); seg(P(.3, w, zd), P(.66, w, zd));
     seg(P(.52, -w * .7, zd), P(.52, w * .7, zd), r * 1.3); seg(P(.52, 0, zd), P(1, 0, zd));
-    /* 위·아래 가로대 (질량·바닥에 연결) */
-    bx = 0; seg(P(1, xs - .01, .5), P(1, xd + .01, .5), r * 1.2); seg(P(0, xs - .01, .5), P(0, xd + .01, .5), r * 1.2);
-    while (n < (j + 1) * S.NSEG) { V.m.makeScale(0, 0, 0); S.sim.setMatrixAt(n++, V.m) }
+    bx = 0; seg(P(1, xs - .01 * k, zc), P(1, xd + .01 * k, zc), r * 1.2); seg(P(0, xs - .01 * k, zc), P(0, xd + .01 * k, zc), r * 1.2);
+    while (n < n0 + NS) { V.m.makeScale(0, 0, 0); mesh.setMatrixAt(n++, V.m) }
   }
+
 
   /* ---------- 계산 (한 번만) ---------- */
   let C = null;
@@ -175,6 +180,13 @@
       const sp = new T3.Sprite(new T3.SpriteMaterial({ map: t, depthTest: false, transparent: true })); sp.scale.set(sz * 2.67, sz, 1); sp.position.set(x, y, z); sp.renderOrder = 5; par.add(sp); return sp;
     };
     const mlab = [800, 800, 600].map((v, i) => label(v + ' t', 6.35, YS[i + 1] - .15, 0, .5, bld));
+    /* 건물 간단 모델(질량·스프링·댐퍼): 처음에 잠깐 건물 대신 보여 줌 */
+    const smod = new T3.Group(); site.add(smod); smod.visible = false;
+    const smat = new T3.MeshStandardMaterial({ color: 0x3e4a41, roughness: .6, transparent: true, opacity: 0 }), mmat = new T3.MeshStandardMaterial({ color: 0x7fa08a, roughness: .5, transparent: true, opacity: 0 });
+    const ssim = new T3.InstancedMesh(new T3.BoxGeometry(1, 1, 1), smat, 3 * 19); ssim.frustumCulled = false; smod.add(ssim);
+    const smass = [1, 2, 3].map(i => { const m = new T3.Mesh(new T3.BoxGeometry(2.4, .46, 1.3), mmat); m.position.set(0, YS[i], 0); m.castShadow = true; smod.add(m); return m });
+    const slab = [800, 800, 600].map((v, i) => label('m' + '₁₂₃'[i] + ' ' + v + ' t', -2.55, YS[i + 1], 0, .62, smod))
+      .concat([0, 1, 2].map(i => label('k' + '₁₂₃'[i] + ' · c' + '₁₂₃'[i], 1.55, (YS[i] + YS[i + 1]) / 2 + .1, 0, .58, smod)));
     /* 진동자(풍선) 81개: 받침 + 막대(스프링·감쇠) + 공(질량) */
     const osc = [];
     const ballG = new T3.SphereGeometry(.058, 16, 12), baseG = new T3.BoxGeometry(.11, .05, .1);
@@ -222,7 +234,7 @@
       const tl = new T3.Line(new T3.BufferGeometry().setFromPoints([new T3.Vector3(), new T3.Vector3()]), new T3.LineDashedMaterial({ color: 0x7d8a80, dashSize: .08, gapSize: .08, transparent: true, opacity: .7 }));
       sc.add(pl); sc.add(tl); waves.push({ j, x: X(FR[j]), m: band(X(FR[j]), C0.WMN[i], C0.WMX[i], cc), b0: base0(X(FR[j]), cc), pk, pl, tl }) });
     const win = band(XIN, C0.IMN, C0.IMX, new T3.Color(0xd6453d)), b0in = base0(XIN, 0xd6453d);
-    SC = { T3, sc, cam, sun, site, bld, slabs, cols, osc, sim, NSEG, board, bpl, bmat, bars, dots, lnRaw, lnBr, lnG, tex, mlab, bw, bh, bcx, bcy, waves, win, b0in };
+    SC = { T3, sc, cam, sun, site, bld, smod, smat, mmat, ssim, smass, slab, slabs, cols, osc, sim, NSEG, board, bpl, bmat, bars, dots, lnRaw, lnBr, lnG, tex, mlab, bw, bh, bcx, bcy, waves, win, b0in };
     return SC;
   }
   /* 리본 선: 점 [x,y] 목록 → 폭 w 삼각형 띠. dash = [선, 빈칸] 길이 */
@@ -265,7 +277,7 @@
 
   /* ---------- 카메라 (재생 초, 위치, 바라보는 곳) ---------- */
   /* 건물 전체 → 왼쪽 앞 위에서 비스듬히(파형이 뒤로 뻗는 모습) → 정면(파형이 그래프판에 겹쳐 보임) → 건물 전체 */
-  const CK = [[0, [10.5, 7.2, 20.5], [0, 4.4, 0]], [6, [8.4, 6.6, 21], [0, 4.4, 0]], [9.0, [8.4, 6.6, 21], [0, 4.4, 0]], [10.6, [.15, 7.35, 3.6], [-.25, 6.85, .5]], [13.4, [.05, 7.3, 3.45], [-.25, 6.85, .5]], [15.6, [10.4, 14.0, 7.6], [-1.1, 8.8, -4.1]],
+  const CK = [[0, [10.5, 7.2, 20.5], [0, 4.4, 0]], [1.5, [6.4, 5.6, 13.2], [0, 3.5, 0]], [5.0, [6.4, 5.6, 13.2], [0, 3.5, 0]], [6, [8.4, 6.6, 21], [0, 4.4, 0]], [9.0, [8.4, 6.6, 21], [0, 4.4, 0]], [10.6, [.15, 7.35, 3.6], [-.25, 6.85, .5]], [13.4, [.05, 7.3, 3.45], [-.25, 6.85, .5]], [15.6, [10.4, 14.0, 7.6], [-1.1, 8.8, -4.1]],
     [36.5, [9.2, 13.4, 8.8], [-1.1, 8.8, -4.1]], [41, [0, 11.8, 3.6], [0, 11.3, -9.4]], [55.2, [0, 11.8, 3.6], [0, 11.3, -9.4]], [58, [10.5, 7.2, 20.5], [0, 4.4, 0]]];
   function camAt(t) {
     for (let i = 0; i < CK.length - 1; i++) { const a = CK[i], b = CK[i + 1]; if (t <= b[0]) { const u = ss((t - a[0]) / (b[0] - a[0])); return [0, 1, 2].map(k => [lerp(a[1][k], b[1][k], u), lerp(a[2][k], b[2][k], u)]) } }
@@ -302,7 +314,7 @@
     let lastT = 0, rq = 0;
     UA.redraw = () => { if (!rq) rq = requestAnimationFrame(() => { rq = 0; render(lastT); if (Math.abs(UA.ty - UA.yaw) + Math.abs(UA.tp - UA.pit) > 1e-3) UA.redraw() }) };
     function render(t) {
-      lastT = t;
+      lastT = t; t = OT(t);
       /* 해상도: 카드 크기 × 화면 배율 */
       const k = (gui0.getBoundingClientRect().width / W) * (window.devicePixelRatio || 1), pr = Math.max(.6, Math.min(2, k));
       if (Math.abs(pr - k0) > .08) { k0 = pr; R.setPixelRatio(pr); R.setSize(W, H, false) }
@@ -313,6 +325,11 @@
       S.site.position.x = gd;
       const uf = [0, lerp(c.UF[3 * i0], c.UF[3 * i1], fu) * gb, lerp(c.UF[3 * i0 + 1], c.UF[3 * i1 + 1], fu) * gb, lerp(c.UF[3 * i0 + 2], c.UF[3 * i1 + 2], fu) * gb];
       S.slabs.forEach((s, i) => s.position.x = uf[i + 1]);
+      { const so = ss((t - 1.3) / .6) * (1 - ss((t - 5.0) / .6)); S.smod.visible = so > .01; S.bld.visible = so < .7;
+        if (S.smod.visible) { S.smat.opacity = so; S.mmat.opacity = so; S.slab.forEach(l => l.material.opacity = so);
+          S.smass.forEach((m, i) => m.position.x = uf[i + 1]);
+          for (let i = 0; i < 3; i++) sdDraw(S.T3, S.ssim, i * 19, 19, uf[i], YS[i] + (i ? .23 : .14), uf[i + 1] - uf[i], YS[i + 1] - YS[i] - (i ? .46 : .37), .06, true, 5.2);
+          S.ssim.instanceMatrix.needsUpdate = true } }
       const mo = 1 - ss((t - 8.4) / 1.4) + ss((t - 56) / 1.5); S.mlab.forEach((s, i) => { s.position.x = 6.35 + uf[i + 1]; s.material.opacity = Math.min(1, mo); s.visible = mo > .01 });
       for (const cl of S.cols) { const { i, x } = cl.userData, h = YS[i + 1] - YS[i] - .28, d = uf[i + 1] - uf[i], y0 = YS[i] + (i ? 0 : .14);
         const hh = YS[i + 1] - .28 - y0; cl.scale.y = Math.hypot(hh, d); cl.position.set(x + (uf[i] + uf[i + 1]) / 2, y0 + hh / 2, cl.userData.z); cl.rotation.z = -Math.atan2(d, hh) }
@@ -322,6 +339,7 @@
         oscDraw(S, j, bx0, by0, off, o.L, o.sel ? .011 : .012, o.sel);
         o.bm.emissiveIntensity = o.sel ? Math.min(1.3, li(c.AO, j) / 1.6) * (ta > 0 && ta < 20 ? 1 : 0) : 0;
       }
+      S.sim.instanceMatrix.needsUpdate = true;
       /* 그래프판: 보이기, 막대·점 = 누적 최대 */
       const bo = ss((t - 8.6) / 2) * (1 - ss((t - 55.4) / 1.8)); S.bmat.opacity = bo; S.board.visible = bo > .01;
       const rawOn = ss((t - T_RAW0) / (T_RAW1 - T_RAW0)), brU = (t - T_BR0) / (T_BR1 - T_BR0), grOn = ss((t - T_GR) / 1.6);
@@ -371,7 +389,7 @@
       const br = gui0.querySelector('.fx-br'), bvis = ss((t - T_BR0) / .6) * (1 - ss((t - T_GR + .5) / .8)); on(br, bvis);
       if (bvis > .01) { const yy = BY0 + c.raw[J424] * GY + .3, a = proj(XB(FR[J424] / 1.15), yy, BZ), b = proj(XB(FR[J424] * 1.15), yy, BZ); br.style.left = a[0] + 'px'; br.style.top = a[1] + 'px'; br.style.width = (b[0] - a[0]) + 'px'; br.innerHTML = '<span>±15 %</span>' }
       on(gui0.querySelector('.fx-home'), Math.abs(UA.ty) + Math.abs(UA.tp) > .02 ? 1 : 0); on(gui0.querySelector('.fx-hint'), ss((t - 11.5) / .6) * (1 - ss((t - 16.5) / .6)) * (Math.abs(UA.ty) + Math.abs(UA.tp) > .02 ? 0 : 1));
-      spd.textContent = ta > 0 && ta < 20 ? (t < TQ1 ? '× 0.5' : '× 1.5') : ''; on(spd, ta > 0 && ta < 20 ? 1 : 0);
+      { const nt = NT(t), sp = (tau(OT(nt + .05)) - tau(OT(nt - .05))) / .1; spd.textContent = ta > 0 && ta < 20 ? '× ' + (Math.round(sp * 10) / 10).toFixed(1) : '' } on(spd, ta > 0 && ta < 20 ? 1 : 0);
     }
     function drawTH(ta) {
       const g = thx, w = 696, h = 152, x0 = 4, x1 = w - 4, n = c.thG.length, yc = [h * .25, h * .75], sy = 66;
@@ -385,6 +403,6 @@
       gui0.querySelector('.fx-g').textContent = 'max ' + c.runG[f].toFixed(2) + ' g'; gui0.querySelector('.fx-r').textContent = 'max ' + c.runR[f].toFixed(2) + ' g';
       gui0.querySelector('.fx-t').textContent = 't = ' + ta.toFixed(1) + ' s';
     }
-    return { W, H, T: T_END, poster: 52, html, mount, render, cursor: [[0, -60, -60]], clicks: [], keys: [] };
+    return { W, H, T: NT(T_END), poster: +NT(52).toFixed(2), html, mount, render, cursor: [[0, -60, -60]], clicks: [], keys: [] };
   });
 })();
