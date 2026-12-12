@@ -111,7 +111,7 @@ const ICN={
     Probe: sp('Deformation|Strain|Stress|Position|Temperature|Heat Flux|-|Force Reaction|Moment Reaction|Reaction|Joint|Beam|Bolt Pretension|Energy'), Thermal: sp('Temperature|Total Heat Flux|Directional Heat Flux|Error'), 'Stress Tool': sp('Safety Factor|Max Equivalent Stress|Max Shear Stress'), Fatigue: sp('Fatigue Tool'),
     'Contact Tool': sp('Frictional Stress|Pressure|Sliding Distance|Penetration|Gap|Status'), 'Frequency Response': sp('Deformation|Stress|Strain|Velocity|Acceleration'), 'Body-Body': sp('Fixed|Revolute|Cylindrical|Translational|Slot|Universal|Spherical|Planar|Bushing|Beam'), 'Body-Ground': sp('Fixed|Revolute|Cylindrical|Translational|Slot|Universal|Spherical|Planar|Bushing|Beam'),
     Joint: sp('Fixed|Revolute|Cylindrical|Translational|Slot|Universal|Spherical|Planar|Bushing'), 'Import Geometry': sp('Browse...'), ft: sp('Insert ▸|-|Evaluate All Results|Clear Generated Data|Rename   F2'), ift: sp('Life|Damage|Safety Factor|Biaxiality Indication|Equivalent Alternating Stress'),
-    wb: sp('New Geometry...|Import Geometry ▸|Duplicate|Transfer Data From New ▸|Transfer Data To New ▸|-|Update|Refresh|Reset|Rename|Properties')
+    wb: sp('New Geometry...|Import Geometry ▸|-|Duplicate|Transfer Data From New ▸|Transfer Data To New ▸|-|Update|Update Upstream Components|~Refresh|Reset|Rename|Properties|-|Quick Help|Add Note')
   };
   /* ---- Details 분류 줄 ---- */
   const CAT = {
@@ -123,8 +123,83 @@ const ICN={
   const ORD = ['Scope', 'Graphics Properties', 'Definition', 'Defaults', 'Material', 'Sizing', 'Bounding Box', 'Properties', 'Step Controls', 'Options', 'Solver Controls', 'Damping Controls', 'Advanced', 'Geometric Modification', 'Results', 'Statistics', 'Information'];
   const CK = {}; for (const c in CAT) CAT[c].split('|').forEach(k => CK[k] = c);
   const catOf = (k, set, res) => set && k === 'Define By' ? 'Step Controls' : /Axis$/.test(k) && !res ? 'Definition' : CK[k] || 'Definition';
-  const TBX = ['▾Analysis Systems', 'Eigenvalue Buckling', 'Explicit Dynamics', 'Harmonic Response', 'Modal', 'Random Vibration', 'Response Spectrum', 'Static Structural', 'Steady-State Thermal', 'Thermal-Electric', 'Topology Optimization', 'Transient Structural', 'Transient Thermal', '▸Component Systems', '▸Custom Systems', '▸Design Exploration', '▸Optimization', '▸ACT'].filter(x => x !== '▸ACT');
+  const TBX = '▾Analysis Systems|Coupled Field Harmonic|Coupled Field Modal|Coupled Field Static|Coupled Field Transient|Eigenvalue Buckling|Electric|Explicit Dynamics|Harmonic Acoustics|Harmonic Response|Modal|Modal Acoustics|Random Vibration|Response Spectrum|Rigid Dynamics|Static Acoustics|Static Structural|Steady-State Thermal|Structural Optimization|Substructure Generation|Thermal-Electric|Transient Structural|Transient Thermal|▾Component Systems|Engineering Data|External Data|External Model|Geometry|Material Designer|Mesh|System Coupling|▸Custom Systems|▸Design Exploration|▸ACT'.split('|');
   const TBE = ['▾Physical Properties', 'Density', 'Isotropic Secant Coefficient of Thermal Expansion', '▾Linear Elastic', 'Isotropic Elasticity', 'Orthotropic Elasticity', '▸Hyperelastic Experimental Data', '▾Hyperelastic', 'Neo-Hookean', 'Arruda-Boyce', 'Gent', 'Mooney-Rivlin 2 Parameter', 'Ogden 1st Order', 'Yeoh 3rd Order', '▸Plasticity', '▸Creep', '▸Life', '▸Strength', '▸Thermal'];
+  /* ---- 프로젝트 창: 직접 그린 아이콘과 시스템 카드 ---- */
+  const PT = 124, TR = 18.5, SX = 245, SY = PT + 21, CX = 24, CY = 34, CR = 24, CW = 210, CG = 74;
+  const cub = (a, b, c, x = '') => `<path d="M8 1 14.5 4.3 8 7.6 1.5 4.3z" fill="${a}"/><path d="M1.5 4.3 8 7.6V15L1.5 11.7z" fill="${b}"/><path d="M14.5 4.3 8 7.6V15l6.5-3.3z" fill="${c}"/><path d="M8 1 14.5 4.3V11.7L8 15 1.5 11.7V4.3zM1.5 4.3 8 7.6l6.5-3.3M8 7.6V15" fill="none" stroke="#3a3524" stroke-width=".6"/>${x}`;
+  const ring = [['#2b50c8', 1], ['#27b4d8', .82], ['#4cc43c', .64], ['#f2d21c', .46], ['#e2341d', .28]].map(([c, k]) => `<path d="M8 1 14.5 4.3V11.7L8 15 1.5 11.7V4.3z" fill="${c}" transform="translate(${(8 * (1 - k)).toFixed(2)} ${(7.8 * (1 - k)).toFixed(2)}) scale(${k})"/>`).join('');
+  const CI = {
+    'Engineering Data': '<path d="M1.5 9.5 8.5 2l6 2.4-6.6 8z" fill="#8f86d6" stroke="#37307a" stroke-width=".7"/><path d="M1.5 9.5v2.4l6.4 2.8v-2.3z" fill="#5a4fae" stroke="#37307a" stroke-width=".6"/><path d="M7.9 12.4v2.3l6.6-8V4.4z" fill="#efeefb" stroke="#37307a" stroke-width=".6"/>',
+    Geometry: cub('#d3c69b', '#a08f62', '#7d6e47'),
+    Model: cub('#7fb6cf', '#3f83a3', '#2a617d', '<path d="M4 3.1l6.4 3.3M6 2.1l6.4 3.2M4 5.6l6.4-3.3M6 6.6l6.4-3.2M3.6 5.4v7.4M5.8 6.5v7.4M10.2 6.5v7.4M12.4 5.4v7.4M1.5 6.8 8 10l6.5-3.2M1.5 9.2 8 12.5l6.5-3.3" stroke="#12384b" stroke-width=".55" fill="none"/>'),
+    Setup: cub('#d3c69b', '#a08f62', '#7d6e47', '<path d="M4.2.5h3v3.4H9L5.7 7.2 2.4 3.9h1.8z" fill="#c8391f" stroke="#6e1a0c" stroke-width=".5"/><path d="M8.6 9.4 11 11.6l1.3-1.2.9 4.8-5-.6 1.4-1.4-2.2-2.2z" fill="#4fb02c" stroke="#235a10" stroke-width=".5"/>'),
+    Solution: cub('#d3c69b', '#a08f62', '#7d6e47', '<rect x="7" y="4.6" width="8.4" height="11" rx=".8" fill="#cfe0f4" stroke="#33568a" stroke-width=".8"/><rect x="8.4" y="6" width="5.6" height="2.2" fill="#fff" stroke="#33568a" stroke-width=".5"/><path d="M8.6 10h1.3M10.6 10h1.3M12.6 10h1.3M8.6 12h1.3M10.6 12h1.3M12.6 12h1.3M8.6 14h1.3M10.6 14h1.3M12.6 14h1.3" stroke="#33568a" stroke-width="1.1"/>'),
+    Results: ring + '<path d="M8 1 14.5 4.3V11.7L8 15 1.5 11.7V4.3zM1.5 4.3 8 7.6l6.5-3.3M8 7.6V15" fill="none" stroke="#1d2a55" stroke-width=".6"/>'
+  };
+  const gray = x => '<rect x="1.5" y="1.5" width="13" height="13" rx="2" fill="#6d7276"/>' + x;
+  CI['External Data'] = gray('<path d="M4 5h8M4 8h8M4 11h8" stroke="#fff" stroke-width="1.3"/>');
+  CI['External Model'] = CI.Model;
+  CI.Mesh = cub('#cfc9a0', '#8f9a6a', '#6d7848', '<path d="M1.5 8 8 11.3 14.5 8M4.8 6v7.3M11.2 6v7.3" stroke="#33381d" stroke-width=".6" fill="none"/>');
+  CI['Material Designer'] = cub('#d97fb0', '#8a4fae', '#4d5fc0');
+  CI['System Coupling'] = gray('<circle cx="6" cy="8" r="3" fill="none" stroke="#fff" stroke-width="1.2"/><circle cx="10" cy="8" r="3" fill="none" stroke="#fff" stroke-width="1.2"/>');
+  const GL = { Coupled: 'M4 5h5v5H4zM7 7h5v5H7z', Acoustics: 'M4 6v4M6.5 4.5v7M9.5 5.5c1.2 1.4 1.2 3.6 0 5M11.5 4c2 2.4 2 5.6 0 8', Electric: 'M9 3 5.5 8.5h4.5L7 13', Thermal: 'M8 3.5v6M8 12v.2', Substructure: 'M4 4h8v8H4zM4 8h8M8 4v8', Buckling: 'M8 3c4 3-4 6 0 10M5 3h6M5 13h6', Explicit: 'M4 12 8 4l1.5 4L12 5', Random: 'M3.5 9l1.6-4 1.6 6 1.6-5 1.6 4 1.6-5 1 3', Harmonic: 'M3 8c1.6-5 3.4-5 5 0s3.4 5 5 0', Response: 'M4 12V9M6.7 12V5M9.3 12V7M12 12V4', Modal: 'M4 4v5M6.7 4v3M9.3 4v3M12 4v5M8 8v4', Optimization: 'M3.5 11.5 7 6l3 3 2.5-4.5', Rigid: 'M4 11 8 5l4 6M3.5 12.5h9', Transient: 'M3.5 11.5h9M5 4v4M8 5.5v3M11 4v4', Static: 'M3.5 11.5h9M5 4.5v4M8 4.5v4M11 4.5v4' };
+  const sysI = n => {
+    if (CI[n]) return CI[n];
+    const c = /Coupled/.test(n) ? '#d9a532' : /Acoustics/.test(n) ? '#8d5fc0' : /Thermal-E/.test(n) ? '#cf7430' : /Thermal/.test(n) ? '#c53d26' : /Electric/.test(n) ? '#d78b2c' : /Substr/.test(n) ? '#857465' : '#55a81c', k = Object.keys(GL).find(k => n.includes(k));
+    return `<rect x="1" y="1" width="14" height="14" rx="2.4" fill="${c}" stroke="#0005" stroke-width=".7"/><rect x="1.8" y="1.6" width="12.4" height="5" rx="1.8" fill="#fff" opacity=".28"/><path d="${GL[k]}" stroke="#fff" stroke-width="${k === 'Thermal' ? 2.2 : 1.3}" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`
+  };
+  /* 셀 상태: ok 최신, qf 입력 필요, q 앞 셀 기다림, rf Refresh 필요, up 앞 셀이 바뀜 */
+  const QM = 'M3.4 5.6C3.4 2.6 5.6 1.2 8.2 1.2s4.9 1.4 4.9 3.9c0 3-3.2 2.9-3.2 5.1H6.6C6.6 7.3 9.5 7 9.5 5.3c0-.8-.6-1.2-1.4-1.2-.9 0-1.5.5-1.5 1.5zM6.6 11.6h3.3v3H6.6z';
+  const ST = {
+    ok: '<path d="M2.5 8.8 6.2 12.6 14 3.6" fill="none" stroke="#6b9a2c" stroke-width="2"/>',
+    qf: `<path d="${QM}" fill="#2a7de1" stroke="#1556ab" stroke-width=".7"/>`,
+    q: `<path d="${QM}" fill="#fff" stroke="#2a78d6" stroke-width="1.1"/>`,
+    rf: '<g fill="#5aa52a" stroke="#2f6a10" stroke-width=".5"><path id="" d="M2 7.2C2.4 3.2 7 .8 11 3.2L12.8 1.4 13.4 7.2 7.800 6.400 9.400 4.800C7.200 3.600 4.800 4.800 4.600 7.200z"/><path transform="rotate(180 8 8)" d="M2 7.2C2.4 3.2 7 .8 11 3.2L12.8 1.4 13.4 7.2 7.800 6.400 9.400 4.800C7.200 3.600 4.800 4.800 4.600 7.200z"/></g>'.replace(' id=""', ''),
+    up: '<path d="M6 9.6 8.6 12.400 14.600 5.800" fill="none" stroke="#6b9a2c" stroke-width="2"/><path d="M5 .6 9 4.700H6.800V7.600H3.200V4.700H1z" fill="#f2a52a" stroke="#a8660a" stroke-width=".5"/>'
+  };
+  const at16 = (b, x, y, k = 1) => `<g transform="translate(${x} ${y}) scale(${k})">${b}</g>`;
+  const ROWS = ['Engineering Data', 'Geometry', 'Model', 'Setup', 'Solution', 'Results'];
+  /* 카드 하나. st 상태 여섯 개, sh 앞 시스템과 나눠 쓰는 줄(회색), sel 고른 줄 번호 */
+  const card = (x, abc, name, st, sh, sel) => {
+    const y = CY, h = CR * 7 + 22, N = 22;
+    let o = `<path d="M${x + 5},${y + h}h${CW - 5}V${y + 5}h5V${y + h + 5}H${x + 5}z" fill="#dcdcdc"/><rect x="${x}" y="${y}" width="${CW}" height="${h}" fill="#e6e6e6"/>` + (sel ? `<rect x="${x + N}" y="${y}" width="${CW - N}" height="22" fill="#f2c45c"/>` : '') + `<path d="M${x + 6},${y + 8}h10l-5,6z" fill="#000"/><text x="${x + N + (CW - N) / 2}" y="${y + 16}" text-anchor="middle">${abc}</text>`;
+    [name, ...ROWS].forEach((n, i) => {
+      const yy = y + 22 + CR * i, g = sh && i > 0 && i < 4, on = sel === i + 1;
+      o += `<rect x="${x + N}" y="${yy}" width="${CW - N}" height="${CR}" fill="${i ? g ? '#d3d3d3' : '#fff' : '#4f81bd'}"/>` + (on ? `<rect x="${x}" y="${yy}" width="${N}" height="${CR}" fill="#f2c45c"/>` : '')
+        + `<path d="M${x},${yy}h${CW}" stroke="#b5b5b5"/><text x="${x + N / 2}" y="${yy + 16.5}" text-anchor="middle">${i + 1}</text>${at16(i ? CI[n] : sysI(n), x + N + 5, yy + 4)}<text x="${x + N + 29}" y="${yy + 16.5}" style="fill:${i ? '#000' : '#fff'}">${n}</text>`
+        + (i ? at16(ST[st[i - 1]], x + CW - 34, yy + 4.5, .94) + `<path d="M${x + CW - 3},${yy + CR - 10}v8h-8z" fill="#0a1ee6"/>` : '') + (on ? `<rect x="${x + N + 1}" y="${yy + 1}" width="${CW - N - 2}" height="${CR - 2}" fill="none" stroke="#1b2f6b" stroke-width="2"/>` : '')
+    });
+    return o + `<path d="M${x + N},${y}v${h}" stroke="#b5b5b5"/><rect x="${x}" y="${y}" width="${CW}" height="${h}" fill="none" stroke="#b5b5b5"/><text x="${x + CW / 2}" y="${y + h + 22}" text-anchor="middle">${name}</text>`
+  };
+  const rowY = n => SY + CY + 22 + CR * (n - 1) + CR / 2, cellX = SX + CX + 100;
+  const linkSvg = () => {
+    const a = CX + CW, b = a + CG, f = n => rowY(n) - SY;
+    return [2, 3, 4].map(n => `<path d="M${a},${f(n)}H${b}" stroke="#4a4aa8" stroke-width="1.4"/><rect x="${b - 10}" y="${f(n) - 5}" width="10" height="10" fill="#00008b"/>`).join('') + `<path d="M${a},${f(6)}C${a + 40},${f(6)} ${b - 46},${f(5)} ${b - 6},${f(5)}" fill="none" stroke="#e86be8" stroke-width="1.4"/><rect x="${b - 9}" y="${f(5) - 4.5}" width="9" height="9" rx="2" fill="#e43be4"/>`
+  };
+  const FI = {
+    nw: '<path d="M3 1.5h7l3 3v10H3z" fill="#fff" stroke="#5f7fa8"/><path d="M2 2.5l1.5 1.5M4 .5v2M.5 4h2" stroke="#e8a21a" stroke-width="1.3"/>',
+    op: '<path d="M1 4h5l1.5 1.5H14V13H1z" fill="#e0a52c" stroke="#8a6012" stroke-width=".7"/><path d="M1 13 3.5 7.5H16L13.5 13z" fill="#f7d470" stroke="#8a6012" stroke-width=".7"/>',
+    sv: '<path d="M1.5 1.5h12l1 1v12h-13z" fill="#4667b4" stroke="#20356f" stroke-width=".7"/><rect x="4" y="1.8" width="8" height="5" fill="#eef2fb"/><rect x="4.5" y="9.5" width="7" height="5" fill="#cfd8ec"/>',
+    gl: '<circle cx="8" cy="8" r="6.5" fill="#b9bcbf" stroke="#8b8f93"/><path d="M1.5 8h13M8 1.5c4 4 4 9 0 13M8 1.5c-4 4-4 9 0 13" stroke="#e8eaeb" fill="none"/>',
+    pj: '<path d="M2 1.5h12v13H2z" fill="#f4f1e6" stroke="#8b8775"/><path d="M8 1.5v13M8 8h6" stroke="#8b8775"/>',
+    rc: '<path d="M1 8h4M11 8h4" stroke="#777" stroke-width="1.6"/><circle cx="6.5" cy="8" r="2" fill="none" stroke="#777" stroke-width="1.3"/><circle cx="10" cy="8" r="2" fill="none" stroke="#777" stroke-width="1.3"/>',
+    rp: '<path d="M3 1.5h7l3 3v10H3z" fill="#fff" stroke="#777"/><path d="M5.5 8a2.6 2.6 0 0 1 5-.8M10.5 9.5a2.6 2.6 0 0 1-5 .8" stroke="#4d9a24" stroke-width="1.4" fill="none"/>',
+    ud: '<path d="M9.5 1 3.5 9H8l-2 6 7-8.5H8.5z" fill="#f4c020" stroke="#9a7205" stroke-width=".7"/>',
+    st: '<path d="M1.5 1.5H7V7H1.500zM9 1.500h5.500V7H9zM1.500 9H7v5.500H1.500zM9 9h5.500v5.500H9z" fill="#3b3f44"/>',
+    fl: '<path d="M1.5 2h13l-5 6.500V14l-3-1.800V8.500z" fill="#4a90e2" stroke="#1f5aa5" stroke-width=".7"/>',
+    lt: '<path d="M5 1h6v14H5z" fill="#555"/><circle cx="8" cy="11.5" r="2.3" fill="#35d04b"/><circle cx="8" cy="4.5" r="2" fill="#333"/>',
+    jm: '<rect x="1" y="3" width="14" height="10" fill="#5d6b78"/><path d="M3 10l3-4 3 3 4-4" stroke="#b8e0c8" fill="none" stroke-width="1.3"/>',
+    hp: '<rect x="1" y="2" width="14" height="9.5" fill="#2a6f9c" stroke="#123a55"/><path d="M5 14h6M8 11.5V14" stroke="#123a55" stroke-width="1.4"/>',
+    pg: '<rect x="1" y="5" width="14" height="6" fill="#fff" stroke="#888"/><rect x="2" y="6" width="5" height="4" fill="#3fb34f"/>',
+    ms: '<path d="M1 4h14v9H1z" fill="#f2d078" stroke="#8a6a1c" stroke-width=".8"/><path d="M1 4l7 5 7-5" fill="none" stroke="#8a6a1c" stroke-width=".8"/>'
+  };
+  FI.sa = FI.sv + '<path d="M8 15l1-3 5-5 2 2-5 5z" fill="#f3c24a" stroke="#6d4d0c" stroke-width=".6"/>';
+  FI.im = `<rect x="5" y="1.5" width="9.5" height="13" fill="#fff" stroke="#5f6f8a"/><g transform="translate(0 5) scale(.62)">${FI.sv}</g><path d="M8 6.5h4.5M10.5 4.5l2 2-2 2" stroke="#c03a20" stroke-width="1.4" fill="none"/>`;
+  FI.dn = FI.op + '<path d="M10 1v5M7.8 4 10 6.5 12.2 4" stroke="#2f9b47" stroke-width="1.6" fill="none"/>';
+  FI.upl = FI.sv + '<path d="M11 8V2.500M8.800 4.800 11 2.300l2.200 2.500" stroke="#2f9b47" stroke-width="1.6" fill="none"/>';
+  /* Geometry 셀을 골랐을 때의 Properties. 1/0 은 체크 상자, ▾ 는 고르는 칸 */
+  const PG = [['General'], ['Component ID', 'Geometry'], ['Directory Name', 'SYS'], ['Notes'], ['Notes', ''], ['Used Licenses'], ['Last Update Used Licenses', ''], ['Basic Geometry Options'], ['Solid Bodies', 1], ['Surface Bodies', 1], ['Line Bodies', 0], ['Parameters', 'Independent▾'], ['Parameter Key', 'ANS;DS'], ['Attributes', 0], ['Named Selections', 0], ['Material Properties', 0], ['Advanced Geometry Options'], ['Analysis Type', '3D▾'], ['Use Associativity', 1], ['Import Coordinate Systems', 0], ['Import Work Points', 0], ['Reader Mode Saves Updated File', 0], ['Import Using Instances', 1], ['Smart CAD Update', 1], ['Compare Parts On Update', 'No▾'], ['Enclosure and Symmetry Processing', 1], ['Decompose Disjoint Geometry', 1], ['Clean Geometry On Import', 0], ['Stitch Surfaces On Import', 'None▾'], ['Mixed Import Resolution', 'None▾'], ['Import Facet Quality', 'Source▾']];
   const CSS = `
 .pdg{background:#f0f0f0;color:#000;font:12.5px/1.25 "Segoe UI",Pretendard,sans-serif}
 .pdg .ww{position:absolute;inset:0 0 28px;background:#f0f0f0}
@@ -176,12 +251,19 @@ const ICN={
 .pdg .w-bar em{display:block;width:120px;margin:0 12px 12px auto;text-align:center;border:1px solid #adadad;background:#e1e1e1;font-style:normal;line-height:20px}
 .pdg .mnu{position:absolute;background:#f9f9f9;border:1px solid #a8a8a8;box-shadow:3px 4px 8px -2px #0006;padding:2px;font-size:12.5px;z-index:5}
 .pdg .mnu div{height:20px;line-height:20px;padding:0 22px 0 26px;white-space:pre;position:relative}.pdg .mnu div.on{background:#cde6f7}.pdg .mnu hr{margin:3px 2px 3px 24px;border:0;border-top:1px solid #d7d7d7;height:0}.pdg .mnu div b{position:absolute;right:6px;font-weight:400}
-.pdg .wmn{height:22px;background:#fff;display:flex;gap:16px;padding:0 10px;font-size:12.5px;align-items:center}
-.pdg .wtb{height:30px;background:#f5f6f7;border:1px solid #d5d5d5;border-width:1px 0;display:flex;gap:14px;align-items:center;padding:0 10px;font-size:12.5px;white-space:nowrap}.pdg .wtb span{display:flex;gap:5px;align-items:center}.pdg .wtb svg{width:16px;height:16px}
-.pdg .wtt{height:24px;background:#e4e7ea;display:flex;gap:2px;padding:2px 6px 0}.pdg .wtt span{padding:2px 12px;border:1px solid #b9b9b9;border-bottom:0;background:#f3f3f3;font-size:12.5px;display:flex;gap:5px}.pdg .wtt .on{background:#fff;font-weight:600}.pdg .wtt svg{width:15px;height:15px}
-.pdg .tlb{position:absolute;left:0;right:0;top:21px;bottom:0;overflow:hidden}.pdg .tlb div{height:21px;line-height:21px;padding-left:26px;white-space:nowrap;display:flex;gap:6px;align-items:center}.pdg .tlb div svg{width:15px;height:15px;flex:none}.pdg .tlb div.c{font-weight:600;padding-left:6px;background:#eef2f6;border-bottom:1px solid #dde3e8}.pdg .tlb div.on{background:#cde6f7}
+.pdg .wb{font:11.5px/1.25 Tahoma,"Segoe UI",Pretendard,sans-serif}.pdg .wb .crd text{font:11.8px Tahoma,"Segoe UI",sans-serif}
+.pdg .wb .ttl{background:#f3f3f3;font-size:12px}.pdg .wb .ttl svg{width:15px;height:15px}
+.pdg .wmn{height:22px;display:flex;gap:22px;padding:0 14px;align-items:center}
+.pdg .wq{height:24px;display:flex;align-items:center;gap:9px;padding:0 14px}.pdg .wq svg,.pdg .wtt svg,.pdg .wtb svg{width:16px;height:16px;flex:none}
+.pdg .wtt{height:26px;display:flex;align-items:flex-end;gap:9px;padding:0 10px}.pdg .wtt svg{margin-bottom:5px}.pdg .wtt span{height:22px;padding:0 18px 0 22px;background:#d6d6d6;display:flex;gap:6px;align-items:center;clip-path:polygon(0 100%,14px 0,calc(100% - 12px) 0,100% 100%);margin-right:-12px}.pdg .wtt span svg{width:14px;height:14px;margin:0}.pdg .wtt .on{background:#fff}
+.pdg .wtb{height:26px;box-sizing:border-box;border:1px solid #cfcfcf;border-width:1px 0;display:flex;gap:10px;align-items:center;padding:0 10px;white-space:nowrap}.pdg .wtb span{display:flex;gap:4px;align-items:center}.pdg .wtb u{width:1px;height:17px;background:#b5b5b5}.pdg .wtb .no{color:#9a9a9a}.pdg .wtb .no svg{opacity:.45;filter:grayscale(1)}
+.pdg .wb .ph{height:20px;border:0;background:linear-gradient(90deg,#828282,#a9a9a9 60%,#d6d6d6);color:#fff;font-size:11.5px}.pdg .wb .ph i{visibility:hidden}.pdg .wb .ph b{color:#111;font-weight:400;letter-spacing:6px;margin-right:-4px}.pdg .wb .ph.act{background:linear-gradient(90deg,#00007f,#3d6fa8 45%,#a6cdf0)}
+.pdg .tlb{position:absolute;left:3px;right:3px;top:21px;bottom:24px;overflow:hidden}.pdg .tlb div{height:${TR}px;box-sizing:border-box;padding-left:6px;white-space:nowrap;display:flex;gap:8px;align-items:center}.pdg .tlb div svg{width:15px;height:15px;flex:none}.pdg .tlb div.c{background:linear-gradient(#f4f4f4,#b9b9b9);border:1px solid #9c9c9c;gap:6px}.pdg .tlb div.c i{width:9px;height:9px;border:1px solid #444;font:9px/8px Consolas,monospace;text-align:center}.pdg .tlb div.on{background:#3296fa;color:#fff}
+.pdg .tbf{position:absolute;left:0;right:0;bottom:0;height:23px;background:#f0f0f0;display:flex;align-items:center;padding:0 10px}.pdg .tbf svg{width:15px;height:15px}.pdg .tbf em{margin-left:auto;font-style:normal;color:#1a1ae0}
+.pdg .wb .sta{background:#f0f0f0;color:#111;font-size:11.3px;gap:6px}.pdg .wb .sta svg{width:14px;height:14px}.pdg .wb .sta span{display:flex;gap:4px;align-items:center}.pdg .wb .sta .bx{background:#dcdcdc;border:1px solid #c2c2c2;padding:0 6px;height:17px}
+.pdg .drp{position:absolute;display:none;border:2px solid #22a03c;color:#13802a;background:#f3fff3b0;font-weight:700;z-index:3;align-items:center;justify-content:center;text-align:center;box-sizing:border-box}.pdg .drp.r{border-color:#d02020;color:#d02020;background:#fff4f4d0}
 .pdg .drg{position:absolute;border:1.5px solid #2f9b47;color:#23743a;background:#ffffffd0;padding:3px 8px;font-size:12.5px;display:none;z-index:4}
-.pdg .etb{position:absolute;left:0;right:0;top:21px;border-collapse:collapse;width:100%;font-size:12.5px;table-layout:fixed}.pdg .etb td{border:1px solid #cfcfcf;height:21px;padding:0 6px;white-space:nowrap;overflow:hidden;background:#fff}.pdg .etb td:first-child{background:#eceff2;text-align:center;width:26px;padding:0;color:#444}.pdg .etb tr.h td{background:#dfe6ec}.pdg .etb tr.on td{background:#cde6f7}.pdg .etb tr.g td{background:#eef2e4;font-weight:600}.pdg .etb td svg{width:14px;height:14px;vertical-align:-2px;margin-right:4px}.pdg .etb td.y{background:#fff36b}
+.pdg .etb{position:absolute;left:0;right:0;top:21px;border-collapse:collapse;width:100%;font-size:11.6px;table-layout:fixed}.pdg .etb td{border:1px solid #bdbdbd;height:21px;box-sizing:border-box;padding:0 6px;white-space:nowrap;overflow:hidden;background:#fff}.pdg .etb td:first-child{background:#eceff2;text-align:center;width:26px;padding:0;color:#444}.pdg .etb tr.l td{background:#e9e9e9;text-align:center}.pdg .etb tr.h td{background:#a6caf0;text-align:center}.pdg .etb tr.on td{background:#cde6f7}.pdg .etb tr.g td{background:#8c8c8c;color:#fff}.pdg .etb tr.g td:first-child{color:#111;background:#eceff2}.pdg .etb.gpt td{height:19px;font-size:11px;padding:0 4px}.pdg .etb em{float:right;font-style:normal;font-size:8px;line-height:13px;border:1px solid #999;background:#e4e4e4;padding:0 2px;margin-right:-3px}.pdg .etb .ck{display:block;width:10px;height:10px;border:1px solid #777;margin:0 auto;font:700 10px/10px Arial;text-align:center;background:#fff;color:#2a5ca8}.pdg .etb td svg{width:14px;height:14px;vertical-align:-2px;margin-right:4px}.pdg .etb td.y{background:#fff36b}
 .pdg .dlg{position:absolute;left:420px;top:210px;width:560px;height:330px;background:#fff;border:1px solid #6f8fb0;box-shadow:0 14px 34px -10px #000a;z-index:6;display:none;font-size:12.5px}.pdg .dlg h6{margin:0;font:400 12.5px/28px "Segoe UI";padding:0 10px;border-bottom:1px solid #ddd}.pdg .dlg .fl{position:absolute;left:150px;right:0;top:34px;bottom:80px;padding:6px 12px}.pdg .dlg .sd{position:absolute;left:0;width:148px;top:34px;bottom:80px;border-right:1px solid #ddd;padding:6px 12px;line-height:24px;color:#333}.pdg .dlg .fl div{height:24px;line-height:24px;padding:0 6px;display:flex;gap:6px;align-items:center}.pdg .dlg .fl svg{width:16px;height:16px}.pdg .dlg .fl div.on{background:#cde6f7}
 .pdg .dlg .ft{position:absolute;left:0;right:0;bottom:0;height:78px;background:#f0f0f0;padding:10px 14px}.pdg .dlg .ft p{margin:0 0 8px;display:flex;gap:8px}.pdg .dlg .ft p b{flex:1;font-weight:400;background:#fff;border:1px solid #aaa;padding:1px 6px;height:18px}.pdg .dlg .ft em{float:right;width:84px;text-align:center;border:1px solid #adadad;background:#e1e1e1;font-style:normal;line-height:21px;margin-left:8px}.pdg .dlg .ft em:last-child{border-color:#0078d7}
 .pdg .txw{position:absolute;inset:0 0 28px;background:#e9ecef;display:none}`;
@@ -207,25 +289,25 @@ const ICN={
       const pick = (L, w) => { const i = L.findIndex(x => x.replace(' ▸', '') === w); return i < 0 ? [[w + '', ...L], 0] : [L, i] };
       const mh = L => L.reduce((a, x) => a + (x === '-' ? 7 : 20), 0) + 6, my = (L, i) => L.slice(0, i).reduce((a, x) => a + (x === '-' ? 7 : 20), 0) + 13;
       const menus = e => {
-        const x = e[6]; if (!x || !x.m) return []; const wb = x.wb, p = wb ? null : S.tree[x.p], k = wb ? 'wb' : p[2], t0 = x.t[0], o = []; let X = wb ? x.x : treeX(x.p), Y = wb ? x.y : treeY(t0, x.p);
+        const x = e[6]; if (!x || !x.m) return []; const wb = x.wb, p = wb ? null : S.tree[x.p], k = wb ? 'wb' : p[2], t0 = x.t[0], o = []; let X = wb ? cellX : treeX(x.p), Y = wb ? rowY(3) : treeY(t0, x.p);
         const root = wb ? 'wb' : k === 'mesh' ? 'mesh' : k === 'geo' || k === 'body' ? 'geo' : k === 'con' ? 'con' : k === 'sol' ? 'sol' : k === 'res' ? 'ft' : k === 'pj' ? 'mdl' : 'env', ins = { geo: 'igeo', mesh: 'imesh', con: 'icon', sol: heat() ? 'isolh' : 'isol', ft: 'ift', mdl: 'imdl', env: p && /Response Spectrum/.test(p[1]) ? 'irs' : heat() ? 'iheat' : 'ienv' }[root];
         x.m.forEach((w, i) => { const L0 = i === 0 ? M[root] : x.m[i - 1] === 'Insert' ? M[ins] : M[x.m[i - 1]] || [w], [L, j] = pick(L0, w), h = mh(L); let y = i ? Y - 13 : Y; if (y + h > BB) y = BB - h; const wd = Math.max(...L.map(s => s.length)) * 6.6 + 56; o.push([L, j, X, y, x.t[i], x.t[i + 1] === undefined ? x.t[i] + .4 : x.t[i + 1], wd]); Y = y + my(L, j); X += wd - 4 });
         return o
       };
       /* 커서와 클릭 자리 */
       const cur = [[0, 620, 420]], clk = [], go = (t, x, y, c) => { const l = cur[cur.length - 1]; if (t <= l[0]) t = l[0] + .02; if (t - l[0] > .75) cur.push([t - .55, l[1], l[2]]); cur.push([t, x, y]); if (c) clk.push([t]) };
-      const solveB = [128, 78];
+      const solveB = [128, 78], DP0 = [SX + CX + 110, SY + CY + 100];
       S.ev.forEach(e => {
         const [t0, ts, idx, what, dt, R, x = {}] = e, w = win(ts + .01), tb = what.match(/^Toolbox > (?:Analysis Systems > )?([^>]+?) >/);
-        if (x.open) { go(x.open, 720, 443, 1) }
-        if (x.m) { const B = menus(e); if (x.wb) go(x.t[0], x.x, x.y, 1); else go(x.t[0], treeX(x.p), treeY(x.t[0], x.p), 1); B.forEach((b, i) => go(b[5], b[2] + 60, b[3] + my(b[0], b[1]), 1)); if (x.dl) { go(x.dl - .5, 660, 270, 1); go(x.dl, 835, 517, 1) } }
+        if (x.open) { go(x.open, cellX, rowY(4), 1) }
+        if (x.m) { const B = menus(e); if (x.wb) go(x.t[0], cellX, rowY(3), 1); else go(x.t[0], treeX(x.p), treeY(x.t[0], x.p), 1); B.forEach((b, i) => go(b[5], b[2] + 60, b[3] + my(b[0], b[1]), 1)); if (x.dl) { go(x.dl - .5, 660, 270, 1); go(x.dl, 835, 517, 1) } }
         else if (/^Home > Solve/.test(what)) go(ts, ...solveB, 1);
-        else if (tb && w === 'wb') { const i = TBX.indexOf(tb[1].trim()); go(ts, 110, 121 + 21 * i + 10, 1); go(ts + .75, ...(x.drop || [707, 354]), 1) }
-        else if (w === 'ed') { const i = TBE.indexOf(what.split('>').pop().trim()); i >= 0 && /^Toolbox/.test(what) ? go(ts, 110, 121 + 21 * i + 10, 1) : go(ts, 420, 100 + 21 * (2 + x.row) + 32, 1) }
+        else if (tb && w === 'wb') { const i = TBX.indexOf(tb[1].trim()); go(ts, 110, SY + TR * (i + .5), 1); go(ts + .75, ...(x.drop ? [cellX, rowY(6)] : DP0), 1) }
+        else if (w === 'ed') { const i = TBE.indexOf(what.split('>').pop().trim()); i >= 0 && /^Toolbox/.test(what) ? go(ts, 110, SY + TR * (i + .5), 1) : go(ts, 420, SY + 21 * (3.5 + x.row), 1) }
         else if (w === 'mech' && idx >= 0) go(ts, treeX(idx), treeY(ts, idx), 1);
         R.forEach((r, i) => {
           if (!r[2]) return;
-          if (w === 'ed') return go(r[2], 700, 410 + 21 * (i + (x.k || 0)), 1);
+          if (w === 'ed') return go(r[2], 700, SY + 262 + 21 * (2.5 + i + (x.k || 0)), 1);
           if (w !== 'mech') return;
           const y = detY(e, i); if (x.g && r[0] === 'Geometry') { go(x.g[0] - .5, 470, y, 1); go(x.g[0], gsx(x.g[1]), gsy(x.g[2]), 1); go(r[2], 428, y, 1) } else go(r[2], 480, y, 1)
         })
@@ -233,6 +315,7 @@ const ICN={
       function gsx(x) { return GX + (x - VX) * GK } function gsy(y) { return GT + y * GK }
       cur.push([T, ...cur[cur.length - 1].slice(1)]);
       const chead = (n, t) => `<div class="ph">${n}<i></i>▾ ⊥ ✕</div>`;
+      const whead = (n, c) => `<div class="ph ${c}">${n}<i></i><b>▾⊥✕</b></div>`;
       function html() {
         const tb = 'iso,zin,zfit|shade1,shade2,wire,showmesh|rot,pan,zbox,prev,next|selv,sele,self,selb'.split('|').map(g => g.split(',').map(k => `<span data-k="${k}">${ICN[k]}</span>`).join('')).join('<u></u>');
         return `<style>${CSS}</style>
@@ -246,14 +329,17 @@ const ICN={
 <div class="pn" style="left:${OX + 2}px;top:${GB}px;width:556px;height:${BB - GB}px"><div class="ph"><span class="gn">Graph</span><i></i>▾ ⊥ ✕</div><svg class="gr" style="position:absolute;left:0;top:21px" width="554" height="102"></svg></div>
 <div class="pn" style="left:${OX + 562}px;top:${GB}px;width:${W - OX - 564}px;height:${BB - GB}px">${chead('Tabular Data')}<div class="tbl"></div></div>
 <div class="sta"><span class="rdy"></span><em>No Messages</em><span class="sel"></span><span>▲ Metric (mm, kg, N, s, mV, mA)</span><span>Degrees</span><span>rad/s</span><span>Celsius</span></div></div>
-<div class="ww wb"><div class="ttl"><span class="cap2"></span><span class="wc">—❐✕</span></div><div class="wmn"><span>File</span><span>View</span><span>Tools</span><span>Units</span><span>Extensions</span><span>Jobs</span><span>Help</span></div>
-<div class="wtt"><span class="t1">${ICN.project}Project</span><span class="t2">${ICN.mat}A2:Engineering Data ✕</span></div>
-<div class="wtb"><span>${ICN.impf}Import...</span><span>${ICN.rot}Reconnect</span><span>${ICN.rot}Refresh Project</span><span>${ICN.solve}Update Project</span><span>${ICN.gen}ACT Start Page</span></div>
-<div class="pn" style="left:4px;top:102px;width:236px;height:704px">${chead('Toolbox')}<div class="tlb"></div></div>
-<div class="pn pA" style="left:244px;top:102px;width:1032px;height:704px">${chead('Project Schematic')}<svg class="gv g2" style="left:0;top:21px" width="1030" height="681" viewBox="-110 0 904 598"></svg></div>
-<div class="pn pB" style="left:244px;top:102px;width:1032px;height:258px">${chead('Outline of Schematic A2: Engineering Data')}<table class="etb e1"></table></div>
-<div class="pn pC" style="left:244px;top:364px;width:1032px;height:442px"><div class="ph"><span class="pr"></span><i></i>▾ ⊥ ✕</div><table class="etb e2"></table><svg class="gv g3" style="left:500px;top:120px;display:none" width="520" height="318" viewBox="60 90 530 400"></svg></div>
-<div class="sta"><span>Ready</span><em>Show Progress</em><span>Show 0 Messages</span></div><div class="drg"></div></div>
+<div class="ww wb"><div class="ttl">${SV(FI.st)}<span class="cap2"></span><span class="wc">—❐✕</span></div><div class="wmn"><span>File</span><span>View</span><span>Tools</span><span>Units</span><span>Extensions</span><span>Jobs</span><span>Help</span></div>
+<div class="wq">${['dn', 'upl', 'sa', 'gl'].map(k => SV(FI[k])).join('')}</div>
+<div class="wtt">${['nw', 'op', 'sv', 'sa'].map(k => SV(FI[k])).join('')}<span class="t1">${SV(FI.pj)}Project</span><span class="t2">${SV(CI['Engineering Data'])}A2:Engineering Data &nbsp;✕</span><span class="t3">${SV(FI.pj)}Parameter Set &nbsp;✕</span></div>
+<div class="wtb"></div>
+<div class="pn" style="left:4px;top:${PT}px;width:236px;height:684px">${whead('Toolbox', 'hT')}<div class="tlb"></div><div class="tbf">${SV(FI.fl)}<em>View All / Customize...</em></div></div>
+<div class="pn pA" style="left:244px;top:${PT}px;width:736px;height:684px">${whead('Project Schematic', 'hS')}<svg class="crd" style="position:absolute;left:0;top:20px" width="734" height="662" viewBox="0 0 734 662"></svg></div>
+<div class="pn pP" style="left:984px;top:${PT}px;width:292px;height:684px;background:#f0f0f0">${whead('<span class="ppn"></span>', 'hP')}<table class="etb gpt" style="top:20px"></table></div>
+<div class="pn pdsn" style="left:244px;top:${PT}px;width:1032px;height:684px">${whead('Table of Design Points', 'act')}<svg class="gv g2" style="left:0;top:21px" width="1030" height="661" viewBox="-110 0 904 580"></svg></div>
+<div class="pn pB" style="left:244px;top:${PT}px;width:1032px;height:258px">${whead('Outline of Schematic A2: Engineering Data', 'act')}<table class="etb e1"></table></div>
+<div class="pn pC" style="left:244px;top:${PT + 262}px;width:1032px;height:422px">${whead('<span class="pr"></span>', '')}<table class="etb e2"></table><svg class="gv g3" style="left:500px;top:130px;display:none" width="520" height="286" viewBox="60 90 530 400"></svg></div>
+<div class="sta"><span class="rd2"></span><em></em><span class="bx">${SV(FI.jm)}Job Monitor...</span><span class="bx">${SV(FI.hp)}No HPC Platform Services Connection</span><span class="bx">${SV(FI.pg)}Show Progress</span><span class="bx">${SV(FI.ms)}Show 0 Messages</span></div><div class="drp"></div><div class="drg"></div></div>
 <div class="txw"><div class="pn" style="left:8px;top:8px;width:760px;height:810px">${chead('Viewer')}<svg class="gv g4" style="left:20px;top:40px" width="720" height="640" viewBox="0 0 684 608"></svg></div><div class="pn" style="left:776px;top:8px;width:496px;height:810px"><div class="ph"><span class="tn2"></span><i></i></div><div class="wks" style="display:block;border:0;left:0;right:0;top:22px;bottom:0"></div></div></div>
 <div class="mns"></div><div class="dlg"></div>
 <div class="w-bar"><h6>Solution Status</h6><p>Overall Progress</p><u><i></i></u><p class="bt" style="margin-top:0">Solving the mathematical model...</p><em>Stop Solution</em></div><div class="w-act"></div>`
@@ -277,7 +363,7 @@ const ICN={
         }
         let ba = 0, bw = 0; S.solve.forEach(z => { if (t >= z[0] && t < z[1]) { ba = 1; bw = span(t, z[0], z[1]) } }); q('.w-bar').style.opacity = ba; q('.w-bar i').style.width = bw * 100 + '%';
         /* 우클릭 메뉴 */
-        let mh_ = ''; if (x.m && t >= x.t[0] && t < x.t[x.t.length - 1] + .15) menus(e).forEach(b => { if (t < b[4] + .08) return; mh_ += `<div class="mnu" style="left:${b[2]}px;top:${b[3]}px;width:${b[6]}px">` + b[0].map((v, i) => v === '-' ? '<hr>' : `<div class="${i === b[1] && t > b[5] - .45 ? 'on' : ''}">${esc(v.replace(' ▸', ''))}${/▸/.test(v) ? '<b>▸</b>' : ''}</div>`).join('') + '</div>' }); set('m', q('.mns'), mh_);
+        let mh_ = ''; if (x.m && t >= x.t[0] && t < x.t[x.t.length - 1] + .15) menus(e).forEach(b => { if (t < b[4] + .08) return; mh_ += `<div class="mnu" style="left:${b[2]}px;top:${b[3]}px;width:${b[6]}px">` + b[0].map((v, i) => v === '-' ? '<hr>' : `<div class="${i === b[1] && t > b[5] - .45 ? 'on' : ''}"${v[0] === '~' ? ' style="color:#9a9a9a"' : ''}>${esc(v.replace(' ▸', '').replace('~', ''))}${/▸/.test(v) ? '<b>▸</b>' : ''}</div>`).join('') + '</div>' }); set('m', q('.mns'), mh_);
         const dl = x.dl && t > x.dl - 1.1 && t < x.dl + .1; q('.dlg').style.display = dl ? 'block' : 'none'; if (dl) { const on = t > x.dl - .5; set('d', q('.dlg'), `<h6>Open</h6><div class="sd">Desktop<br>Documents<br>Downloads<br>This PC</div><div class="fl"><div class="${on ? 'on' : ''}">${ICN.geom}${esc(x.f)}</div></div><div class="ft"><p>File name <b>${on ? esc(x.f) : ''}</b></p><em>Cancel</em><em>Open</em></div>`) }
         if (w === 'mech') mech(t, e, s, q); else if (w === 'txt') { set('tn', q('.tn2'), esc(s ? s[4] : '')); set('tx', q('.txw .wks'), s && txt(s) ? s[5].map(r => esc(r[0])).join('\n') : '') } else wbw(t, e, s, q, w)
       }
@@ -338,18 +424,39 @@ const ICN={
         }
         set('gr', q('.gr'), g)
       }
+      /* 시스템 카드의 상태: 실제 프로젝트에서 단계마다 확인한 순서 */
+      const TE = S.ev.filter(e => /^Toolbox > /.test(e[3]) && win(e[1] + .01) === 'wb'), GE = S.ev.filter(e => (e[6] || {}).wb), NA = S.title.split('→').map(x => x.replace(/^\s*[AB] : /, '').trim());
+      const cards = t => {
+        const a = TE[0], b = TE[1]; if (!a || t < a[1] + .75) return ['', 0];
+        const g = GE.filter(e => t >= e[6].dl), G = g.length ? g[g.length - 1][6].dl : 0, me = S.win.some(z => z[1] === 'mech' && z[0] > G && z[0] <= t), so = S.solve.some(z => z[1] <= t), old = g.length > 1 && !me;
+        const A = ['ok', G ? 'ok' : 'qf', !G ? 'q' : me ? 'ok' : 'rf', ...Array(3).fill(old ? 'up' : so ? 'ok' : 'q')];
+        const pick = GE.some(e => t >= e[6].t[0] && t < e[6].dl + 2), op = S.ev.some(e => (e[6] || {}).open && t >= e[6].open - .05 && t < e[6].open + .6), sel = pick ? 3 : op ? 4 : 0;
+        return [(b && t >= b[1] + .75 ? linkSvg() + card(CX + CW + CG, 'B', NA[1], [...A.slice(0, 3), 'rf', 'q', 'q'], 1, 0) : '') + card(CX, 'A', NA[0], A, 0, sel), sel]
+      };
       function wbw(t, e, s, q, w) {
-        const ed = w[0] === 'e', L = ed ? TBE : TBX, tb = e[3].match(/^Toolbox > (.+)$/), key = tb && (ed ? tb[1].split('>').pop() : tb[1].replace('Analysis Systems > ', '').split(' >')[0]).trim(), on = key && t > e[1] - .4 && t < e[1] + 1.4, ana = /system|Anal/.test(S.title) ? '' : '';
-        set('c2', q('.cap2'), esc(S.file || 'project') + ' — Project (learning replay)'); q('.t1').classList.toggle('on', !ed); q('.t2').classList.toggle('on', ed); q('.t2').style.display = ed ? '' : 'none';
-        set('tl', q('.tlb'), L.map(n => /^[▾▸]/.test(n) ? `<div class="c">${n[0] === '▾' ? '⊟' : '⊞'} ${esc(n.slice(1))}</div>` : `<div class="${on && n === key ? 'on' : ''}">${ed ? ICN.gen : ICN[/Modal/.test(n) ? 'modal' : /Harm|Resp|Rand/.test(n) ? 'harm' : 'stat']}${esc(n)}</div>`).join(''));
-        q('.pA').style.display = ed ? 'none' : ''; q('.pB').style.display = q('.pC').style.display = ed ? '' : 'none';
-        const dg = !ed && tb && t > e[1] && t < e[1] + .75, D = q('.drg'); D.style.display = dg ? 'block' : 'none'; if (dg) { const p = (e[6] || {}).drop || [707, 354], u = P.ease((t - e[1]) / .75); D.style.left = 110 + (p[0] - 110) * u + 'px'; D.style.top = (n => 121 + 21 * n + (p[1] - 121 - 21 * n) * u)(L.indexOf(key)) - 30 + 'px'; D.textContent = key }
-        if (!ed) return;
+        const ed = w[0] === 'e', par = !ed && e[4] === 'Table of Design Points', L = ed ? TBE : TBX, tb = e[3].match(/^Toolbox > (.+)$/), key = tb && (ed ? tb[1].split('>').pop() : tb[1].replace('Analysis Systems > ', '').split(' >')[0]).trim(), on = key && t > e[1] - .4 && t < e[1] + 1.4;
+        const [cs, sel] = cards(t), no = cs || par ? '' : 'no', vw = (c, v) => { q(c).style.display = v ? '' : 'none' };
+        set('c2', q('.cap2'), esc(S.file || 'project') + ' - Workbench (learning replay)');
+        q('.t1').classList.toggle('on', !ed && !par); q('.t2').classList.toggle('on', ed); q('.t3').classList.toggle('on', par); vw('.t2', ed); vw('.t3', par);
+        set('wt', q('.wtb'), ed ? `<span>${SV(FI.fl)}Filter Engineering Data</span><span>${SV(CI['Engineering Data'])}Engineering Data Sources</span>` : `<span>${SV(FI.im)}Import...</span><u></u><span class="no">${SV(FI.rc)}Reconnect</span><span class="${no}">${SV(FI.rp)}Refresh Project</span><span class="${no}">${SV(FI.ud)}Update ${par ? 'All Design Points' : 'Project'}</span><u></u><span>${SV(FI.st)}ACT Start Page</span>`);
+        set('tl', q('.tlb'), par ? '' : L.map(n => /^[▾▸]/.test(n) ? `<div class="c"><i>${n[0] === '▾' ? '−' : '+'}</i>${esc(n.slice(1))}</div>` : `<div class="${on && n === key ? 'on' : ''}">${ed ? ICN.gen : SV(sysI(n))}${esc(n)}</div>`).join(''));
+        vw('.pA', !ed && !par); vw('.pP', !ed && !par); vw('.pdsn', par); vw('.pB', ed); vw('.pC', ed);
+        q('.hT').classList.toggle('act', !!on); q('.hS').classList.toggle('act', !on); set('rd2', q('.rd2'), SV(FI.lt) + (sel ? 'Double-click component to edit.' : 'Ready'));
+        /* Toolbox 에서 끌어다 놓기 */
+        const dg = !ed && tb && t > e[1] && t < e[1] + .75, D = q('.drg'), Z = q('.drp'); D.style.display = dg ? 'block' : 'none'; Z.style.display = dg ? 'flex' : 'none';
+        if (dg) {
+          const two = (e[6] || {}).drop, p = two ? [cellX, rowY(6)] : DP0, u = P.ease((t - e[1]) / .75), y0 = SY + TR * (L.indexOf(key) + .5); D.style.left = 110 + (p[0] - 110) * u + 12 + 'px'; D.style.top = y0 + (p[1] - y0) * u + 8 + 'px'; D.textContent = key;
+          Z.classList.toggle('r', !!two); Z.style.left = SX + CX + (two ? CW + CG : 0) + 'px'; Z.style.top = SY + CY + 'px'; Z.style.width = CW + 'px'; Z.style.height = CR * 7 + 22 + 'px'; set('dz', Z, two ? 'Share A2:A4<br>Transfer A6' : 'Create standalone system')
+        }
+        if (!ed) {
+          set('cd', q('.crd'), cs); set('pn', q('.ppn'), sel ? 'Properties of Schematic A' + sel + ': ' + ROWS[sel - 2] : 'Properties: No data'); const gd = GE.filter(e => t >= e[6].dl).pop();
+          set('pp', q('.gpt'), '<tr class="l"><td></td><td style="width:62%">A</td><td>B</td></tr><tr class="h"><td>1</td><td>Property</td><td>Value</td></tr>' + (sel ? (sel === 4 ? [PG[0], ['Component ID', 'Model'], ...PG.slice(2, 7)] : gd ? [...PG.slice(0, 7), ['Geometry Source'], ['Geometry File Name', gd[6].f], ...PG.slice(7)] : PG).map((r, i) => r.length < 2 ? `<tr class="g"><td>${i + 2}</td><td colspan="2">⊟ ${r[0]}</td></tr>` : `<tr><td>${i + 2}</td><td>&nbsp; ${r[0]}</td><td>${typeof r[1] === 'number' ? `<span class="ck">${r[1] ? '✓' : ''}</span>` : /▾$/.test(r[1]) ? `<em>▾</em>${r[1].slice(0, -1)}` : esc(r[1])}</td></tr>`).join('') : '')); return
+        }
         const ms = vis(t).filter(i => S.tree[i][2] === 'mat' && S.tree[i][0] === 1);
-        set('e1', q('.e1'), '<tr class="h"><td></td><td style="width:44%">Contents of Engineering Data</td><td style="width:60px">Source</td><td>Description</td></tr><tr class="g"><td>2</td><td>⊟ Material</td><td></td><td></td></tr>' + ms.map((i, r) => `<tr class="${s && s[2] === i ? 'on' : ''}"><td>${r + 3}</td><td>${ICN.mat}${esc(S.tree[i][1])}</td><td>${ICN.gen}</td><td></td></tr>`).join('') + '<tr><td>*</td><td style="color:#777">Click here to add a new material</td><td></td><td></td></tr>');
+        set('e1', q('.e1'), '<tr class="l"><td></td><td style="width:44%">A</td><td style="width:70px">B</td><td>C</td></tr><tr class="h"><td>1</td><td>Contents of Engineering Data</td><td>Source</td><td>Description</td></tr><tr class="g"><td>2</td><td colspan="3">⊟ Material</td></tr>' + ms.map((i, r) => `<tr class="${s && s[2] === i ? 'on' : ''}"><td>${r + 3}</td><td>${ICN.mat}${esc(S.tree[i][1])}</td><td style="text-align:center">${SV(CI['Engineering Data'])}</td><td></td></tr>`).join('') + '<tr><td>*</td><td style="color:#777">Click here to add a new material</td><td></td><td></td></tr>');
         const nm = s && s[2] >= 0 ? S.tree[s[2]][1] : ''; set('pr', q('.pr'), `Properties of Outline Row ${ms.indexOf(s ? s[2] : -1) + 3}: ${esc(nm)}`);
         const prev = s ? S.ev.filter(z => z[1] < s[1] && z[2] === s[2] && win(z[1] + .01)[0] === 'e').flatMap(z => z[5]) : [], R = s ? [...prev, ...s[5]] : [];
-        set('e2', q('.e2'), '<tr class="h"><td></td><td style="width:44%">Property</td><td style="width:26%">Value</td><td>Unit</td></tr>' + R.map((r, i) => { const m = String(r[1]).match(/^([−\-\d.,e]+) ?(.*)$/) || [0, r[1], '']; const v = r[2] ? (t < r[2] ? '' : esc(m[1].slice(0, Math.round(m[1].length * span(t, r[2], r[2] + .4))))) : esc(m[1]); return `<tr><td>${i + 2}</td><td>${ICN.gen}${esc(r[0])}</td><td class="${r[2] && t < r[2] + .5 ? 'y' : ''}">${v}</td><td>${esc(m[2])}</td></tr>` }).join(''));
+        set('e2', q('.e2'), '<tr class="l"><td></td><td style="width:44%">A</td><td style="width:26%">B</td><td>C</td></tr><tr class="h"><td>1</td><td>Property</td><td>Value</td><td>Unit</td></tr>' + R.map((r, i) => { const m = String(r[1]).match(/^([−\-\d.,e]+) ?(.*)$/) || [0, r[1], '']; const v = r[2] ? (t < r[2] ? '' : esc(m[1].slice(0, Math.round(m[1].length * span(t, r[2], r[2] + .4))))) : esc(m[1]); return `<tr><td>${i + 2}</td><td>${ICN.gen}${esc(r[0])}</td><td class="${r[2] && t < r[2] + .5 ? 'y' : ''}">${v}</td><td>${esc(m[2])}</td></tr>` }).join(''));
         q('.g3').style.display = w === 'edg' ? '' : 'none'
       }
       return { W, H, T, poster: T - .6, html, mount, render, cursor: cur, clicks: clk, keys: [] }
