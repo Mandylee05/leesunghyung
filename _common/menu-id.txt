@@ -20,6 +20,7 @@ Pelatihan ANSYS
   - Minggu 3: Deformasi Besar, Kontak, Tekuk | ANSYS-Training-Week3.html
   - Minggu 4: dinamika, spektrum lantai | ANSYS-Training-Week4.html
   - Minggu 5: beban nosel, tegangan | ANSYS-Training-Week5.html
+  - Minggu 6 Proyek Workbench pertama, kontak, modal | ANSYS-Training-Week6.html
 Alat Perhitungan
   - Momen Inersia Las | Weld-Moment-of-Inertia.html
   - AutoPlot Excel to Word | AutoPlot-Excel-to-Word.html
