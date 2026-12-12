@@ -19,6 +19,7 @@ ANSYS 教育
   - 第2週 APDL 連成・非線形 | ANSYS-Training-Week2.html
   - 第3週 APDL 大変形・接触・座屈 | ANSYS-Training-Week3.html
   - 第4週 APDL 動解析・床応答スペクトル | ANSYS-Training-Week4.html
+  - 第5週 APDL ノズル荷重・応力評価 | ANSYS-Training-Week5.html
 計算ツール
   - 溶接部の断面二次モーメント | Weld-Moment-of-Inertia.html
   - AutoPlot Excel to Word | AutoPlot-Excel-to-Word.html

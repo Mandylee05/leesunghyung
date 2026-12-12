@@ -24,6 +24,7 @@ ANSYS 교육
   - 2주차 APDL 연성·비선형 | ANSYS-Training-Week2.html
   - 3주차 APDL 큰 변형·접촉·좌굴 | ANSYS-Training-Week3.html
   - 4주차 APDL 동해석·층응답스펙트럼 | ANSYS-Training-Week4.html
+  - 5주차 APDL 노즐 하중·하중 조합·응력 평가 | ANSYS-Training-Week5.html
 계산 도구
   - 용접부 단면2차모멘트 | Weld-Moment-of-Inertia.html
   - AutoPlot Excel→Word | AutoPlot-Excel-to-Word.html

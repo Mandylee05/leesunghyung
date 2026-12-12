@@ -19,6 +19,7 @@ Formación ANSYS
   - Semana 2: APDL acoplado y no lineal | ANSYS-Training-Week2.html
   - Semana 3: gran deformación, contacto y pandeo | ANSYS-Training-Week3.html
   - Semana 4: dinámica y espectro de piso | ANSYS-Training-Week4.html
+  - Semana 5: boquillas y tensiones | ANSYS-Training-Week5.html
 Herramientas de cálculo
   - Momento de inercia de soldadura | Weld-Moment-of-Inertia.html
   - AutoPlot Excel to Word | AutoPlot-Excel-to-Word.html

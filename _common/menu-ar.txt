@@ -19,6 +19,7 @@
   - الأسبوع 2: APDL المقترن وغير الخطي | ANSYS-Training-Week2.html
   - الأسبوع 3: التشوه الكبير والتلامس والانبعاج | ANSYS-Training-Week3.html
   - الأسبوع 4: الديناميكا وطيف الأرضية | ANSYS-Training-Week4.html
+  - الأسبوع 5: أحمال الفوهة والإجهاد | ANSYS-Training-Week5.html
 أدوات الحساب
   - عزم القصور الذاتي للحامات | Weld-Moment-of-Inertia.html
   - AutoPlot Excel to Word | AutoPlot-Excel-to-Word.html
