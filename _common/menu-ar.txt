@@ -21,6 +21,7 @@
   - الأسبوع 4: الديناميكا وطيف الأرضية | ANSYS-Training-Week4.html
   - الأسبوع 5: أحمال الفوهة والإجهاد | ANSYS-Training-Week5.html
   - الأسبوع 6 أول مشروع في Workbench والتلامس والتحليل النمطي | ANSYS-Training-Week6.html
+  - الأسبوع 7 النقاط البعيدة والبراغي والمفاصل والاستجابة التوافقية | ANSYS-Training-Week7.html
 أدوات الحساب
   - عزم القصور الذاتي للحامات | Weld-Moment-of-Inertia.html
   - AutoPlot Excel to Word | AutoPlot-Excel-to-Word.html

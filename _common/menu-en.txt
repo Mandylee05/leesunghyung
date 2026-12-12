@@ -26,6 +26,7 @@ ANSYS Training
   - Week 4 APDL dynamics, floor spectrum | ANSYS-Training-Week4.html
   - Week 5 APDL nozzle loads, stress check | ANSYS-Training-Week5.html
   - Week 6 First Workbench project, contact, modal | ANSYS-Training-Week6.html
+  - Week 7 Remote points, bolts, joints, harmonic response | ANSYS-Training-Week7.html
 Calculation Tools
   - Weld Moment of Inertia | Weld-Moment-of-Inertia.html
   - AutoPlot Excel to Word | AutoPlot-Excel-to-Word.html

@@ -102,6 +102,9 @@
   },
   "ANSYS-Training-Week6.html": {
    "desc": "8 أمثلة في Workbench: أول مشروع، المواد، الحمل على وجه مطبوع، تلامس صفيحتين، المعاملات، نموذج السطوح، التحليل النمطي، وإرسال النموذج إلى APDL. مع ترتيب النقر وإعادة عرض الشاشة والتحقق اليدوي."
+  },
+  "ANSYS-Training-Week7.html": {
+   "desc": "8 أمثلة في Workbench: ذراع مثبتة بنقطة بعيدة، و6 براغٍ على شكل عوارض، وخطوات الحمل وتجميع الأحمال، ونطاق Pinball للتلامس، والمرفق والمنزلقة، وحمل المحمل، والتحليل النمطي بمساند مسمارية، والاستجابة التوافقية. مع ترتيب النقرات وإعادة عرض الشاشة والتحقق اليدوي."
   }
  },
  "bn": {
@@ -207,6 +210,9 @@
   },
   "ANSYS-Training-Week6.html": {
    "desc": "8টি Workbench উদাহরণ: প্রথম প্রজেক্ট, উপাদান, ছাপ দেওয়া তলে লোড, দুই প্লেটের কন্টাক্ট, প্যারামিটার, সারফেস মডেল, মোডাল বিশ্লেষণ এবং মডেল APDL-এ পাঠানো। ক্লিকের ক্রম, স্ক্রিন রিপ্লে ও হাতে হিসাবসহ।"
+  },
+  "ANSYS-Training-Week7.html": {
+   "desc": "Workbench-এর 8টি উদাহরণ: রিমোট পয়েন্টে ধরা লিভার, বিম হিসেবে 6টি বোল্ট, লোডের ধাপ ও সমন্বয়, কন্টাক্টের Pinball, ক্র্যাঙ্ক ও স্লাইডার, বিয়ারিং লোড, পিন ঠেকনার মোডাল বিশ্লেষণ এবং হারমোনিক সাড়া। ক্লিকের ক্রম, স্ক্রিন রিপ্লে ও হাতে যাচাই সহ।"
   }
  },
  "de": {
@@ -312,6 +318,9 @@
   },
   "ANSYS-Training-Week6.html": {
    "desc": "8 Workbench-Beispiele: erstes Projekt, Materialien, Last auf einer eingeprägten Fläche, Kontakt zweier Platten, Parameter, Flächenmodell, Modalanalyse und Übergabe eines Modells an APDL. Mit Klickfolge, Bildschirm-Wiedergabe und Handrechnung."
+  },
+  "ANSYS-Training-Week7.html": {
+   "desc": "8 Workbench-Beispiele: Hebel an einem Remote Point, 6 Schrauben als Balken, Lastschritte und Lastkombination, Pinball eines Kontakts, Kurbel und Schieber, Lagerlast, Modalanalyse mit Bolzenlagerung und harmonische Antwort. Mit Klickfolge, Bildschirmwiedergabe und Handrechnung."
   }
  },
  "es": {
@@ -417,6 +426,9 @@
   },
   "ANSYS-Training-Week6.html": {
    "desc": "8 ejemplos de Workbench: primer proyecto, materiales, carga en una cara marcada, contacto de dos placas, parámetros, modelo de superficie, análisis modal y envío de un modelo a APDL. Con pasos de clic, reproducción de pantalla y comprobación a mano."
+  },
+  "ANSYS-Training-Week7.html": {
+   "desc": "8 ejemplos de Workbench: palanca sujeta por un punto remoto, 6 tornillos como vigas, pasos y combinación de cargas, Pinball de un contacto, manivela y corredera, carga de apoyo, análisis modal con pasadores y respuesta armónica. Incluye los clics, la reproducción de pantalla y la comprobación a mano."
   }
  },
  "fr": {
@@ -522,6 +534,9 @@
   },
   "ANSYS-Training-Week6.html": {
    "desc": "8 exemples Workbench : premier projet, matériaux, charge sur une face imprimée, contact de deux plaques, paramètres, modèle surfacique, analyse modale et envoi d'un modèle vers APDL. Avec les clics expliqués, la relecture d'écran et la vérification à la main."
+  },
+  "ANSYS-Training-Week7.html": {
+   "desc": "8 exemples Workbench : levier tenu par un point distant, 6 boulons en poutres, étapes et combinaison de charges, Pinball d'un contact, manivelle et coulisseau, charge de palier, analyse modale avec axes et réponse harmonique. Clics expliqués, écran rejoué et vérification à la main."
   }
  },
  "hi": {
@@ -627,6 +642,9 @@
   },
   "ANSYS-Training-Week6.html": {
    "desc": "8 Workbench उदाहरण: पहला प्रोजेक्ट, पदार्थ, छाप वाली सतह पर भार, दो प्लेटों का संपर्क, पैरामीटर, सतह मॉडल, मोडल विश्लेषण और मॉडल को APDL में भेजना। क्लिक क्रम, स्क्रीन रीप्ले और हाथ की गणना सहित।"
+  },
+  "ANSYS-Training-Week7.html": {
+   "desc": "Workbench के 8 उदाहरण: रिमोट पॉइंट से थामा लीवर, बीम के रूप में 6 बोल्ट, भार के चरण और संयोजन, संपर्क का Pinball, क्रैंक और स्लाइडर, बेयरिंग भार, पिन सहारे का मोडल विश्लेषण और हार्मोनिक प्रतिक्रिया। क्लिक का क्रम, स्क्रीन रीप्ले और हाथ की जाँच साथ में।"
   }
  },
  "id": {
@@ -732,6 +750,9 @@
   },
   "ANSYS-Training-Week6.html": {
    "desc": "8 contoh Workbench: proyek pertama, material, beban pada muka cetakan, kontak dua pelat, parameter, model permukaan, analisis modal, dan mengirim model ke APDL. Dilengkapi urutan klik, putar ulang layar, dan hitungan tangan."
+  },
+  "ANSYS-Training-Week7.html": {
+   "desc": "8 contoh Workbench: tuas yang dipegang titik jauh, 6 baut sebagai balok, langkah dan kombinasi beban, Pinball pada kontak, engkol dan peluncur, beban bantalan, analisis modal dengan tumpuan pin, dan respons harmonik. Dilengkapi urutan klik, pemutaran layar, dan hitungan tangan."
   }
  },
  "ja": {
@@ -837,6 +858,9 @@
   },
   "ANSYS-Training-Week6.html": {
    "desc": "Workbenchの例題 8 個：最初のプロジェクト、材料の変更、刻印面への荷重、2枚の板の接触、パラメータ、サーフェスモデル、モード解析、APDLへの受け渡し。クリック手順の説明、画面リプレイ、手計算との比較つき。"
+  },
+  "ANSYS-Training-Week7.html": {
+   "desc": "Workbenchの例題 8 題です。リモートポイントで支えたレバー、梁で表したボルト 6 本、荷重ステップと組み合わせ、接触のPinball、クランクとスライダー、ベアリング荷重、ピン支持のモード解析、調和応答。クリック手順の説明、画面の再生、手計算との比較つきです。"
   }
  },
  "ms": {
@@ -942,6 +966,9 @@
   },
   "ANSYS-Training-Week6.html": {
    "desc": "8 contoh Workbench: projek pertama, bahan, beban pada muka tercetak, sentuhan dua plat, parameter, model permukaan, analisis modal dan menghantar model ke APDL. Disertakan turutan klik, main semula skrin dan kiraan tangan."
+  },
+  "ANSYS-Training-Week7.html": {
+   "desc": "8 contoh Workbench: tuil yang dipegang titik jauh, 6 bolt sebagai rasuk, langkah dan gabungan beban, Pinball pada sentuhan, engkol dan gelangsar, beban galas, analisis modal dengan sokongan pin, dan sambutan harmonik. Disertakan urutan klik, main semula skrin dan kiraan tangan."
   }
  },
  "vi": {
@@ -1047,6 +1074,9 @@
   },
   "ANSYS-Training-Week6.html": {
    "desc": "8 ví dụ Workbench: dự án đầu tiên, vật liệu, tải trên mặt in dấu, tiếp xúc hai tấm, tham số, mô hình mặt, phân tích modal và gửi mô hình sang APDL. Kèm trình tự nhấp, phát lại màn hình và so sánh tính tay."
+  },
+  "ANSYS-Training-Week7.html": {
+   "desc": "8 ví dụ Workbench: cần gạt giữ bằng điểm từ xa, 6 bu lông dạng dầm, bước tải và tổ hợp tải, Pinball của tiếp xúc, tay quay con trượt, tải ổ trục, phân tích modal với gối chốt và đáp ứng điều hòa. Kèm thứ tự nhấp chuột, phát lại màn hình và so sánh với tính tay."
   }
  },
  "zh": {
@@ -1152,6 +1182,9 @@
   },
   "ANSYS-Training-Week6.html": {
    "desc": "8 个 Workbench 例题：第一个项目、更换材料、在压印面上加载、两块板的接触、参数、曲面模型、模态分析、把模型送到 APDL。附点击顺序说明、画面回放和手算对比。"
+  },
+  "ANSYS-Training-Week7.html": {
+   "desc": "8 个 Workbench 例题：用远程点固定的杠杆、用梁代替的 6 个螺栓、载荷步与载荷组合、接触的 Pinball、曲柄滑块、轴承载荷、销支承的模态分析、谐响应。包含点击步骤说明、画面回放和手算对比。"
   }
  },
  "zt": {
@@ -1257,6 +1290,9 @@
   },
   "ANSYS-Training-Week6.html": {
    "desc": "8 個 Workbench 例題：第一個專案、更換材料、在壓印面上加載、兩塊板的接觸、參數、曲面模型、模態分析、把模型送到 APDL。附點選順序說明、畫面重播和手算對比。"
+  },
+  "ANSYS-Training-Week7.html": {
+   "desc": "8 個 Workbench 例題：用遠端點固定的槓桿、用梁代替的 6 個螺栓、負載步與負載組合、接觸的 Pinball、曲柄滑塊、軸承負載、銷支承的模態分析、諧響應。包含點擊步驟說明、畫面重播和手算對比。"
   }
  }
 }
