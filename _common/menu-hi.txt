@@ -14,6 +14,8 @@ ANSYS टूल्स
   - APDL Seismic Analysis | APDL-Seismic-Analysis.html
   - Extract Nodal Load | Extract-Nodal-Load.html
   - Modal to Word | Modal-to-Word.html
+ANSYS प्रशिक्षण
+  - सप्ताह 1: APDL की मूल बातें | ANSYS-Training-Week1.html
 गणना टूल्स
   - वेल्ड का जड़त्व आघूर्ण | Weld-Moment-of-Inertia.html
   - AutoPlot Excel to Word | AutoPlot-Excel-to-Word.html

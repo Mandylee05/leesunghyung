@@ -84,6 +84,9 @@
   },
   "Download.html": {
    "desc": "تنزيل برامج Windows الثلاثة Coherence Function وSRS Analysis Transfer وFFT Analyzer، بنسختين إنجليزية وكورية."
+  },
+  "ANSYS-Training-Week1.html": {
+   "desc": "9 أمثلة APDL من الشكل الهندسي والشبكة إلى أول تحليل ساكن وحراري، مع شرح الشيفرة وإعادة عرض الشاشة والمقارنة بالحساب اليدوي."
   }
  },
  "bn": {
@@ -171,6 +174,9 @@
   "index.html": {
    "desc": "IEEE 344 (KEPIC END 2000) অনুযায়ী পারমাণবিক যন্ত্রপাতির সিসমিক কোয়ালিফিকেশন কীভাবে হয়: ফ্লোর রেসপন্স স্পেকট্রাম, বিশ্লেষণ, শেক টেবিল পরীক্ষা এবং Python ও ANSYS টুল।",
    "title": "পারমাণবিক যন্ত্রপাতির সিসমিক কোয়ালিফিকেশন"
+  },
+  "ANSYS-Training-Week1.html": {
+   "desc": "জ্যামিতি ও মেশ থেকে প্রথম স্থিতি ও তাপ বিশ্লেষণ পর্যন্ত 9টি APDL উদাহরণ, সঙ্গে কোডের ব্যাখ্যা, স্ক্রিন রিপ্লে ও হাতে করা হিসাবের তুলনা।"
   }
  },
  "de": {
@@ -258,6 +264,9 @@
   },
   "Download.html": {
    "desc": "Download der Windows-Anwendungen Coherence Function, SRS Analysis Transfer und FFT Analyzer in englischer und koreanischer Version."
+  },
+  "ANSYS-Training-Week1.html": {
+   "desc": "9 APDL-Beispiele von Geometrie und Netz bis zur ersten statischen und thermischen Analyse, mit erklärtem Code, Bildschirmwiedergabe und Handrechnung."
   }
  },
  "es": {
@@ -345,6 +354,9 @@
   },
   "Download.html": {
    "desc": "Descarga de las aplicaciones de Windows Coherence Function, SRS Analysis Transfer y FFT Analyzer, en versiones en inglés y coreano."
+  },
+  "ANSYS-Training-Week1.html": {
+   "desc": "9 ejemplos de APDL, desde la geometría y la malla hasta un primer análisis estático y térmico, con código explicado, reproducción de pantalla y cálculo manual."
   }
  },
  "fr": {
@@ -432,6 +444,9 @@
   },
   "Download.html": {
    "desc": "Téléchargement des applications Windows Coherence Function, SRS Analysis Transfer et FFT Analyzer, en versions anglaise et coréenne."
+  },
+  "ANSYS-Training-Week1.html": {
+   "desc": "9 exemples APDL, de la géométrie et du maillage à une première analyse statique et thermique, avec code expliqué, relecture d’écran et calcul manuel."
   }
  },
  "hi": {
@@ -519,6 +534,9 @@
   "index.html": {
    "desc": "IEEE 344 (KEPIC END 2000) के अनुसार परमाणु उपकरणों का भूकंपीय क्वालिफ़िकेशन कैसे होता है: फ़्लोर रिस्पॉन्स स्पेक्ट्रम, विश्लेषण, शेक टेबल परीक्षण, और Python व ANSYS टूल।",
    "title": "परमाणु उपकरणों का भूकंपीय क्वालिफ़िकेशन"
+  },
+  "ANSYS-Training-Week1.html": {
+   "desc": "ज्यामिति और मेश से पहले स्थैतिक और तापीय विश्लेषण तक 9 APDL उदाहरण, कोड के विवरण, स्क्रीन रीप्ले और हस्त गणना की तुलना के साथ।"
   }
  },
  "id": {
@@ -606,6 +624,9 @@
   "index.html": {
    "desc": "Cara peralatan nuklir dikualifikasi secara seismik menurut IEEE 344 (KEPIC END 2000): spektrum respons lantai, analisis, pengujian shake table, serta alat Python dan ANSYS.",
    "title": "Kualifikasi Seismik Peralatan Nuklir"
+  },
+  "ANSYS-Training-Week1.html": {
+   "desc": "9 contoh APDL dari geometri dan mesh sampai analisis statik dan termal pertama, lengkap dengan penjelasan kode, putar ulang layar, dan hitungan tangan."
   }
  },
  "ja": {
@@ -693,6 +714,9 @@
   },
   "Download.html": {
    "desc": "Windows アプリ Coherence Function、SRS Analysis Transfer、FFT Analyzer を、英語版と韓国語版でダウンロードできます。"
+  },
+  "ANSYS-Training-Week1.html": {
+   "desc": "形状とメッシュから最初の静解析と熱解析まで、APDL の例題 9 個をコードの説明、画面の再生、手計算との比較とともにまとめました。"
   }
  },
  "ms": {
@@ -780,6 +804,9 @@
   "index.html": {
    "desc": "Cara peralatan nuklear dilayakkan secara seismik mengikut IEEE 344 (KEPIC END 2000): spektrum tindak balas lantai, analisis, ujian shake table, serta alat Python dan ANSYS.",
    "title": "Kelayakan Seismik Peralatan Nuklear"
+  },
+  "ANSYS-Training-Week1.html": {
+   "desc": "9 contoh APDL daripada geometri dan jejaring hingga analisis statik dan terma pertama, dengan penerangan kod, main semula skrin dan kiraan tangan."
   }
  },
  "vi": {
@@ -867,6 +894,9 @@
   },
   "Download.html": {
    "desc": "Tải xuống các chương trình Windows Coherence Function, SRS Analysis Transfer và FFT Analyzer, có phiên bản tiếng Anh và tiếng Hàn."
+  },
+  "ANSYS-Training-Week1.html": {
+   "desc": "9 ví dụ APDL từ dựng hình, chia lưới đến phân tích tĩnh và nhiệt đầu tiên, kèm giải thích mã, phát lại màn hình và so sánh với tính tay."
   }
  },
  "zh": {
@@ -954,6 +984,9 @@
   },
   "Download.html": {
    "desc": "提供 Windows 程序 Coherence Function、SRS Analysis Transfer 和 FFT Analyzer 的下载,有英文版和韩文版。"
+  },
+  "ANSYS-Training-Week1.html": {
+   "desc": "9 个 APDL 例题，从几何和网格到第一次静力分析与热分析，附代码说明、画面回放和手算对比。"
   }
  },
  "zt": {
@@ -1041,6 +1074,9 @@
   },
   "Download.html": {
    "desc": "提供 Windows 程式 Coherence Function、SRS Analysis Transfer 與 FFT Analyzer 的下載,有英文版與韓文版。"
+  },
+  "ANSYS-Training-Week1.html": {
+   "desc": "9 個 APDL 例題，從幾何和網格到第一次靜力分析與熱分析，附程式碼說明、畫面重播和手算比較。"
   }
  }
 }

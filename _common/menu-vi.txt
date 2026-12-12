@@ -14,6 +14,8 @@ Công cụ ANSYS
   - APDL Seismic Analysis | APDL-Seismic-Analysis.html
   - Extract Nodal Load | Extract-Nodal-Load.html
   - Modal to Word | Modal-to-Word.html
+Đào tạo ANSYS
+  - Tuần 1: Cơ bản về APDL | ANSYS-Training-Week1.html
 Công cụ tính toán
   - Mômen quán tính mối hàn | Weld-Moment-of-Inertia.html
   - AutoPlot Excel to Word | AutoPlot-Excel-to-Word.html
