@@ -90,6 +90,9 @@
   },
   "ANSYS-Training-Week2.html": {
    "desc": "9 أمثلة APDL عن Coupling ومعادلات القيد والإجهاد الحراري وتاريخ التحميل واللدونة والتلامس والاحتكاك وضغط أسطوانة، مع شرح الشيفرة وعرض الشاشة ومقارنة بالحساب اليدوي."
+  },
+  "ANSYS-Training-Week3.html": {
+   "desc": "تسعة أمثلة في APDL: التشوه الكبير والانقلاب المفاجئ والإجهاد المتبقي وجساءة التلامس والتركيب بالتداخل وردود أفعال البراغي وثنائي المعدن والانبعاج والمطاط. مع شرح الشيفرة وإعادة عرض كل حساب ومقارنة بالحساب اليدوي."
   }
  },
  "bn": {
@@ -183,6 +186,9 @@
   },
   "ANSYS-Training-Week2.html": {
    "desc": "Coupling, বাধা সমীকরণ, তাপীয় পীড়ন, ভারের ইতিহাস, প্লাস্টিসিটি, স্পর্শ, ঘর্ষণ ও সিলিন্ডার চাপার 9টি APDL উদাহরণ, কোডের ব্যাখ্যা, স্ক্রিন রিপ্লে ও হাতের হিসাবের তুলনাসহ।"
+  },
+  "ANSYS-Training-Week3.html": {
+   "desc": "APDL-এর নয়টি উদাহরণ: বড় বিকৃতি, স্ন্যাপ-থ্রু, অবশিষ্ট পীড়ন, স্পর্শ দৃঢ়তা, আঁটো ফিট, বোল্টের প্রতিক্রিয়া, দ্বিধাতু, বাকলিং ও রাবার। সঙ্গে কোডের ব্যাখ্যা, প্রতিটি হিসাবের রিপ্লে এবং হাতের হিসাবের তুলনা।"
   }
  },
  "de": {
@@ -276,6 +282,9 @@
   },
   "ANSYS-Training-Week2.html": {
    "desc": "9 APDL-Beispiele zu Coupling, Zwangsgleichungen, Wärmespannung, Lastverlauf, Plastizität, Kontakt, Reibung und Stauchen, jeweils mit Code, Bildschirmwiedergabe und Handrechnung."
+  },
+  "ANSYS-Training-Week3.html": {
+   "desc": "Neun APDL-Beispiele: große Verformung, Durchschlagen, Eigenspannung, Kontaktsteifigkeit, Schrumpfsitz, Schraubenkräfte, Bimetall, Knicken und Gummi. Mit Erklärung des Codes, Wiedergabe jeder Berechnung und Vergleich mit Handrechnungen."
   }
  },
  "es": {
@@ -369,6 +378,9 @@
   },
   "ANSYS-Training-Week2.html": {
    "desc": "9 ejemplos de APDL sobre coupling, ecuaciones de restricción, tensión térmica, historia de carga, plasticidad, contacto, fricción y compresión de un cilindro, con código, reproducción de pantalla y comprobación a mano."
+  },
+  "ANSYS-Training-Week3.html": {
+   "desc": "Nueve ejemplos en APDL: gran deformación, salto elástico, tensión residual, rigidez de contacto, ajuste con apriete, reacciones en pernos, bimetal, pandeo y goma. Con explicación del código, reproducción de cada cálculo y comparación con cálculos manuales."
   }
  },
  "fr": {
@@ -462,6 +474,9 @@
   },
   "ANSYS-Training-Week2.html": {
    "desc": "9 exemples APDL sur le coupling, les équations de contrainte, la contrainte thermique, l'historique de charge, la plasticité, le contact, le frottement et l'écrasement d'un cylindre, avec code, animation d'écran et vérification à la main."
+  },
+  "ANSYS-Training-Week3.html": {
+   "desc": "Neuf exemples en APDL : grande déformation, claquage d’un arc, contrainte résiduelle, raideur de contact, frettage, réactions aux boulons, bilame, flambement et caoutchouc. Avec l’explication du code, la relecture de chaque calcul et la comparaison aux calculs manuels."
   }
  },
  "hi": {
@@ -555,6 +570,9 @@
   },
   "ANSYS-Training-Week2.html": {
    "desc": "Coupling, बाध्यता समीकरण, तापीय प्रतिबल, भार इतिहास, प्लास्टिसिटी, संपर्क, घर्षण और बेलन दबाने के 9 APDL उदाहरण, कोड की व्याख्या, स्क्रीन रीप्ले और हाथ की गणना से तुलना के साथ।"
+  },
+  "ANSYS-Training-Week3.html": {
+   "desc": "APDL के नौ उदाहरण: बड़ा विरूपण, स्नैप-थ्रू, अवशिष्ट प्रतिबल, संपर्क कठोरता, श्रिंक फ़िट, बोल्ट प्रतिक्रिया, द्विधातु पट्टी, बकलिंग और रबर। कोड की व्याख्या, हर गणना का रीप्ले और हाथ की गणना से तुलना सहित।"
   }
  },
  "id": {
@@ -648,6 +666,9 @@
   },
   "ANSYS-Training-Week2.html": {
    "desc": "9 contoh APDL tentang coupling, persamaan kendala, tegangan termal, riwayat beban, plastisitas, kontak, gesekan, dan penekanan silinder, lengkap dengan kode, putar ulang layar, dan hitungan tangan."
+  },
+  "ANSYS-Training-Week3.html": {
+   "desc": "Sembilan contoh APDL: deformasi besar, snap-through, tegangan sisa, kekakuan kontak, suaian paksa, reaksi baut, bimetal, tekuk, dan karet. Dilengkapi penjelasan kode, putar ulang setiap perhitungan, dan perbandingan dengan hitungan tangan."
   }
  },
  "ja": {
@@ -741,6 +762,9 @@
   },
   "ANSYS-Training-Week2.html": {
    "desc": "Coupling、拘束方程式、熱応力、荷重履歴、塑性、接触、摩擦、圧縮成形を APDL で解く例題 9 個です。コードの説明、画面の再生、手計算との比較をまとめました。"
+  },
+  "ANSYS-Training-Week3.html": {
+   "desc": "大変形、飛び移り、残留応力、接触剛性、しまりばめ、ボルト反力、バイメタル、座屈、ゴムを APDL で解く例題9個です。コードの説明、実行画面の再生、手計算との比較をまとめました。"
   }
  },
  "ms": {
@@ -834,6 +858,9 @@
   },
   "ANSYS-Training-Week2.html": {
    "desc": "9 contoh APDL tentang coupling, persamaan kekangan, tegasan terma, sejarah beban, keplastikan, sentuhan, geseran dan penekanan silinder, lengkap dengan kod, main semula skrin dan pengiraan tangan."
+  },
+  "ANSYS-Training-Week3.html": {
+   "desc": "Sembilan contoh APDL: ubah bentuk besar, snap-through, tegasan baki, kekukuhan sentuhan, suaian paksa, tindak balas bolt, dwilogam, lengkokan dan getah. Disertakan penerangan kod, main semula setiap pengiraan dan perbandingan dengan kiraan tangan."
   }
  },
  "vi": {
@@ -927,6 +954,9 @@
   },
   "ANSYS-Training-Week2.html": {
    "desc": "9 ví dụ APDL về coupling, phương trình ràng buộc, ứng suất nhiệt, lịch sử tải, dẻo, tiếp xúc, ma sát và ép khối trụ, kèm mã lệnh, phát lại màn hình và so sánh với tính tay."
+  },
+  "ANSYS-Training-Week3.html": {
+   "desc": "Chín ví dụ APDL: biến dạng lớn, bật ngược vòm, ứng suất dư, độ cứng tiếp xúc, lắp có độ dôi, phản lực bu lông, lưỡng kim, mất ổn định và cao su. Kèm giải thích mã, phát lại từng lần chạy và so sánh với tính tay."
   }
  },
  "zh": {
@@ -1020,6 +1050,9 @@
   },
   "ANSYS-Training-Week2.html": {
    "desc": "用 APDL 求解 Coupling、约束方程、热应力、载荷历程、塑性、接触、摩擦和压缩成形的 9 个例题，附代码说明、画面回放和手算对比。"
+  },
+  "ANSYS-Training-Week3.html": {
+   "desc": "用 APDL 求解大变形、跳跃屈曲、残余应力、接触刚度、过盈配合、螺栓反力、双金属、屈曲和橡胶的 9 个例题，包括代码说明、运行画面回放以及与手算的比较。"
   }
  },
  "zt": {
@@ -1113,6 +1146,9 @@
   },
   "ANSYS-Training-Week2.html": {
    "desc": "用 APDL 求解 Coupling、拘束方程式、熱應力、負載歷程、塑性、接觸、摩擦和壓縮成形的 9 個例題，附程式碼說明、畫面重播和手算對比。"
+  },
+  "ANSYS-Training-Week3.html": {
+   "desc": "用 APDL 求解大變形、跳躍挫屈、殘留應力、接觸剛度、過盈配合、螺栓反力、雙金屬、挫屈和橡膠的 9 個例題，包括程式碼說明、執行畫面重播以及與手算的比較。"
   }
  }
 }

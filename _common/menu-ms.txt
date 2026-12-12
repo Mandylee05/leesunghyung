@@ -17,6 +17,7 @@ Alat ANSYS
 Latihan ANSYS
   - Minggu 1: Asas APDL | ANSYS-Training-Week1.html
   - Minggu 2: APDL Terganding dan Tak Linear | ANSYS-Training-Week2.html
+  - Minggu 3: Ubah Bentuk Besar, Sentuhan, Lengkokan | ANSYS-Training-Week3.html
 Alat Pengiraan
   - Momen Inersia Kimpalan | Weld-Moment-of-Inertia.html
   - AutoPlot Excel to Word | AutoPlot-Excel-to-Word.html
