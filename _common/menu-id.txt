@@ -16,6 +16,7 @@ Alat ANSYS
   - Modal to Word | Modal-to-Word.html
 Pelatihan ANSYS
   - Minggu 1: Dasar APDL | ANSYS-Training-Week1.html
+  - Minggu 2: APDL Terkopel dan Nonlinier | ANSYS-Training-Week2.html
 Alat Perhitungan
   - Momen Inersia Las | Weld-Moment-of-Inertia.html
   - AutoPlot Excel to Word | AutoPlot-Excel-to-Word.html

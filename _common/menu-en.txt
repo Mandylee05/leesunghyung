@@ -21,6 +21,7 @@ ANSYS Tools
   - Modal to Word | Modal-to-Word.html
 ANSYS Training
   - Week 1: APDL Basics | ANSYS-Training-Week1.html
+  - Week 2: Coupled and Nonlinear APDL | ANSYS-Training-Week2.html
 Calculation Tools
   - Weld Moment of Inertia | Weld-Moment-of-Inertia.html
   - AutoPlot Excel to Word | AutoPlot-Excel-to-Word.html

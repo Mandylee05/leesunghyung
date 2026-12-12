@@ -16,6 +16,7 @@ ANSYS 工具
   - Modal to Word | Modal-to-Word.html
 ANSYS 訓練
   - 第 1 週：APDL 基礎 | ANSYS-Training-Week1.html
+  - 第2週 APDL 耦合與非線性 | ANSYS-Training-Week2.html
 計算工具
   - 銲道慣性矩 | Weld-Moment-of-Inertia.html
   - AutoPlot Excel to Word | AutoPlot-Excel-to-Word.html

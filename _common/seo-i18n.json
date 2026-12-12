@@ -87,6 +87,9 @@
   },
   "ANSYS-Training-Week1.html": {
    "desc": "9 أمثلة APDL من الشكل الهندسي والشبكة إلى أول تحليل ساكن وحراري، مع شرح الشيفرة وإعادة عرض الشاشة والمقارنة بالحساب اليدوي."
+  },
+  "ANSYS-Training-Week2.html": {
+   "desc": "9 أمثلة APDL عن Coupling ومعادلات القيد والإجهاد الحراري وتاريخ التحميل واللدونة والتلامس والاحتكاك وضغط أسطوانة، مع شرح الشيفرة وعرض الشاشة ومقارنة بالحساب اليدوي."
   }
  },
  "bn": {
@@ -177,6 +180,9 @@
   },
   "ANSYS-Training-Week1.html": {
    "desc": "জ্যামিতি ও মেশ থেকে প্রথম স্থিতি ও তাপ বিশ্লেষণ পর্যন্ত 9টি APDL উদাহরণ, সঙ্গে কোডের ব্যাখ্যা, স্ক্রিন রিপ্লে ও হাতে করা হিসাবের তুলনা।"
+  },
+  "ANSYS-Training-Week2.html": {
+   "desc": "Coupling, বাধা সমীকরণ, তাপীয় পীড়ন, ভারের ইতিহাস, প্লাস্টিসিটি, স্পর্শ, ঘর্ষণ ও সিলিন্ডার চাপার 9টি APDL উদাহরণ, কোডের ব্যাখ্যা, স্ক্রিন রিপ্লে ও হাতের হিসাবের তুলনাসহ।"
   }
  },
  "de": {
@@ -267,6 +273,9 @@
   },
   "ANSYS-Training-Week1.html": {
    "desc": "9 APDL-Beispiele von Geometrie und Netz bis zur ersten statischen und thermischen Analyse, mit erklärtem Code, Bildschirmwiedergabe und Handrechnung."
+  },
+  "ANSYS-Training-Week2.html": {
+   "desc": "9 APDL-Beispiele zu Coupling, Zwangsgleichungen, Wärmespannung, Lastverlauf, Plastizität, Kontakt, Reibung und Stauchen, jeweils mit Code, Bildschirmwiedergabe und Handrechnung."
   }
  },
  "es": {
@@ -357,6 +366,9 @@
   },
   "ANSYS-Training-Week1.html": {
    "desc": "9 ejemplos de APDL, desde la geometría y la malla hasta un primer análisis estático y térmico, con código explicado, reproducción de pantalla y cálculo manual."
+  },
+  "ANSYS-Training-Week2.html": {
+   "desc": "9 ejemplos de APDL sobre coupling, ecuaciones de restricción, tensión térmica, historia de carga, plasticidad, contacto, fricción y compresión de un cilindro, con código, reproducción de pantalla y comprobación a mano."
   }
  },
  "fr": {
@@ -447,6 +459,9 @@
   },
   "ANSYS-Training-Week1.html": {
    "desc": "9 exemples APDL, de la géométrie et du maillage à une première analyse statique et thermique, avec code expliqué, relecture d’écran et calcul manuel."
+  },
+  "ANSYS-Training-Week2.html": {
+   "desc": "9 exemples APDL sur le coupling, les équations de contrainte, la contrainte thermique, l'historique de charge, la plasticité, le contact, le frottement et l'écrasement d'un cylindre, avec code, animation d'écran et vérification à la main."
   }
  },
  "hi": {
@@ -537,6 +552,9 @@
   },
   "ANSYS-Training-Week1.html": {
    "desc": "ज्यामिति और मेश से पहले स्थैतिक और तापीय विश्लेषण तक 9 APDL उदाहरण, कोड के विवरण, स्क्रीन रीप्ले और हस्त गणना की तुलना के साथ।"
+  },
+  "ANSYS-Training-Week2.html": {
+   "desc": "Coupling, बाध्यता समीकरण, तापीय प्रतिबल, भार इतिहास, प्लास्टिसिटी, संपर्क, घर्षण और बेलन दबाने के 9 APDL उदाहरण, कोड की व्याख्या, स्क्रीन रीप्ले और हाथ की गणना से तुलना के साथ।"
   }
  },
  "id": {
@@ -627,6 +645,9 @@
   },
   "ANSYS-Training-Week1.html": {
    "desc": "9 contoh APDL dari geometri dan mesh sampai analisis statik dan termal pertama, lengkap dengan penjelasan kode, putar ulang layar, dan hitungan tangan."
+  },
+  "ANSYS-Training-Week2.html": {
+   "desc": "9 contoh APDL tentang coupling, persamaan kendala, tegangan termal, riwayat beban, plastisitas, kontak, gesekan, dan penekanan silinder, lengkap dengan kode, putar ulang layar, dan hitungan tangan."
   }
  },
  "ja": {
@@ -717,6 +738,9 @@
   },
   "ANSYS-Training-Week1.html": {
    "desc": "形状とメッシュから最初の静解析と熱解析まで、APDL の例題 9 個をコードの説明、画面の再生、手計算との比較とともにまとめました。"
+  },
+  "ANSYS-Training-Week2.html": {
+   "desc": "Coupling、拘束方程式、熱応力、荷重履歴、塑性、接触、摩擦、圧縮成形を APDL で解く例題 9 個です。コードの説明、画面の再生、手計算との比較をまとめました。"
   }
  },
  "ms": {
@@ -807,6 +831,9 @@
   },
   "ANSYS-Training-Week1.html": {
    "desc": "9 contoh APDL daripada geometri dan jejaring hingga analisis statik dan terma pertama, dengan penerangan kod, main semula skrin dan kiraan tangan."
+  },
+  "ANSYS-Training-Week2.html": {
+   "desc": "9 contoh APDL tentang coupling, persamaan kekangan, tegasan terma, sejarah beban, keplastikan, sentuhan, geseran dan penekanan silinder, lengkap dengan kod, main semula skrin dan pengiraan tangan."
   }
  },
  "vi": {
@@ -897,6 +924,9 @@
   },
   "ANSYS-Training-Week1.html": {
    "desc": "9 ví dụ APDL từ dựng hình, chia lưới đến phân tích tĩnh và nhiệt đầu tiên, kèm giải thích mã, phát lại màn hình và so sánh với tính tay."
+  },
+  "ANSYS-Training-Week2.html": {
+   "desc": "9 ví dụ APDL về coupling, phương trình ràng buộc, ứng suất nhiệt, lịch sử tải, dẻo, tiếp xúc, ma sát và ép khối trụ, kèm mã lệnh, phát lại màn hình và so sánh với tính tay."
   }
  },
  "zh": {
@@ -987,6 +1017,9 @@
   },
   "ANSYS-Training-Week1.html": {
    "desc": "9 个 APDL 例题，从几何和网格到第一次静力分析与热分析，附代码说明、画面回放和手算对比。"
+  },
+  "ANSYS-Training-Week2.html": {
+   "desc": "用 APDL 求解 Coupling、约束方程、热应力、载荷历程、塑性、接触、摩擦和压缩成形的 9 个例题，附代码说明、画面回放和手算对比。"
   }
  },
  "zt": {
@@ -1077,6 +1110,9 @@
   },
   "ANSYS-Training-Week1.html": {
    "desc": "9 個 APDL 例題，從幾何和網格到第一次靜力分析與熱分析，附程式碼說明、畫面重播和手算比較。"
+  },
+  "ANSYS-Training-Week2.html": {
+   "desc": "用 APDL 求解 Coupling、拘束方程式、熱應力、負載歷程、塑性、接觸、摩擦和壓縮成形的 9 個例題，附程式碼說明、畫面重播和手算對比。"
   }
  }
 }

@@ -16,6 +16,7 @@ ANSYS टूल्स
   - Modal to Word | Modal-to-Word.html
 ANSYS प्रशिक्षण
   - सप्ताह 1: APDL की मूल बातें | ANSYS-Training-Week1.html
+  - सप्ताह 2: युग्मित और अरैखिक APDL | ANSYS-Training-Week2.html
 गणना टूल्स
   - वेल्ड का जड़त्व आघूर्ण | Weld-Moment-of-Inertia.html
   - AutoPlot Excel to Word | AutoPlot-Excel-to-Word.html
