@@ -162,6 +162,10 @@ ko = Workbench 첫 프로젝트, 재료 바꾸기, 각인 면에 하중 걸기, 
 en = 8 Workbench examples: a lever held by a remote point, 6 bolts as beams, load steps and combinations, the pinball of a contact, a crank and slider, a bearing load, modal analysis with pin supports and harmonic response. Click paths, screen replay and hand checks included.
 ko = Remote Point로 잡은 레버, Beam으로 만든 볼트 6개, 하중 단계와 조합, 접촉의 Pinball, 크랭크와 슬라이더, Bearing Load, 핀 지지의 모달해석, 조화응답을 예제 8개로 정리했습니다. 클릭 순서 설명, 화면 재생, 손계산 비교를 함께 담았습니다.
 
+[ANSYS-Training-Week8.html]
+en = 8 Workbench examples: a strip with large deflection, a press fit, stretched rubber, the frequency of a spinning blade, OBE and SSE response spectra, fatigue life of a plate with a hole, a heat sink and a cooling steel block. Click paths, screen replay and hand checks included.
+ko = 크게 휘는 띠, 억지 끼워맞춤, 늘린 고무, 회전하는 날개의 고유진동수, OBE와 SSE 응답스펙트럼, 구멍 판의 피로 수명, 방열판의 온도, 강 블록의 냉각을 예제 8개로 정리했습니다. 클릭 순서 설명, 화면 재생, 손계산 비교를 함께 담았습니다.
+
 [Download.html]
 en = Download the Windows apps Coherence Function, SRS Analysis Transfer and FFT Analyzer, in English and Korean versions.
 ko = Coherence Function, SRS Analysis Transfer, FFT Analyzer 프로그램을 영어판·한국어판으로 다운로드할 수 있습니다.

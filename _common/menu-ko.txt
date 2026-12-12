@@ -27,6 +27,7 @@ ANSYS 교육
   - 5주차 APDL 노즐 하중·하중 조합·응력 평가 | ANSYS-Training-Week5.html
   - 6주차 Workbench 첫 프로젝트·접촉·모달해석 | ANSYS-Training-Week6.html
   - 7주차 Remote Point·볼트·Joint·조화응답 | ANSYS-Training-Week7.html
+  - 8주차 큰 변형·고무·응답스펙트럼·피로·열 | ANSYS-Training-Week8.html
 계산 도구
   - 용접부 단면2차모멘트 | Weld-Moment-of-Inertia.html
   - AutoPlot Excel→Word | AutoPlot-Excel-to-Word.html

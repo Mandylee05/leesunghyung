@@ -22,6 +22,7 @@ ANSYS प्रशिक्षण
   - सप्ताह 5: नोज़ल भार, प्रतिबल | ANSYS-Training-Week5.html
   - सप्ताह 6 पहला Workbench प्रोजेक्ट, संपर्क, मोडल | ANSYS-Training-Week6.html
   - सप्ताह 7 रिमोट पॉइंट, बोल्ट, जॉइंट, हार्मोनिक प्रतिक्रिया | ANSYS-Training-Week7.html
+  - सप्ताह 8 बड़ा विक्षेप, रबर, अनुक्रिया स्पेक्ट्रम, थकान, ऊष्मा | ANSYS-Training-Week8.html
 गणना टूल्स
   - वेल्ड का जड़त्व आघूर्ण | Weld-Moment-of-Inertia.html
   - AutoPlot Excel to Word | AutoPlot-Excel-to-Word.html
