@@ -1,8 +1,12 @@
 /* ANSYS 교육 페이지 재생 화면 공용 장면 (home/pdemo.js 엔진 위에서 동작). 로고·실제 화면 이미지 없이 직접 그립니다.
    배치: 왼쪽 = 그래픽 화면, 오른쪽 위 = 명령어 창, 오른쪽 아래 = 실행 과정 창
    주차별 자료(home/pdemo-edu-w1.js …)가 PDEMO.edu(이름, 자료) 를 부릅니다.
+   단계 설명 칸의 <div class="pshot" data-demo="이름" data-t="시각"></div> 에는 그 시각의 그래픽 화면을 정지 그림으로 넣습니다.
    자료: T 전체 길이, file 파일 이름, cmd [[입력 시작, 끝, 명령, [출력 줄]]], lay [[SVG, 나타남, 사라짐, 닦아내기 0/1]], seg [[시각, 단계 이름]], solve [[시작, 끝]] */
+PDEMO.eduS = {};
+PDEMO.eduLay = (S, t) => S.lay.filter(l => l[1] <= t && t < l[2]).map(l => l[0]).join('');
 PDEMO.edu = function (name, S) {
+  PDEMO.eduS[name] = S;
   PDEMO.register(name, function (P) {
     const span = P.span, W = 1140, H = 640, T = S.T, CMD = S.cmd;
     const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -39,7 +43,7 @@ PDEMO.edu = function (name, S) {
 .pdg .e-bar i{display:block;height:100%;width:0;background:#6fdc8c}
 </style>
 <div class="e-win e-g"><div class="e-tt"><i></i>Graphics<span class="e-st"></span></div>
-<svg width="684" height="598" viewBox="0 0 684 598">${S.lay.map(l => `<g opacity="0">${l[0]}</g>`).join('')}</svg>
+<svg width="684" height="598" viewBox="0 0 684 598"></svg>
 <div class="e-bar"><i></i></div><div class="e-note"><div class="wt">Note</div><div class="bd"><b>i</b>Solution is done!</div></div></div>
 <div class="e-win e-c"><div class="e-tt"><i></i>${P.L('Command input', '명령어 창')}<span>${S.file}</span></div><div class="e-code"></div></div>
 <div class="e-win e-o"><div class="e-tt"><i></i>${P.L('Output', '실행 과정 창')}<span>Output</span></div><div class="e-out"></div></div>`;
@@ -47,10 +51,15 @@ PDEMO.edu = function (name, S) {
     let el = {};
     function mount(g) {
       const q = s => g.querySelector(s);
-      el = { code: q('.e-code'), out: q('.e-out'), st: q('.e-st'), bar: q('.e-bar'), note: q('.e-note'), lay: [...g.querySelectorAll('.e-g svg>g')] };
+      el = { code: q('.e-code'), out: q('.e-out'), st: q('.e-st'), bar: q('.e-bar'), note: q('.e-note'), lay: null };
       el.lines = Array.from({ length: rows }, () => el.code.appendChild(document.createElement('div')));
+      /* 그림은 화면 가까이 왔을 때 채움(한 쪽에 예제가 여러 개라 처음 여는 속도를 위해) */
+      const fill = () => { if (el.lay) return; const v = q('.e-g svg'); v.innerHTML = S.lay.map(l => `<g opacity="0">${l[0]}</g>`).join(''); el.lay = [...v.children]; render(now) };
+      new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { o.disconnect(); fill() } }, { rootMargin: '900px 0px' }).observe(g);
     }
+    let now = 0;
     function render(t) {
+      now = t;
       /* 명령어 창: 끝난 줄은 흐리게, 입력 중인 줄은 강조 + 커서. 줄이 많으면 위로 밀어 올림 */
       let cur = 0; CMD.forEach((c, i) => { if (t >= c[0]) cur = i });
       const top = P.clamp(cur - rows + 2, 0, Math.max(0, CMD.length - rows));
@@ -69,7 +78,7 @@ PDEMO.edu = function (name, S) {
       });
       el.out.innerHTML = out.slice(-orow).map(fmt).join('\n');
       let sg = ''; S.seg.forEach(s => { if (t >= s[0]) sg = s[1] }); el.st.textContent = sg;
-      S.lay.forEach((l, i) => {
+      if (el.lay) S.lay.forEach((l, i) => {
         const e = el.lay[i], a = l[1], b = l[2];
         const v = l[3] ? (t >= a ? 1 : 0) : a <= 0 ? 1 : span(t, a, a + .35);
         e.setAttribute('opacity', (v * (1 - span(t, b, b + .35))).toFixed(2));
@@ -82,3 +91,15 @@ PDEMO.edu = function (name, S) {
     return { W, H, T, poster: T - .6, html, mount, render, cursor: [[0, 560, 70], [T, 560, 70]], clicks: [], keys: [] };
   });
 };
+(function () {
+  const go = () => {
+    const L = [...document.querySelectorAll('.pshot[data-demo]')]; if (!L.length) return;
+    const o = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return; o.unobserve(e.target);
+      const S = PDEMO.eduS[e.target.dataset.demo]; if (!S) return;
+      e.target.innerHTML = `<svg viewBox="0 0 684 598" role="img" aria-hidden="true">${PDEMO.eduLay(S, +e.target.dataset.t)}</svg>`;
+    }), { rootMargin: '900px 0px' });
+    L.forEach(e => o.observe(e));
+  };
+  document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', go) : go();
+})();
