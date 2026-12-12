@@ -18,6 +18,7 @@ ANSYS 訓練
   - 第 1 週：APDL 基礎 | ANSYS-Training-Week1.html
   - 第2週 APDL 耦合與非線性 | ANSYS-Training-Week2.html
   - 第3週 APDL 大變形、接觸與挫屈 | ANSYS-Training-Week3.html
+  - 第4週 APDL 動力分析與樓層反應譜 | ANSYS-Training-Week4.html
 計算工具
   - 銲道慣性矩 | Weld-Moment-of-Inertia.html
   - AutoPlot Excel to Word | AutoPlot-Excel-to-Word.html

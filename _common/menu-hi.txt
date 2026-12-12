@@ -18,6 +18,7 @@ ANSYS प्रशिक्षण
   - सप्ताह 1: APDL की मूल बातें | ANSYS-Training-Week1.html
   - सप्ताह 2: युग्मित और अरैखिक APDL | ANSYS-Training-Week2.html
   - सप्ताह 3: बड़ा विरूपण, संपर्क, बकलिंग | ANSYS-Training-Week3.html
+  - सप्ताह 4: गतिकी, फ़्लोर स्पेक्ट्रम | ANSYS-Training-Week4.html
 गणना टूल्स
   - वेल्ड का जड़त्व आघूर्ण | Weld-Moment-of-Inertia.html
   - AutoPlot Excel to Word | AutoPlot-Excel-to-Word.html

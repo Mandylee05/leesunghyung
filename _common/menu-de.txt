@@ -18,6 +18,7 @@ ANSYS-Schulung
   - Woche 1: APDL-Grundlagen | ANSYS-Training-Week1.html
   - Woche 2: APDL gekoppelt und nichtlinear | ANSYS-Training-Week2.html
   - Woche 3: große Verformung, Kontakt, Knicken | ANSYS-Training-Week3.html
+  - Woche 4: Dynamik, Etagenspektrum | ANSYS-Training-Week4.html
 Berechnungswerkzeuge
   - Flächenträgheitsmoment von Schweißnähten | Weld-Moment-of-Inertia.html
   - AutoPlot Excel to Word | AutoPlot-Excel-to-Word.html

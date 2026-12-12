@@ -177,3 +177,4 @@ html[dir=rtl] .pdg .sa-nt{direction:rtl}
 
 /* 단계 이름이 여러 줄이어도 동그라미 높이 맞추기 */
 .pd-st{align-self:start}
+@media(max-width:700px){.pd-st{overflow-wrap:anywhere}.pd-steps:has(>.pd-st:nth-of-type(7)){grid-template-columns:repeat(4,1fr);row-gap:12px}.pd-steps:has(>.pd-st:nth-of-type(7))::before,.pd-steps:has(>.pd-st:nth-of-type(7))>.pd-prog{display:none}}

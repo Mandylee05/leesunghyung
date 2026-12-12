@@ -93,6 +93,9 @@
   },
   "ANSYS-Training-Week3.html": {
    "desc": "تسعة أمثلة في APDL: التشوه الكبير والانقلاب المفاجئ والإجهاد المتبقي وجساءة التلامس والتركيب بالتداخل وردود أفعال البراغي وثنائي المعدن والانبعاج والمطاط. مع شرح الشيفرة وإعادة عرض كل حساب ومقارنة بالحساب اليدوي."
+  },
+  "ANSYS-Training-Week4.html": {
+   "desc": "8 أمثلة في APDL: التحليل النمطي وقضيب مشدود والاستجابة التوافقية والتحليل العابر والسقوط وطيف استجابة الأرضية والتحليل الطيفي والحلقات، مع شرح الكود وإعادة عرض كل حساب والمقارنة بالحساب اليدوي."
   }
  },
  "bn": {
@@ -189,6 +192,9 @@
   },
   "ANSYS-Training-Week3.html": {
    "desc": "APDL-এর নয়টি উদাহরণ: বড় বিকৃতি, স্ন্যাপ-থ্রু, অবশিষ্ট পীড়ন, স্পর্শ দৃঢ়তা, আঁটো ফিট, বোল্টের প্রতিক্রিয়া, দ্বিধাতু, বাকলিং ও রাবার। সঙ্গে কোডের ব্যাখ্যা, প্রতিটি হিসাবের রিপ্লে এবং হাতের হিসাবের তুলনা।"
+  },
+  "ANSYS-Training-Week4.html": {
+   "desc": "APDL-এর 8টি উদাহরণ: মোডাল, টানা দণ্ড, হারমোনিক, ট্রানজিয়েন্ট, পতন, ফ্লোর রেসপন্স স্পেকট্রাম, স্পেকট্রাম বিশ্লেষণ ও লুপ। কোডের ব্যাখ্যা, প্রতিটি হিসাবের রিপ্লে এবং হাতের হিসাবের সঙ্গে তুলনা আছে।"
   }
  },
  "de": {
@@ -285,6 +291,9 @@
   },
   "ANSYS-Training-Week3.html": {
    "desc": "Neun APDL-Beispiele: große Verformung, Durchschlagen, Eigenspannung, Kontaktsteifigkeit, Schrumpfsitz, Schraubenkräfte, Bimetall, Knicken und Gummi. Mit Erklärung des Codes, Wiedergabe jeder Berechnung und Vergleich mit Handrechnungen."
+  },
+  "ANSYS-Training-Week4.html": {
+   "desc": "8 APDL-Beispiele: Modalanalyse, Stab unter Zug, harmonische Antwort, transiente Analyse, Fall, Etagenantwortspektrum, Spektrumanalyse und Schleifen. Mit Erklärung des Codes, Wiedergabe jeder Berechnung und Vergleich mit Handrechnungen."
   }
  },
  "es": {
@@ -381,6 +390,9 @@
   },
   "ANSYS-Training-Week3.html": {
    "desc": "Nueve ejemplos en APDL: gran deformación, salto elástico, tensión residual, rigidez de contacto, ajuste con apriete, reacciones en pernos, bimetal, pandeo y goma. Con explicación del código, reproducción de cada cálculo y comparación con cálculos manuales."
+  },
+  "ANSYS-Training-Week4.html": {
+   "desc": "8 ejemplos en APDL: modal, barra con tensión, respuesta armónica, transitorio, caída, espectro de respuesta de piso, análisis espectral y bucles. Con explicación del código, reproducción de cada cálculo y comparación con cálculos manuales."
   }
  },
  "fr": {
@@ -477,6 +489,9 @@
   },
   "ANSYS-Training-Week3.html": {
    "desc": "Neuf exemples en APDL : grande déformation, claquage d’un arc, contrainte résiduelle, raideur de contact, frettage, réactions aux boulons, bilame, flambement et caoutchouc. Avec l’explication du code, la relecture de chaque calcul et la comparaison aux calculs manuels."
+  },
+  "ANSYS-Training-Week4.html": {
+   "desc": "8 exemples en APDL : modal, tige tendue, réponse harmonique, transitoire, chute, spectre de réponse de plancher, analyse spectrale et boucles. Avec l’explication du code, la relecture de chaque calcul et la comparaison aux calculs manuels."
   }
  },
  "hi": {
@@ -573,6 +588,9 @@
   },
   "ANSYS-Training-Week3.html": {
    "desc": "APDL के नौ उदाहरण: बड़ा विरूपण, स्नैप-थ्रू, अवशिष्ट प्रतिबल, संपर्क कठोरता, श्रिंक फ़िट, बोल्ट प्रतिक्रिया, द्विधातु पट्टी, बकलिंग और रबर। कोड की व्याख्या, हर गणना का रीप्ले और हाथ की गणना से तुलना सहित।"
+  },
+  "ANSYS-Training-Week4.html": {
+   "desc": "APDL के 8 उदाहरण: मोडल, खिंची हुई छड़, हार्मोनिक, ट्रांज़िएंट, गिरता भार, फ़्लोर रिस्पॉन्स स्पेक्ट्रम, स्पेक्ट्रम विश्लेषण और लूप। कोड की व्याख्या, हर गणना का रीप्ले और हाथ की गणना से तुलना के साथ।"
   }
  },
  "id": {
@@ -669,6 +687,9 @@
   },
   "ANSYS-Training-Week3.html": {
    "desc": "Sembilan contoh APDL: deformasi besar, snap-through, tegangan sisa, kekakuan kontak, suaian paksa, reaksi baut, bimetal, tekuk, dan karet. Dilengkapi penjelasan kode, putar ulang setiap perhitungan, dan perbandingan dengan hitungan tangan."
+  },
+  "ANSYS-Training-Week4.html": {
+   "desc": "8 contoh APDL: modal, batang tertarik, respons harmonik, transien, benda jatuh, spektrum respons lantai, analisis spektrum, dan perulangan. Berisi penjelasan kode, putar ulang setiap perhitungan, dan perbandingan dengan hitungan tangan."
   }
  },
  "ja": {
@@ -765,6 +786,9 @@
   },
   "ANSYS-Training-Week3.html": {
    "desc": "大変形、飛び移り、残留応力、接触剛性、しまりばめ、ボルト反力、バイメタル、座屈、ゴムを APDL で解く例題9個です。コードの説明、実行画面の再生、手計算との比較をまとめました。"
+  },
+  "ANSYS-Training-Week4.html": {
+   "desc": "モーダル、張力を受ける棒、調和応答、過渡解析、落下衝撃、床応答スペクトル、応答スペクトル解析、繰り返し文を APDL で解く例題8個です。コードの説明、実行画面の再生、手計算との比較をまとめました。"
   }
  },
  "ms": {
@@ -861,6 +885,9 @@
   },
   "ANSYS-Training-Week3.html": {
    "desc": "Sembilan contoh APDL: ubah bentuk besar, snap-through, tegasan baki, kekukuhan sentuhan, suaian paksa, tindak balas bolt, dwilogam, lengkokan dan getah. Disertakan penerangan kod, main semula setiap pengiraan dan perbandingan dengan kiraan tangan."
+  },
+  "ANSYS-Training-Week4.html": {
+   "desc": "8 contoh APDL: modal, rod bertegangan, sambutan harmonik, transien, jatuhan, spektrum sambutan lantai, analisis spektrum dan gelung. Dengan penerangan kod, main semula setiap pengiraan dan perbandingan dengan kiraan tangan."
   }
  },
  "vi": {
@@ -957,6 +984,9 @@
   },
   "ANSYS-Training-Week3.html": {
    "desc": "Chín ví dụ APDL: biến dạng lớn, bật ngược vòm, ứng suất dư, độ cứng tiếp xúc, lắp có độ dôi, phản lực bu lông, lưỡng kim, mất ổn định và cao su. Kèm giải thích mã, phát lại từng lần chạy và so sánh với tính tay."
+  },
+  "ANSYS-Training-Week4.html": {
+   "desc": "8 ví dụ APDL: dạng riêng, thanh chịu kéo, đáp ứng điều hòa, quá độ, vật rơi, phổ phản ứng sàn, phân tích phổ và vòng lặp. Có giải thích mã lệnh, phát lại từng phép tính và so sánh với tính tay."
   }
  },
  "zh": {
@@ -1053,6 +1083,9 @@
   },
   "ANSYS-Training-Week3.html": {
    "desc": "用 APDL 求解大变形、跳跃屈曲、残余应力、接触刚度、过盈配合、螺栓反力、双金属、屈曲和橡胶的 9 个例题，包括代码说明、运行画面回放以及与手算的比较。"
+  },
+  "ANSYS-Training-Week4.html": {
+   "desc": "用 APDL 求解模态、受拉杆、谐响应、瞬态、跌落冲击、楼层反应谱、反应谱分析和循环语句的 8 个例题，包括代码说明、运行画面回放以及与手算的比较。"
   }
  },
  "zt": {
@@ -1149,6 +1182,9 @@
   },
   "ANSYS-Training-Week3.html": {
    "desc": "用 APDL 求解大變形、跳躍挫屈、殘留應力、接觸剛度、過盈配合、螺栓反力、雙金屬、挫屈和橡膠的 9 個例題，包括程式碼說明、執行畫面重播以及與手算的比較。"
+  },
+  "ANSYS-Training-Week4.html": {
+   "desc": "用 APDL 求解模態、受拉桿、諧和反應、暫態、落下衝擊、樓層反應譜、反應譜分析和迴圈的 8 個例題，包括程式碼說明、執行畫面重播以及與手算的比較。"
   }
  }
 }
