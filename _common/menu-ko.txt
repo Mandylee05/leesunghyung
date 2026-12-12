@@ -22,6 +22,7 @@ ANSYS 도구
 ANSYS 교육
   - 1주차 APDL 기초 | ANSYS-Training-Week1.html
   - 2주차 APDL 연성·비선형 | ANSYS-Training-Week2.html
+  - 3주차 APDL 큰 변형·접촉·좌굴 | ANSYS-Training-Week3.html
 계산 도구
   - 용접부 단면2차모멘트 | Weld-Moment-of-Inertia.html
   - AutoPlot Excel→Word | AutoPlot-Excel-to-Word.html

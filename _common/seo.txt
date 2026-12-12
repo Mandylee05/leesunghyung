@@ -142,6 +142,10 @@ ko = APDL로 형상과 Mesh를 만들고 첫 정적해석과 열해석까지 하
 en = 9 APDL examples on coupling, constraint equations, thermal stress, load history, plasticity, contact, friction and upsetting, each with its code, screen replay and a hand calculation check.
 ko = Coupling, 구속 방정식, 열응력, 하중 이력, 소성, 접촉, 마찰, 압축 성형을 APDL로 푸는 예제 9개입니다. 코드 설명, 실행 화면 재생, 손계산 비교를 함께 정리했습니다.
 
+[ANSYS-Training-Week3.html]
+en = Nine APDL examples: large deflection, snap-through, residual stress, contact stiffness, shrink fit, bolt reactions, bimetal, buckling and rubber. With code notes, a replay of each run and a check against hand calculations.
+ko = 큰 변형, Snap-through, 잔류응력, 접촉 강성, 억지끼움, 볼트 반력, 바이메탈, 좌굴, 고무를 APDL로 푸는 예제 9개입니다. 코드 설명, 실행 화면 재생, 손계산 비교를 함께 정리했습니다.
+
 [Download.html]
 en = Download the Windows apps Coherence Function, SRS Analysis Transfer and FFT Analyzer, in English and Korean versions.
 ko = Coherence Function, SRS Analysis Transfer, FFT Analyzer 프로그램을 영어판·한국어판으로 다운로드할 수 있습니다.

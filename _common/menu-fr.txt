@@ -17,6 +17,7 @@ Outils ANSYS
 Formation ANSYS
   - Semaine 1 : bases d’APDL | ANSYS-Training-Week1.html
   - Semaine 2 : APDL couplé et non linéaire | ANSYS-Training-Week2.html
+  - Semaine 3 : grande déformation, contact, flambement | ANSYS-Training-Week3.html
 Outils de calcul
   - Moment d'inertie des soudures | Weld-Moment-of-Inertia.html
   - AutoPlot Excel to Word | AutoPlot-Excel-to-Word.html
