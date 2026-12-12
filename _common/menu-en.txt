@@ -23,6 +23,7 @@ ANSYS Training
   - Week 1: APDL Basics | ANSYS-Training-Week1.html
   - Week 2: Coupled and Nonlinear APDL | ANSYS-Training-Week2.html
   - Week 3: large deflection, contact, buckling | ANSYS-Training-Week3.html
+  - Week 4 APDL dynamics, floor spectrum | ANSYS-Training-Week4.html
 Calculation Tools
   - Weld Moment of Inertia | Weld-Moment-of-Inertia.html
   - AutoPlot Excel to Word | AutoPlot-Excel-to-Word.html
