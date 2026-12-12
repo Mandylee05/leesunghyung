@@ -22,6 +22,7 @@ Latihan ANSYS
   - Minggu 5: beban muncung, tegasan | ANSYS-Training-Week5.html
   - Minggu 6 Projek Workbench pertama, sentuhan, modal | ANSYS-Training-Week6.html
   - Minggu 7 Titik jauh, bolt, sendi, sambutan harmonik | ANSYS-Training-Week7.html
+  - Minggu 8 Pesongan besar, getah, spektrum sambutan, kelesuan, haba | ANSYS-Training-Week8.html
 Alat Pengiraan
   - Momen Inersia Kimpalan | Weld-Moment-of-Inertia.html
   - AutoPlot Excel to Word | AutoPlot-Excel-to-Word.html

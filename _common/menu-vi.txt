@@ -22,6 +22,7 @@ Công cụ ANSYS
   - Tuần 5: tải vòi, ứng suất | ANSYS-Training-Week5.html
   - Tuần 6 Dự án Workbench đầu tiên, tiếp xúc, modal | ANSYS-Training-Week6.html
   - Tuần 7 Điểm từ xa, bu lông, khớp, đáp ứng điều hòa | ANSYS-Training-Week7.html
+  - Tuần 8 Biến dạng lớn, cao su, phổ phản ứng, mỏi, nhiệt | ANSYS-Training-Week8.html
 Công cụ tính toán
   - Mômen quán tính mối hàn | Weld-Moment-of-Inertia.html
   - AutoPlot Excel to Word | AutoPlot-Excel-to-Word.html

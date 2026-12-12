@@ -22,6 +22,7 @@ ANSYS-Schulung
   - Woche 5: Stutzenlast und Spannung | ANSYS-Training-Week5.html
   - Woche 6 Erstes Workbench-Projekt, Kontakt, Modalanalyse | ANSYS-Training-Week6.html
   - Woche 7 Remote Points, Schrauben, Gelenke, harmonische Antwort | ANSYS-Training-Week7.html
+  - Woche 8 Große Verformung, Gummi, Antwortspektrum, Ermüdung, Wärme | ANSYS-Training-Week8.html
 Berechnungswerkzeuge
   - Flächenträgheitsmoment von Schweißnähten | Weld-Moment-of-Inertia.html
   - AutoPlot Excel to Word | AutoPlot-Excel-to-Word.html

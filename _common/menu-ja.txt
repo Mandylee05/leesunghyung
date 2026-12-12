@@ -22,6 +22,7 @@ ANSYS 教育
   - 第5週 APDL ノズル荷重・応力評価 | ANSYS-Training-Week5.html
   - 第6週 Workbenchの最初のプロジェクト・接触・モード解析 | ANSYS-Training-Week6.html
   - 第7週 リモートポイント・ボルト・ジョイント・調和応答 | ANSYS-Training-Week7.html
+  - 第8週 大変形・ゴム・応答スペクトル・疲労・熱 | ANSYS-Training-Week8.html
 計算ツール
   - 溶接部の断面二次モーメント | Weld-Moment-of-Inertia.html
   - AutoPlot Excel to Word | AutoPlot-Excel-to-Word.html

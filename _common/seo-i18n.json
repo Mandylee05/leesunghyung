@@ -105,6 +105,9 @@
   },
   "ANSYS-Training-Week7.html": {
    "desc": "8 أمثلة في Workbench: ذراع مثبتة بنقطة بعيدة، و6 براغٍ على شكل عوارض، وخطوات الحمل وتجميع الأحمال، ونطاق Pinball للتلامس، والمرفق والمنزلقة، وحمل المحمل، والتحليل النمطي بمساند مسمارية، والاستجابة التوافقية. مع ترتيب النقرات وإعادة عرض الشاشة والتحقق اليدوي."
+  },
+  "ANSYS-Training-Week8.html": {
+   "desc": "8 أمثلة في Workbench: شريط بانحراف كبير، وتركيب بالضغط، ومطاط مشدود، وتردد ريشة تدور، وطيفا الاستجابة OBE وSSE، وعمر الكلال للوح مثقوب، ومشتت حراري، وكتلة فولاذ تبرد. مع خطوات النقر وعرض الشاشة والتحقق اليدوي."
   }
  },
  "bn": {
@@ -213,6 +216,9 @@
   },
   "ANSYS-Training-Week7.html": {
    "desc": "Workbench-এর 8টি উদাহরণ: রিমোট পয়েন্টে ধরা লিভার, বিম হিসেবে 6টি বোল্ট, লোডের ধাপ ও সমন্বয়, কন্টাক্টের Pinball, ক্র্যাঙ্ক ও স্লাইডার, বিয়ারিং লোড, পিন ঠেকনার মোডাল বিশ্লেষণ এবং হারমোনিক সাড়া। ক্লিকের ক্রম, স্ক্রিন রিপ্লে ও হাতে যাচাই সহ।"
+  },
+  "ANSYS-Training-Week8.html": {
+   "desc": "Workbench-এর 8টি উদাহরণ: বড় বিচ্যুতির পাত, চাপা ফিট, টানা রাবার, ঘুরন্ত ব্লেডের কম্পাঙ্ক, OBE ও SSE রেসপন্স স্পেকট্রাম, ছিদ্রযুক্ত প্লেটের ক্লান্তি আয়ু, হিট সিংক আর ঠান্ডা হতে থাকা ইস্পাতের ব্লক। ক্লিকের ক্রম, স্ক্রিন রিপ্লে ও হাতে যাচাই আছে।"
   }
  },
  "de": {
@@ -321,6 +327,9 @@
   },
   "ANSYS-Training-Week7.html": {
    "desc": "8 Workbench-Beispiele: Hebel an einem Remote Point, 6 Schrauben als Balken, Lastschritte und Lastkombination, Pinball eines Kontakts, Kurbel und Schieber, Lagerlast, Modalanalyse mit Bolzenlagerung und harmonische Antwort. Mit Klickfolge, Bildschirmwiedergabe und Handrechnung."
+  },
+  "ANSYS-Training-Week8.html": {
+   "desc": "8 Workbench-Beispiele: ein Streifen mit großer Verformung, eine Presspassung, gedehntes Gummi, die Frequenz eines drehenden Blatts, OBE- und SSE-Antwortspektren, die Lebensdauer einer Platte mit Loch, ein Kühlkörper und ein abkühlender Stahlblock. Mit Klickfolgen, Bildschirmwiedergabe und Handrechnung."
   }
  },
  "es": {
@@ -429,6 +438,9 @@
   },
   "ANSYS-Training-Week7.html": {
    "desc": "8 ejemplos de Workbench: palanca sujeta por un punto remoto, 6 tornillos como vigas, pasos y combinación de cargas, Pinball de un contacto, manivela y corredera, carga de apoyo, análisis modal con pasadores y respuesta armónica. Incluye los clics, la reproducción de pantalla y la comprobación a mano."
+  },
+  "ANSYS-Training-Week8.html": {
+   "desc": "8 ejemplos de Workbench: una tira con gran deflexión, un ajuste a presión, caucho estirado, la frecuencia de una pala que gira, espectros de respuesta OBE y SSE, la vida a fatiga de una placa con agujero, un disipador y un bloque de acero que se enfría. Incluye los clics, la reproducción de pantalla y la comprobación a mano."
   }
  },
  "fr": {
@@ -537,6 +549,9 @@
   },
   "ANSYS-Training-Week7.html": {
    "desc": "8 exemples Workbench : levier tenu par un point distant, 6 boulons en poutres, étapes et combinaison de charges, Pinball d'un contact, manivelle et coulisseau, charge de palier, analyse modale avec axes et réponse harmonique. Clics expliqués, écran rejoué et vérification à la main."
+  },
+  "ANSYS-Training-Week8.html": {
+   "desc": "8 exemples Workbench : une bande en grande déformation, un emmanchement en force, du caoutchouc étiré, la fréquence d'une pale en rotation, les spectres de réponse OBE et SSE, la durée de vie d'une plaque percée, un dissipateur et un bloc d'acier qui refroidit. Les clics, la lecture d'écran et la vérification à la main sont inclus."
   }
  },
  "hi": {
@@ -645,6 +660,9 @@
   },
   "ANSYS-Training-Week7.html": {
    "desc": "Workbench के 8 उदाहरण: रिमोट पॉइंट से थामा लीवर, बीम के रूप में 6 बोल्ट, भार के चरण और संयोजन, संपर्क का Pinball, क्रैंक और स्लाइडर, बेयरिंग भार, पिन सहारे का मोडल विश्लेषण और हार्मोनिक प्रतिक्रिया। क्लिक का क्रम, स्क्रीन रीप्ले और हाथ की जाँच साथ में।"
+  },
+  "ANSYS-Training-Week8.html": {
+   "desc": "Workbench के 8 उदाहरण: बड़े विक्षेप वाली पट्टी, दाब फिट, खींचा गया रबर, घूमते ब्लेड की आवृत्ति, OBE और SSE अनुक्रिया स्पेक्ट्रम, छेद वाली प्लेट की थकान आयु, हीट सिंक और ठंडा होता स्टील का टुकड़ा। क्लिक का क्रम, स्क्रीन रीप्ले और हाथ की जाँच शामिल है।"
   }
  },
  "id": {
@@ -753,6 +771,9 @@
   },
   "ANSYS-Training-Week7.html": {
    "desc": "8 contoh Workbench: tuas yang dipegang titik jauh, 6 baut sebagai balok, langkah dan kombinasi beban, Pinball pada kontak, engkol dan peluncur, beban bantalan, analisis modal dengan tumpuan pin, dan respons harmonik. Dilengkapi urutan klik, pemutaran layar, dan hitungan tangan."
+  },
+  "ANSYS-Training-Week8.html": {
+   "desc": "8 contoh Workbench: pita dengan lendutan besar, pasangan sesak, karet yang ditarik, frekuensi bilah yang berputar, spektrum respons OBE dan SSE, umur lelah pelat berlubang, heat sink, dan balok baja yang mendingin. Dilengkapi urutan klik, putar ulang layar, dan pemeriksaan hitungan tangan."
   }
  },
  "ja": {
@@ -861,6 +882,9 @@
   },
   "ANSYS-Training-Week7.html": {
    "desc": "Workbenchの例題 8 題です。リモートポイントで支えたレバー、梁で表したボルト 6 本、荷重ステップと組み合わせ、接触のPinball、クランクとスライダー、ベアリング荷重、ピン支持のモード解析、調和応答。クリック手順の説明、画面の再生、手計算との比較つきです。"
+  },
+  "ANSYS-Training-Week8.html": {
+   "desc": "Workbenchの例題 8 個です。大きく曲がる帯、しまりばめ、伸ばしたゴム、回転する翼の固有振動数、OBEとSSEの応答スペクトル、穴あき板の疲労寿命、ヒートシンクの温度、鋼ブロックの冷却をまとめました。クリック手順の説明、画面の再生、手計算との比較を載せています。"
   }
  },
  "ms": {
@@ -969,6 +993,9 @@
   },
   "ANSYS-Training-Week7.html": {
    "desc": "8 contoh Workbench: tuil yang dipegang titik jauh, 6 bolt sebagai rasuk, langkah dan gabungan beban, Pinball pada sentuhan, engkol dan gelangsar, beban galas, analisis modal dengan sokongan pin, dan sambutan harmonik. Disertakan urutan klik, main semula skrin dan kiraan tangan."
+  },
+  "ANSYS-Training-Week8.html": {
+   "desc": "8 contoh Workbench: jalur dengan pesongan besar, padanan tekan, getah yang diregang, frekuensi bilah yang berputar, spektrum sambutan OBE dan SSE, hayat lesu plat berlubang, penyerap haba dan blok keluli yang menyejuk. Disertakan turutan klik, main semula skrin dan semakan kiraan tangan."
   }
  },
  "vi": {
@@ -1077,6 +1104,9 @@
   },
   "ANSYS-Training-Week7.html": {
    "desc": "8 ví dụ Workbench: cần gạt giữ bằng điểm từ xa, 6 bu lông dạng dầm, bước tải và tổ hợp tải, Pinball của tiếp xúc, tay quay con trượt, tải ổ trục, phân tích modal với gối chốt và đáp ứng điều hòa. Kèm thứ tự nhấp chuột, phát lại màn hình và so sánh với tính tay."
+  },
+  "ANSYS-Training-Week8.html": {
+   "desc": "8 ví dụ Workbench: dải thép biến dạng lớn, lắp có độ dôi, cao su bị kéo, tần số của cánh quay, phổ phản ứng OBE và SSE, tuổi thọ mỏi của tấm có lỗ, tản nhiệt và khối thép đang nguội. Kèm trình tự nhấp, phát lại màn hình và kiểm tra bằng tính tay."
   }
  },
  "zh": {
@@ -1185,6 +1215,9 @@
   },
   "ANSYS-Training-Week7.html": {
    "desc": "8 个 Workbench 例题：用远程点固定的杠杆、用梁代替的 6 个螺栓、载荷步与载荷组合、接触的 Pinball、曲柄滑块、轴承载荷、销支承的模态分析、谐响应。包含点击步骤说明、画面回放和手算对比。"
+  },
+  "ANSYS-Training-Week8.html": {
+   "desc": "8 个 Workbench 例题：大变形的钢带、过盈配合、拉伸的橡胶、旋转叶片的固有频率、OBE 和 SSE 响应谱、带孔板的疲劳寿命、散热器的温度、钢块的冷却。包含点击顺序说明、画面回放和手算对比。"
   }
  },
  "zt": {
@@ -1293,6 +1326,9 @@
   },
   "ANSYS-Training-Week7.html": {
    "desc": "8 個 Workbench 例題：用遠端點固定的槓桿、用梁代替的 6 個螺栓、負載步與負載組合、接觸的 Pinball、曲柄滑塊、軸承負載、銷支承的模態分析、諧響應。包含點擊步驟說明、畫面重播和手算對比。"
+  },
+  "ANSYS-Training-Week8.html": {
+   "desc": "8 個 Workbench 例題：大變形的鋼帶、過盈配合、拉伸的橡膠、旋轉葉片的自然頻率、OBE 和 SSE 反應譜、帶孔板的疲勞壽命、散熱器的溫度、鋼塊的冷卻。包含點選順序說明、畫面重播和手算比較。"
   }
  }
 }

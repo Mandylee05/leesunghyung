@@ -22,6 +22,7 @@ ANSYS প্রশিক্ষণ
   - সপ্তাহ 5: নজলের ভার, পীড়ন | ANSYS-Training-Week5.html
   - সপ্তাহ 6 প্রথম Workbench প্রজেক্ট, কন্টাক্ট, মোডাল | ANSYS-Training-Week6.html
   - সপ্তাহ 7 রিমোট পয়েন্ট, বোল্ট, জয়েন্ট, হারমোনিক সাড়া | ANSYS-Training-Week7.html
+  - সপ্তাহ 8 বড় বিচ্যুতি, রাবার, রেসপন্স স্পেকট্রাম, ক্লান্তি, তাপ | ANSYS-Training-Week8.html
 গণনা টুলস
   - ওয়েল্ডের জড়তার ভ্রামক | Weld-Moment-of-Inertia.html
   - AutoPlot Excel to Word | AutoPlot-Excel-to-Word.html
