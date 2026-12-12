@@ -14,6 +14,8 @@
   - APDL Seismic Analysis | APDL-Seismic-Analysis.html
   - Extract Nodal Load | Extract-Nodal-Load.html
   - Modal to Word | Modal-to-Word.html
+تدريب ANSYS
+  - الأسبوع 1: أساسيات APDL | ANSYS-Training-Week1.html
 أدوات الحساب
   - عزم القصور الذاتي للحامات | Weld-Moment-of-Inertia.html
   - AutoPlot Excel to Word | AutoPlot-Excel-to-Word.html

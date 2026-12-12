@@ -19,6 +19,8 @@ ANSYS 도구
   - APDL 내진해석 | APDL-Seismic-Analysis.html
   - Nodal Load 추출 | Extract-Nodal-Load.html
   - Modal 결과 Word 변환 | Modal-to-Word.html
+ANSYS 교육
+  - 1주차 APDL 기초 | ANSYS-Training-Week1.html
 계산 도구
   - 용접부 단면2차모멘트 | Weld-Moment-of-Inertia.html
   - AutoPlot Excel→Word | AutoPlot-Excel-to-Word.html
