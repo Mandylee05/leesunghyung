@@ -20,6 +20,7 @@ Formation ANSYS
   - Semaine 3 : grande déformation, contact, flambement | ANSYS-Training-Week3.html
   - Semaine 4 : dynamique, spectre de plancher | ANSYS-Training-Week4.html
   - Semaine 5 : tubulures et contraintes | ANSYS-Training-Week5.html
+  - Semaine 6 Premier projet Workbench, contact, modal | ANSYS-Training-Week6.html
 Outils de calcul
   - Moment d'inertie des soudures | Weld-Moment-of-Inertia.html
   - AutoPlot Excel to Word | AutoPlot-Excel-to-Word.html

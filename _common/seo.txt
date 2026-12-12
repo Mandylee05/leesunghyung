@@ -154,6 +154,10 @@ ko = 모달, 장력 걸린 봉, 조화응답, 과도해석, 낙하 충격, 층�
 en = 8 APDL examples: pipe nozzle load, pilot node, tank nozzle, stress linearization, three-direction earthquake, load combination, stress limits and anchor bolts. Code notes, run replay and hand checks included.
 ko = 배관 노즐 하중, 파일럿 Node, 탱크 노즐, 응력 선형화, 세 방향 지진, 하중 조합, 허용응력 비교, 앵커볼트를 APDL로 푸는 예제 8개입니다. 코드 설명, 실행 화면 재생, 손계산 비교를 함께 정리했습니다.
 
+[ANSYS-Training-Week6.html]
+en = 8 Workbench examples: first project, materials, load on an imprint face, contact of two plates, parameters, surface model, modal analysis and sending a model to APDL. Click paths, screen replay and hand checks included.
+ko = Workbench 첫 프로젝트, 재료 바꾸기, 각인 면에 하중 걸기, 두 판의 접촉, 파라미터, Surface 모델, 모달해석, APDL로 보내기를 예제 8개로 정리했습니다. 클릭 순서 설명, 화면 재생, 손계산 비교를 함께 담았습니다.
+
 [Download.html]
 en = Download the Windows apps Coherence Function, SRS Analysis Transfer and FFT Analyzer, in English and Korean versions.
 ko = Coherence Function, SRS Analysis Transfer, FFT Analyzer 프로그램을 영어판·한국어판으로 다운로드할 수 있습니다.

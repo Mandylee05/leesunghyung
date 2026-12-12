@@ -20,6 +20,7 @@ Công cụ ANSYS
   - Tuần 3: Biến dạng lớn, tiếp xúc, mất ổn định | ANSYS-Training-Week3.html
   - Tuần 4: động lực học, phổ sàn | ANSYS-Training-Week4.html
   - Tuần 5: tải vòi, ứng suất | ANSYS-Training-Week5.html
+  - Tuần 6 Dự án Workbench đầu tiên, tiếp xúc, modal | ANSYS-Training-Week6.html
 Công cụ tính toán
   - Mômen quán tính mối hàn | Weld-Moment-of-Inertia.html
   - AutoPlot Excel to Word | AutoPlot-Excel-to-Word.html

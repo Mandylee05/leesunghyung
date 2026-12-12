@@ -20,6 +20,7 @@ ANSYS-Schulung
   - Woche 3: große Verformung, Kontakt, Knicken | ANSYS-Training-Week3.html
   - Woche 4: Dynamik, Etagenspektrum | ANSYS-Training-Week4.html
   - Woche 5: Stutzenlast und Spannung | ANSYS-Training-Week5.html
+  - Woche 6 Erstes Workbench-Projekt, Kontakt, Modalanalyse | ANSYS-Training-Week6.html
 Berechnungswerkzeuge
   - Flächenträgheitsmoment von Schweißnähten | Weld-Moment-of-Inertia.html
   - AutoPlot Excel to Word | AutoPlot-Excel-to-Word.html

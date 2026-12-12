@@ -99,6 +99,9 @@
   },
   "ANSYS-Training-Week5.html": {
    "desc": "8 أمثلة في APDL: حمل الفوهة من الأنبوب والعقدة الدليلية وفوهة الخزان وتقسيم الإجهاد وزلزال في ثلاثة اتجاهات وتركيب الأحمال وحدود الإجهاد وبراغي التثبيت، مع شرح الكود وإعادة العرض والمقارنة بالحساب اليدوي."
+  },
+  "ANSYS-Training-Week6.html": {
+   "desc": "8 أمثلة في Workbench: أول مشروع، المواد، الحمل على وجه مطبوع، تلامس صفيحتين، المعاملات، نموذج السطوح، التحليل النمطي، وإرسال النموذج إلى APDL. مع ترتيب النقر وإعادة عرض الشاشة والتحقق اليدوي."
   }
  },
  "bn": {
@@ -201,6 +204,9 @@
   },
   "ANSYS-Training-Week5.html": {
    "desc": "APDL-এর 8টি উদাহরণ: পাইপের নজল ভার, পাইলট নোড, ট্যাংকের নজল, পীড়ন রৈখিকীকরণ, তিন দিকের ভূমিকম্প, ভার সমন্বয়, পীড়নের সীমা ও অ্যাঙ্কর বোল্ট। কোডের ব্যাখ্যা, রিপ্লে এবং হাতের হিসাবের সঙ্গে তুলনা আছে।"
+  },
+  "ANSYS-Training-Week6.html": {
+   "desc": "8টি Workbench উদাহরণ: প্রথম প্রজেক্ট, উপাদান, ছাপ দেওয়া তলে লোড, দুই প্লেটের কন্টাক্ট, প্যারামিটার, সারফেস মডেল, মোডাল বিশ্লেষণ এবং মডেল APDL-এ পাঠানো। ক্লিকের ক্রম, স্ক্রিন রিপ্লে ও হাতে হিসাবসহ।"
   }
  },
  "de": {
@@ -303,6 +309,9 @@
   },
   "ANSYS-Training-Week5.html": {
    "desc": "8 APDL-Beispiele: Stutzenlast, Pilotknoten, Behälterstutzen, Spannungslinearisierung, Erdbeben in drei Richtungen, Lastkombination, Spannungsgrenzen und Ankerbolzen. Mit Erläuterung des Codes, Wiedergabe und Handrechnung."
+  },
+  "ANSYS-Training-Week6.html": {
+   "desc": "8 Workbench-Beispiele: erstes Projekt, Materialien, Last auf einer eingeprägten Fläche, Kontakt zweier Platten, Parameter, Flächenmodell, Modalanalyse und Übergabe eines Modells an APDL. Mit Klickfolge, Bildschirm-Wiedergabe und Handrechnung."
   }
  },
  "es": {
@@ -405,6 +414,9 @@
   },
   "ANSYS-Training-Week5.html": {
    "desc": "8 ejemplos en APDL: carga en boquilla, nodo piloto, boquilla de tanque, linealización de tensiones, sismo en tres direcciones, combinación de cargas, límites de tensión y pernos de anclaje. Con notas del código, reproducción y cálculo manual."
+  },
+  "ANSYS-Training-Week6.html": {
+   "desc": "8 ejemplos de Workbench: primer proyecto, materiales, carga en una cara marcada, contacto de dos placas, parámetros, modelo de superficie, análisis modal y envío de un modelo a APDL. Con pasos de clic, reproducción de pantalla y comprobación a mano."
   }
  },
  "fr": {
@@ -507,6 +519,9 @@
   },
   "ANSYS-Training-Week5.html": {
    "desc": "8 exemples APDL : charge de tubulure, nœud pilote, tubulure de réservoir, linéarisation des contraintes, séisme en trois directions, combinaison de charges, limites de contrainte et boulons d’ancrage. Avec notes du code, lecture animée et calculs manuels."
+  },
+  "ANSYS-Training-Week6.html": {
+   "desc": "8 exemples Workbench : premier projet, matériaux, charge sur une face imprimée, contact de deux plaques, paramètres, modèle surfacique, analyse modale et envoi d'un modèle vers APDL. Avec les clics expliqués, la relecture d'écran et la vérification à la main."
   }
  },
  "hi": {
@@ -609,6 +624,9 @@
   },
   "ANSYS-Training-Week5.html": {
    "desc": "APDL के 8 उदाहरण: पाइप का नोज़ल भार, पायलट नोड, टैंक का नोज़ल, प्रतिबल रैखिकीकरण, तीन दिशाओं का भूकंप, भार संयोजन, प्रतिबल सीमा और एंकर बोल्ट। कोड की व्याख्या, रीप्ले और हाथ की गणना से तुलना के साथ।"
+  },
+  "ANSYS-Training-Week6.html": {
+   "desc": "8 Workbench उदाहरण: पहला प्रोजेक्ट, पदार्थ, छाप वाली सतह पर भार, दो प्लेटों का संपर्क, पैरामीटर, सतह मॉडल, मोडल विश्लेषण और मॉडल को APDL में भेजना। क्लिक क्रम, स्क्रीन रीप्ले और हाथ की गणना सहित।"
   }
  },
  "id": {
@@ -711,6 +729,9 @@
   },
   "ANSYS-Training-Week5.html": {
    "desc": "8 contoh APDL: beban nosel pipa, node pilot, nosel tangki, linearisasi tegangan, gempa tiga arah, kombinasi beban, batas tegangan, dan baut angkur. Berisi penjelasan kode, putar ulang, dan perbandingan dengan hitungan tangan."
+  },
+  "ANSYS-Training-Week6.html": {
+   "desc": "8 contoh Workbench: proyek pertama, material, beban pada muka cetakan, kontak dua pelat, parameter, model permukaan, analisis modal, dan mengirim model ke APDL. Dilengkapi urutan klik, putar ulang layar, dan hitungan tangan."
   }
  },
  "ja": {
@@ -813,6 +834,9 @@
   },
   "ANSYS-Training-Week5.html": {
    "desc": "配管のノズル荷重、パイロット節点、タンクノズル、応力の線形化、三方向の地震、荷重の組合せ、許容応力との比較、アンカーボルトを APDL で解く例題 8 個です。コードの説明、実行画面の再生、手計算との比較をまとめました。"
+  },
+  "ANSYS-Training-Week6.html": {
+   "desc": "Workbenchの例題 8 個：最初のプロジェクト、材料の変更、刻印面への荷重、2枚の板の接触、パラメータ、サーフェスモデル、モード解析、APDLへの受け渡し。クリック手順の説明、画面リプレイ、手計算との比較つき。"
   }
  },
  "ms": {
@@ -915,6 +939,9 @@
   },
   "ANSYS-Training-Week5.html": {
    "desc": "8 contoh APDL: beban muncung paip, nod pandu, muncung tangki, pelinearan tegasan, gempa tiga arah, gabungan beban, had tegasan dan bolt sauh. Dengan penerangan kod, main semula dan perbandingan dengan kiraan tangan."
+  },
+  "ANSYS-Training-Week6.html": {
+   "desc": "8 contoh Workbench: projek pertama, bahan, beban pada muka tercetak, sentuhan dua plat, parameter, model permukaan, analisis modal dan menghantar model ke APDL. Disertakan turutan klik, main semula skrin dan kiraan tangan."
   }
  },
  "vi": {
@@ -1017,6 +1044,9 @@
   },
   "ANSYS-Training-Week5.html": {
    "desc": "8 ví dụ APDL: tải vòi từ ống, nút dẫn, vòi trên bồn, tuyến tính hóa ứng suất, động đất ba phương, tổ hợp tải, giới hạn ứng suất và bu lông neo. Có giải thích mã lệnh, phát lại và so sánh với tính tay."
+  },
+  "ANSYS-Training-Week6.html": {
+   "desc": "8 ví dụ Workbench: dự án đầu tiên, vật liệu, tải trên mặt in dấu, tiếp xúc hai tấm, tham số, mô hình mặt, phân tích modal và gửi mô hình sang APDL. Kèm trình tự nhấp, phát lại màn hình và so sánh tính tay."
   }
  },
  "zh": {
@@ -1119,6 +1149,9 @@
   },
   "ANSYS-Training-Week5.html": {
    "desc": "用 APDL 求解的 8 个例题：管道接管载荷、导向节点、储罐接管、应力线性化、三方向地震、载荷组合、许用应力比较和地脚螺栓。附有代码说明、运行画面回放和手算比较。"
+  },
+  "ANSYS-Training-Week6.html": {
+   "desc": "8 个 Workbench 例题：第一个项目、更换材料、在压印面上加载、两块板的接触、参数、曲面模型、模态分析、把模型送到 APDL。附点击顺序说明、画面回放和手算对比。"
   }
  },
  "zt": {
@@ -1221,6 +1254,9 @@
   },
   "ANSYS-Training-Week5.html": {
    "desc": "用 APDL 求解的 8 個例題：管線接管負載、導引節點、儲槽接管、應力線性化、三方向地震、負載組合、容許應力比較和錨栓。附有程式碼說明、執行畫面重播和手算比較。"
+  },
+  "ANSYS-Training-Week6.html": {
+   "desc": "8 個 Workbench 例題：第一個專案、更換材料、在壓印面上加載、兩塊板的接觸、參數、曲面模型、模態分析、把模型送到 APDL。附點選順序說明、畫面重播和手算對比。"
   }
  }
 }
