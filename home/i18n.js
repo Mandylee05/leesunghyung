@@ -8,7 +8,7 @@ window.I18N = {
     var re = /(^|\s)l-(ko|zh|zt|ja|es|fr|de|vi|hi|ar|bn|id|ms)(\s|$)/;
     document.querySelectorAll('.l-en').forEach(function (e) {
       var s = e.nextElementSibling, has = false;
-      while (s && re.test(s.className)) { if (s.classList.contains('l-' + lang)) { has = true; break } s = s.nextElementSibling }
+      while (s && re.test(s.getAttribute('class') || '')) { if (s.classList.contains('l-' + lang)) { has = true; break } s = s.nextElementSibling }
       if (!has) e.classList.add('fb');
     });
   },
