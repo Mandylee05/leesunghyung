@@ -16,6 +16,7 @@ ANSYS টুলস
   - Modal to Word | Modal-to-Word.html
 ANSYS প্রশিক্ষণ
   - সপ্তাহ 1: APDL-এর মূল বিষয় | ANSYS-Training-Week1.html
+  - সপ্তাহ 2: সংযুক্ত ও অরৈখিক APDL | ANSYS-Training-Week2.html
 গণনা টুলস
   - ওয়েল্ডের জড়তার ভ্রামক | Weld-Moment-of-Inertia.html
   - AutoPlot Excel to Word | AutoPlot-Excel-to-Word.html

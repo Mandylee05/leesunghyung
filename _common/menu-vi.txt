@@ -16,6 +16,7 @@ Công cụ ANSYS
   - Modal to Word | Modal-to-Word.html
 Đào tạo ANSYS
   - Tuần 1: Cơ bản về APDL | ANSYS-Training-Week1.html
+  - Tuần 2: APDL ghép nối, phi tuyến | ANSYS-Training-Week2.html
 Công cụ tính toán
   - Mômen quán tính mối hàn | Weld-Moment-of-Inertia.html
   - AutoPlot Excel to Word | AutoPlot-Excel-to-Word.html

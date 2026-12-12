@@ -138,6 +138,10 @@ ko = 왜 주식과 채권을 6:4로 보유해야 할까요? 기대수익률, 공
 en = 9 APDL examples from geometry and mesh to a first static and thermal analysis, each with its code, screen replay and a hand calculation check.
 ko = APDL로 형상과 Mesh를 만들고 첫 정적해석과 열해석까지 하는 예제 9개입니다. 코드 설명, 실행 화면 재생, 손계산 비교를 함께 정리했습니다.
 
+[ANSYS-Training-Week2.html]
+en = 9 APDL examples on coupling, constraint equations, thermal stress, load history, plasticity, contact, friction and upsetting, each with its code, screen replay and a hand calculation check.
+ko = Coupling, 구속 방정식, 열응력, 하중 이력, 소성, 접촉, 마찰, 압축 성형을 APDL로 푸는 예제 9개입니다. 코드 설명, 실행 화면 재생, 손계산 비교를 함께 정리했습니다.
+
 [Download.html]
 en = Download the Windows apps Coherence Function, SRS Analysis Transfer and FFT Analyzer, in English and Korean versions.
 ko = Coherence Function, SRS Analysis Transfer, FFT Analyzer 프로그램을 영어판·한국어판으로 다운로드할 수 있습니다.
