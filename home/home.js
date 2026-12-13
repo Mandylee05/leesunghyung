@@ -36,6 +36,7 @@
       { web: 1, name: P('Weld Moment of Inertia', '용접부 단면2차모멘트'), href: 'Weld-Moment-of-Inertia.html#block-5' },
       { web: 1, ic: 'fft', name: P('FFT Analyzer', 'FFT 분석기'), href: 'FFT-Analyzer.html#webapp' },
       { web: 1, ic: 'coh', name: 'Coherence', href: 'Coherence.html#webapp' },
+      { web: 1, ic: 'srs', name: P('SRS Analysis Transfer', 'SRS 분석'), href: 'SRS-Analysis-Transfer.html#webapp' },
       { ic: 'rrs', name: P('RRS Verification', 'RRS 검증'), sub: 'Spectrum · Python', href: 'RRS-Verification.html' },
       { ic: 'apdl', name: P('APDL Seismic Analysis', 'APDL 내진해석'), sub: 'ANSYS · APDL', href: 'APDL-Seismic-Analysis.html' },
       { ic: 'nodal', name: P('Extract Nodal Load', 'Nodal Load 추출'), sub: 'ANSYS · Python', href: 'Extract-Nodal-Load.html' },

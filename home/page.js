@@ -19,6 +19,7 @@
     PAGES.push({ name: T('Weld Moment of Inertia · Web App', '용접부 단면2차모멘트 · Web App'), grp: 'Web App', href: 'Weld-Moment-of-Inertia.html#block-5' });
     PAGES.push({ name: T('FFT Analyzer', 'FFT 분석기') + ' · Web App', grp: 'Web App', href: 'FFT-Analyzer.html#webapp' });
     PAGES.push({ name: 'Coherence · Web App', grp: 'Web App', href: 'Coherence.html#webapp' });
+    PAGES.push({ name: T('SRS Analysis Transfer', 'SRS 분석') + ' · Web App', grp: 'Web App', href: 'SRS-Analysis-Transfer.html#webapp' });
   }
   const norm = s => s.toLowerCase().replace(/[\s\-·()→]/g, '');
   const ph = document.querySelector('.search input');
