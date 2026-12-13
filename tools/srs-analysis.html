@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="only light">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>SRS Analysis Transfer</title>
+<style>
+/* SRS Analysis Transfer 웹판. 원본 = 파이썬 SRS_Analysis_Transfer_Smallwood_kor.py Ver 3.1 (PyQt5, scipy)
+   배치는 exe 와 같게(왼쪽 감쇠·옥타브·RRS·IERS 표, 가운데 붙여넣기 방법·보간·필터·상태창, 오른쪽 그래프·버튼), 색은 다른 웹판과 같은 회색 창 */
+:root{color-scheme:only light;--bg:#DCDAD5;--card:#E8E6E2;--ink:#111;--sub:#555;--line:#b9b5ae;--head:#1F4E79;--paper:#fff;--thbg:#e3e1dc}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 "Malgun Gothic","Noto Sans KR","Apple SD Gothic Neo",sans-serif}
+.wrap{display:grid;grid-template-columns:284px 262px minmax(0,1fr);gap:12px;padding:12px;max-width:1400px;margin:auto}
+.topbar{grid-column:1/-1;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.topbar h1{font-size:17px;margin:0;color:var(--head)}
+.topbar .sp{flex:1}
+.ver{font-family:Consolas,monospace;font-size:14px;color:#333}
+.note{font-size:12.5px;color:var(--sub);line-height:1.5;margin:6px 0 0}
+fieldset{border:1px solid var(--line);border-radius:4px;padding:4px 10px 8px;margin:0 0 10px;background:var(--card)}
+legend{font-weight:700;font-size:13.5px;color:var(--head);padding:0 4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.two fieldset{margin:0}
+.rb{display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px;margin:4px 0;line-height:1.35}
+.rb input{width:15px;height:15px;margin:0;flex:none;accent-color:var(--head)}
+.man{display:flex;align-items:center;gap:5px;margin:4px 0 0 21px;font:13px Consolas,"D2Coding",monospace}
+.man input{width:58px;font:13px Consolas,"D2Coding",monospace;padding:2px 5px;border:1px solid #9a968f;border-radius:3px;background:#fff;min-height:26px}
+.man input:disabled{background:#eceae6;color:#999}
+.tlab{font-size:13px;margin:10px 0 4px;min-height:20px;color:#222}
+.tlab.ok{color:#2e7d32;font-weight:700}
+.tlab.bad{color:#c00000;font-weight:700}
+.tbl{position:relative;background:var(--paper);border:1px solid #9a968f;outline:none;cursor:cell}
+.tbl.t1{height:176px}.tbl.t2{height:236px}
+.tbl:focus{border-color:var(--head);box-shadow:0 0 0 2px #1F4E7944}
+.tbl .body{position:absolute;inset:0;overflow:auto}
+.tbl .sz{position:relative}
+.tbl .hd{position:sticky;top:0;height:24px;display:grid;background:var(--thbg);border-bottom:1px solid var(--line);font-size:12px;z-index:2}
+.tbl .hd span{display:flex;align-items:center;justify-content:center;border-right:1px solid var(--line)}
+.tbl .rw{position:absolute;left:0;height:21px;display:grid;font:12px Consolas,"D2Coding",monospace}
+.tbl .rw span{padding:1px 6px;border-right:1px solid #ecebe7;border-bottom:1px solid #ecebe7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.tbl .rw span:first-child,.tbl .hd span:first-child{background:#f4f3f0;color:#777;font-size:11px}
+.tbl .empty{position:absolute;inset:24px 0 0 0;display:flex;align-items:center;justify-content:center;text-align:center;color:#8a8780;font-size:12px;padding:0 12px;pointer-events:none;line-height:1.55;white-space:pre-line}
+.fmtx{font-size:11.5px;color:var(--sub);margin:3px 0 0;line-height:1.45;font-family:Consolas,"D2Coding",monospace}
+.kv{display:grid;grid-template-columns:1fr auto;gap:6px;align-items:center;padding:6px 0;border-bottom:1px dashed #cfcbc4;font-size:13px}
+.kv:last-child{border-bottom:0}
+.kv b{font:600 13px Consolas,"D2Coding",monospace;color:#222;text-align:right;white-space:nowrap}
+.kv b.wn{color:#a35a00}
+.right{display:flex;flex-direction:column;gap:8px}
+.cur{font-weight:700;font-size:13px;min-height:20px;font-variant-numeric:tabular-nums}
+.plotwrap{border:1px solid #b8b4ad;background:var(--paper)}
+.tools{display:flex;align-items:center;gap:6px;padding:4px 6px;border-bottom:1px solid #e1ded8;background:#f4f3f0}
+.tools button{min-height:26px;padding:0 10px;font-size:13px;white-space:nowrap}
+.tools .hint{font-size:12px;color:#777;margin-left:4px}
+.plot{position:relative;width:100%;aspect-ratio:10/8.6;max-height:640px;cursor:crosshair}
+.plot canvas{position:absolute;inset:0;width:100%;height:100%}
+.fq{display:flex;justify-content:space-between;gap:8px}
+.fq button{width:140px}
+.gauge{position:relative;height:30px;border:1px solid #9a968f;border-radius:3px;background:#f4f3f0;overflow:hidden}
+.gauge i{position:absolute;left:0;top:0;bottom:0;width:0;background:#2e7d32;transition:width .15s}
+.gauge span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:600 13px Consolas,monospace;color:#222}
+.btns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.btns .b3{grid-column:1/-1;justify-self:end}
+button{font:14px "Malgun Gothic","Noto Sans KR",sans-serif;padding:6px 14px;border:1px solid #9a968f;border-radius:3px;background:#f2f1ee;color:var(--ink);cursor:pointer;min-height:34px}
+button:hover:not(:disabled){background:#fff}
+button:disabled{color:#9a968f;cursor:default;background:#e6e4e0}
+button.main{font-weight:700;border-color:var(--head);color:var(--head)}
+button:focus-visible{outline:2px solid var(--head);outline-offset:1px}
+.calc{font-size:12.5px;color:var(--sub);min-height:19px;font-variant-numeric:tabular-nums}
+.calc b{color:#333;font-weight:700}
+.calc .wn{color:#a35a00}
+/* 메시지 창 (원본 QMessageBox 대신) */
+.dlg{position:fixed;inset:0;background:#0003;display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.dlg.on{display:flex}
+.dlg .box{background:#f3f2ef;border:1px solid #8f8b84;border-radius:6px;box-shadow:0 18px 40px -12px #0007;min-width:300px;max-width:500px}
+.dlg .tt{background:#e3e1dc;padding:7px 12px;font-weight:700;font-size:13.5px;border-bottom:1px solid #c9c5be;border-radius:6px 6px 0 0}
+.dlg .mm{display:flex;gap:12px;padding:16px 18px 6px;white-space:pre-line;font-size:14px;line-height:1.6}
+.dlg .ic{flex:none;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:17px;font-family:Arial,sans-serif}
+.dlg .ic.i{background:#2b6cb0}.dlg .ic.w{background:#d69e2e}.dlg .ic.c{background:#c53030}.dlg .ic.q{background:#2b6cb0}
+.dlg .bb{display:flex;justify-content:flex-end;gap:8px;padding:10px 14px 12px}
+.dlg .bb button{min-width:84px}
+[dir=rtl] .tbl,[dir=rtl] .man,[dir=rtl] .fmtx,[dir=rtl] .kv b,[dir=rtl] .plotwrap,[dir=rtl] .gauge{direction:ltr}
+@media (max-width:599px){
+  .wrap{grid-template-columns:1fr;padding:10px}
+  .plot{aspect-ratio:10/9}
+  .fq button{width:auto;flex:1}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <h1>SRS Analysis Transfer</h1>
+    <span class="sp"></span>
+    <span class="ver">Ver. 3.1 (Web)</span>
+    <button type="button" id="info" data-t="b_info"></button>
+  </div>
+
+  <div class="left">
+    <div class="two">
+      <fieldset>
+        <legend data-t="g_damp"></legend>
+        <label class="rb"><input type="radio" name="dmp" value="2" checked><span>2%</span></label>
+        <label class="rb"><input type="radio" name="dmp" value="3"><span>3%</span></label>
+        <label class="rb"><input type="radio" name="dmp" value="m"><span data-t="manual"></span></label>
+        <div class="man"><input type="text" id="d_in" inputmode="decimal" autocomplete="off" disabled aria-label="damping %"><span>[%]</span></div>
+      </fieldset>
+      <fieldset>
+        <legend data-t="g_oct"></legend>
+        <label class="rb"><input type="radio" name="oct" value="6"><span>1/6</span></label>
+        <label class="rb"><input type="radio" name="oct" value="12" checked><span>1/12</span></label>
+        <label class="rb"><input type="radio" name="oct" value="m"><span data-t="manual"></span></label>
+        <div class="man"><span>1 /</span><input type="text" id="o_in" inputmode="decimal" autocomplete="off" disabled aria-label="octave denominator"></div>
+      </fieldset>
+    </div>
+    <div class="tlab" id="lab1"></div>
+    <div class="tbl t1" id="t1" tabindex="0" aria-label="RRS table"><div class="body"><div class="sz"><div class="hd"></div></div></div><div class="empty"></div></div>
+    <div class="tlab" id="lab2"></div>
+    <div class="tbl t2" id="t2" tabindex="0" aria-label="IERS table"><div class="body"><div class="sz"><div class="hd"></div></div></div><div class="empty"></div></div>
+    <p class="fmtx" id="fmtx"></p>
+  </div>
+
+  <div class="mid">
+    <fieldset>
+      <legend data-t="g_mode"></legend>
+      <label class="rb"><input type="radio" name="mode" value="single" checked><span data-t="m_single"></span></label>
+      <label class="rb"><input type="radio" name="mode" value="multi"><span data-t="m_multi"></span></label>
+    </fieldset>
+    <fieldset>
+      <legend data-t="g_interp"></legend>
+      <label class="rb"><input type="radio" name="ip" value="cubic" checked><span>Cubic (y = ax³ + bx² + cx + d)</span></label>
+      <label class="rb"><input type="radio" name="ip" value="linear"><span>Linear (y = ax + b)</span></label>
+    </fieldset>
+    <fieldset>
+      <legend data-t="g_lp"></legend>
+      <label class="rb"><input type="radio" name="lp" value="off" checked><span data-t="lp_off"></span></label>
+      <label class="rb"><input type="radio" name="lp" value="on"><span data-t="lp_on"></span></label>
+    </fieldset>
+    <fieldset>
+      <legend data-t="g_stat"></legend>
+      <div class="kv"><span data-t="s_n"></span><b id="v_n"></b></div>
+      <div class="kv"><span data-t="s_dt"></span><b id="v_dt"></b></div>
+      <div class="kv"><span data-t="s_rows"></span><b id="v_rows"></b></div>
+    </fieldset>
+    <p class="note" data-t="fmt"></p>
+  </div>
+
+  <div class="right">
+    <div class="cur" id="cur"></div>
+    <div class="plotwrap">
+      <div class="tools"><button type="button" id="save" data-t="save"></button><span class="hint" data-t="hint"></span></div>
+      <div class="plot" id="plot"><canvas id="cv"></canvas></div>
+    </div>
+    <div class="fq"><button type="button" id="f50" data-t="b_50" disabled></button><button type="button" id="f100" data-t="b_100"></button></div>
+    <div class="gauge" id="gauge"><i></i><span>0%</span></div>
+    <div class="calc" id="calc"></div>
+    <div class="btns">
+      <button type="button" class="main" id="run" data-t="b_run"></button>
+      <button type="button" id="copy" data-t="b_copy"></button>
+      <button type="button" id="reset" data-t="b_reset"></button>
+      <button type="button" class="b3" id="ex" data-t="ex"></button>
+    </div>
+    <p class="note" data-t="about"></p>
+  </div>
+</div>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true"><div class="box"><div class="tt"></div><div class="mm"><span class="ic"></span><span class="tx"></span></div><div class="bb"></div></div></div>
+
+<script>
+/* 창이 좁아도(600~1100px) PC 배치(가로)를 그대로 두고 전체를 비례로 줄임 → 글자·창이 같이 작아짐.
+   600px 아래(휴대폰)에서만 세로 배치. window.appZoom = 지금 축소 비율 (좌표 계산에 씀) */
+(function () {
+  var DW = 1100, MIN = 600, wrap = document.querySelector('.wrap');
+  window.appZoom = 1;
+  function layout() {
+    var vw = document.documentElement.clientWidth, z = vw < DW && vw >= MIN ? vw / DW : 1;
+    window.appZoom = z; wrap.style.width = z < 1 ? DW + 'px' : ''; wrap.style.zoom = z < 1 ? String(z) : '';
+  }
+  layout(); window.addEventListener('resize', layout);
+})();
+</script>
+<script id="engine">
+/* ===== 계산 엔진: 원본 SRS_Analysis_Transfer_Smallwood_kor.py (Ver 3.1) 의 on_start·compute_srs_smallwood·generate_vr_freqs·apply_lowpass_filter 를 그대로 옮김 =====
+   1) 시간 축 = linspace(0, 끝-처음, N) (원본처럼 시간 간격이 일정하다고 봄)
+   2) 512 Hz 로 다시 나눔: 새 개수 = int(길이×512)+1, 보간 = Cubic(scipy interp1d 'cubic' = not-a-knot spline) 또는 Linear
+   3) (선택) Low-pass: Butterworth 2차, 65 Hz, filtfilt(앞뒤로 한 번씩, 끝단 odd 확장 9칸)
+   4) 주파수: 0.5 Hz 부터 1/N Octave, 20 Hz 는 VibrationVIEW 규칙(가장 가까운 값 → 20, 1/24 은 20 추가), 끝 주파수 포함
+   5) 주파수마다 Smallwood(ISO 18431-4) 점화식 lfilter, 뒤에 10/fn 초 0 을 붙여 잔류 응답까지, 최대 절대값 = SRS */
+var SRSA = (function () {
+  'use strict';
+  function rintEven(x) { var r = Math.round(x); if (Math.abs(x % 1) === 0.5) r = 2 * Math.round(x / 2); return r }   // numpy rint / 파이썬 round (짝수 쪽)
+  function linspace(a, b, n) {                         // numpy.linspace(a, b, n)
+    var y = new Float64Array(n); if (n === 1) { y[0] = a; return y }
+    var step = (b - a) / (n - 1);
+    for (var i = 0; i < n; i++) y[i] = i * step + a;
+    y[n - 1] = b; return y;
+  }
+  function isclose(a, b, atol) { return Math.abs(a - b) <= atol + 1e-5 * Math.abs(b) }   // np.isclose(a, b, atol=atol) (rtol 기본 1e-5)
+  /* 원본 generate_vr_freqs */
+  function vrFreqs(fmin, fmax, oct) {
+    var N = rintEven(1.0 / oct), i;
+    var maxExp = Math.log2(fmax / fmin) * N, ns = Math.trunc(maxExp) + 2, f = [];
+    for (i = 0; i < ns; i++) f.push(fmin * Math.pow(2, i / N));
+    f = f.filter(function (v) { return v <= fmax * (1 + 1e-9) });
+    if (fmin <= 20.0 && 20.0 <= fmax && f.length) {
+      if (N === 24) { if (!f.some(function (v) { return isclose(v, 20.0, 1e-9) })) f.push(20.0) }
+      else { var bi = 0; for (i = 1; i < f.length; i++) if (Math.abs(f[i] - 20.0) < Math.abs(f[bi] - 20.0)) bi = i; f[bi] = 20.0 }
+    }
+    if (!f.some(function (v) { return isclose(v, fmax, 1e-9) })) f.push(fmax);
+    f = f.map(function (v) { return rintEven(v * 1e10) / 1e10 }).sort(function (a, b) { return a - b });
+    return f.filter(function (v, k) { return k === 0 || v !== f[k - 1] });
+  }
+  /* scipy interp1d(x, y, kind) 를 x_new 에서 계산 (x 는 오름차순, x_new 는 x 범위 안) */
+  function interpLinear(x, y, xn) {
+    var n = x.length, out = new Float64Array(xn.length), j = 1;
+    for (var k = 0; k < xn.length; k++) {
+      var v = xn[k];
+      while (j < n - 1 && x[j] < v) j++;              // searchsorted(side='left') 를 1..n-1 로 자름
+      var lo = j - 1, hi = j, sl = (y[hi] - y[lo]) / (x[hi] - x[lo]);
+      out[k] = sl * (v - x[lo]) + y[lo];
+    }
+    return out;
+  }
+  /* not-a-knot 3차 spline (scipy interp1d kind='cubic' = make_interp_spline k=3 와 같은 곡선). 점 4개 이상 */
+  function interpCubic(x, y, xn) {
+    var n = x.length, h = new Float64Array(n - 1), i;
+    for (i = 0; i < n - 1; i++) h[i] = x[i + 1] - x[i];
+    var m = n - 2, A = new Float64Array(m), B = new Float64Array(m), C = new Float64Array(m), D = new Float64Array(m);
+    for (i = 1; i <= n - 2; i++) {
+      A[i - 1] = h[i - 1]; B[i - 1] = 2 * (h[i - 1] + h[i]); C[i - 1] = h[i];
+      D[i - 1] = 6 * ((y[i + 1] - y[i]) / h[i] - (y[i] - y[i - 1]) / h[i - 1]);
+    }
+    /* not-a-knot: (M1-M0)/h0 = (M2-M1)/h1 → M0 = ((h0+h1)M1 - h0 M2)/h1, 끝도 같은 방법 */
+    var h0 = h[0], h1 = h[1], hl = h[n - 2], hk = h[n - 3];
+    B[0] += h0 * (h0 + h1) / h1; C[0] -= h0 * h0 / h1;
+    B[m - 1] += hl * (hl + hk) / hk; A[m - 1] -= hl * hl / hk;
+    for (i = 1; i < m; i++) { var w = A[i] / B[i - 1]; B[i] -= w * C[i - 1]; D[i] -= w * D[i - 1] }   // Thomas
+    var M = new Float64Array(n);
+    M[m] = D[m - 1] / B[m - 1];
+    for (i = m - 2; i >= 0; i--) M[i + 1] = (D[i] - C[i] * M[i + 2]) / B[i];
+    M[0] = ((h0 + h1) * M[1] - h0 * M[2]) / h1;
+    M[n - 1] = ((hl + hk) * M[n - 2] - hl * M[n - 3]) / hk;
+    var out = new Float64Array(xn.length), j = 1;
+    for (var k = 0; k < xn.length; k++) {
+      var v = xn[k];
+      while (j < n - 1 && x[j] < v) j++;
+      var lo = j - 1, hh = h[lo], a = x[j] - v, b = v - x[lo];
+      out[k] = M[lo] * a * a * a / (6 * hh) + M[j] * b * b * b / (6 * hh) + (y[lo] / hh - M[lo] * hh / 6) * a + (y[j] / hh - M[j] * hh / 6) * b;
+    }
+    return out;
+  }
+  /* scipy.signal.butter(2, Wn) : buttap → lp2lp_zpk → bilinear_zpk(fs=2) → zpk2tf */
+  function butter2(Wn) {
+    var wa = 4 * Math.tan(Math.PI * Wn / 2), s2 = Math.SQRT1_2;
+    var pr = -s2 * wa, pi = s2 * wa;                       // 아날로그 극 p = wa·(-cos45° ± j sin45°)
+    var k = wa * wa;
+    // z = (4+p)/(4-p)
+    var nr = 4 + pr, ni = pi, dr = 4 - pr, di = -pi, dd = dr * dr + di * di;
+    var zr = (nr * dr + ni * di) / dd, zi = (ni * dr - nr * di) / dd;
+    // k_z = k / ((4-p1)(4-p2)) = k / |4-p|^2
+    var kz = k / dd;
+    return { b: [kz, 2 * kz, kz], a: [1, -2 * zr, zr * zr + zi * zi] };
+  }
+  function lfilter(b, a, x, z0, z1) {                     // a[0] = 1, 직접형 II 전치 (scipy lfilter)
+    var n = x.length, y = new Float64Array(n);
+    for (var i = 0; i < n; i++) { var xi = x[i], yi = z0 + b[0] * xi; z0 = z1 + b[1] * xi - a[1] * yi; z1 = b[2] * xi - a[2] * yi; y[i] = yi }
+    return y;
+  }
+  function filtfilt(b, a, x) {                            // scipy.signal.filtfilt 기본값 (padtype odd, padlen 9)
+    var n = x.length, pl = 9, i;
+    if (n <= pl) throw new Error('filtfilt: len(x) <= padlen');
+    var e = new Float64Array(n + 2 * pl);
+    for (i = 0; i < pl; i++) e[i] = 2 * x[0] - x[pl - i];
+    for (i = 0; i < n; i++) e[pl + i] = x[i];
+    for (i = 0; i < pl; i++) e[pl + n + i] = 2 * x[n - 1] - x[n - 2 - i];
+    // lfilter_zi: (I - companion(a).T) zi = b[1:] - a[1:] b[0]
+    var B1 = b[1] - a[1] * b[0], B2 = b[2] - a[2] * b[0];
+    var m11 = 1 + a[1], m12 = -1, m21 = a[2], m22 = 1, det = m11 * m22 - m12 * m21;
+    var zi0 = (B1 * m22 - m12 * B2) / det, zi1 = (m11 * B2 - m21 * B1) / det;
+    var y = lfilter(b, a, e, zi0 * e[0], zi1 * e[0]);
+    var r = new Float64Array(y.length); for (i = 0; i < y.length; i++) r[i] = y[y.length - 1 - i];
+    var y0 = r[0], y2 = lfilter(b, a, r, zi0 * y0, zi1 * y0), out = new Float64Array(n);
+    for (i = 0; i < n; i++) out[i] = y2[y2.length - 1 - pl - i];
+    return out;
+  }
+  function lowpass(x, fs, cutoff) {                        // 원본 apply_lowpass_filter(order=2)
+    var wn = cutoff / (0.5 * fs); if (wn >= 1.0) return x;
+    var c = butter2(wn); return filtfilt(c.b, c.a, x);
+  }
+  /* 원본 compute_srs_smallwood */
+  function smallwood(acc, dt, fn, zeta) {
+    if (fn <= 0) return 0.0;
+    var wn = 2 * Math.PI * fn, wd = wn * Math.sqrt(1 - zeta * zeta);
+    var E = Math.exp(-zeta * wn * dt), K = wd * dt, C = E * Math.cos(K), S = E * Math.sin(K);
+    var Sp = Math.abs(K) < 1e-10 ? E : S / K;
+    var b0 = 1 - Sp, b1 = 2 * (Sp - C), b2 = E * E - Sp, a1 = -2 * C, a2 = E * E;
+    var npad = Math.trunc(10.0 / fn / dt), z0 = 0, z1 = 0, pk = 0, i, y, x, n = acc.length;
+    for (i = 0; i < n; i++) { x = acc[i]; y = z0 + b0 * x; z0 = z1 + b1 * x - a1 * y; z1 = b2 * x - a2 * y; if (Math.abs(y) > pk) pk = Math.abs(y) }
+    for (i = 0; i < npad; i++) { y = z0; z0 = z1 - a1 * y; z1 = -a2 * y; if (Math.abs(y) > pk) pk = Math.abs(y) }
+    return pk;
+  }
+  /* 원본 on_start 의 IERS 한 개 처리: time·acc → 512 Hz 신호 */
+  function prepare(time, acc, opt) {
+    var n = acc.length, dur = time[n - 1] - time[0], fs = 512.0;
+    var nn = Math.trunc(dur * fs) + 1, to = linspace(0, dur, n), tn = linspace(0, dur, nn), ndt = tn[1] - tn[0];
+    var x = opt.kind === 'linear' ? interpLinear(to, acc, tn) : interpCubic(to, acc, tn);
+    if (opt.lp) x = lowpass(x, fs, 65.0);
+    return { x: x, dt: ndt, n: nn };
+  }
+  function srs(time, acc, freqs, opt) {
+    var p = prepare(time, acc, opt), out = new Float64Array(freqs.length);
+    for (var k = 0; k < freqs.length; k++) out[k] = smallwood(p.x, p.dt, freqs[k], opt.zeta);
+    return out;
+  }
+  /* RRS 대비 배율 (원본: interp1d linear extrapolate, RRS>0 인 곳만, 처음 최대값) */
+  function ratio(rf, ra, freqs, all) {
+    var ord = rf.map(function (v, i) { return i }).sort(function (a, b) { return rf[a] - rf[b] || a - b });
+    var x = ord.map(function (i) { return rf[i] }), y = ord.map(function (i) { return ra[i] }), n = x.length;
+    var best = -1, bv = -Infinity, res = null;
+    for (var k = 0; k < freqs.length; k++) {
+      var mx = -Infinity; for (var s = 0; s < all.length; s++) mx = Math.max(mx, all[s][k]);
+      var v = freqs[k], j = 1; while (j < n - 1 && x[j] < v) j++;
+      var r = n < 2 ? y[0] : (y[j] - y[j - 1]) / (x[j] - x[j - 1]) * (v - x[j - 1]) + y[j - 1];
+      var q = r > 0 ? mx / r : 0;
+      if (q > bv) { bv = q; best = k; res = { f: v, peak: mx, rrs: r, ratio: q, i: k } }
+    }
+    return res;
+  }
+  return { vrFreqs: vrFreqs, linspace: linspace, interpLinear: interpLinear, interpCubic: interpCubic, butter2: butter2, filtfilt: filtfilt, lowpass: lowpass, smallwood: smallwood, prepare: prepare, srs: srs, ratio: ratio, rintEven: rintEven };
+})();
+if (typeof module !== 'undefined') module.exports = SRSA;
+</script>
+<script src="lang/srs.js"></script>
+<script>
+(function () {
+  'use strict';
+  /* ----- 문구 (한국어 = exe 원문, 영어 = 새로 씀. {n} 같은 자리는 F() 가 채움) ----- */
+  var TX = {
+    ko: {
+      b_info: '정보', g_damp: '감쇠', manual: '직접입력', g_oct: '옥타브 설정',
+      g_mode: '시간 붙여넣기 방법', m_single: '좌측 열 1회만', m_multi: '각 열 마다',
+      g_interp: '보간법', g_lp: 'Low-pass 필터 (Butterworth)', lp_off: 'Off (필터 미적용)', lp_on: 'On (65Hz 컷오프: 고주파 노이즈 감쇠)',
+      g_stat: '상태창', s_n: 'IERS 개수 인식', s_dt: 'Time Step 인식', s_rows: 'Time Step 개수 인식',
+      wait: '대기중', irr: '불규칙', n_ds: '{n} 개', n_rows: '{n} 행',
+      lab1: 'RRS를 붙여넣으세요(선택사항)', lab2: 'IERS들을 붙여넣으세요', done: '붙여넣기 완료', fail: '붙여넣기 실패',
+      empty1: '표를 한 번 누르고\nExcel에서 복사한 RRS 2열(Hz, G)을\nCtrl+V 로 붙여넣습니다.',
+      empty2: '표를 한 번 누르고\nExcel에서 복사한 IERS 시간이력을\nCtrl+V 로 붙여넣습니다.',
+      fx_single: '예) [Time] [IERS 1] [IERS 2] [IERS 3] ...', fx_multi: '예) [Time] [IERS 1] [Time] [IERS 2] ...',
+      fmt: 'Excel에서 데이터를 복사하여 붙여넣는 경우 반드시 서식을 제거하거나 소숫점 자리가 충분히 표현된 데이터를 붙여넣습니다.\n예시) 소숫점 6자리, 음수는 (-)로 표현된 데이터 (O) / 소숫점 2자리, 음수는 빨강으로 표현된 데이터 (X)',
+      save: 'PNG 저장', hint: '그래프를 클릭하면 그 주파수의 값을 읽습니다',
+      cur0: '그래프를 클릭하여 값을 확인하세요.', cur: '클릭한 지점: {f} Hz → {v}', curnone: '분석 데이터가 없습니다.',
+      b_50: '50Hz 보기', b_100: '100Hz 보기', b_run: '실행', b_copy: '클립보드 복사', b_reset: '초기화', ex: '예제 데이터 넣기',
+      about: '서버·AI 없이 이 브라우저 안에서만 계산합니다. 붙여넣은 데이터는 어디에도 전송되지 않습니다.\n계산식은 파이썬 원본(512 Hz 재샘플 + Smallwood 점화식, ISO 18431-4)과 같습니다.',
+      calc: '<b>주파수</b> {nf}개 (0.5 ~ {fmax} Hz, 1/{N} Octave) · <b>ζ</b> {z} % · <b>재샘플</b> 512 Hz (dt {dt} s) · <b>보간</b> {ip} · <b>Low-pass</b> {lp}',
+      rline: '<b>RRS 대비 최대 배율</b> {r} 배 ({f} Hz, IERS {p} G / RRS {q} G)',
+      c_on: '켬', c_off: '끔',
+      uneven: '시간 간격이 일정하지 않은 IERS가 있습니다. 원본과 같이 처음~끝 시간을 같은 간격으로 나눠 계산했습니다.',
+      t_perr1: '붙여넣기 오류 (RRS)', t_perr2: '붙여넣기 오류 (IERS)', t_sel: '선택 오류', t_ierr: '입력 오류', t_serr: '실행 오류',
+      t_done: '완료', t_cdone: '내보내기 완료', t_err: '오류', t_info: 'Information', t_reset: '초기화', t_mode: '붙여넣기 방법 변경됨', t_egg: '숨겨진 메세지',
+      t_ok: '확인', t_yes: '예', t_no: '아니요',
+      rrs2: 'RRS에는 2열(Hz, G) 데이터가 필요합니다.',
+      nodata: 'IERS 데이터가 없습니다.',
+      single2: '좌측 열 1회만 방식: 2열 이상이 필요합니다.', multi2: '각 열 마다 방식: 짝수 열이 필요합니다.',
+      nonnum: '{r}행에 숫자가 아닌 값이 있습니다: "{v}"',
+      blank: 'IERS {i} 의 데이터 중간에 빈 칸이 있습니다.', short: 'IERS {i} 의 데이터가 부족합니다 (4행 이상 필요).', dur: 'IERS {i} 의 끝 시간이 처음 시간보다 커야 합니다.',
+      d_pre: '유효하지 않은 댐핑 값입니다.', d_empty: '댐핑 값을 입력해주세요.', d_range: '댐핑 값은 0~100 사이여야 합니다.',
+      o_pre: '유효하지 않은 옥타브 값입니다.', o_empty: '옥타브 분모 값을 입력해주세요.', o_pos: '옥타브 분모는 0보다 커야 합니다.', o_range: '옥타브 분모는 1 이상이어야 합니다.',
+      notnum: '숫자를 입력해주세요.',
+      fin: 'SRS 분석이 완료되었습니다.', nocopy: '분석 후 시도하세요',
+      copied: '총 {n}개의 데이터가 클립보드에 복사되었습니다.', savedtxt: '클립보드 복사가 막혀 있어 결과를 텍스트 파일로 저장했습니다.',
+      resetq: '모든 설정을 초기화하시겠습니까?', modechg: '붙여넣기 방법을 변경하셨습니다.\n\nIERS 데이터를 다시 붙여넣어 주세요.',
+      egg: '제작자 : 이성형',
+      info: '제작날짜 :\n2025.04.27 (Ver.1.0)\n수정날짜 :\n2026.09.11 (Ver.3.0)\n\nVer.1.0 : SRS 분석 프로그램 배포\nVer.1.1 : 1/24 옥타브 추가\nVer.2.0 : 감쇠 수동 입력, 옥타브 수동 입력 추가\nVer.2.1 : 전달함수법 → Smallwood (ISO 18431-4) 알고리즘으로 변경\nVer.2.2 : RRS 입력 시 RRS 대비 IERS Peak 배율 라벨 추가\nVer.3.0 : 보간법 선택, Low-pass 필터 기능 추가\nVer.3.1 : 100Hz까지 분석 버튼 추가\n\nWeb 판: 브라우저에서 계산, 예제 데이터, 그래프 값 읽기·PNG 저장 추가',
+      exdone: '예제 데이터를 표에 넣고 감쇠를 3 %(SSE)로 바꿨습니다.\nRRS: 예제용 합성 RRS\nIERS: 합성 가속도 시간이력 3개 (20 s, PGA 0.30 g, dt 0.001 s, 20,000행)\n실행 버튼을 누르면 계산합니다.'
+    },
+    en: {
+      b_info: 'Info', g_damp: 'Damping', manual: 'Manual', g_oct: 'Octave',
+      g_mode: 'Time column layout', m_single: 'One time column (left)', m_multi: 'Time column for each IERS',
+      g_interp: 'Interpolation', g_lp: 'Low-pass filter (Butterworth)', lp_off: 'Off (no filter)', lp_on: 'On (65 Hz cutoff: reduces high-frequency noise)',
+      g_stat: 'Status', s_n: 'Number of IERS', s_dt: 'Time step', s_rows: 'Number of time steps',
+      wait: 'Waiting', irr: 'Irregular', n_ds: '{n}', n_rows: '{n} rows',
+      lab1: 'Paste the RRS (optional)', lab2: 'Paste the IERS', done: 'Paste complete', fail: 'Paste failed',
+      empty1: 'Click the table once, then press Ctrl+V\nto paste the two RRS columns (Hz, G)\ncopied from Excel.',
+      empty2: 'Click the table once, then press Ctrl+V\nto paste the IERS time histories\ncopied from Excel.',
+      fx_single: 'e.g. [Time] [IERS 1] [IERS 2] [IERS 3] ...', fx_multi: 'e.g. [Time] [IERS 1] [Time] [IERS 2] ...',
+      fmt: 'When pasting data copied from Excel, remove the cell formatting or make sure enough decimal places are shown.\nExample) 6 decimal places with negative values shown as (-) (O) / 2 decimal places with negative values shown in red (X)',
+      save: 'Save PNG', hint: 'Click the graph to read the values at that frequency',
+      cur0: 'Click the graph to read a value.', cur: 'Clicked point: {f} Hz → {v}', curnone: 'There is no analysis data.',
+      b_50: 'View 50 Hz', b_100: 'View 100 Hz', b_run: 'Run', b_copy: 'Copy to Clipboard', b_reset: 'Reset', ex: 'Load example data',
+      about: 'Everything is calculated inside this browser, with no server and no AI. Pasted data is never sent anywhere.\nThe calculation is the same as the Python original (512 Hz resampling + Smallwood recursive filter, ISO 18431-4).',
+      calc: '<b>Frequencies</b> {nf} (0.5 – {fmax} Hz, 1/{N} octave) · <b>ζ</b> {z} % · <b>Resampling</b> 512 Hz (dt {dt} s) · <b>Interpolation</b> {ip} · <b>Low-pass</b> {lp}',
+      rline: '<b>Max. ratio to RRS</b> {r} × ({f} Hz, IERS {p} G / RRS {q} G)',
+      c_on: 'on', c_off: 'off',
+      uneven: 'Some IERS have an uneven time step. As in the original, the time from start to end was divided into equal steps.',
+      t_perr1: 'Paste Error (RRS)', t_perr2: 'Paste Error (IERS)', t_sel: 'Selection Error', t_ierr: 'Input Error', t_serr: 'Run Error',
+      t_done: 'Done', t_cdone: 'Export Complete', t_err: 'Error', t_info: 'Information', t_reset: 'Reset', t_mode: 'Paste Method Changed', t_egg: 'Hidden Message',
+      t_ok: 'OK', t_yes: 'Yes', t_no: 'No',
+      rrs2: 'The RRS needs 2 columns (Hz, G).',
+      nodata: 'There is no IERS data.',
+      single2: 'One time column: 2 or more columns are needed.', multi2: 'Time column for each IERS: an even number of columns is needed.',
+      nonnum: 'Row {r} has a value that is not a number: "{v}"',
+      blank: 'IERS {i} has an empty cell in the middle of the data.', short: 'IERS {i} has too little data (4 or more rows needed).', dur: 'The end time of IERS {i} must be larger than its start time.',
+      d_pre: 'Invalid damping value.', d_empty: 'Please enter a damping value.', d_range: 'The damping value must be between 0 and 100.',
+      o_pre: 'Invalid octave value.', o_empty: 'Please enter the octave denominator.', o_pos: 'The octave denominator must be greater than 0.', o_range: 'The octave denominator must be 1 or more.',
+      notnum: 'Please enter a number.',
+      fin: 'The SRS analysis is complete.', nocopy: 'Please run the analysis first.',
+      copied: '{n} data sets have been copied to the clipboard.', savedtxt: 'Clipboard access is blocked, so the results were saved as a text file.',
+      resetq: 'Reset all settings?', modechg: 'The paste method has been changed.\n\nPlease paste the IERS data again.',
+      egg: 'Made by : Lee Sunghyung',
+      info: 'Created :\n2025.04.27 (Ver.1.0)\nModified :\n2026.09.11 (Ver.3.0)\n\nVer.1.0 : SRS analysis program released\nVer.1.1 : Added 1/24 octave\nVer.2.0 : Added manual damping and manual octave input\nVer.2.1 : Transfer function method → Smallwood (ISO 18431-4) algorithm\nVer.2.2 : Added the IERS peak ratio label when an RRS is given\nVer.3.0 : Added interpolation choice and low-pass filter\nVer.3.1 : Added the button to analyze up to 100 Hz\n\nWeb version: runs in the browser, example data, reading values on the graph, PNG export',
+      exdone: 'Example data was put in the tables and the damping was set to 3 % (SSE).\nRRS: synthetic example RRS\nIERS: 3 synthetic acceleration time histories (20 s, PGA 0.30 g, dt 0.001 s, 20,000 rows)\nPress Run to calculate.'
+    }
+  };
+  /* 그 밖 12개 언어: tools/lang/srs.js (window.SRS_TX). 빠진 칸은 영어 */
+  (function (X) {
+    if (!X) return;
+    Object.keys(X).forEach(function (k) { var o = {}; Object.keys(TX.en).forEach(function (key) { o[key] = typeof X[k][key] === 'string' ? X[k][key] : TX.en[key] }); TX[k] = o });
+  })(window.SRS_TX);
+  var lang = 'ko';
+  function T() { return TX[lang] }
+  function F(key, o) { return T()[key].replace(/\{(\w+)\}/g, function (m, k) { return k in o ? o[k] : m }) }
+  function fmtN(v, d) { return (+v.toFixed(d)).toString() }
+  function $(id) { return document.getElementById(id) }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c] }) }
+  function radio(n) { var e = document.querySelector('input[name=' + n + ']:checked'); return e ? e.value : null }
+  function setRadio(n, v) { var e = document.querySelector('input[name=' + n + '][value="' + v + '"]'); if (e) e.checked = true }
+
+  /* ----- 상태 ----- */
+  var RRS = null, IE = null, R = null, fmax = 50, busy = false, curMsg = null, labs = { 1: 'lab1', 2: 'lab2' };
+
+  /* ----- 파이썬 float() 과 같은 규칙으로 숫자 읽기 (원본은 ',' 를 '.' 로 바꾼 뒤 float) ----- */
+  var NUM = /^[+-]?((\d(_?\d)*)(\.(\d(_?\d)*)?)?|\.\d(_?\d)*)([eE][+-]?\d(_?\d)*)?$/;
+  function pyFloat(s) {
+    var t = String(s).trim(); if (NUM.test(t)) return parseFloat(t.replace(/_/g, ''));
+    var l = t.toLowerCase();
+    if (/^[+]?(inf|infinity)$/.test(l)) return Infinity; if (/^-(inf|infinity)$/.test(l)) return -Infinity;
+    if (/^[+-]?nan$/.test(l)) return NaN;
+    return undefined;
+  }
+  /* 붙여넣은 글 → 열 배열. 탭이 있으면 탭으로(빈 칸 = NaN), 없으면 공백으로 나눔. 첫 줄이 글자면 머리행으로 보고 건너뜀 */
+  function parse(text) {
+    var lines = text.replace(/\r/g, '').split('\n').filter(function (l) { return l.trim() }), rows = [], k = 0;
+    for (var i = 0; i < lines.length; i++) {
+      var cs = lines[i].indexOf('\t') >= 0 ? lines[i].split('\t') : lines[i].trim().split(/\s+/), r = [], bad = null;
+      for (var j = 0; j < cs.length; j++) {
+        var s = cs[j].trim().replace(/,/g, '.');
+        if (!s) { r.push(NaN); continue }
+        var v = pyFloat(s); if (v === undefined) { bad = cs[j].trim(); break } r.push(v);
+      }
+      if (bad !== null) { if (i === 0 && !rows.length) continue; return { err: F('nonnum', { r: i + 1, v: bad }) } }
+      rows.push(r); k = Math.max(k, r.length);
+    }
+    var cols = []; for (var c = 0; c < k; c++) { var a = new Float64Array(rows.length); for (var n = 0; n < rows.length; n++) a[n] = c < rows[n].length ? rows[n][c] : NaN; cols.push(a) }
+    return { cols: cols, n: rows.length, k: k };
+  }
+
+  /* ----- 표 (보이는 줄만 그림, 열이 많으면 옆으로 밀어 보기) ----- */
+  var RH = 21, CW = 84, NW = 38;
+  function Table(id, empty) {
+    var el = $(id), body = el.querySelector('.body'), sz = el.querySelector('.sz'), hd = el.querySelector('.hd'), self = { el: el, d: null, heads: [] };
+    function draw() {
+      var d = self.d, k = d ? d.k : self.heads.length, n = d ? d.n : 0, cw = Math.max(CW, Math.floor((el.clientWidth - NW - 2) / Math.max(1, k))), W = NW + k * cw, gt = NW + 'px repeat(' + k + ',' + cw + 'px)';
+      sz.style.width = W + 'px'; sz.style.height = 24 + n * RH + 'px';
+      hd.style.gridTemplateColumns = gt; hd.style.width = W + 'px';
+      hd.innerHTML = '<span></span>' + (self.heads.length ? self.heads : []).map(function (h, i) { return '<span>' + (d && i >= d.k ? '' : h) + '</span>' }).join('') + (d ? new Array(Math.max(0, k - self.heads.length) + 1).join('<span></span>') : '');
+      var olds = sz.querySelectorAll('.rw'); for (var o = 0; o < olds.length; o++) olds[o].remove();
+      if (d) {
+        var top = body.scrollTop, h = body.clientHeight || 200, a = Math.max(0, Math.floor(top / RH) - 5), b = Math.min(n, Math.ceil((top + h) / RH) + 5), s = '';
+        for (var i = a; i < b; i++) {
+          s += '<div class="rw" style="top:' + (24 + i * RH) + 'px;width:' + W + 'px;grid-template-columns:' + gt + '"><span>' + (i + 1) + '</span>';
+          for (var c = 0; c < k; c++) { var v = d.cols[c][i]; s += '<span>' + (v === v ? v.toFixed(6) : '') + '</span>' }
+          s += '</div>';
+        }
+        sz.insertAdjacentHTML('beforeend', s);
+      }
+      el.querySelector('.empty').style.display = d ? 'none' : 'flex';
+    }
+    body.addEventListener('scroll', draw);
+    el.addEventListener('click', function () { el.focus({ preventScroll: true }) });
+    self.draw = draw; self.set = function (d) { self.d = d; body.scrollTop = 0; body.scrollLeft = 0; draw() };
+    return self;
+  }
+  var t1 = Table('t1'), t2 = Table('t2');
+  t1.heads = ['Hz', 'G'];
+  function setHeads() { t2.heads = radio('mode') === 'single' ? ['s', 'G', 'G', 'G'] : ['s', 'G', 's', 'G']; if (IE) t2.heads = IE.cols.map(function (c, i) { return radio('mode') === 'single' ? (i ? 'G' : 's') : (i % 2 ? 'G' : 's') }); t2.draw() }
+  function lab(n, key, cls) { var e = $('lab' + n); labs[n] = key; e.textContent = T()[key]; e.className = 'tlab' + (cls ? ' ' + cls : '') }
+
+  /* ----- RRS 붙여넣기 (원본 _paste_table1) ----- */
+  t1.el.addEventListener('paste', function (e) {
+    e.preventDefault(); if (busy) return;
+    var p = parse((e.clipboardData || window.clipboardData).getData('text'));
+    if (!p.err && p.k !== 2) p.err = T().rrs2;
+    if (!p.err && !p.n) p.err = T().rrs2;
+    if (p.err) { lab(1, 'fail', 'bad'); msg('c', T().t_perr1, p.err); return }
+    RRS = p; t1.set(p); lab(1, 'done', 'ok');
+    if (R) R.ratio = ratioOf(); plot(); calcLine();
+  });
+  /* ----- IERS 붙여넣기 (원본 _paste_table2) ----- */
+  t2.el.addEventListener('paste', function (e) {
+    e.preventDefault(); if (busy) return;
+    var p = parse((e.clipboardData || window.clipboardData).getData('text')), m = radio('mode');
+    if (!p.err && p.n < 1) p.err = T().nodata;
+    if (!p.err && m === 'single' && p.k < 2) p.err = T().single2;
+    if (!p.err && m === 'multi' && (p.k < 2 || p.k % 2)) p.err = T().multi2;
+    if (p.err) { lab(2, 'fail', 'bad'); msg('c', T().t_perr2, p.err); return }
+    IE = p; R = null; curMsg = null; setHeads(); t2.set(p); lab(2, 'done', 'ok');
+    gauge(0); status(); plot(); calcLine(); curLabel();
+  });
+  /* 원본 Label_4·6·8 */
+  function status() {
+    var w = T().wait;
+    if (!IE) { $('v_n').textContent = w; $('v_dt').textContent = w; $('v_rows').textContent = w; $('v_dt').className = ''; return }
+    var m = radio('mode'), ns = m === 'single' ? IE.k - 1 : IE.k >> 1;
+    $('v_n').textContent = F('n_ds', { n: ns }); $('v_rows').textContent = F('n_rows', { n: IE.n.toLocaleString('en') });
+    var t = series(0).t, dt0 = t.length > 1 ? t[1] - t[0] : NaN, reg = true;
+    for (var i = 1; i < t.length; i++) if (Math.abs((t[i] - t[i - 1]) - dt0) > 1e-4 + 1e-5 * Math.abs(dt0)) { reg = false; break }   // np.allclose(dt, dt[0], atol=1e-4)
+    $('v_dt').textContent = t.length < 2 ? w : reg ? fmtN(dt0, 6) + ' s' : T().irr; $('v_dt').className = reg ? '' : 'wn';
+  }
+  /* IERS i 번 시간·가속도 (빈 칸은 끝에서만 허용) */
+  function series(i) {
+    var m = radio('mode'), tc = IE.cols[m === 'single' ? 0 : 2 * i], ac = IE.cols[m === 'single' ? i + 1 : 2 * i + 1], n = 0, bad = false;
+    while (n < IE.n && tc[n] === tc[n] && ac[n] === ac[n]) n++;
+    for (var j = n; j < IE.n; j++) if (tc[j] === tc[j] || ac[j] === ac[j]) { bad = true; break }
+    return { t: tc.subarray(0, n), a: ac.subarray(0, n), bad: bad };
+  }
+
+  /* ----- 설정 ----- */
+  function updUI() { $('d_in').disabled = radio('dmp') !== 'm'; $('o_in').disabled = radio('oct') !== 'm' }
+  document.querySelectorAll('input[name=dmp],input[name=oct]').forEach(function (e) { e.addEventListener('change', function () { updUI(); plot() }) });
+  $('d_in').addEventListener('input', function () { plot() });
+  var lastMode = 'single';
+  document.querySelectorAll('input[name=mode]').forEach(function (e) {
+    e.addEventListener('change', function () {   /* 원본 on_mode_changed: 방법이 바뀌면 IERS 표를 비움 */
+      var m = radio('mode'); if (m === lastMode) return; lastMode = m;
+      var had = !!IE; IE = null; R = null; curMsg = null; t2.set(null); setHeads(); lab(2, 'lab2'); status(); gauge(0); plot(); calcLine(); curLabel(); fx();
+      if (had) msg('i', T().t_mode, T().modechg);
+    });
+  });
+  function fx() { $('fmtx').textContent = T()[radio('mode') === 'single' ? 'fx_single' : 'fx_multi'] }
+  function readDamp(quiet) {
+    var v = radio('dmp');
+    if (v === '2') return 0.02; if (v === '3') return 0.03;
+    var s = $('d_in').value.trim(), e = null, x;
+    if (!s) e = T().d_empty; else { x = pyFloat(s.replace(/,/g, '.')); if (x === undefined) e = T().notnum; else if (!(x > 0 && x < 100)) e = T().d_range }
+    if (e) { if (!quiet) msg('w', T().t_ierr, T().d_pre + '\n' + e); return null }
+    return x / 100.0;
+  }
+  function readOct(quiet) {
+    var v = radio('oct');
+    if (v === '6') return 1 / 6; if (v === '12') return 1 / 12;
+    var s = $('o_in').value.trim(), e = null, x;
+    if (!s) e = T().o_empty; else { x = pyFloat(s.replace(/,/g, '.')); if (x === undefined) e = T().notnum; else if (!(x > 0)) e = T().o_pos; else if (SRSA.rintEven(1.0 / (1.0 / x)) < 1) e = T().o_range }
+    if (e) { if (!quiet) msg('w', T().t_ierr, T().o_pre + '\n' + e); return null }
+    return 1.0 / x;
+  }
+
+  /* ----- 실행 (원본 on_start) ----- */
+  function setBusy(b) { busy = b; ['run', 'copy', 'reset', 'ex', 'f50', 'f100'].forEach(function (id) { $(id).disabled = b || (id === 'f50' && fmax === 50) || (id === 'f100' && fmax === 100) }) }
+  function gauge(p) { $('gauge').querySelector('i').style.width = p + '%'; $('gauge').querySelector('span').textContent = Math.round(p) + '%' }
+  function run() {
+    if (busy) return;
+    var z = readDamp(false); if (z === null) return;
+    var oc = readOct(false); if (oc === null) return;
+    if (!IE) { msg('c', T().t_serr, T().nodata); return }
+    var m = radio('mode'), ns = m === 'single' ? IE.k - 1 : IE.k >> 1, S = [];
+    for (var i = 0; i < ns; i++) {
+      var s = series(i);
+      if (s.bad) { msg('c', T().t_serr, F('blank', { i: i + 1 })); return }
+      if (s.t.length < 4) { msg('c', T().t_serr, F('short', { i: i + 1 })); return }
+      if (!(s.t[s.t.length - 1] - s.t[0] > 0)) { msg('c', T().t_serr, F('dur', { i: i + 1 })); return }
+      S.push(s);
+    }
+    var freqs = SRSA.vrFreqs(0.5, fmax, oc), opt = { kind: radio('ip'), lp: radio('lp') === 'on', zeta: z };
+    var res = { freqs: freqs, srs: [], zeta: z, N: SRSA.rintEven(1.0 / oc), fmax: fmax, kind: opt.kind, lp: opt.lp, mode: m, dt: null, uneven: false, ns: ns };
+    S.forEach(function (s) { var t = s.t, d0 = t[1] - t[0]; for (var j = 1; j < t.length; j++) if (Math.abs((t[j] - t[j - 1]) - d0) > 1e-4 + 1e-5 * Math.abs(d0)) { res.uneven = true; break } });
+    R = res; R.done = false; curMsg = null; curLabel(); setBusy(true); gauge(0); plot(); calcLine();
+    var i2 = 0;
+    (function step() {
+      try {
+        var p = SRSA.prepare(S[i2].t, S[i2].a, opt), v = new Float64Array(freqs.length);
+        if (i2 === 0) R.dt = p.dt;
+        for (var k = 0; k < freqs.length; k++) v[k] = SRSA.smallwood(p.x, p.dt, freqs[k], z);
+        R.srs.push(v);
+      } catch (e) { R = null; setBusy(false); gauge(0); plot(); calcLine(); msg('c', T().t_serr, String(e && e.message || e)); return }
+      i2++; gauge(100 * i2 / ns); plot();
+      if (i2 < ns) { setTimeout(step, 0); return }
+      R.done = true; R.ratio = ratioOf(); setBusy(false); plot(); calcLine();
+      msg('i', T().t_done, T().fin);
+    })();
+  }
+  function ratioOf() {
+    if (!R || !R.srs.length || !RRS) return null;
+    var f = [], a = [];
+    for (var i = 0; i < RRS.n; i++) if (RRS.cols[0][i] === RRS.cols[0][i] && RRS.cols[1][i] === RRS.cols[1][i]) { f.push(RRS.cols[0][i]); a.push(RRS.cols[1][i]) }
+    return f.length ? SRSA.ratio(f, a, R.freqs, R.srs) : null;
+  }
+  $('run').addEventListener('click', run);
+  function calcLine() {
+    if (!R) { $('calc').innerHTML = ''; return }
+    var s = F('calc', { nf: R.freqs.length, fmax: fmtN(R.fmax, 2), N: R.N, z: fmtN(R.zeta * 100, 4), dt: R.dt === null ? '…' : fmtN(R.dt, 6), ip: R.kind === 'linear' ? 'Linear' : 'Cubic', lp: R.lp ? T().c_on : T().c_off });
+    if (R.ratio) s += '<br>' + F('rline', { r: R.ratio.ratio.toFixed(2), f: R.ratio.f.toFixed(2), p: R.ratio.peak.toFixed(2), q: R.ratio.rrs.toFixed(2) });
+    if (R.uneven) s += '<br><span class="wn">' + esc(T().uneven) + '</span>';
+    $('calc').innerHTML = s;
+  }
+  /* 50 Hz / 100 Hz 보기 (원본 on_frequency_range_changed: 데이터가 있으면 다시 계산) */
+  function setF(v) { fmax = v; $('f50').disabled = v === 50; $('f100').disabled = v === 100; if (IE) run(); else { R = null; plot(); calcLine() } }
+  $('f50').addEventListener('click', function () { setF(50) });
+  $('f100').addEventListener('click', function () { setF(100) });
+
+  /* ----- 그래프 (matplotlib 모양: 로그 x 축 0.5 ~ 50/100 Hz, 격자 both, RRS 빨간 점선, IERS '-o') ----- */
+  var cv = $('cv'), plotEl = $('plot'), AX = null, COL = ['#1f77b4', '#ff7f0e', '#2ca02c', '#d62728', '#9467bd', '#8c564b', '#e377c2', '#7f7f7f', '#bcbd22', '#17becf'];
+  function niceTicks(lo, hi, nb) {
+    var span = hi - lo; if (!(span > 0)) return { v: [lo], d: 0 };
+    var raw = span / Math.max(1, nb), e = Math.pow(10, Math.floor(Math.log10(raw))), st = [1, 2, 2.5, 5, 10], step = 10 * e;
+    for (var i = 0; i < st.length; i++) if (st[i] * e >= raw) { step = st[i] * e; break }
+    var v = [], s0 = Math.ceil(lo / step - 1e-9) * step;
+    for (var x = s0; x <= hi + step * 1e-9; x += step) v.push(Math.abs(x) < step * 1e-9 ? 0 : x);
+    var d = Math.max(0, -Math.floor(Math.log10(step) + 1e-9)); if (Math.abs(step / Math.pow(10, -d) - 2.5) < 1e-9 || Math.abs(step / Math.pow(10, -d) - 25) < 1e-9) d++;
+    return { v: v, d: Math.min(d, 8) };
+  }
+  function zfmt(z) { return Math.abs(z - +z.toFixed(2)) < 1e-12 ? z.toFixed(2) : fmtN(z, 4) }   // 원본 {:.2f}, 0.005 같은 값만 자리 늘림
+  function zetaNow() { var z = readDamp(true); return z === null ? (R ? R.zeta : 0.02) : z }
+  function plot() {
+    var box = cv.getBoundingClientRect(), zz = window.appZoom || 1, W = Math.max(300, box.width / zz), H = Math.max(240, box.height / zz), dpr = Math.max(2, window.devicePixelRatio || 1);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    var g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
+    var FN = '"DejaVu Sans","Segoe UI",Arial,sans-serif', fz = Math.max(11, Math.min(13.5, W / 50));
+    var fx1 = R ? R.fmax : fmax, ymax = 0, i, k;
+    if (RRS) for (i = 0; i < RRS.n; i++) if (RRS.cols[1][i] === RRS.cols[1][i]) ymax = Math.max(ymax, RRS.cols[1][i]);
+    if (R) R.srs.forEach(function (s) { for (var q = 0; q < s.length; q++) if (s[q] === s[q]) ymax = Math.max(ymax, s[q]) });
+    var V = { x0: 0.5, x1: fx1, y0: 0, y1: ymax > 0 ? ymax * 1.05 : 1 };
+    var ax = { l: 0, r: W - Math.round(fz * 1.2), t: Math.round(fz * 2.8), b: H - Math.round(fz * 3.4) };
+    g.font = fz + 'px ' + FN;
+    var ty = niceTicks(V.y0, V.y1, Math.max(3, Math.floor((H - fz * 6) / (fz * 3)))), tw = 0;
+    ty.v.forEach(function (y) { tw = Math.max(tw, g.measureText(y.toFixed(ty.d)).width) });
+    ax.l = Math.round(fz * 2.3 + tw + fz * 0.45);
+    var lx0 = Math.log10(V.x0), lx1 = Math.log10(V.x1);
+    var px = function (x) { return ax.l + (Math.log10(x) - lx0) / (lx1 - lx0) * (ax.r - ax.l) }, py = function (y) { return ax.b - (y - V.y0) / (V.y1 - V.y0) * (ax.b - ax.t) };
+    AX = { ax: ax, V: V, px: px, py: py, lx0: lx0, lx1: lx1 };
+    /* 격자 (matplotlib grid(which='both', linestyle='--', linewidth=0.5)) */
+    g.save(); g.setLineDash([3, 2]); g.lineWidth = 0.6; g.strokeStyle = '#b0b0b0';
+    for (var e = -1; e <= 2; e++) for (k = 1; k <= 9; k++) { var xv = k * Math.pow(10, e); if (xv < V.x0 - 1e-9 || xv > V.x1 + 1e-9) continue; var X = Math.round(px(xv)) + .5; g.beginPath(); g.moveTo(X, ax.t); g.lineTo(X, ax.b); g.stroke() }
+    if (V.x0 === 0.5) { var X5 = Math.round(px(0.5)) + .5; g.beginPath(); g.moveTo(X5, ax.t); g.lineTo(X5, ax.b); g.stroke() }
+    ty.v.forEach(function (y) { var Y = Math.round(py(y)) + .5; g.beginPath(); g.moveTo(ax.l, Y); g.lineTo(ax.r, Y); g.stroke() });
+    g.restore();
+    /* 눈금 글자 */
+    g.fillStyle = '#000'; g.textAlign = 'center'; g.textBaseline = 'top';
+    (fx1 <= 50 ? [0.5, 1, 2, 5, 10, 20, 50] : [0.5, 1, 2, 5, 10, 20, 50, 100]).forEach(function (x) { g.fillText(String(x), px(x), ax.b + fz * .45) });
+    g.textAlign = 'right'; g.textBaseline = 'middle';
+    ty.v.forEach(function (y) { g.fillText(y.toFixed(ty.d), ax.l - fz * .45, py(y)) });
+    g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+    g.fillText('Frequency (Hz)', (ax.l + ax.r) / 2, ax.b + fz * 2.75);
+    g.save(); g.translate(fz * 0.4, (ax.t + ax.b) / 2); g.rotate(-Math.PI / 2); g.textBaseline = 'top'; g.fillText('Peak Absolute Acceleration (G)', 0, 0); g.restore();
+    var ttl = 'Shock Response Spectrum (MIL-STD-810H, ζ=' + zfmt(zetaNow()) + ')', tf = fz * 1.1; g.font = tf + 'px ' + FN;
+    var tW = g.measureText(ttl).width; if (tW > W - 8) { tf = tf * (W - 8) / tW; g.font = tf + 'px ' + FN }   // 좁은 화면(휴대폰)에서는 제목 글자를 줄여 잘리지 않게
+    g.fillText(ttl, g.measureText(ttl).width <= ax.r - ax.l ? (ax.l + ax.r) / 2 : W / 2, ax.t - fz * .65);
+    /* 선 */
+    g.save(); g.beginPath(); g.rect(ax.l, ax.t, ax.r - ax.l, ax.b - ax.t); g.clip(); g.lineJoin = 'round';
+    var leg = [];
+    if (RRS) {
+      g.setLineDash([5.5, 2.4]); g.strokeStyle = '#ff0000'; g.lineWidth = 1.5; g.beginPath(); var on = false;
+      for (i = 0; i < RRS.n; i++) { var f = RRS.cols[0][i], a = RRS.cols[1][i]; if (!(f > 0) || a !== a) { on = false; continue } if (on) g.lineTo(px(f), py(a)); else { g.moveTo(px(f), py(a)); on = true } }
+      g.stroke(); g.setLineDash([]); leg.push({ t: 'RRS', c: '#ff0000', d: 1 });
+    }
+    if (R) R.srs.forEach(function (s, si) {
+      var c = COL[si % 10]; g.strokeStyle = c; g.fillStyle = c; g.lineWidth = 1.5; g.beginPath();
+      for (var q = 0; q < s.length; q++) { var X = px(R.freqs[q]), Y = py(s[q]); if (q) g.lineTo(X, Y); else g.moveTo(X, Y) }
+      g.stroke();
+      for (q = 0; q < s.length; q++) { g.beginPath(); g.arc(px(R.freqs[q]), py(s[q]), 2.1, 0, 2 * Math.PI); g.fill() }
+      leg.push({ t: 'IERS ' + (si + 1), c: c });
+    });
+    /* RRS 대비 최대 배율 (원본 annotate) */
+    if (R && R.done && R.ratio) {
+      var rr = R.ratio, PX = px(rr.f), PY = py(rr.peak);
+      g.beginPath(); g.arc(PX, PY, 4.6, 0, 2 * Math.PI); g.fillStyle = '#ff0000'; g.fill(); g.lineWidth = 1; g.strokeStyle = '#000'; g.stroke();
+      var lines = ['Peak : ' + rr.peak.toFixed(2) + 'G (@' + rr.f.toFixed(2) + 'Hz)', 'RRS : ' + rr.rrs.toFixed(2) + 'G', 'Ratio : ' + rr.ratio.toFixed(2) + 'x'];
+      var af = Math.round(fz * 0.95); g.font = 'bold ' + af + 'px ' + FN;
+      var bw = 0; lines.forEach(function (l) { bw = Math.max(bw, g.measureText(l).width) });
+      var pad = af * 0.45, lh = af * 1.25, BW = bw + 2 * pad, BH = lines.length * lh + 2 * pad - (lh - af);
+      var right = rr.f > 15.0, bx = right ? PX - 20 - BW : PX + 20, by = PY - 20 - BH;
+      if (by < ax.t + 4) by = Math.min(PY + 20, ax.b - BH - 4);
+      bx = Math.max(ax.l + 4, Math.min(ax.r - BW - 4, bx));
+      var ex = right ? bx + BW : bx, ey = by + BH > PY ? by : by + BH;
+      g.strokeStyle = '#ff0000'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(ex, ey); g.lineTo(PX, PY); g.stroke();
+      var ang = Math.atan2(PY - ey, PX - ex); g.beginPath(); g.moveTo(PX, PY); g.lineTo(PX - 8 * Math.cos(ang - .4), PY - 8 * Math.sin(ang - .4)); g.moveTo(PX, PY); g.lineTo(PX - 8 * Math.cos(ang + .4), PY - 8 * Math.sin(ang + .4)); g.stroke();
+      g.fillStyle = '#ffffe0'; g.beginPath(); if (g.roundRect) g.roundRect(bx, by, BW, BH, 4); else g.rect(bx, by, BW, BH); g.fill(); g.stroke();
+      g.fillStyle = '#000'; g.textAlign = 'left'; g.textBaseline = 'top';
+      lines.forEach(function (l, j) { g.fillText(l, bx + pad, by + pad + j * lh) });
+    }
+    g.restore();
+    /* 범례 */
+    if (leg.length) {
+      g.font = Math.round(fz * 0.9) + 'px ' + FN; var lw = 0, show = leg.slice(0, 11), lh2 = fz * 1.35;
+      if (leg.length > 11) show[10] = { t: '… (' + leg.length + ')', c: null };
+      show.forEach(function (l) { lw = Math.max(lw, g.measureText(l.t).width) });
+      var LX = ax.l + 8, LY = ax.t + 8, LW = lw + 46, LH = show.length * lh2 + 8;
+      g.fillStyle = 'rgba(255,255,255,.85)'; g.strokeStyle = '#d0d0d0'; g.lineWidth = 1; g.beginPath(); if (g.roundRect) g.roundRect(LX, LY, LW, LH, 3); else g.rect(LX, LY, LW, LH); g.fill(); g.stroke();
+      show.forEach(function (l, j) {
+        var y = LY + 4 + lh2 * (j + .5);
+        if (l.c) { g.strokeStyle = l.c; g.lineWidth = 1.5; g.setLineDash(l.d ? [5.5, 2.4] : []); g.beginPath(); g.moveTo(LX + 8, y); g.lineTo(LX + 34, y); g.stroke(); g.setLineDash([]); if (!l.d) { g.fillStyle = l.c; g.beginPath(); g.arc(LX + 21, y, 2.1, 0, 2 * Math.PI); g.fill() } }
+        g.fillStyle = '#000'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(l.t, LX + 40, y);
+      });
+    }
+    g.strokeStyle = '#000'; g.lineWidth = 1; g.setLineDash([]); g.strokeRect(ax.l + .5, ax.t + .5, ax.r - ax.l, ax.b - ax.t);
+  }
+  window.addEventListener('resize', function () { plot(); t1.draw(); t2.draw(); fit() });
+
+  /* ----- 그래프 클릭: 가장 가까운 계산 주파수의 값 ----- */
+  plotEl.addEventListener('click', function (e) {
+    if (!AX) return; var b = plotEl.getBoundingClientRect(), z = window.appZoom || 1, x = (e.clientX - b.left) / z, y = (e.clientY - b.top) / z, a = AX.ax;
+    if (x < a.l || x > a.r || y < a.t || y > a.b) return;
+    if (!R || !R.srs.length) { curMsg = 'none'; curLabel(); return }
+    var lf = AX.lx0 + (x - a.l) / (a.r - a.l) * (AX.lx1 - AX.lx0), best = 0;
+    for (var k = 1; k < R.freqs.length; k++) if (Math.abs(Math.log10(R.freqs[k]) - lf) < Math.abs(Math.log10(R.freqs[best]) - lf)) best = k;
+    curMsg = best; curLabel();
+  });
+  function curLabel() {
+    var el = $('cur');
+    if (curMsg === null) { el.textContent = T().cur0; return }
+    if (curMsg === 'none' || !R || !R.srs.length) { el.textContent = T().curnone; return }
+    var k = curMsg, v = R.srs.map(function (s, i) { return 'IERS ' + (i + 1) + ' ' + s[k].toFixed(3) + ' G' }).slice(0, 6).join(', ') + (R.srs.length > 6 ? ', …' : '');
+    el.textContent = F('cur', { f: R.freqs[k].toFixed(2), v: v });
+  }
+  $('save').addEventListener('click', function () {
+    cv.toBlob(function (blob) { var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'srs.png'; document.body.appendChild(a); a.click(); a.remove() }, 'image/png');
+  });
+
+  /* ----- 클립보드 복사 (원본 on_copy: 머리행 + '%.6f', 탭 구분. 각 열 마다 방식은 주파수 열을 IERS 마다 반복) ----- */
+  $('copy').addEventListener('click', function () {
+    if (!R || !R.done || !R.srs.length) { msg('w', T().t_err, T().nocopy); return }
+    var hd = [], L = [], k, i;
+    if (R.mode === 'multi') { for (i = 0; i < R.srs.length; i++) hd.push('Frequency (Hz)', 'IERS_' + (i + 1)) }
+    else { hd.push('Frequency (Hz)'); for (i = 0; i < R.srs.length; i++) hd.push('IERS_' + (i + 1)) }
+    L.push(hd.join('\t'));
+    for (k = 0; k < R.freqs.length; k++) {
+      var r = [], f = R.freqs[k].toFixed(6);
+      if (R.mode === 'multi') R.srs.forEach(function (s) { r.push(f, s[k].toFixed(6)) });
+      else { r.push(f); R.srs.forEach(function (s) { r.push(s[k].toFixed(6)) }) }
+      L.push(r.join('\t'));
+    }
+    var text = L.join('\n') + '\n', done = F('copied', { n: R.srs.length });
+    var saveTxt = function () { var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'text/plain' })); a.download = 'srs_result.txt'; document.body.appendChild(a); a.click(); a.remove(); msg('i', T().t_cdone, T().savedtxt) };
+    var legacy = function () {
+      try { var ta = document.createElement('textarea'); ta.value = text; ta.style.cssText = 'position:fixed;left:-9999px;top:0'; document.body.appendChild(ta); ta.select(); var ok = document.execCommand('copy'); ta.remove(); if (ok) msg('i', T().t_cdone, done); else saveTxt() } catch (e) { saveTxt() }
+    };
+    try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { msg('i', T().t_cdone, done) }, legacy); else legacy() } catch (e) { legacy() }
+  });
+
+  /* ----- 초기화 (원본 on_reset: 묻고 나서 전부 처음 상태로) ----- */
+  function resetAll() {
+    RRS = null; IE = null; R = null; fmax = 50; curMsg = null;
+    setRadio('dmp', '2'); setRadio('oct', '12'); setRadio('mode', 'single'); setRadio('ip', 'cubic'); setRadio('lp', 'off'); lastMode = 'single';
+    $('d_in').value = ''; $('o_in').value = ''; updUI(); setBusy(false);
+    t1.set(null); t2.set(null); setHeads(); lab(1, 'lab1'); lab(2, 'lab2'); status(); gauge(0); fx(); plot(); calcLine(); curLabel();
+  }
+  $('reset').addEventListener('click', function () { if (!busy) ask(T().t_reset, T().resetq, resetAll) });
+
+  /* ----- 정보 (5번째 누르면 숨겨진 메시지) ----- */
+  var infoN = 0;
+  $('info').addEventListener('click', function () { infoN++; if (infoN === 5) { infoN = 0; msg('i', T().t_egg, T().egg) } else msg('i', T().t_info, T().info) });
+
+  /* ----- 예제 데이터: 프로그램 화면 재생과 같은 합성 신호 3개 + 예제 RRS (회사·발전소 데이터 아님) ----- */
+  function rng(s) { return function () { s = s + 0x6D2B79F5 | 0; var t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296 } }
+  function gen(seed, tilt) {
+    var DT = .001, N = 20000, r = rng(seed), x = new Float64Array(N), n, k;
+    for (k = 0; k < 160; k++) {
+      var f = .3 * Math.pow(200, k / 159) * (1 + .04 * (r() - .5)), fp = 24 * tilt;
+      var a = Math.pow(f / fp, .3) / (1 + Math.pow(f / fp, 3)) * (1 + .5 * (r() - .5)) * Math.sqrt(f);
+      var ph = 2 * Math.PI * r(), w = 2 * Math.PI * f * DT, cw = Math.cos(w), sw = Math.sin(w), c = Math.cos(ph), s = Math.sin(ph);
+      for (n = 0; n < N; n++) { x[n] += a * s; var c2 = c * cw - s * sw; s = s * cw + c * sw; c = c2 }
+    }
+    var env = function (t) { return t < 2 ? (t / 2) * (t / 2) : t < 11 ? 1 : Math.exp(-.35 * (t - 11)) }, m = 0;
+    for (n = 0; n < N; n++) { x[n] *= env((n + 1) * DT); m = Math.max(m, Math.abs(x[n])) }
+    for (n = 0; n < N; n++) x[n] = +(x[n] * .30 / m).toFixed(6);
+    return x;
+  }
+  $('ex').addEventListener('click', function () {
+    if (busy) return;
+    var RR = [[.5, .015], [1, .04], [2, .10], [4, .20], [6, .30], [10, .50], [25, .65], [35, .50], [50, .35]];
+    RRS = { cols: [Float64Array.from(RR.map(function (r) { return r[0] })), Float64Array.from(RR.map(function (r) { return r[1] }))], n: RR.length, k: 2 };
+    if (radio('mode') !== 'single') { setRadio('mode', 'single'); lastMode = 'single' }
+    var t = new Float64Array(20000); for (var n = 0; n < 20000; n++) t[n] = +(n * 0.001).toFixed(3);
+    IE = { cols: [t, gen(11, 1), gen(23, .92), gen(37, 1.08)], n: 20000, k: 4 };
+    setRadio('dmp', '3'); updUI();
+    R = null; curMsg = null; t1.set(RRS); setHeads(); t2.set(IE); lab(1, 'done', 'ok'); lab(2, 'done', 'ok');
+    gauge(0); status(); fx(); plot(); calcLine(); curLabel();
+    msg('i', T().t_info, T().exdone);
+  });
+
+  /* ----- 메시지 창 ----- */
+  var dlg = $('dlg'), lastFocus = null;
+  function show(kind, ttl, text, btns) {
+    lastFocus = document.activeElement;
+    dlg.querySelector('.tt').textContent = ttl; dlg.querySelector('.tx').textContent = text;
+    var ic = dlg.querySelector('.ic'); ic.className = 'ic ' + kind; ic.textContent = kind === 'i' ? 'i' : kind === 'c' ? '×' : kind === 'q' ? '?' : '!';
+    var bb = dlg.querySelector('.bb'); bb.innerHTML = '';
+    btns.forEach(function (b) {
+      var e = document.createElement('button'); e.type = 'button'; e.textContent = b.t;
+      e.addEventListener('click', function () { dlg.classList.remove('on'); if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true }); if (b.cb) b.cb() });
+      bb.appendChild(e);
+    });
+    dlg.classList.add('on'); place(); bb.firstChild.focus({ preventScroll: true });
+  }
+  function msg(kind, ttl, text, cb) { show(kind, ttl, text, [{ t: T().t_ok, cb: cb }]) }
+  function ask(ttl, text, yes) { show('q', ttl, text, [{ t: T().t_yes, cb: yes }, { t: T().t_no }]) }
+  /* 홈페이지 iframe 안이면 창을 지금 화면에 보이는 부분 가운데에 띄움 */
+  function place() {
+    var box = dlg.querySelector('.box'), mid = window.innerHeight / 2;
+    try { var fe = window.frameElement; if (fe) { var r = fe.getBoundingClientRect(), vh = window.parent.innerHeight; var a = Math.max(0, -r.top), z = Math.min(r.height, vh - r.top); if (z > a) mid = (a + z) / 2 } } catch (e) {}
+    dlg.style.alignItems = 'flex-start'; box.style.marginTop = Math.max(8, Math.round(mid - box.offsetHeight / 2)) + 'px';
+  }
+  dlg.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { e.preventDefault(); var bs = dlg.querySelectorAll('.bb button'); bs[bs.length - 1].click() }
+    else if (e.key === 'Enter') { e.preventDefault(); (document.activeElement && document.activeElement.parentNode === dlg.querySelector('.bb') ? document.activeElement : dlg.querySelector('.bb button')).click() }
+  });
+
+  /* ----- 언어: 홈페이지 언어(14개)를 따라감 ----- */
+  function setLang(l) {
+    lang = TX[l] ? l : 'en'; document.documentElement.lang = lang; document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.querySelectorAll('[data-t]').forEach(function (e) { var v = T()[e.dataset.t]; if (typeof v === 'string') { e.textContent = v; e.style.whiteSpace = v.indexOf('\n') >= 0 ? 'pre-line' : '' } });
+    t1.el.querySelector('.empty').textContent = T().empty1; t2.el.querySelector('.empty').textContent = T().empty2;
+    lab(1, labs[1], $('lab1').className.replace('tlab', '').trim()); lab(2, labs[2], $('lab2').className.replace('tlab', '').trim());
+    fx(); status(); calcLine(); curLabel(); fit();
+  }
+  function parentLang() { try { return window.parent !== window && window.parent.document.documentElement.lang } catch (e) { return null } }
+  var q = new URLSearchParams(location.search).get('lang');
+  setHeads(); t1.draw();
+  setLang(q || parentLang() || (navigator.language || 'ko').toLowerCase().replace(/^zh-(tw|hk|mo)|^zh-hant.*/, 'zt').slice(0, 2));
+  try {
+    if (!q && window.parent !== window) new MutationObserver(function () { var l = parentLang(); if (l && (TX[l] ? l : 'en') !== lang) setLang(l) }).observe(window.parent.document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  } catch (e) {}
+
+  /* ----- 홈페이지 안에 넣었을 때 iframe 높이를 내용에 맞춤 ----- */
+  function fit() { try { var fe = window.frameElement; if (fe) fe.style.height = Math.ceil(document.querySelector('.wrap').getBoundingClientRect().height + 2) + 'px' } catch (e) {} }
+
+  updUI(); status(); gauge(0); plot(); fit();
+  window.addEventListener('load', function () { plot(); fit() });
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(document.querySelector('.wrap'));
+  window.__srs = { run: run, get R() { return R } };   // 확인용
+})();
+</script>
+</body>
+</html>
