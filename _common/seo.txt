@@ -55,12 +55,12 @@ en = The calculation behind the Coherence app step by step: FFT, PSD, CSD and co
 ko = Coherence 프로그램의 계산과정입니다. FFT, PSD, CSD, Coherence 수식을 단계별로 설명하고, 3방향 지진 입력 예제로 확인합니다.
 
 [SRS-Analysis-Transfer.html]
-en = A Python app that calculates the shock response spectrum (SRS) of an acceleration time history by direct integration and by the transfer function method.
-ko = 가속도 시간이력의 SRS(Shock Response Spectrum)를 직접적분법과 전달함수법으로 계산하는 Python 프로그램입니다. 계산방법과 사용 방법을 정리했습니다.
+en = A web app that calculates the shock response spectrum (SRS) of acceleration time histories with 512 Hz resampling and the Smallwood recursive filter (ISO 18431-4), and compares it with the RRS.
+ko = 가속도 시간이력의 SRS(Shock Response Spectrum)를 512 Hz 재샘플과 Smallwood 점화식(ISO 18431-4)으로 계산하고 RRS와 비교하는 웹 앱입니다. 계산 단계와 사용 방법을 정리했습니다.
 
 [SRS-Analysis-Calculation.html]
-en = The calculation behind the SRS app: direct integration of the SDOF equation of motion and the FFT transfer function method, checked with a seismic input example.
-ko = SRS 분석 프로그램의 계산과정입니다. SDOF 운동방정식의 직접적분법과 FFT를 이용한 전달함수법을 설명하고, 지진 입력 예제로 확인합니다.
+en = The calculation behind the SRS app step by step: SDOF equation of motion, 512 Hz resampling, low-pass filter, octave frequencies, Smallwood recursive filter and RRS ratio, checked with a seismic input example.
+ko = SRS 분석 프로그램의 계산과정입니다. SDOF 운동방정식, 512 Hz 재샘플, Low-pass Filter, Octave 주파수, Smallwood 점화식, RRS 대비 배율을 단계별로 설명하고, 지진 입력 예제로 확인합니다.
 
 [FFT-Analyzer.html]
 en = A tool that converts an acceleration time history into a single-sided amplitude spectrum with the FFT and finds the dominant frequencies automatically.
