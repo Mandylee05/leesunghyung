@@ -124,7 +124,7 @@ const ICN={
   const CK = {}; for (const c in CAT) CAT[c].split('|').forEach(k => CK[k] = c);
   const catOf = (k, set, res) => set && k === 'Define By' ? 'Step Controls' : /Axis$/.test(k) && !res ? 'Definition' : CK[k] || 'Definition';
   const TBX = '▾Analysis Systems|Coupled Field Harmonic|Coupled Field Modal|Coupled Field Static|Coupled Field Transient|Eigenvalue Buckling|Electric|Explicit Dynamics|Harmonic Acoustics|Harmonic Response|Modal|Modal Acoustics|Random Vibration|Response Spectrum|Rigid Dynamics|Static Acoustics|Static Structural|Steady-State Thermal|Structural Optimization|Substructure Generation|Thermal-Electric|Transient Structural|Transient Thermal|▾Component Systems|Engineering Data|External Data|External Model|Geometry|Material Designer|Mesh|System Coupling|▸Custom Systems|▸Design Exploration|▸ACT'.split('|');
-  const TBE = ['▾Physical Properties', 'Density', 'Isotropic Secant Coefficient of Thermal Expansion', '▾Linear Elastic', 'Isotropic Elasticity', 'Orthotropic Elasticity', '▸Hyperelastic Experimental Data', '▾Hyperelastic', 'Neo-Hookean', 'Arruda-Boyce', 'Gent', 'Mooney-Rivlin 2 Parameter', 'Ogden 1st Order', 'Yeoh 3rd Order', '▸Plasticity', '▸Creep', '▸Life', '▸Strength', '▸Thermal'];
+  const TBEL = (hy, th) => ['▸Field Variables', '▾Physical Properties', 'Density', 'Isotropic Secant Coefficient of Thermal Expansion', 'Orthotropic Secant Coefficient of Thermal Expansion', 'Isotropic Instantaneous Coefficient of Thermal Expansion', 'Orthotropic Instantaneous Coefficient of Thermal Expansion', 'Melting Temperature', ...(th ? ['▾Thermal', 'Isotropic Thermal Conductivity', 'Orthotropic Thermal Conductivity', 'Specific Heat Constant Pressure', 'Specific Heat Constant Volume', 'Enthalpy', '▸Linear Elastic'] : ['▾Linear Elastic', 'Isotropic Elasticity', 'Orthotropic Elasticity', 'Anisotropic Elasticity']), '▸Hyperelastic Experimental Data', ...(hy ? ['▾Hyperelastic', 'Neo-Hookean', 'Arruda-Boyce', 'Gent', 'Blatz-Ko', 'Mooney-Rivlin 2 Parameter', 'Mooney-Rivlin 3 Parameter', 'Mooney-Rivlin 5 Parameter', 'Mooney-Rivlin 9 Parameter', 'Polynomial 1st Order', 'Polynomial 2nd Order', 'Polynomial 3rd Order', 'Yeoh 1st Order', 'Yeoh 2nd Order', 'Yeoh 3rd Order', 'Ogden 1st Order', 'Ogden 2nd Order'] : ['▸Hyperelastic']), '▸Chaboche Test Data', '▸Plasticity', '▸Creep', '▸Life', '▸Strength', '▸Gasket', '▸Viscoelastic Test Data', '▸Viscoelastic', '▸Shape Memory Alloy', '▸Damage', '▸Cohesive Zone', '▸Fracture Criteria', '▸Crack Growth Laws', '▸Three Network Model', '▸Hyperviscoelasticity', '▸Custom Material Models'];
   /* ---- 프로젝트 창: 직접 그린 아이콘과 시스템 카드 ---- */
   const PT = 124, TR = 18.5, SX = 245, SY = PT + 21, CX = 24, CY = 34, CR = 24, CW = 210, CG = 74;
   const cub = (a, b, c, x = '') => `<path d="M8 1 14.5 4.3 8 7.6 1.5 4.3z" fill="${a}"/><path d="M1.5 4.3 8 7.6V15L1.5 11.7z" fill="${b}"/><path d="M14.5 4.3 8 7.6V15l6.5-3.3z" fill="${c}"/><path d="M8 1 14.5 4.3V11.7L8 15 1.5 11.7V4.3zM1.5 4.3 8 7.6l6.5-3.3M8 7.6V15" fill="none" stroke="#3a3524" stroke-width=".6"/>${x}`;
@@ -161,17 +161,20 @@ const ICN={
   const at16 = (b, x, y, k = 1) => `<g transform="translate(${x} ${y}) scale(${k})">${b}</g>`;
   const ROWS = ['Engineering Data', 'Geometry', 'Model', 'Setup', 'Solution', 'Results'];
   /* 카드 하나. st 상태 여섯 개, sh 앞 시스템과 나눠 쓰는 줄(회색), sel 고른 줄 번호 */
-  const card = (x, abc, name, st, sh, sel) => {
-    const y = CY, h = CR * 7 + 22, N = 22;
+  const card = (x, abc, name, st, sh, sel, pa) => {
+    const y = CY, h = CR * (pa ? 8 : 7) + 22, N = 22;
     let o = `<path d="M${x + 5},${y + h}h${CW - 5}V${y + 5}h5V${y + h + 5}H${x + 5}z" fill="#dcdcdc"/><rect x="${x}" y="${y}" width="${CW}" height="${h}" fill="#e6e6e6"/>` + (sel ? `<rect x="${x + N}" y="${y}" width="${CW - N}" height="22" fill="#f2c45c"/>` : '') + `<path d="M${x + 6},${y + 8}h10l-5,6z" fill="#000"/><text x="${x + N + (CW - N) / 2}" y="${y + 16}" text-anchor="middle">${abc}</text>`;
-    [name, ...ROWS].forEach((n, i) => {
+    [name, ...ROWS, ...(pa ? ['Parameters'] : [])].forEach((n, i) => {
       const yy = y + 22 + CR * i, g = sh && i > 0 && i < 4, on = sel === i + 1;
       o += `<rect x="${x + N}" y="${yy}" width="${CW - N}" height="${CR}" fill="${i ? g ? '#d3d3d3' : '#fff' : '#4f81bd'}"/>` + (on ? `<rect x="${x}" y="${yy}" width="${N}" height="${CR}" fill="#f2c45c"/>` : '')
         + `<path d="M${x},${yy}h${CW}" stroke="#b5b5b5"/><text x="${x + N / 2}" y="${yy + 16.5}" text-anchor="middle">${i + 1}</text>${at16(i ? CI[n] : sysI(n), x + N + 5, yy + 4)}<text x="${x + N + 29}" y="${yy + 16.5}" style="fill:${i ? '#000' : '#fff'}">${n}</text>`
-        + (i ? at16(ST[st[i - 1]], x + CW - 34, yy + 4.5, .94) + `<path d="M${x + CW - 3},${yy + CR - 10}v8h-8z" fill="#0a1ee6"/>` : '') + (on ? `<rect x="${x + N + 1}" y="${yy + 1}" width="${CW - N - 2}" height="${CR - 2}" fill="none" stroke="#1b2f6b" stroke-width="2"/>` : '')
+        + (i && i < 7 ? at16(ST[st[i - 1]], x + CW - 34, yy + 4.5, .94) + `<path d="M${x + CW - 3},${yy + CR - 10}v8h-8z" fill="#0a1ee6"/>` : '') + (on ? `<rect x="${x + N + 1}" y="${yy + 1}" width="${CW - N - 2}" height="${CR - 2}" fill="none" stroke="#1b2f6b" stroke-width="2"/>` : '')
     });
     return o + `<path d="M${x + N},${y}v${h}" stroke="#b5b5b5"/><rect x="${x}" y="${y}" width="${CW}" height="${h}" fill="none" stroke="#b5b5b5"/><text x="${x + CW / 2}" y="${y + h + 22}" text-anchor="middle">${name}</text>`
   };
+  CI.Parameters = '<path d="M2 3.5h7.5v7.5H2z" fill="none" stroke="#c0392b" stroke-width="1.1"/><path d="M8.5 7.2V14.3M8.5 7.2h3.2a2 2 0 0 1 0 4H8.5" fill="none" stroke="#c0392b" stroke-width="1.5"/><path d="M4 5.8h3.4M5.6 4.2l1.8 1.6-1.8 1.6" stroke="#c0392b" stroke-width="1" fill="none"/>';
+  /* Parameter Set 막대: 카드 아래, Parameters 줄로 들어가는 화살표 */
+  const pbar = () => { const by = CY + CR * 8 + 22 + 78, ry = CY + 22 + CR * 7 + CR / 2, lx = CX - 24; return `<path d="M${lx},${by}V${ry}H${CX - 2}" fill="none" stroke="#a83232" stroke-width="1.2"/><path d="M${CX - 8},${ry - 4}l7,4-7,4z" fill="#a83232"/><rect x="${CX - 30}" y="${by}" width="244" height="20" fill="#fff" stroke="#8a8a8a"/>${at16(CI.Parameters, CX - 25, by + 2)}<text x="${CX - 4}" y="${by + 14.5}">Parameter Set</text>` };
   const rowY = n => SY + CY + 22 + CR * (n - 1) + CR / 2, cellX = SX + CX + 100;
   const linkSvg = () => {
     const a = CX + CW, b = a + CG, f = n => rowY(n) - SY;
@@ -198,6 +201,19 @@ const ICN={
   FI.im = `<rect x="5" y="1.5" width="9.5" height="13" fill="#fff" stroke="#5f6f8a"/><g transform="translate(0 5) scale(.62)">${FI.sv}</g><path d="M8 6.5h4.5M10.5 4.5l2 2-2 2" stroke="#c03a20" stroke-width="1.4" fill="none"/>`;
   FI.dn = FI.op + '<path d="M10 1v5M7.8 4 10 6.5 12.2 4" stroke="#2f9b47" stroke-width="1.6" fill="none"/>';
   FI.upl = FI.sv + '<path d="M11 8V2.500M8.800 4.800 11 2.300l2.200 2.500" stroke="#2f9b47" stroke-width="1.6" fill="none"/>';
+  /* Engineering Data · Parameter Set 탭 아이콘 (직접 그림) */
+  FI.mt = '<path d="M7.5 2H14v6.5L7.8 14.7 1.3 8.2z" fill="#e7d7e6" stroke="#7a5a7a" stroke-width=".8"/><circle cx="11.2" cy="4.8" r="1.2" fill="#fff" stroke="#7a5a7a" stroke-width=".7"/><path d="M5 8.2l3 3M6.6 6.6l3 3" stroke="#a0809e" stroke-width=".8"/>';
+  FI.ud2 = `<g transform="translate(-2.5 0) scale(.85)">${FI.ud}</g><g transform="translate(4 1) scale(.85)">${FI.ud}</g>`;
+  FI.tp = '<path d="M2 1.5h12v13H2z" fill="#fff" stroke="#8193ad"/><path d="M2 5h12M2 8.5h12M6 1.5v13" stroke="#cdd6e3" stroke-width=".8"/><path d="M3.5 13 13 3" stroke="#3567c0" stroke-width="1.3"/><circle cx="3.6" cy="12.8" r="1.4" fill="#d23b2b"/>';
+  FI.tb = '<rect x="1.5" y="2.5" width="13" height="11" fill="#fff" stroke="#6f82a3"/><path d="M1.5 6h13M1.5 9.5h13M6 2.5v11M10.3 2.5v11" stroke="#6f82a3" stroke-width=".8"/><rect x="1.5" y="2.5" width="13" height="3.5" fill="#9fb8de"/>';
+  FI.cw = ['#e23b2e', '#f2b31c', '#5bbd36', '#2f7ae0', '#8a4fc8'].map((c, i) => { const a = i * 72 * Math.PI / 180, b = (i + 1) * 72 * Math.PI / 180; return `<path d="M8 8L${(8 + 6.5 * Math.sin(a)).toFixed(2)} ${(8 - 6.5 * Math.cos(a)).toFixed(2)}A6.5 6.5 0 0 1 ${(8 + 6.5 * Math.sin(b)).toFixed(2)} ${(8 - 6.5 * Math.cos(b)).toFixed(2)}z" fill="${c}"/>` }).join('') + '<circle cx="8" cy="8" r="2.4" fill="#fff"/>';
+  FI.sx = '<circle cx="8" cy="8" r="6.8" fill="#2fa64a" stroke="#1d6a2e" stroke-width=".6"/><path d="M5.2 5.2l5.6 5.6M10.8 5.2l-5.6 5.6" stroke="#fff" stroke-width="1.8"/>';
+  FI.lk = '<rect x="1.5" y="5.2" width="7.5" height="5.6" rx="2.8" fill="none" stroke="#2f62b4" stroke-width="1.5"/><rect x="7" y="5.2" width="7.5" height="5.6" rx="2.8" fill="none" stroke="#2f62b4" stroke-width="1.5"/>';
+  FI.pe = `<g transform="scale(.95)">${'<path d="M2 3.5h7.5v7.5H2z" fill="none" stroke="#c0392b" stroke-width="1.1"/><path d="M8.5 7.2V14.3M8.5 7.2h3.2a2 2 0 0 1 0 4H8.5" fill="none" stroke="#c0392b" stroke-width="1.5"/>'}</g>`;
+  FI.pi = '<path d="M7 3v11M7 3h3.4a2.3 2.3 0 0 1 0 4.6H7" fill="none" stroke="#c0392b" stroke-width="1.6"/><path d="M1 6.5h4.2M3.4 4.4l2 2.1-2 2.1" stroke="#c0392b" stroke-width="1.1" fill="none"/>';
+  FI.po = '<path d="M3 3v11M3 3h3.4a2.3 2.3 0 0 1 0 4.6H3" fill="none" stroke="#c0392b" stroke-width="1.6"/><path d="M9.5 10.5h4.2M11.8 8.4l2 2.1-2 2.1" stroke="#c0392b" stroke-width="1.1" fill="none"/>';
+  FI.pc1 = '<path d="M2.5 2v12M7 2v12M11.5 2v12" stroke="#8a8a8a"/><path d="M2.5 4 7 9l4.5-5M2.5 7l4.5 4 4.5-6M2.5 11 7 5l4.5 6" stroke="#2a62c9" stroke-width="1" fill="none"/><path d="M2.5 9 7 13l4.5-4" stroke="#d23b2b" stroke-width="1" fill="none"/>';
+  FI.pc2 = '<path d="M2 1.5v13h12.5" stroke="#555" fill="none"/><path d="M3 12 6.5 6.5 9.5 9 14 3" stroke="#d23b2b" stroke-width="1.4" fill="none"/>';
   /* Geometry 셀을 골랐을 때의 Properties. 1/0 은 체크 상자, ▾ 는 고르는 칸 */
   const PG = [['General'], ['Component ID', 'Geometry'], ['Directory Name', 'SYS'], ['Notes'], ['Notes', ''], ['Used Licenses'], ['Last Update Used Licenses', ''], ['Basic Geometry Options'], ['Solid Bodies', 1], ['Surface Bodies', 1], ['Line Bodies', 0], ['Parameters', 'Independent▾'], ['Parameter Key', 'ANS;DS'], ['Attributes', 0], ['Named Selections', 0], ['Material Properties', 0], ['Advanced Geometry Options'], ['Analysis Type', '3D▾'], ['Use Associativity', 1], ['Import Coordinate Systems', 0], ['Import Work Points', 0], ['Reader Mode Saves Updated File', 0], ['Import Using Instances', 1], ['Smart CAD Update', 1], ['Compare Parts On Update', 'No▾'], ['Enclosure and Symmetry Processing', 1], ['Decompose Disjoint Geometry', 1], ['Clean Geometry On Import', 0], ['Stitch Surfaces On Import', 'None▾'], ['Mixed Import Resolution', 'None▾'], ['Import Facet Quality', 'Source▾']];
   const CSS = `
@@ -263,7 +279,7 @@ const ICN={
 .pdg .wb .sta{background:#f0f0f0;color:#111;font-size:11.3px;gap:6px}.pdg .wb .sta svg{width:14px;height:14px}.pdg .wb .sta span{display:flex;gap:4px;align-items:center}.pdg .wb .sta .bx{background:#dcdcdc;border:1px solid #c2c2c2;padding:0 6px;height:17px}
 .pdg .drp{position:absolute;display:none;border:2px solid #22a03c;color:#13802a;background:#f3fff3b0;font-weight:700;z-index:3;align-items:center;justify-content:center;text-align:center;box-sizing:border-box}.pdg .drp.r{border-color:#d02020;color:#d02020;background:#fff4f4d0}
 .pdg .drg{position:absolute;border:1.5px solid #2f9b47;color:#23743a;background:#ffffffd0;padding:3px 8px;font-size:12.5px;display:none;z-index:4}
-.pdg .etb{position:absolute;left:0;right:0;top:21px;border-collapse:collapse;width:100%;font-size:11.6px;table-layout:fixed}.pdg .etb td{border:1px solid #bdbdbd;height:21px;box-sizing:border-box;padding:0 6px;white-space:nowrap;overflow:hidden;background:#fff}.pdg .etb td:first-child{background:#eceff2;text-align:center;width:26px;padding:0;color:#444}.pdg .etb tr.l td{background:#e9e9e9;text-align:center}.pdg .etb tr.h td{background:#a6caf0;text-align:center}.pdg .etb tr.on td{background:#cde6f7}.pdg .etb tr.g td{background:#8c8c8c;color:#fff}.pdg .etb tr.g td:first-child{color:#111;background:#eceff2}.pdg .etb.gpt td{height:19px;font-size:11px;padding:0 4px}.pdg .etb em{float:right;font-style:normal;font-size:8px;line-height:13px;border:1px solid #999;background:#e4e4e4;padding:0 2px;margin-right:-3px}.pdg .etb .ck{display:block;width:10px;height:10px;border:1px solid #777;margin:0 auto;font:700 10px/10px Arial;text-align:center;background:#fff;color:#2a5ca8}.pdg .etb td svg{width:14px;height:14px;vertical-align:-2px;margin-right:4px}.pdg .etb td.y{background:#fff36b}
+.pdg .etb{position:absolute;left:0;right:0;top:21px;border-collapse:collapse;width:100%;font-size:11.6px;table-layout:fixed}.pdg .etb td{border:1px solid #bdbdbd;height:21px;box-sizing:border-box;padding:0 6px;white-space:nowrap;overflow:hidden;background:#fff}.pdg .etb td:first-child{background:#eceff2;text-align:center;width:26px;padding:0;color:#444}.pdg .etb tr.l td{background:#e9e9e9;text-align:center}.pdg .etb tr.h td{background:#a6caf0;text-align:center}.pdg .etb tr.on td{background:#cde6f7}.pdg .etb tr.m td{height:44px}.pdg .etb tr.m.on td{background:#fff}.pdg .etb tr.m.on td:first-child{background:#e3c46c}.pdg .etb tr.m.on td:nth-child(2){background:#aab4d6;outline:2px solid #222;outline-offset:-2px}.pdg .etb td.ds{white-space:normal;font-size:10.5px;line-height:12px}.pdg .etb td svg{width:14px;height:14px;vertical-align:-3px}.pdg .etb .gx{display:inline-block;width:9px;height:9px;border:1px solid #555;font:9px/8px Consolas,monospace;text-align:center;margin-right:6px;vertical-align:0}.pdg .etb.e3 td,.pdg .etb.po td{text-align:center}.pdg .etb.po td:nth-child(2){text-align:left}.pdg .etb td.y{background:#ffef9e}.pdg .etb tr.g td{background:#8c8c8c;color:#fff}.pdg .etb tr.g td:first-child{color:#111;background:#eceff2}.pdg .etb.gpt td{height:19px;font-size:11px;padding:0 4px}.pdg .etb em{float:right;font-style:normal;font-size:8px;line-height:13px;border:1px solid #999;background:#e4e4e4;padding:0 2px;margin-right:-3px}.pdg .etb .ck{display:block;width:10px;height:10px;border:1px solid #777;margin:0 auto;font:700 10px/10px Arial;text-align:center;background:#fff;color:#2a5ca8}.pdg .etb td svg{width:14px;height:14px;vertical-align:-2px;margin-right:4px}.pdg .etb td.y{background:#fff36b}
 .pdg .dlg{position:absolute;left:420px;top:210px;width:560px;height:330px;background:#fff;border:1px solid #6f8fb0;box-shadow:0 14px 34px -10px #000a;z-index:6;display:none;font-size:12.5px}.pdg .dlg h6{margin:0;font:400 12.5px/28px "Segoe UI";padding:0 10px;border-bottom:1px solid #ddd}.pdg .dlg .fl{position:absolute;left:150px;right:0;top:34px;bottom:80px;padding:6px 12px}.pdg .dlg .sd{position:absolute;left:0;width:148px;top:34px;bottom:80px;border-right:1px solid #ddd;padding:6px 12px;line-height:24px;color:#333}.pdg .dlg .fl div{height:24px;line-height:24px;padding:0 6px;display:flex;gap:6px;align-items:center}.pdg .dlg .fl svg{width:16px;height:16px}.pdg .dlg .fl div.on{background:#cde6f7}
 .pdg .dlg .ft{position:absolute;left:0;right:0;bottom:0;height:78px;background:#f0f0f0;padding:10px 14px}.pdg .dlg .ft p{margin:0 0 8px;display:flex;gap:8px}.pdg .dlg .ft p b{flex:1;font-weight:400;background:#fff;border:1px solid #aaa;padding:1px 6px;height:18px}.pdg .dlg .ft em{float:right;width:84px;text-align:center;border:1px solid #adadad;background:#e1e1e1;font-style:normal;line-height:21px;margin-left:8px}.pdg .dlg .ft em:last-child{border-color:#0078d7}
 .pdg .txw{position:absolute;inset:0 0 28px;background:#e9ecef;display:none}`;
@@ -294,6 +310,37 @@ const ICN={
         x.m.forEach((w, i) => { const L0 = i === 0 ? M[root] : x.m[i - 1] === 'Insert' ? M[ins] : M[x.m[i - 1]] || [w], [L, j] = pick(L0, w), h = mh(L); let y = i ? Y - 13 : Y; if (y + h > BB) y = BB - h; const wd = Math.max(...L.map(s => s.length)) * 6.6 + 56; o.push([L, j, X, y, x.t[i], x.t[i + 1] === undefined ? x.t[i] + .4 : x.t[i + 1], wd]); Y = y + my(L, j); X += wd - 4 });
         return o
       };
+      /* Engineering Data 탭: 실제 2024 R2 의 Properties 줄 구성 (묶음, 줄 번호 건너뜀, 단위 표기) */
+      const TBE = TBEL(S.ev.some(e => /^Toolbox > Hyperelastic/.test(e[3])), /Thermal/.test(S.title));
+      const UN = { 'kg/m³': 'kg m^-3', 'W/m·°C': 'W m^-1 C^-1', 'J/kg·°C': 'J kg^-1 C^-1', 'MPa⁻¹': 'MPa^-1', '°C': 'C' };
+      const fv = v => { const m = String(v).match(/^([−\-\d.,eE+]+) ?(.*)$/) || [0, String(v), '']; return [m[1].replace(/e([+-]?)(\d+)$/i, (z, s, d) => 'E' + (s || '+') + d.padStart(2, '0')), UN[m[2]] || m[2]] };
+      const edPrev = s => S.ev.filter(z => z[1] < s[1] && z[2] === s[2] && win(z[1] + .01)[0] === 'e').flatMap(z => z[5]);
+      const edList = s => {
+        const mat = s && s[2] >= 0 ? S.tree[s[2]][1] : '', R = s ? [...edPrev(s), ...s[5]] : [], steel = mat === 'Structural Steel', th = /Thermal/.test(S.title), used = new Set(), o = [];
+        let n = 2; const put = (r, k = 1) => { o.push({ n, ...r }); n += k };
+        const fi = re => R.findIndex((r, i) => !used.has(i) && re.test(r[0]));
+        const leaf = (i, sub) => { if (i < 0) return; used.add(i); const [v, u] = fv(R[i][1]); put({ txt: R[i][0], sub, val: v, unit: u, src: i, D: !sub, E: !!u, dd: !!u }) };
+        put({ txt: 'Material Field Variables', val: 'Table', vic: 1 });
+        leaf(fi(/^Density/));
+        if (steel) put({ txt: 'Isotropic Secant Coefficient of Thermal Expansion', grp: '+', D: 1 }, 2);
+        leaf(fi(/Thermal Conductivity/)); leaf(fi(/Specific Heat/));
+        const ey = fi(/^Young/), pr = fi(/^Poisson/);
+        if (ey >= 0) {
+          put({ txt: 'Isotropic Elasticity', grp: '−', D: 1 }); put({ txt: 'Derive from', sub: 1, val: "Young's Mo...", dd: 1 }); leaf(ey, 1); leaf(pr, 1);
+          const E = parseFloat(R[ey][1]), v = pr >= 0 ? parseFloat(R[pr][1]) : 0, u = fv(R[ey][1])[1], g = x => x.toPrecision(5).replace(/\.?0+$/, '').replace(/e\+?(\d+)$/i, (z, d) => 'E+' + d.padStart(2, '0'));
+          put({ txt: 'Bulk Modulus', sub: 1, val: g(E / 3 / (1 - 2 * v)), unit: u, E: 1 }); put({ txt: 'Shear Modulus', sub: 1, val: g(E / 2 / (1 + v)), unit: u, E: 1 })
+        }
+        const mu = fi(/Shear Modulus Mu/); if (mu >= 0) { put({ txt: 'Neo-Hookean', grp: '−', D: 1 }); leaf(mu, 1); leaf(fi(/Incompressibility/), 1) }
+        if (steel && !th) { put({ txt: 'Strain-Life Parameters', grp: '+', D: 1 }, 8); put({ txt: 'S-N Curve', grp: '+', val: 'Tabular', vic: 1, D: 1 }, 4) }
+        R.forEach((r, i) => used.has(i) || leaf(i));
+        if (steel && !th && R.some(r => /Tensile Ultimate/.test(r[0]))) put({ txt: 'Compressive Ultimate Strength', val: '0', unit: fv(R[0][1])[1] === 'kg m^-3' ? 'MPa' : 'MPa', D: 1, E: 1, dd: 1 });
+        return { mat, R, o }
+      };
+      /* Properties 칸에서 줄 k 의 값 칸 자리 (커서용) */
+      const EDL = 244, EDT = PT + 320, edY = k => EDT + 21 + 42 + 21 * k + 10.5, edVX = EDL + 1 + 26 + 214 + 46;
+      /* Parameter Set 탭: 해석 창에서 P 상자를 누른 순서대로 P1, P2, … */
+      const parList = t => PE.filter(e => t >= e[1]).map((e, i) => { const r = e[5].find(r => /^P  /.test(r[1])), [v, u] = fv(r[1].replace(/^P\s+/, '')), a = e[3].split(' > '); return { id: 'P' + (i + 1), name: a[0] + ' ' + a[1], v, u, out: /Maximum|Minimum/.test(a[1]) } });
+      const UE = S.ev.find(e => /Update All Design Points/.test(e[3])), UPT = UE ? (S.solve.find(z => z[0] >= UE[1] - .01) || [0, UE[1]])[1] : 1e9, PARX = 762, DPX = PARX + 1 + 26 + 92 + 40, dpY = i => PT + 21 + 82 + 21 * i + 10.5;
       /* 커서와 클릭 자리 */
       const cur = [[0, 620, 420]], clk = [], go = (t, x, y, c) => { const l = cur[cur.length - 1]; if (t <= l[0]) t = l[0] + .02; if (t - l[0] > .75) cur.push([t - .55, l[1], l[2]]); cur.push([t, x, y]); if (c) clk.push([t]) };
       const solveB = [128, 78], DP0 = [SX + CX + 110, SY + CY + 100];
@@ -303,11 +350,13 @@ const ICN={
         if (x.m) { const B = menus(e); if (x.wb) go(x.t[0], cellX, rowY(3), 1); else go(x.t[0], treeX(x.p), treeY(x.t[0], x.p), 1); B.forEach((b, i) => go(b[5], b[2] + 60, b[3] + my(b[0], b[1]), 1)); if (x.dl) { go(x.dl - .5, 660, 270, 1); go(x.dl, 835, 517, 1) } }
         else if (/^Home > Solve/.test(what)) go(ts, ...solveB, 1);
         else if (tb && w === 'wb') { const i = TBX.indexOf(tb[1].trim()); go(ts, 110, SY + TR * (i + .5), 1); go(ts + .75, ...(x.drop ? [cellX, rowY(6)] : DP0), 1) }
-        else if (w === 'ed') { const i = TBE.indexOf(what.split('>').pop().trim()); i >= 0 && /^Toolbox/.test(what) ? go(ts, 110, SY + TR * (i + .5), 1) : go(ts, 420, SY + 21 * (3.5 + x.row), 1) }
+        else if (w === 'ed') { const i = TBE.indexOf(what.split('>').pop().trim()); i >= 0 && /^Toolbox/.test(what) ? go(ts, 110, SY + TR * (i + .5), 1) : go(ts, 330, SY + 63 + 44 * (x.row || 0) + 22, 1) }
+        else if (/Update All Design Points/.test(what)) go(ts, 70, PT - 12, 1);
         else if (w === 'mech' && idx >= 0) go(ts, treeX(idx), treeY(ts, idx), 1);
         R.forEach((r, i) => {
           if (!r[2]) return;
-          if (w === 'ed') return go(r[2], 700, SY + 262 + 21 * (2.5 + i + (x.k || 0)), 1);
+          if (w === 'ed') { const L = edList(e), k = L.o.findIndex(z => z.src === L.R.length - R.length + i); return go(r[2], edVX, edY(k), 1) }
+          if (dt === 'Table of Design Points') return go(r[2], DPX, dpY(i + 1), 1);
           if (w !== 'mech') return;
           const y = detY(e, i); if (x.g && r[0] === 'Geometry') { go(x.g[0] - .5, 470, y, 1); go(x.g[0], gsx(x.g[1]), gsy(x.g[2]), 1); go(r[2], 428, y, 1) } else go(r[2], 480, y, 1)
         })
@@ -331,14 +380,18 @@ const ICN={
 <div class="sta"><span class="rdy"></span><em>No Messages</em><span class="sel"></span><span>▲ Metric (mm, kg, N, s, mV, mA)</span><span>Degrees</span><span>rad/s</span><span>Celsius</span></div></div>
 <div class="ww wb"><div class="ttl">${SV(FI.st)}<span class="cap2"></span><span class="wc">—❐✕</span></div><div class="wmn"><span>File</span><span>View</span><span>Tools</span><span>Units</span><span>Extensions</span><span>Jobs</span><span>Help</span></div>
 <div class="wq">${['dn', 'upl', 'sa', 'gl'].map(k => SV(FI[k])).join('')}</div>
-<div class="wtt">${['nw', 'op', 'sv', 'sa'].map(k => SV(FI[k])).join('')}<span class="t1">${SV(FI.pj)}Project</span><span class="t2">${SV(CI['Engineering Data'])}A2:Engineering Data &nbsp;✕</span><span class="t3">${SV(FI.pj)}Parameter Set &nbsp;✕</span></div>
+<div class="wtt">${['nw', 'op', 'sv', 'sa'].map(k => SV(FI[k])).join('')}<span class="t1">${SV(FI.pj)}Project</span><span class="t2">${SV(CI['Engineering Data'])}A2:Engineering Data &nbsp;✕</span><span class="t3">${SV(FI.pe)}Parameter Set &nbsp;✕</span></div>
 <div class="wtb"></div>
 <div class="pn" style="left:4px;top:${PT}px;width:236px;height:684px">${whead('Toolbox', 'hT')}<div class="tlb"></div><div class="tbf">${SV(FI.fl)}<em>View All / Customize...</em></div></div>
 <div class="pn pA" style="left:244px;top:${PT}px;width:736px;height:684px">${whead('Project Schematic', 'hS')}<svg class="crd" style="position:absolute;left:0;top:20px" width="734" height="662" viewBox="0 0 734 662"></svg></div>
 <div class="pn pP" style="left:984px;top:${PT}px;width:292px;height:684px;background:#f0f0f0">${whead('<span class="ppn"></span>', 'hP')}<table class="etb gpt" style="top:20px"></table></div>
-<div class="pn pdsn" style="left:244px;top:${PT}px;width:1032px;height:684px">${whead('Table of Design Points', 'act')}<svg class="gv g2" style="left:0;top:21px" width="1030" height="661" viewBox="-110 0 904 580"></svg></div>
-<div class="pn pB" style="left:244px;top:${PT}px;width:1032px;height:258px">${whead('Outline of Schematic A2: Engineering Data', 'act')}<table class="etb e1"></table></div>
-<div class="pn pC" style="left:244px;top:${PT + 262}px;width:1032px;height:422px">${whead('<span class="pr"></span>', '')}<table class="etb e2"></table><svg class="gv g3" style="left:500px;top:130px;display:none" width="520" height="286" viewBox="60 90 530 400"></svg></div>
+<div class="pdsn"><div class="pn" style="left:244px;top:${PT}px;width:514px;height:396px">${whead('Outline of All Parameters', 'act')}<table class="etb po"></table></div>
+<div class="pn" style="left:244px;top:${PT + 400}px;width:514px;height:284px;background:#f0f0f0">${whead('Properties: No data', '')}<table class="etb"><tr class="l"><td></td><td style="width:16%">A</td><td>B</td></tr><tr class="h"><td>1</td><td>Property</td><td>Value</td></tr></table></div>
+<div class="pn" style="left:762px;top:${PT}px;width:514px;height:684px">${whead('Table of Design Points', '')}<svg class="gv g2" style="left:0;top:21px" width="512" height="661" viewBox="0 0 512 661"></svg><div class="ph" style="position:absolute;left:0;right:0;top:396px"><span class="chp"></span><i></i><b>▾⊥✕</b></div></div></div>
+<div class="pB"><div class="pn" style="left:244px;top:${PT}px;width:500px;height:316px">${whead('Outline of Schematic A2: Engineering Data', 'act')}<table class="etb e1"></table></div>
+<div class="pn pC" style="left:244px;top:${PT + 320}px;width:500px;height:364px">${whead('<span class="pr"></span>', '')}<table class="etb e2"></table></div>
+<div class="pn" style="left:748px;top:${PT}px;width:528px;height:316px">${whead('<span class="tpn"></span>', '')}<table class="etb e3"></table></div>
+<div class="pn" style="left:748px;top:${PT + 320}px;width:528px;height:364px">${whead('<span class="chn"></span>', '')}<svg class="gv g3" style="left:0;top:21px;display:none" width="526" height="341" viewBox="60 90 530 400"></svg></div></div>
 <div class="sta"><span class="rd2"></span><em></em><span class="bx">${SV(FI.jm)}Job Monitor...</span><span class="bx">${SV(FI.hp)}No HPC Platform Services Connection</span><span class="bx">${SV(FI.pg)}Show Progress</span><span class="bx">${SV(FI.ms)}Show 0 Messages</span></div><div class="drp"></div><div class="drg"></div></div>
 <div class="txw"><div class="pn" style="left:8px;top:8px;width:760px;height:810px">${chead('Viewer')}<svg class="gv g4" style="left:20px;top:40px" width="720" height="640" viewBox="0 0 684 608"></svg></div><div class="pn" style="left:776px;top:8px;width:496px;height:810px"><div class="ph"><span class="tn2"></span><i></i></div><div class="wks" style="display:block;border:0;left:0;right:0;top:22px;bottom:0"></div></div></div>
 <div class="mns"></div><div class="dlg"></div>
@@ -425,22 +478,23 @@ const ICN={
         set('gr', q('.gr'), g)
       }
       /* 시스템 카드의 상태: 실제 프로젝트에서 단계마다 확인한 순서 */
-      const TE = S.ev.filter(e => /^Toolbox > /.test(e[3]) && win(e[1] + .01) === 'wb'), GE = S.ev.filter(e => (e[6] || {}).wb), NA = S.title.split('→').map(x => x.replace(/^\s*[AB] : /, '').trim());
+      const TE = S.ev.filter(e => /^Toolbox > /.test(e[3]) && win(e[1] + .01) === 'wb'), GE = S.ev.filter(e => (e[6] || {}).wb), PE = S.ev.filter(e => e[5].some(r => /^P  /.test(r[1]))), NA = S.title.split('→').map(x => x.replace(/^\s*[AB] : /, '').trim());
       const cards = t => {
         const a = TE[0], b = TE[1]; if (!a || t < a[1] + .75) return ['', 0];
         const g = GE.filter(e => t >= e[6].dl), G = g.length ? g[g.length - 1][6].dl : 0, me = S.win.some(z => z[1] === 'mech' && z[0] > G && z[0] <= t), so = S.solve.some(z => z[1] <= t), old = g.length > 1 && !me;
         const A = ['ok', G ? 'ok' : 'qf', !G ? 'q' : me ? 'ok' : 'rf', ...Array(3).fill(old ? 'up' : so ? 'ok' : 'q')];
-        const pick = GE.some(e => t >= e[6].t[0] && t < e[6].dl + 2), op = S.ev.some(e => (e[6] || {}).open && t >= e[6].open - .05 && t < e[6].open + .6), sel = pick ? 3 : op ? 4 : 0;
-        return [(b && t >= b[1] + .75 ? linkSvg() + card(CX + CW + CG, 'B', NA[1], [...A.slice(0, 3), 'rf', 'q', 'q'], 1, 0) : '') + card(CX, 'A', NA[0], A, 0, sel), sel]
+        const pa = PE.some(e => t >= e[1]), pick = GE.some(e => t >= e[6].t[0] && t < e[6].dl + 2), op = S.ev.some(e => (e[6] || {}).open && t >= e[6].open - .05 && t < e[6].open + .6), sel = pick ? 3 : op ? 4 : 0;
+        return [(b && t >= b[1] + .75 ? linkSvg() + card(CX + CW + CG, 'B', NA[1], [...A.slice(0, 3), 'rf', 'q', 'q'], 1, 0) : '') + card(CX, 'A', NA[0], A, 0, sel, pa) + (pa ? pbar() : ''), sel]
       };
       function wbw(t, e, s, q, w) {
         const ed = w[0] === 'e', par = !ed && e[4] === 'Table of Design Points', L = ed ? TBE : TBX, tb = e[3].match(/^Toolbox > (.+)$/), key = tb && (ed ? tb[1].split('>').pop() : tb[1].replace('Analysis Systems > ', '').split(' >')[0]).trim(), on = key && t > e[1] - .4 && t < e[1] + 1.4;
         const [cs, sel] = cards(t), no = cs || par ? '' : 'no', vw = (c, v) => { q(c).style.display = v ? '' : 'none' };
         set('c2', q('.cap2'), esc(S.file || 'project') + ' - Workbench (learning replay)');
         q('.t1').classList.toggle('on', !ed && !par); q('.t2').classList.toggle('on', ed); q('.t3').classList.toggle('on', par); vw('.t2', ed); vw('.t3', par);
-        set('wt', q('.wtb'), ed ? `<span>${SV(FI.fl)}Filter Engineering Data</span><span>${SV(CI['Engineering Data'])}Engineering Data Sources</span>` : `<span>${SV(FI.im)}Import...</span><u></u><span class="no">${SV(FI.rc)}Reconnect</span><span class="${no}">${SV(FI.rp)}Refresh Project</span><span class="${no}">${SV(FI.ud)}Update ${par ? 'All Design Points' : 'Project'}</span><u></u><span>${SV(FI.st)}ACT Start Page</span>`);
-        set('tl', q('.tlb'), par ? '' : L.map(n => /^[▾▸]/.test(n) ? `<div class="c"><i>${n[0] === '▾' ? '−' : '+'}</i>${esc(n.slice(1))}</div>` : `<div class="${on && n === key ? 'on' : ''}">${ed ? ICN.gen : SV(sysI(n))}${esc(n)}</div>`).join(''));
-        vw('.pA', !ed && !par); vw('.pP', !ed && !par); vw('.pdsn', par); vw('.pB', ed); vw('.pC', ed);
+        set('wt', q('.wtb'), par ? `<span>${SV(FI.ud2)}Update All Design Points</span>` : ed ? `<span>${SV(FI.fl)}Filter Engineering Data</span><span>${SV(CI['Engineering Data'])}Engineering Data Sources</span>` : `<span>${SV(FI.im)}Import...</span><u></u><span class="no">${SV(FI.rc)}Reconnect</span><span class="${no}">${SV(FI.rp)}Refresh Project</span><span class="${no}">${SV(FI.ud)}Update ${par ? 'All Design Points' : 'Project'}</span><u></u><span>${SV(FI.st)}ACT Start Page</span>`);
+        const EL = ed ? edList(s) : null, have = EL ? EL.o.map(r => r.txt) : [], gr = n => have.includes(n) || n === 'Isotropic Elasticity' && have.includes("Young's Modulus");
+        set('tl', q('.tlb'), (par ? ['▾Parameter Charts', 'Parameters Parallel Chart (all)', 'Parameters Chart'] : L).map(n => /^[▾▸]/.test(n) ? `<div class="c"><i>${n[0] === '▾' ? '−' : '+'}</i>${esc(n.slice(1))}</div>` : `<div class="${on && n === key ? 'on' : ''}"${ed && gr(n) && !(on && n === key) ? ' style="color:#a5a5a5"' : ''}>${par ? SV(n[11] === 'P' ? FI.pc2 : FI.pc1) : ed ? SV(FI.tp) : SV(sysI(n))}${esc(n)}</div>`).join(''));
+        vw('.pA', !ed && !par); vw('.pP', !ed && !par); vw('.pdsn', par); vw('.pB', ed);
         q('.hT').classList.toggle('act', !!on); q('.hS').classList.toggle('act', !on); set('rd2', q('.rd2'), SV(FI.lt) + (sel ? 'Double-click component to edit.' : 'Ready'));
         /* Toolbox 에서 끌어다 놓기 */
         const dg = !ed && tb && t > e[1] && t < e[1] + .75, D = q('.drg'), Z = q('.drp'); D.style.display = dg ? 'block' : 'none'; Z.style.display = dg ? 'flex' : 'none';
@@ -448,15 +502,35 @@ const ICN={
           const two = (e[6] || {}).drop, p = two ? [cellX, rowY(6)] : DP0, u = P.ease((t - e[1]) / .75), y0 = SY + TR * (L.indexOf(key) + .5); D.style.left = 110 + (p[0] - 110) * u + 12 + 'px'; D.style.top = y0 + (p[1] - y0) * u + 8 + 'px'; D.textContent = key;
           Z.classList.toggle('r', !!two); Z.style.left = SX + CX + (two ? CW + CG : 0) + 'px'; Z.style.top = SY + CY + 'px'; Z.style.width = CW + 'px'; Z.style.height = CR * 7 + 22 + 'px'; set('dz', Z, two ? 'Share A2:A4<br>Transfer A6' : 'Create standalone system')
         }
+        if (par) {
+          const P = parList(t), sys = NA[0] + ' (A1)', row = (n, a, b = '', c = '', d = '', k = '') => `<tr class="${k}"><td>${n}</td><td>${a}</td><td>${b}</td><td>${c}</td><td>${d}</td></tr>`;
+          const grp = (n, txt, lv, ic) => row(n, `<span style="padding-left:${lv * 16}px">⊟ ${ic ? SV(ic) + ' ' : ''}${txt}</span>`);
+          let n = 2, h = '<tr class="l"><td></td><td style="width:41%">A</td><td style="width:19%">B</td><td style="width:18%">C</td><td>D</td></tr><tr class="h"><td>1</td><td>ID</td><td>Parameter Name</td><td>Value</td><td>Unit</td></tr>';
+          [0, 1].forEach(o => {
+            const L = P.filter(p => p.out == o); h += grp(n++, o ? 'Output Parameters' : 'Input Parameters', 0);
+            if (L.length) { h += grp(n++, sys, 1, sysI(NA[0])); L.forEach(p => { h += row(n++, `<span style="padding-left:52px">${SV(o ? FI.po : FI.pi)} ${p.id}</span>`, esc(p.name), p.v, `${esc(p.u)}<em>▾</em>`) }) }
+            h += row('*', `<span style="padding-left:52px;color:#999">${SV(o ? FI.po : FI.pi)} New ${o ? 'output' : 'input'} parameter</span>`, o ? '' : '<span style="color:#999">New name</span>', '<span style="color:#999">New expression</span>'); n++
+          });
+          h += row(n++, '<span style="padding-left:16px">Charts</span>'); if (t >= UPT) h += row(n, `<span style="padding-left:32px">${SV(FI.pc2)} Parameters Chart</span>`);
+          set('po', q('.po'), h); set('cp', q('.chp'), t >= UPT ? `Chart of Outline Row ${n}: Parameters Chart` : 'Chart: No data'); return
+        }
         if (!ed) {
           set('cd', q('.crd'), cs); set('pn', q('.ppn'), sel ? 'Properties of Schematic A' + sel + ': ' + ROWS[sel - 2] : 'Properties: No data'); const gd = GE.filter(e => t >= e[6].dl).pop();
           set('pp', q('.gpt'), '<tr class="l"><td></td><td style="width:62%">A</td><td>B</td></tr><tr class="h"><td>1</td><td>Property</td><td>Value</td></tr>' + (sel ? (sel === 4 ? [PG[0], ['Component ID', 'Model'], ...PG.slice(2, 7)] : gd ? [...PG.slice(0, 7), ['Geometry Source'], ['Geometry File Name', gd[6].f], ...PG.slice(7)] : PG).map((r, i) => r.length < 2 ? `<tr class="g"><td>${i + 2}</td><td colspan="2">⊟ ${r[0]}</td></tr>` : `<tr><td>${i + 2}</td><td>&nbsp; ${r[0]}</td><td>${typeof r[1] === 'number' ? `<span class="ck">${r[1] ? '✓' : ''}</span>` : /▾$/.test(r[1]) ? `<em>▾</em>${r[1].slice(0, -1)}` : esc(r[1])}</td></tr>`).join('') : '')); return
         }
-        const ms = vis(t).filter(i => S.tree[i][2] === 'mat' && S.tree[i][0] === 1);
-        set('e1', q('.e1'), '<tr class="l"><td></td><td style="width:44%">A</td><td style="width:70px">B</td><td>C</td></tr><tr class="h"><td>1</td><td>Contents of Engineering Data</td><td>Source</td><td>Description</td></tr><tr class="g"><td>2</td><td colspan="3">⊟ Material</td></tr>' + ms.map((i, r) => `<tr class="${s && s[2] === i ? 'on' : ''}"><td>${r + 3}</td><td>${ICN.mat}${esc(S.tree[i][1])}</td><td style="text-align:center">${SV(CI['Engineering Data'])}</td><td></td></tr>`).join('') + '<tr><td>*</td><td style="color:#777">Click here to add a new material</td><td></td><td></td></tr>');
-        const nm = s && s[2] >= 0 ? S.tree[s[2]][1] : ''; set('pr', q('.pr'), `Properties of Outline Row ${ms.indexOf(s ? s[2] : -1) + 3}: ${esc(nm)}`);
-        const prev = s ? S.ev.filter(z => z[1] < s[1] && z[2] === s[2] && win(z[1] + .01)[0] === 'e').flatMap(z => z[5]) : [], R = s ? [...prev, ...s[5]] : [];
-        set('e2', q('.e2'), '<tr class="l"><td></td><td style="width:44%">A</td><td style="width:26%">B</td><td>C</td></tr><tr class="h"><td>1</td><td>Property</td><td>Value</td><td>Unit</td></tr>' + R.map((r, i) => { const m = String(r[1]).match(/^([−\-\d.,e]+) ?(.*)$/) || [0, r[1], '']; const v = r[2] ? (t < r[2] ? '' : esc(m[1].slice(0, Math.round(m[1].length * span(t, r[2], r[2] + .4))))) : esc(m[1]); return `<tr><td>${i + 2}</td><td>${ICN.gen}${esc(r[0])}</td><td class="${r[2] && t < r[2] + .5 ? 'y' : ''}">${v}</td><td>${esc(m[2])}</td></tr>` }).join(''));
+        const ms = vis(t).filter(i => S.tree[i][2] === 'mat' && S.tree[i][0] === 1), RN = ms.indexOf(s ? s[2] : -1) + 3;
+        const DS = { 'Structural Steel': 'Fatigue Data at zero mean stress comes from 1998 ASME BPV Code, Section 8, Div 2, Table 5-110.1' };
+        set('e1', q('.e1'), `<tr class="l"><td></td><td style="width:186px">A</td><td style="width:26px">B</td><td style="width:26px">C</td><td style="width:44px">D</td><td>E</td></tr><tr class="h"><td>1</td><td>Contents of Engineering Data<em style="border:0;background:none">⇅</em></td><td>${SV(FI.cw)}</td><td>${SV(FI.sx)}</td><td>Source</td><td>Description</td></tr><tr class="g"><td>2</td><td colspan="5">⊟ Material</td></tr>` + ms.map((i, r) => `<tr class="m ${s && s[2] === i ? 'on' : ''}"><td>${r + 3}</td><td style="text-align:center">${SV(FI.mt)} ${esc(S.tree[i][1])}</td><td><em style="float:none;display:inline-block;margin:0">▾</em></td><td><span class="ck"></span></td><td style="text-align:center">${SV(FI.lk)}</td><td class="ds">${esc(DS[S.tree[i][1]] || '')}</td></tr>`).join('') + '<tr class="m"><td>*</td><td style="color:#777;white-space:normal">Click here to add a new material</td><td></td><td></td><td></td><td></td></tr>');
+        set('pr', q('.pr'), `Properties of Outline Row ${RN}: ${esc(EL.mat)}`);
+        const ty = r => r.src !== undefined && EL.R[r.src][2], cell = r => { const T0 = ty(r); return T0 ? (t < T0 ? '' : esc(r.val.slice(0, Math.round(r.val.length * span(t, T0, T0 + .4))))) : esc(r.val || '') };
+        set('e2', q('.e2'), `<tr class="l"><td></td><td style="width:214px">A</td><td style="width:92px">B</td><td>C</td><td style="width:22px">D</td><td style="width:22px">E</td></tr><tr class="h"><td>1</td><td>Property</td><td>Value</td><td>Unit</td><td>${SV(FI.sx)}</td><td>${SV(FI.pe)}</td></tr>` + EL.o.map(r => `<tr><td>${r.n}</td><td style="padding-left:${r.sub ? 34 : 4}px">${r.grp ? `<span class="gx">${r.grp === '+' ? '+' : '−'}</span>` : '<span class="gx" style="border:0"></span>'}${r.sub ? '' : SV(FI.tp)} ${esc(r.txt)}</td><td class="${ty(r) && t < ty(r) + .5 ? 'y' : ''}">${r.vic ? SV(FI.tb) + ' ' : ''}${cell(r)}${r.dd && !r.unit ? '<em>▾</em>' : ''}</td><td>${esc(r.unit || '')}${r.dd && r.unit ? '<em>▾</em>' : ''}</td><td>${r.D ? '<span class="ck"></span>' : ''}</td><td>${r.E ? '<span class="ck"></span>' : ''}</td></tr>`).join(''));
+        /* 오른쪽 위: 고른 성질의 표. 값을 넣는 중이면 그 묶음, 아니면 재질의 Field Variables */
+        const tr = s && [...s[5]].reverse().find(r => r[2]), k = tr ? EL.o.findIndex(r => r.src === EL.R.indexOf(tr)) : -1;
+        let gi = k; while (gi > 0 && EL.o[gi].sub && !EL.o[gi].grp) gi--; const G = gi >= 0 ? EL.o[gi] : null, kids = G ? (G.grp ? EL.o.filter((r, j) => j > gi && r.sub && (EL.o.slice(gi + 1, j).every(z => z.sub))) : [G]).filter(r => r.src !== undefined) : [];
+        set('tp', q('.tpn'), G ? `Table of Properties Row ${G.n}: ${esc(G.txt)}` : `Table of Properties Row 2: ${esc(EL.mat)} Field Variables`);
+        set('e3', q('.e3'), G ? `<tr class="l"><td></td>${['A', ...kids.map((z, j) => 'BCDEFG'[j])].map(c => `<td>${c}</td>`).join('')}</tr><tr class="h"><td>1</td><td>Temperature (C)</td>${kids.map(z => `<td style="white-space:normal;line-height:12px">${esc(z.txt)} (${esc(z.unit)})</td>`).join('')}</tr><tr><td>2</td><td></td>${kids.map(z => `<td>${cell(z)}</td>`).join('')}</tr><tr><td>*</td><td></td>${kids.map(() => '<td></td>').join('')}</tr>`
+          : '<tr class="l"><td></td><td>A</td><td style="width:52px">B</td><td style="width:70px">C</td><td>D</td><td>E</td></tr><tr class="h"><td>1</td><td>Variable Name</td><td>Unit</td><td>Default Data</td><td>Lower Limit</td><td>Upper Limit</td></tr><tr><td>2</td><td>Temperature</td><td>C<em>▾</em></td><td>22</td><td>Program Controlled</td><td>Program Controlled</td></tr>' + (EL.mat === 'Structural Steel' ? '<tr><td>3</td><td>Mean Stress</td><td>Pa<em>▾</em></td><td>0</td><td>Program Controlled</td><td>Program Controlled</td></tr>' : ''));
+        set('ch', q('.chn'), w === 'edg' && G ? `Chart of Properties Row ${G.n}: ${esc(G.txt)}` : 'Chart: No data');
         q('.g3').style.display = w === 'edg' ? '' : 'none'
       }
       return { W, H, T, poster: T - .6, html, mount, render, cursor: cur, clicks: clk, keys: [] }
