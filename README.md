@@ -3,7 +3,7 @@
 개인 홈페이지 원본 파일입니다.
 `main` 브랜치에 올리면 GitHub Pages가 바로 www.leesunghyung.com 에 반영합니다. (`CNAME` 파일은 지우면 안 됩니다)
 
-예전에는 Nicepage에서 만들어 내보냈지만, 이제는 이 파일들을 직접 고쳐서 관리합니다.
+이 파일들을 직접 고쳐서 관리합니다.
 모든 페이지가 E안 스타일(밝은 회색 바탕, 유리 카드, 초록 LED)입니다.
 
 ## 어느 파일을 고치면 되나
@@ -94,5 +94,4 @@ GitHub Desktop에서 바뀐 파일을 확인하고 커밋한 뒤 Push origin 을
 
 ## 기타 폴더
 
-- `_unused-images/` : 지금 어느 페이지에서도 쓰지 않는 예전 그림 보관용입니다. 웹사이트에는 올라가지 않습니다.
 - `_config.yml` : GitHub Pages가 README.md, build.py 를 웹사이트에 올리지 않게 하는 설정입니다.
