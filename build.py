@@ -315,12 +315,82 @@ def render_lang_boot_fixed(lang):
     return ("<script>/* 언어: 이 페이지는 언어 폴더 사본이라 언어가 정해져 있습니다. build.py 가 만듭니다 */"
             "(function(){var h=document.documentElement;h.lang='" + lang + "';h.dir='" + ("rtl" if lang == "ar" else "ltr") + "';" + t + "})();</script>")
 
+_LANG_CLASS = re.compile(r'\bclass="([^"]*)"')
+_VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
+
+def _lang_elements(text):
+    """class 에 l-xx 가 붙은 요소의 (시작, 끝, 언어 집합) 목록. 다른 l-xx 요소 안에 든 것은 빼고 바깥 것만.
+    script·style·주석 안은 보지 않습니다."""
+    # 태그를 앞에서부터 한 번만 훑으며 태그 이름별 깊이를 셉니다 (같은 이름의 닫는 태그로 짝을 찾음)
+    tok = re.compile(r'<!--.*?-->|<(script|style)\b.*?</\1\s*>|<(/?)([a-zA-Z][\w-]*)\b([^>]*)>', re.S)
+    lang_re = re.compile(r'\bl-(' + "|".join(LANGS) + r')\b')
+    out, depth, cur = [], {}, None   # cur = (태그, 시작, 언어 집합, 그 태그 깊이)
+    for m in tok.finditer(text):
+        tag = m.group(3)
+        if not tag:
+            continue               # 주석·script·style
+        tag = tag.lower()
+        attrs = m.group(4)
+        if m.group(2):             # 닫는 태그
+            d = depth.get(tag, 0)
+            if cur and cur[0] == tag and cur[3] == d:
+                out.append((cur[1], m.end(), cur[2])); cur = None
+            depth[tag] = max(d - 1, 0)
+            continue
+        if attrs.rstrip().endswith("/") or tag in _VOID:
+            continue
+        depth[tag] = depth.get(tag, 0) + 1
+        if cur is None:
+            c = _LANG_CLASS.search(attrs)
+            if c:
+                ls = set(lang_re.findall(c.group(1)))
+                if ls:
+                    cur = (tag, m.start(), ls, depth[tag])
+    return out
+
+def keep_one_lang(text, lang):
+    """언어 폴더 사본에는 그 언어 글만 남깁니다(검색 로봇이 언어마다 다른 페이지로 보도록).
+    나란히 붙은 l-en·l-ko·l-zh… 묶음에서 그 언어 것만 남기고, 그 언어 번역이 없는 묶음은 영어(l-en)를 남겨 .fb 로 보이게 합니다.
+    영어 원본(맨 위 폴더)은 그대로 둡니다."""
+    for _ in range(6):             # 안쪽에 든 묶음까지 차례로 정리 (바뀐 것이 없으면 끝)
+        els = _lang_elements(text)
+        if not els:
+            break
+        groups, cur = [], [els[0]]
+        for e in els[1:]:
+            if text[cur[-1][1]:e[0]].strip() == "":
+                cur.append(e)
+            else:
+                groups.append(cur); cur = [e]
+        groups.append(cur)
+        cuts = []                  # (시작, 끝, 바꿀 글)
+        for g in groups:
+            has = any(lang in e[2] for e in g)
+            for s, t, ls in g:
+                if lang in ls:
+                    continue
+                if not has and "en" in ls:
+                    head = text[s:text.index(">", s) + 1]
+                    if not re.search(r'\bclass="[^"]*\bfb\b', head):
+                        cuts.append((s, s + len(head), _LANG_CLASS.sub(lambda m: f'class="{m.group(1)} fb"', head, count=1)))
+                    continue
+                cuts.append((s, t, ""))
+        if not cuts:
+            break
+        parts, last = [], 0
+        for s, t, rep in sorted(cuts):
+            parts += [text[last:s], rep]; last = t
+        text = "".join(parts) + text[last:]
+    return text
+
 def make_copy(text, name, lang, seo, page_names):
     """영어 페이지(완성본)에서 언어 사본을 만듭니다.
+    - 그 언어 글만 남김(keep_one_lang). 영어 원본에는 모든 언어가 들어 있지만, 사본까지 같으면 구글이 중복 페이지로 봅니다
     - <base href="../"> 로 그림·스크립트·웹앱 주소는 맨 위 폴더 것을 그대로 씀
     - 사이트 안 페이지 링크(메뉴·다음 버튼 등)는 같은 언어 폴더로, 페이지 안 #목차 링크는 이 페이지로"""
     d = LANG_DIR[lang] + "/"
     here = d + ("" if name == "index.html" else name)
+    text = keep_one_lang(text, lang)
     text = re.sub(r'<html lang="en"', f'<html lang="{lang}"' + (' dir="rtl"' if lang == "ar" else "") + f' data-lp="{d}"', text, count=1)
     text = re.sub(r'(<meta charset="[^"]*">)', r'\1<base href="../">', text, count=1)
     text = replace_region(text, "검색·공유", render_seo(name, text, seo, lang), name)
