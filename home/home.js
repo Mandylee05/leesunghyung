@@ -31,7 +31,11 @@
   const getT = l => { if (TT[l]) return TT[l]; const o = {}; for (const k in TT.en) o[k] = mapT(TT.en[k], TT.ko[k]); return o };
   const P = (en, ko) => tr(en, ko, LANG);
   /* 프로젝트 목록 (홈 오른쪽 아래 카드). 그림은 images/home/ */
+  /* 교육자료 탭: 메뉴 'ANSYS 교육' 그룹의 주차 이름을 그 언어 그대로 가져옴(메뉴 파일만 고치면 같이 바뀜) */
+  const weekName = n => { const a = document.querySelector('.sheet .l-' + LANG + ' a[href$="ANSYS-Training-Week' + n + '.html"]') || document.querySelector('.sheet .l-en a[href$="ANSYS-Training-Week' + n + '.html"]'); return a ? a.textContent.trim() : 'Week ' + n };
+  const mkTraining = () => { const out = []; for (let n = 1; n <= 8; n++) out.push({ wk: 1, sym: String(n), name: weekName(n), sub: 'ANSYS · ' + (n <= 5 ? 'APDL' : 'Workbench'), href: 'ANSYS-Training-Week' + n + '.html' }); return out };
   const mkLists = () => ({
+    training: mkTraining(),
     projects: [
       { web: 1, name: P('Weld Moment of Inertia', '용접부 단면2차모멘트'), href: 'Weld-Moment-of-Inertia.html#block-5' },
       { web: 1, ic: 'fft', name: P('FFT Analyzer', 'FFT 분석기'), href: 'FFT-Analyzer.html#webapp' },
@@ -57,10 +61,10 @@
   });
   const row = t => t.web
     ? `<a class="trow web" href="${t.href}">${t.ic ? `<img src="images/home/ic_${t.ic}.png" alt="">` : '<span class="wi">⌗</span>'}<div><b>${t.name}</b><small>${T.web}</small></div><em>${T.open}</em></a>`
-    : `<a class="trow" href="${t.href}">${t.ic ? `<img src="images/home/ic_${t.ic}.png" alt="">` : `<span class="wi sym">${t.sym}</span>`}<div><b>${t.name}</b><small>${t.sub}</small></div><em>${T.read}</em></a>`;
+    : `<a class="trow" href="${t.href}">${t.ic ? `<img src="images/home/ic_${t.ic}.png" alt="">` : `<span class="wi sym${t.wk ? ' wk' : ''}">${t.sym}</span>`}<div><b>${t.name}</b><small>${t.sub}</small></div><em>${T.read}</em></a>`;
   let showTab = function (k) { $('tl').innerHTML = LISTS[k].map(row).join(''); document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.k === k)) }
   document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => showTab(b.dataset.k));
-  let tab = 'projects';
+  let tab = 'training';
   /* 목록이 카드 안에서 잘릴 때 아래쪽을 흐리게 해서 스크롤할 수 있음을 보여 줌(끝까지 내리면 사라짐) */
   const tlEl = $('tl'), tlEnd = () => tlEl.classList.toggle('end', tlEl.scrollTop + tlEl.clientHeight >= tlEl.scrollHeight - 4);
   tlEl.addEventListener('scroll', tlEnd, { passive: true }); addEventListener('resize', tlEnd);
