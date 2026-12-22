@@ -27,10 +27,15 @@
     function build() {
       P.small = innerWidth <= 700;
       const l = P.lang() + P.small; if (l === built) return; built = l;
-      S = make(P); stage.innerHTML = '';
+      S = make(P); stage.innerHTML = ''; if (key) key.remove();
       gui = document.createElement('div'); gui.className = 'pdg'; gui.style.width = S.W + 'px'; gui.style.height = S.H + 'px';
       gui.innerHTML = S.html() + CUR + '<div class="rip"></div><div class="key"></div>';
       stage.appendChild(gui); cur = gui.querySelector('.cur'); rip = gui.querySelector('.rip'); key = gui.querySelector('.key');
+      /* 확대할 때 [시작, 끝, 배율, 자리를 읽을 시각]. 붙여넣기·지우기·입력은 빈 칸이 넓어서 조금만 확대해 둘레도 보이게(바로 앞 클릭도 같은 배율).
+         글자를 치는 키(\, Enter)는 커서가 비켜나 있으므로 마지막으로 누른 자리를 봄 */
+      const ks = (S.keys || []).map(k => [k[0], k[1], / C$|Click/.test(k[2]) ? Z : Z2, /\+|Delete/.test(k[2]) ? k[0] : Math.max(0, ...S.clicks.map(c => c[0]).filter(c => c < k[0]))]);
+      foci = [...S.clicks.map(c => { const k = ks.find(k => k[2] === Z2 && k[0] > c[0] - .3 && k[0] < c[0] + 1); return [c[0], c[0], k ? Z2 : Z, c[0]] }), ...ks].sort((a, b) => a[0] - b[0]);
+      if (P.small && S.follow) view.appendChild(key);   // 확대해도 단축키 표시는 화면 안에 남게
       S.mount && S.mount(gui); fit(); draw(true);
     }
     /* 크기 맞추기: 카드 폭(크게 보기면 화면 전체)에 맞춰 줄이기 */
@@ -49,14 +54,14 @@
       for (let i = 0; i < K.length - 1; i++) { const a = K[i], b = K[i + 1]; if (t < b[0]) { const u = P.ease((t - a[0]) / (b[0] - a[0])); return [t, a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u] } }
       return K[K.length - 1];
     }
-    /* 휴대폰에서 follow 장면(Workbench): 누르기 직전부터 직후까지 그 자리를 확대하고, 그 밖에는 전체 화면을 보여 줌.
+    /* 휴대폰에서 follow 장면(Workbench, 프로그램 페이지): 누르거나 단축키를 쓰기 직전부터 직후까지 그 자리를 확대하고, 그 밖에는 전체 화면을 보여 줌.
        확대 중심은 움직이는 커서가 아니라 누를 자리라서 화면이 흔들리지 않음 */
-    let K0 = 1, FULL = false, camKey = '';
-    const Z = 2.5, PRE = 1.3, POST = .4, follow = () => P.small && !FULL && S.follow;
+    let K0 = 1, FULL = false, camKey = '', foci = [];
+    const Z = 2.5, Z2 = 1.6, PRE = 1.3, POST = .3, follow = () => P.small && !FULL && S.follow;
     function cam(now) {
       if (!follow()) return;
-      const c = S.clicks.find(c => c[0] >= t - POST), z = c && c[0] <= t + PRE ? Z : 1;
-      const w = view.clientWidth, h = Math.round(S.H * K0 * 1.35), k = K0 * z, a = z > 1 ? cursorAt(c[0]) : [0, 0, 0];
+      const c = foci.find(c => c[1] >= t - POST), z = c && c[0] <= t + PRE ? c[2] : 1;
+      const w = view.clientWidth, h = Math.round(S.H * K0 * 1.35), k = K0 * z, a = z > 1 ? cursorAt(c[3]) : [0, 0, 0];
       const x = z > 1 ? P.clamp(w / 2 - a[1] * k, w - S.W * k, 0) : 0, y = z > 1 ? P.clamp(h / 2 - a[2] * k, h - S.H * k, 0) : (h - S.H * k) / 2;
       const tf = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${k.toFixed(4)})`;
       if (tf === camKey) return;

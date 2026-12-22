@@ -269,6 +269,6 @@
       const no = Math.floor(span(t, ...tm.ofill) * XO.rows);
       if (no !== nO) { nO = no; for (const k in E.co) E.co[k].textContent = parseInt(k) < no ? E.co[k].dataset.v : '' }
     }
-    return { W, H, T, poster: 13.2, html, mount, render, cursor, clicks, keys };
+    return { follow: true, W, H, T, poster: 13.2, html, mount, render, cursor, clicks, keys };
   });
 })();

@@ -296,5 +296,5 @@ PDEMO.register('weld', function (P) {
     /* 마지막: 처음 상태로 */
     const fa = tm.fade; E.fl.style.opacity = t >= fa[0] && t < fa[1] ? 1 - Math.abs(t - BOOT) / ((fa[1] - fa[0]) / 2) : 0;
   }
-  return { W, H, T, poster: 11.6, html, mount, render, cursor, clicks, keys };
+  return { follow: true, W, H, T, poster: 11.6, html, mount, render, cursor, clicks, keys };
 });

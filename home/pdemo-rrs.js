@@ -214,5 +214,5 @@ PDEMO.register('rrs', function (P) {
     plot(k, t >= s.ocr && t < s.frame + .6 ? 1 : 0, t >= s.frame ? 1 : 0, span(t, ...s.draw) * (t >= s.draw[0] ? 1 : 0), +fl.toFixed(2));
     E.toast.style.opacity = t >= tm.copy + .1 && t < 16.7 ? Math.min(1, (t - tm.copy - .1) * 6, (16.7 - t) * 4) : 0;
   }
-  return { W, H, T, poster: 12.5, html, mount, render, cursor, clicks, keys };
+  return { follow: true, W, H, T, poster: 12.5, html, mount, render, cursor, clicks, keys };
 });
