@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 380" width="400" height="380" font-family="Inter,Arial,sans-serif">
+<rect x="0" width="400" height="380" fill="#fbfcf8"/>
+<text x="215.0" y="34.0" font-size="16" text-anchor="middle" fill="#2e3a31" font-weight="600">Time history, 8 samples</text>
+<text x="620.0" y="34.0" font-size="16" text-anchor="middle" fill="#2e3a31" font-weight="600">Amplitude spectrum</text>
+<rect x="74.0" y="52.0" width="300.0" height="268.0" rx="0" fill="#fff" stroke="#c9d3c3" stroke-width="1"/>
+<text x="74.0" y="339.0" font-size="13" text-anchor="middle" fill="#55645a" font-weight="400">0</text>
+<line x1="149.0" y1="52.0" x2="149.0" y2="320.0" stroke="#e9eee5" stroke-width="1"/>
+<text x="149.0" y="339.0" font-size="13" text-anchor="middle" fill="#55645a" font-weight="400">0.01</text>
+<line x1="224.0" y1="52.0" x2="224.0" y2="320.0" stroke="#e9eee5" stroke-width="1"/>
+<text x="224.0" y="339.0" font-size="13" text-anchor="middle" fill="#55645a" font-weight="400">0.02</text>
+<line x1="299.0" y1="52.0" x2="299.0" y2="320.0" stroke="#e9eee5" stroke-width="1"/>
+<text x="299.0" y="339.0" font-size="13" text-anchor="middle" fill="#55645a" font-weight="400">0.03</text>
+<text x="374.0" y="339.0" font-size="13" text-anchor="middle" fill="#55645a" font-weight="400">0.04</text>
+<text x="224.0" y="361.0" font-size="14.5" text-anchor="middle" fill="#2e3a31" font-weight="400">Time (s)</text>
+<text x="66.0" y="324.5" font-size="13" text-anchor="end" fill="#55645a" font-weight="400">-0.4</text>
+<line x1="74.0" y1="253.0" x2="374.0" y2="253.0" stroke="#e9eee5" stroke-width="1"/>
+<text x="66.0" y="257.5" font-size="13" text-anchor="end" fill="#55645a" font-weight="400">-0.2</text>
+<line x1="74.0" y1="186.0" x2="374.0" y2="186.0" stroke="#e9eee5" stroke-width="1"/>
+<text x="66.0" y="190.5" font-size="13" text-anchor="end" fill="#55645a" font-weight="400">0.0</text>
+<line x1="74.0" y1="119.0" x2="374.0" y2="119.0" stroke="#e9eee5" stroke-width="1"/>
+<text x="66.0" y="123.5" font-size="13" text-anchor="end" fill="#55645a" font-weight="400">0.2</text>
+<text x="66.0" y="56.5" font-size="13" text-anchor="end" fill="#55645a" font-weight="400">0.4</text>
+<text x="24.0" y="186.0" font-size="14.5" text-anchor="middle" fill="#2e3a31" font-weight="400" transform="rotate(-90 24.0 186.0)">Acceleration (G)</text>
+<line x1="74.0" y1="186.0" x2="374.0" y2="186.0" stroke="#c9d3c3" stroke-width="1.2"/>
+<polyline fill="none" stroke="#9db5a6" stroke-width="2" stroke-linejoin="round" points="74.0,186.0 75.9,179.4 77.8,172.9 79.6,166.4 81.5,159.9 83.4,153.6 85.2,147.3 87.1,141.2 89.0,135.3 90.9,129.5 92.8,123.9 94.6,118.5 96.5,113.3 98.4,108.3 100.2,103.6 102.1,99.2 104.0,95.1 105.9,91.2 107.8,87.6 109.6,84.4 111.5,81.4 113.4,78.8 115.2,76.5 117.1,74.5 119.0,72.8 120.9,71.5 122.8,70.5 124.6,69.8 126.5,69.4 128.4,69.3 130.2,69.5 132.1,70.0 134.0,70.7 135.9,71.8 137.8,73.1 139.6,74.6 141.5,76.4 143.4,78.4 145.2,80.6 147.1,82.9 149.0,85.5 150.9,88.2 152.8,91.1 154.6,94.0 156.5,97.1 158.4,100.3 160.2,103.5 162.1,106.8 164.0,110.1 165.9,113.5 167.8,116.8 169.6,120.2 171.5,123.6 173.4,126.9 175.2,130.2 177.1,133.4 179.0,136.6 180.9,139.7 182.8,142.7 184.6,145.6 186.5,148.4 188.4,151.2 190.2,153.8 192.1,156.4 194.0,158.8 195.9,161.1 197.8,163.3 199.6,165.5 201.5,167.5 203.4,169.4 205.3,171.2 207.1,173.0 209.0,174.6 210.9,176.2 212.8,177.7 214.6,179.2 216.5,180.6 218.4,182.0 220.2,183.4 222.1,184.7 224.0,186.0 225.9,187.3 227.8,188.6 229.6,190.0 231.5,191.4 233.4,192.8 235.2,194.3 237.1,195.8 239.0,197.4 240.9,199.0 242.8,200.8 244.6,202.6 246.5,204.5 248.4,206.5 250.2,208.7 252.1,210.9 254.0,213.2 255.9,215.6 257.8,218.2 259.6,220.8 261.5,223.6 263.4,226.4 265.2,229.3 267.1,232.3 269.0,235.4 270.9,238.6 272.8,241.8 274.6,245.1 276.5,248.4 278.4,251.8 280.2,255.2 282.1,258.5 284.0,261.9 285.9,265.2 287.8,268.5 289.6,271.7 291.5,274.9 293.4,278.0 295.2,280.9 297.1,283.8 299.0,286.5 300.9,289.1 302.8,291.4 304.6,293.6 306.5,295.6 308.4,297.4 310.2,298.9 312.1,300.2 314.0,301.3 315.9,302.0 317.8,302.5 319.6,302.7 321.5,302.6 323.4,302.2 325.2,301.5 327.1,300.5 329.0,299.2 330.9,297.5 332.8,295.5 334.6,293.2 336.5,290.6 338.4,287.6 340.2,284.4 342.1,280.8 344.0,276.9 345.9,272.8 347.8,268.4 349.6,263.7 351.5,258.7 353.4,253.5 355.2,248.1 357.1,242.5 359.0,236.7 360.9,230.8 362.8,224.7 364.6,218.4 366.5,212.1 368.4,205.6 370.2,199.1 372.1,192.6 374.0,186.0" stroke-dasharray="5 4"/>
+<circle cx="74.0" cy="186.0" r="6" fill="#1c7a55" stroke="#fff" stroke-width="2"/>
+<circle cx="111.5" cy="81.4" r="6" fill="#1c7a55" stroke="#fff" stroke-width="2"/>
+<circle cx="149.0" cy="85.5" r="6" fill="#1c7a55" stroke="#fff" stroke-width="2"/>
+<circle cx="186.5" cy="148.4" r="6" fill="#1c7a55" stroke="#fff" stroke-width="2"/>
+<circle cx="224.0" cy="186.0" r="6" fill="#1c7a55" stroke="#fff" stroke-width="2"/>
+<circle cx="261.5" cy="223.6" r="6" fill="#1c7a55" stroke="#fff" stroke-width="2"/>
+<circle cx="299.0" cy="286.5" r="6" fill="#1c7a55" stroke="#fff" stroke-width="2"/>
+<circle cx="336.5" cy="290.6" r="6" fill="#1c7a55" stroke="#fff" stroke-width="2"/>
+<rect x="486.0" y="52.0" width="290.0" height="268.0" rx="0" fill="#fff" stroke="#c9d3c3" stroke-width="1"/>
+<line x1="506.0" y1="52.0" x2="506.0" y2="320.0" stroke="#e9eee5" stroke-width="1"/>
+<text x="506.0" y="339.0" font-size="13" text-anchor="middle" fill="#55645a" font-weight="400">0</text>
+<line x1="568.5" y1="52.0" x2="568.5" y2="320.0" stroke="#e9eee5" stroke-width="1"/>
+<text x="568.5" y="339.0" font-size="13" text-anchor="middle" fill="#55645a" font-weight="400">25</text>
+<line x1="631.0" y1="52.0" x2="631.0" y2="320.0" stroke="#e9eee5" stroke-width="1"/>
+<text x="631.0" y="339.0" font-size="13" text-anchor="middle" fill="#55645a" font-weight="400">50</text>
+<line x1="693.5" y1="52.0" x2="693.5" y2="320.0" stroke="#e9eee5" stroke-width="1"/>
+<text x="693.5" y="339.0" font-size="13" text-anchor="middle" fill="#55645a" font-weight="400">75</text>
+<line x1="756.0" y1="52.0" x2="756.0" y2="320.0" stroke="#e9eee5" stroke-width="1"/>
+<text x="756.0" y="339.0" font-size="13" text-anchor="middle" fill="#55645a" font-weight="400">100</text>
+<text x="631.0" y="361.0" font-size="14.5" text-anchor="middle" fill="#2e3a31" font-weight="400">Frequency (Hz)</text>
+<text x="478.0" y="324.5" font-size="13" text-anchor="end" fill="#55645a" font-weight="400">0.0</text>
+<line x1="486.0" y1="253.0" x2="776.0" y2="253.0" stroke="#e9eee5" stroke-width="1"/>
+<text x="478.0" y="257.5" font-size="13" text-anchor="end" fill="#55645a" font-weight="400">0.1</text>
+<line x1="486.0" y1="186.0" x2="776.0" y2="186.0" stroke="#e9eee5" stroke-width="1"/>
+<text x="478.0" y="190.5" font-size="13" text-anchor="end" fill="#55645a" font-weight="400">0.2</text>
+<line x1="486.0" y1="119.0" x2="776.0" y2="119.0" stroke="#e9eee5" stroke-width="1"/>
+<text x="478.0" y="123.5" font-size="13" text-anchor="end" fill="#55645a" font-weight="400">0.3</text>
+<text x="478.0" y="56.5" font-size="13" text-anchor="end" fill="#55645a" font-weight="400">0.4</text>
+<text x="442.0" y="186.0" font-size="14.5" text-anchor="middle" fill="#2e3a31" font-weight="400" transform="rotate(-90 442.0 186.0)">Amplitude (G)</text>
+<rect x="497.0" y="318.0" width="18.0" height="2.0" rx="0" fill="#55645a" stroke="none" stroke-width="1"/>
+<rect x="559.5" y="119.0" width="18.0" height="201.0" rx="3" fill="#1c7a55" stroke="none" stroke-width="1"/>
+<text x="568.5" y="110.0" font-size="15" text-anchor="middle" fill="#2e3a31" font-weight="600">0.30 G</text>
+<rect x="622.0" y="253.0" width="18.0" height="67.0" rx="3" fill="#1c7a55" stroke="none" stroke-width="1"/>
+<text x="631.0" y="244.0" font-size="15" text-anchor="middle" fill="#2e3a31" font-weight="600">0.10 G</text>
+<rect x="684.5" y="318.0" width="18.0" height="2.0" rx="0" fill="#55645a" stroke="none" stroke-width="1"/>
+<rect x="747.0" y="318.0" width="18.0" height="2.0" rx="0" fill="#55645a" stroke="none" stroke-width="1"/>
+</svg>

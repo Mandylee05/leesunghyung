@@ -30,8 +30,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+Arabic:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap">
 <!-- 모양: home/home.css(공통) + home/page.css(내부 페이지). 영어·한국어 글이 한 파일에 같이 있고 class l-en / l-ko 로 하나만 보입니다 -->
-<link rel="stylesheet" href="home/home.css?v=ebd3e762">
-<link rel="stylesheet" href="home/page.css?v=007f40eb">
+<link rel="stylesheet" href="home/home.css?v=6d6d3342">
+<link rel="stylesheet" href="home/page.css?v=38ae5c60">
 <link rel="stylesheet" href="home/pdemo.css?v=a67b6542">
 <link rel="stylesheet" href="home/theme.css?v=4a5c96fa">
 </head>
@@ -65,6 +65,32 @@
 <section class="hero3"><div class="ht"><small><span class="l-ar">أدوات الحساب</span></small><h1><span class="l-ar">AutoPlot Excel to Word</span></h1>
 <p class="lead"><span class="l-ar">أداة تحوّل نتائج التحليل الزلزالي في Excel إلى رسوم بيانية جاهزة للتقرير في Word. تقرأ أوراق السجل الزمني وIERS، وتراكب RRS وIERS الاختبار لكل مجموعة، وتحدد نسبة التجاوز. ومن هذه النسب تبني New RRS وتلصق جميع الرسوم في مستند Word.</span></p></div>
 <!-- [재생 화면 시작] home/pdemo.js + home/pdemo-autoplot.js --><section class="card pd" data-demo="autoplot" data-end="14.8" aria-label="Program replay"><div class="pd-top"><span class="pd-led"></span><b><span class="l-ar">عرض شاشة البرنامج</span></b><span class="pd-time"></span><div class="pd-ctl"><button type="button" data-a="play" aria-label="Pause">❚❚</button><button type="button" data-a="restart" aria-label="Restart">⟲</button><button type="button" data-a="full" aria-label="Full screen">⛶</button></div></div><div class="pd-view"><div class="pd-stage"></div><noscript><img src="images/p_gui_ex1.png" alt="" style="width:100%"></noscript></div><div class="pd-steps" style="--n:4"><div class="pd-prog"></div><button type="button" class="pd-st" data-t0="0" data-jump="0"><i>01</i><span class="l-ar">التحقق من البيانات</span></button><button type="button" class="pd-st" data-t0="6.2" data-jump="5.9"><i>02</i><span class="l-ar">IERS التحليل مقابل RRS</span></button><button type="button" class="pd-st" data-t0="9.5" data-jump="9.4"><i>03</i><span class="l-ar">الاختبار مقابل التحليل</span></button><button type="button" class="pd-st" data-t0="11.4" data-jump="11.3"><i>04</i><span class="l-ar">New RRS → Word</span></button></div><div class="pd-caps"><p class="pd-cap" data-t0="0" data-t1="3.6"><span class="l-ar">يقرأ Load Excel المصنف ويتحقق من أوراق time وfreq وtest وRRS وGroup واحدة تلو الأخرى.</span></p><p class="pd-cap" data-t0="3.6" data-t1="6.0"><span class="l-ar">تعرض لوحة الحالة عدد IERS وأقصى زمن وأقصى تردد، ثم يُختار SSE والمحور اللوغاريتمي.</span></p><p class="pd-cap" data-t0="6.0" data-t1="9.5"><span class="l-ar">عند الضغط على Run يرسم Excel ‏IERS كل مجموعة فوق RRS ويُعلِّم أقصى نسبة.</span></p><p class="pd-cap" data-t0="9.5" data-t1="11.4"><span class="l-ar">يُرسم IERS الاختبار فوقه وتُعلَّم النسبة حيث يتجاوز التحليلُ الاختبار.</span></p><p class="pd-cap" data-t0="11.4" data-t1="15.0"><span class="l-ar">يُرفع RRS بتلك النسبة ويُوسَّع عند القمة بمقدار <bdi dir="ltr">±15 %</bdi> مع هامش <bdi dir="ltr">10 %</bdi> فيتكوّن New RRS.</span></p><p class="pd-cap" data-t0="15.0" data-t1="16.9"><span class="l-ar">توضع جميع الرسوم والعناوين في مستند Word بترتيب التقرير.</span></p><p class="pd-cap" data-t0="16.9" data-t1="19.1"><span class="l-ar">يعيد Reset البرنامج إلى حالته الأولى.</span></p></div><p class="pd-note"><span class="l-ar">عرض مبسّط لشاشة البرنامج. المثال: بيانات SSE مركّبة (تخميد <bdi dir="ltr">3 %</bdi>)، <bdi dir="ltr">0.5–50 Hz</bdi>.</span></p></section><!-- [재생 화면 끝] --><div class="hbtn"><a class="btn pri" href="ar/Download.html"><span class="l-ar">تنزيل</span></a><a class="btn" href="ar/AutoPlot-Excel-Calculation.html"><span class="l-ar">خطوات الحساب</span></a></div></section>
+<!-- [추가 설명 시작] -->
+<div class="grid one">
+<article>
+<section class="card sec" id="example">
+<h2><span class="l-en fb">Worked Example: Making a New RRS from One Peak</span></h2>
+<p><span class="l-en fb">When the IERS from the analysis is higher than the IERS measured in the test, the RRS has to be raised.<br>Let us follow the calculation with a single peak.</span></p>
+<h3 class="exh"><span class="l-en fb">1. Given values</span></h3>
+<div class="exw"><table class="ext"><tr><th>RRS</th><th>1 Hz</th><th>4 Hz</th><th>10 Hz</th><th>20 Hz</th><th>33 Hz</th><th>50 Hz</th></tr><tr><td><span class="l-en fb">Acceleration (g)</span></td><td>0.5</td><td>2.0</td><td>2.0</td><td>1.2</td><td>0.8</td><td>0.8</td></tr></table></div>
+<div class="exw"><table class="ext"><tr><th><span class="l-en fb">At 12 Hz, on the same device</span></th><th>IERS (g)</th></tr><tr><td><span class="l-en fb">Analysis</span></td><td>4.2</td></tr><tr><td><span class="l-en fb">Test</span></td><td>3.5</td></tr></table></div>
+<p><span class="l-en fb">IERS (In-Equipment Response Spectrum) is the response spectrum at the point where a device is mounted inside the equipment.</span></p>
+<h3 class="exh"><span class="l-en fb">2. Calculation</span></h3>
+<p><span class="l-en fb">First, the excess ratio and the RRS value at the peak frequency are calculated.<br>The RRS between the points is read by linear interpolation.</span></p>
+<div class="eqb"><div><i>r<sub>p</sub> = 4.2 / 3.5 = 1.2</i></div><div><i>RRS(12 Hz) = 2.0 + (1.2 − 2.0) × (12 − 10) / (20 − 10) = 1.84 g</i></div><div><i>g<sub>p</sub> = r<sub>p</sub> × RRS(12 Hz) = 1.2 × 1.84 = 2.208 g</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">r<sub>p</sub></i> : <span class="l-en fb">excess ratio at the peak, analysis IERS / test IERS</span></div><div class="wv"><i class="ws">g<sub>p</sub></i> : <span class="l-en fb">RRS value raised by the ratio</span></div></div></div>
+<p><span class="l-en fb">Next, the peak is widened by ±15 % to cover the uncertainty of the natural frequency, and a 10 % margin is added.</span></p>
+<div class="eqb"><div><i>0.85 × 12 = 10.2 Hz ,  1.15 × 12 = 13.8 Hz</i></div><div><i>10.2 ~ 13.8 Hz: New RRS = 1.10 × max(RRS, g<sub>p</sub>) = 1.10 × 2.208 = 2.43 g</i></div><div><i><span class="l-en fb">Other frequencies: New RRS = 1.10 × RRS</span></i></div></div>
+<h3 class="exh"><span class="l-en fb">3. Result</span></h3>
+<div class="exw"><table class="ext"><tr><th><span class="l-en fb">Frequency (Hz)</span></th><th>RRS (g)</th><th>New RRS (g)</th><th>New RRS / RRS</th></tr><tr><td>4</td><td>2.00</td><td>2.20</td><td>1.10</td></tr><tr><td>10</td><td>2.00</td><td>2.20</td><td>1.10</td></tr><tr><td>10.2</td><td>1.98</td><td>2.43</td><td>1.22</td></tr><tr><td>12</td><td>1.84</td><td>2.43</td><td>1.32</td></tr><tr><td>13.8</td><td>1.70</td><td>2.43</td><td>1.43</td></tr><tr><td>20</td><td>1.20</td><td>1.32</td><td>1.10</td></tr><tr><td>33</td><td>0.80</td><td>0.88</td><td>1.10</td></tr><tr><td>50</td><td>0.80</td><td>0.88</td><td>1.10</td></tr></table></div>
+<div class="figs"><figure><picture><source media="(max-width:700px)" srcset="images/ex_autoplot_m.svg" width="430" height="400"><img src="images/ex_autoplot.svg" alt="The RRS is raised only around the peak, and by 10 % elsewhere." loading="lazy" width="820" height="400"></picture><figcaption><span class="l-en fb">The RRS is raised only around the peak, and by 10 % elsewhere.</span></figcaption></figure></div>
+<h3 class="exh"><span class="l-en fb">4. Reading the result</span></h3>
+<p><span class="l-en fb">At 12 Hz the New RRS is 1.32 times the RRS (1.2 × 1.10).<br>If the equipment behaves linearly, the IERS in the next test also increases 1.32 times: 3.5 × 1.32 = 4.62 g.<br>This is above the 4.2 g of the analysis, with a margin of 1.10.</span></p>
+<p><span class="l-en fb">If the whole RRS were raised 1.32 times, frequencies without any problem would also be tested more severely than necessary.<br>Raising only the range around the peak keeps the test sufficient but not excessive.</span></p>
+<p><span class="l-en fb">One thing to note is that bolted cabinets often become softer as the vibration grows, so the peak can move to a lower frequency.<br>The ±15 % range covers this, and the actual test result still has to be checked again.</span></p>
+</section>
+</article>
+</div>
+<!-- [추가 설명 끝] -->
 <details class="pd-more"><summary><span class="btn"><span class="l-ar">عرض التفاصيل: خطوات الحساب وطريقة الاستخدام</span></span></summary>
 <div class="grid one">
 <article>

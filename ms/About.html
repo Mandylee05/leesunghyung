@@ -30,8 +30,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+Arabic:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap">
 <!-- 모양: home/home.css(공통) + home/page.css(내부 페이지). 영어·한국어 글이 한 파일에 같이 있고 class l-en / l-ko 로 하나만 보입니다 -->
-<link rel="stylesheet" href="home/home.css?v=ebd3e762">
-<link rel="stylesheet" href="home/page.css?v=007f40eb">
+<link rel="stylesheet" href="home/home.css?v=6d6d3342">
+<link rel="stylesheet" href="home/page.css?v=38ae5c60">
 <link rel="stylesheet" href="home/theme.css?v=4a5c96fa">
 </head>
 <body class="pg">
@@ -65,6 +65,17 @@
 <div class="grid one">
 <article>
 <section class="card sec" id="profile"><small class="ey"><span class="l-ms">PROFIL</span></small><h2><span class="l-ms">Lee Sunghyung</span></h2><div class="tline l-ms"><div><b>2018</b><span>Dong-A University<br>Ijazah Sarjana Muda Kejuruteraan Mekanikal</span></div><div><b>2020</b><span>Dong-A University<br>Ijazah Sarjana Kejuruteraan Mekanikal<br>Makmal Reka Bentuk Pengoptimuman</span></div><div><b>Kini</b><span>SGS<br>Pasukan Kelayakan Seismik</span></div></div></section>
+<!-- [추가 설명 시작] -->
+<section class="card sec" id="contents"><h2><span class="l-en fb">What Is on This Site</span></h2>
+<p><span class="l-en fb">The material is divided into three parts.<br>Each part can be read on its own.</span></p>
+<div class="exw"><table class="ext"><tr><th><span class="l-en fb">Part</span></th><th><span class="l-en fb">Contents</span></th></tr><tr><td><span class="l-en fb">Background</span></td><td><span class="l-en fb"><a href="ms/Floor-Response-Spectrum.html">Floor Response Spectrum</a>, <a href="ms/Seismic-Analysis.html">Seismic Analysis</a>: from the equation of motion to the response spectrum, with 2-DOF and 3-story building examples</span></td></tr><tr><td><span class="l-en fb">Programs</span></td><td><span class="l-en fb">Tools for spectra, ANSYS results and strength checks. Each page has a replay of the program, a worked example and the calculation steps</span></td></tr><tr><td><span class="l-en fb">ANSYS Training</span></td><td><span class="l-en fb">67 examples in 8 weeks, from the first APDL model to Workbench. The results are compared with hand calculations</span></td></tr></table></div>
+<h3 class="exh"><span class="l-en fb">Basis of the calculations</span></h3>
+<p><span class="l-en fb">Unless a page says otherwise, the examples follow the conditions below.</span></p>
+<div class="exw"><table class="ext"><tr><th><span class="l-en fb">Item</span></th><th><span class="l-en fb">Basis</span></th></tr><tr><td><span class="l-en fb">Frequency range</span></td><td>0.5 ~ 50 Hz</td></tr><tr><td><span class="l-en fb">Damping of the FRS</span></td><td>OBE 2 %, SSE 3 %</td></tr><tr><td><span class="l-en fb">Combination of modes</span></td><td><span class="l-en fb">CQC and Gupta, with Missing Mass</span></td></tr><tr><td><span class="l-en fb">Combination of X, Y, Z</span></td><td>SRSS</td></tr><tr><td><span class="l-en fb">Judgement</span></td><td><span class="l-en fb">safety factor (allowable / calculated) of 1 or more</span></td></tr></table></div>
+<h3 class="exh"><span class="l-en fb">Please note</span></h3>
+<p><span class="l-en fb">The buildings, cabinets and loads in the examples are for learning.<br>They are not data of a real plant or product.<br>The Web Apps calculate inside the browser, and the data you enter is not sent anywhere.<br>The ANSYS-style screens are redrawn for personal study and are not related to ANSYS, Inc.<br>For actual design work, please check the original text of the codes and standards.</span></p>
+</section>
+<!-- [추가 설명 끝] -->
 </article></div>
 <!-- 본문 끝 -->
 </main>

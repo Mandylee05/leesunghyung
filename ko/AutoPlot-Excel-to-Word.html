@@ -31,8 +31,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+Arabic:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap">
 <!-- 모양: home/home.css(공통) + home/page.css(내부 페이지). 영어·한국어 글이 한 파일에 같이 있고 class l-en / l-ko 로 하나만 보입니다 -->
-<link rel="stylesheet" href="home/home.css?v=ebd3e762">
-<link rel="stylesheet" href="home/page.css?v=007f40eb">
+<link rel="stylesheet" href="home/home.css?v=6d6d3342">
+<link rel="stylesheet" href="home/page.css?v=38ae5c60">
 <link rel="stylesheet" href="home/pdemo.css?v=a67b6542">
 <link rel="stylesheet" href="home/theme.css?v=4a5c96fa">
 </head>
@@ -66,6 +66,32 @@
 <section class="hero3"><div class="ht"><small><span class="l-ko">계산 도구</span></small><h1><span class="l-ko">AutoPlot Excel→Word</span></h1>
 <p class="lead"><span class="l-ko">Excel에 정리한 내진해석 결과를 보고서용 Word 그래프로 만들어주는 프로그램입니다.<br>시간이력과 IERS 시트를 읽어서, 그룹마다 RRS와 시험 IERS를 겹쳐 그리고 초과 비율을 표시합니다.<br>그리고 이 비율로 New RRS를 만들고, 모든 그래프를 Word 문서에 붙여넣습니다.</span></p></div>
 <!-- [재생 화면 시작] home/pdemo.js + home/pdemo-autoplot.js --><section class="card pd" data-demo="autoplot" data-end="14.8" aria-label="Program replay"><div class="pd-top"><span class="pd-led"></span><b><span class="l-ko">프로그램 화면 재생</span></b><span class="pd-time"></span><div class="pd-ctl"><button type="button" data-a="play" aria-label="Pause">❚❚</button><button type="button" data-a="restart" aria-label="Restart">⟲</button><button type="button" data-a="full" aria-label="Full screen">⛶</button></div></div><div class="pd-view"><div class="pd-stage"></div><noscript><img src="images/p_gui_ex1.png" alt="" style="width:100%"></noscript></div><div class="pd-steps" style="--n:4"><div class="pd-prog"></div><button type="button" class="pd-st" data-t0="0" data-jump="0"><i>01</i><span class="l-ko">데이터 확인</span></button><button type="button" class="pd-st" data-t0="6.2" data-jump="5.9"><i>02</i><span class="l-ko">해석 IERS vs RRS</span></button><button type="button" class="pd-st" data-t0="9.5" data-jump="9.4"><i>03</i><span class="l-ko">시험 vs 해석</span></button><button type="button" class="pd-st" data-t0="11.4" data-jump="11.3"><i>04</i><span class="l-ko">New RRS → Word</span></button></div><div class="pd-caps"><p class="pd-cap" data-t0="0" data-t1="3.6"><span class="l-ko">Excel 가져오기를 누르면 time·freq·test·RRS·Group 시트를 차례로 확인합니다.</span></p><p class="pd-cap" data-t0="3.6" data-t1="6.0"><span class="l-ko">상태창에 IERS 개수·최대 시간·최대 진동수가 표시되고, SSE와 Log 축을 고릅니다.</span></p><p class="pd-cap" data-t0="6.0" data-t1="9.5"><span class="l-ko">실행을 누르면 Excel이 그룹별 IERS와 RRS를 겹쳐 그리고 최대 비율을 표시합니다.</span></p><p class="pd-cap" data-t0="9.5" data-t1="11.4"><span class="l-ko">시험 IERS를 겹쳐 그리고, 해석이 시험을 넘는 구간의 비율을 표시합니다.</span></p><p class="pd-cap" data-t0="11.4" data-t1="15.0"><span class="l-ko">초과 비율만큼 RRS를 올리고 Peak ±15 % 확장, 여유 10 %로 New RRS를 만듭니다.</span></p><p class="pd-cap" data-t0="15.0" data-t1="16.9"><span class="l-ko">모든 그래프와 제목은 보고서 순서대로 Word 문서에 들어갑니다.</span></p><p class="pd-cap" data-t0="16.9" data-t1="19.1"><span class="l-ko">초기화를 누르면 처음 상태로 돌아갑니다.</span></p></div><p class="pd-note"><span class="l-ko">프로그램 화면을 단순하게 다시 그린 재생 화면입니다. 예제는 SSE(감쇠비 3 %) 합성 데이터, 0.5~50 Hz입니다.</span></p></section><!-- [재생 화면 끝] --><div class="hbtn"><a class="btn pri" href="ko/Download.html"><span class="l-ko">다운로드</span></a><a class="btn" href="ko/AutoPlot-Excel-Calculation.html"><span class="l-ko">계산과정 보기</span></a></div></section>
+<!-- [추가 설명 시작] -->
+<div class="grid one">
+<article>
+<section class="card sec" id="example">
+<h2><span class="l-ko">계산 예제: Peak 하나로 New RRS 만들기</span></h2>
+<p><span class="l-ko">해석으로 구한 IERS가 시험에서 측정한 IERS보다 크면 RRS를 올려야 합니다.<br>Peak 하나만 있는 경우로 이 계산을 따라가 보겠습니다.</span></p>
+<h3 class="exh"><span class="l-ko">1. 주어진 값</span></h3>
+<div class="exw"><table class="ext"><tr><th>RRS</th><th>1 Hz</th><th>4 Hz</th><th>10 Hz</th><th>20 Hz</th><th>33 Hz</th><th>50 Hz</th></tr><tr><td><span class="l-ko">가속도 (g)</span></td><td>0.5</td><td>2.0</td><td>2.0</td><td>1.2</td><td>0.8</td><td>0.8</td></tr></table></div>
+<div class="exw"><table class="ext"><tr><th><span class="l-ko">12 Hz, 같은 기기 위치</span></th><th>IERS (g)</th></tr><tr><td><span class="l-ko">해석</span></td><td>4.2</td></tr><tr><td><span class="l-ko">시험</span></td><td>3.5</td></tr></table></div>
+<p><span class="l-ko">IERS(In-Equipment Response Spectrum)는 기기 내부에서 부품이 설치된 위치의 응답스펙트럼입니다.</span></p>
+<h3 class="exh"><span class="l-ko">2. 계산</span></h3>
+<p><span class="l-ko">우선, Peak 진동수에서 초과 비율과 RRS 값을 구합니다.<br>RRS의 점과 점 사이는 직선으로 보간합니다.</span></p>
+<div class="eqb"><div><i>r<sub>p</sub> = 4.2 / 3.5 = 1.2</i></div><div><i>RRS(12 Hz) = 2.0 + (1.2 − 2.0) × (12 − 10) / (20 − 10) = 1.84 g</i></div><div><i>g<sub>p</sub> = r<sub>p</sub> × RRS(12 Hz) = 1.2 × 1.84 = 2.208 g</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">r<sub>p</sub></i> : <span class="l-ko">Peak에서의 초과 비율, 해석 IERS / 시험 IERS</span></div><div class="wv"><i class="ws">g<sub>p</sub></i> : <span class="l-ko">비율만큼 올린 RRS 값</span></div></div></div>
+<p><span class="l-ko">다음으로, 고유진동수의 오차를 고려해 Peak를 ±15 % 넓히고 여유 10 %를 더합니다.</span></p>
+<div class="eqb"><div><i>0.85 × 12 = 10.2 Hz ,  1.15 × 12 = 13.8 Hz</i></div><div><i>10.2 ~ 13.8 Hz: New RRS = 1.10 × max(RRS, g<sub>p</sub>) = 1.10 × 2.208 = 2.43 g</i></div><div><i><span class="l-ko">나머지 진동수: New RRS = 1.10 × RRS</span></i></div></div>
+<h3 class="exh"><span class="l-ko">3. 결과</span></h3>
+<div class="exw"><table class="ext"><tr><th><span class="l-ko">진동수 (Hz)</span></th><th>RRS (g)</th><th>New RRS (g)</th><th>New RRS / RRS</th></tr><tr><td>4</td><td>2.00</td><td>2.20</td><td>1.10</td></tr><tr><td>10</td><td>2.00</td><td>2.20</td><td>1.10</td></tr><tr><td>10.2</td><td>1.98</td><td>2.43</td><td>1.22</td></tr><tr><td>12</td><td>1.84</td><td>2.43</td><td>1.32</td></tr><tr><td>13.8</td><td>1.70</td><td>2.43</td><td>1.43</td></tr><tr><td>20</td><td>1.20</td><td>1.32</td><td>1.10</td></tr><tr><td>33</td><td>0.80</td><td>0.88</td><td>1.10</td></tr><tr><td>50</td><td>0.80</td><td>0.88</td><td>1.10</td></tr></table></div>
+<div class="figs"><figure><picture><source media="(max-width:700px)" srcset="images/ex_autoplot_m.svg" width="430" height="400"><img src="images/ex_autoplot.svg" alt="The RRS is raised only around the peak, and by 10 % elsewhere." loading="lazy" width="820" height="400"></picture><figcaption><span class="l-ko">Peak 근처만 비율만큼 올라가고, 나머지는 10 %만 올라갑니다.</span></figcaption></figure></div>
+<h3 class="exh"><span class="l-ko">4. 결과 읽기</span></h3>
+<p><span class="l-ko">12 Hz에서 New RRS는 RRS의 1.32배(1.2 × 1.10)입니다.<br>기기가 선형으로 거동한다면 다음 시험의 IERS도 1.32배가 되어, 3.5 × 1.32 = 4.62 g가 됩니다.<br>해석값 4.2 g보다 크고, 1.10배의 여유가 있습니다.</span></p>
+<p><span class="l-ko">RRS 전체를 1.32배로 올리면, 문제가 없는 진동수까지 필요 이상으로 가혹하게 시험하게 됩니다.<br>Peak 근처만 올리면 부족하지도 과하지도 않은 시험 조건이 됩니다.</span></p>
+<p><span class="l-ko">한 가지 주의할 점은, 볼트로 조립된 캐비닛은 진동이 커질수록 강성이 낮아져서 Peak가 낮은 진동수로 옮겨갈 수 있다는 것입니다.<br>±15 %는 이런 차이를 감안한 범위이며, 실제 시험 결과로 다시 확인해야 합니다.</span></p>
+</section>
+</article>
+</div>
+<!-- [추가 설명 끝] -->
 <details class="pd-more"><summary><span class="btn"><span class="l-ko">자세한 설명 보기 (계산 단계 · 사용 방법)</span></span></summary>
 <div class="grid one">
 <article>

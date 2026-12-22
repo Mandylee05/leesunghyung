@@ -30,8 +30,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+Arabic:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap">
 <!-- 모양: home/home.css(공통) + home/page.css(내부 페이지). 영어·한국어 글이 한 파일에 같이 있고 class l-en / l-ko 로 하나만 보입니다 -->
-<link rel="stylesheet" href="home/home.css?v=ebd3e762">
-<link rel="stylesheet" href="home/page.css?v=007f40eb">
+<link rel="stylesheet" href="home/home.css?v=6d6d3342">
+<link rel="stylesheet" href="home/page.css?v=38ae5c60">
 <link rel="stylesheet" href="home/pdemo.css?v=a67b6542">
 <link rel="stylesheet" href="home/theme.css?v=4a5c96fa">
 </head>
@@ -72,6 +72,32 @@
 <p class="appnote"><span class="l-fr">Cette calculatrice nécessite un écran large.<br>Veuillez ouvrir cette page sur un PC.</span></p></section>
 </article>
 </div>
+<!-- [추가 설명 시작] -->
+<div class="grid one">
+<article>
+<section class="card sec" id="example">
+<h2><span class="l-en fb">Worked Example: Fillet Weld of a Bracket</span></h2>
+<p><span class="l-en fb">Let us follow the Line Method, from the section properties of the weld to the safety factor.<br>The example is a bracket welded all around to a column, with a vertical load at its end.</span></p>
+<h3 class="exh"><span class="l-en fb">1. Given values</span></h3>
+<div class="exw"><table class="ext"><tr><th><span class="l-en fb">Item</span></th><th><span class="l-en fb">Value</span></th></tr><tr><td><span class="l-en fb">Weld width w × depth d</span></td><td>100 mm × 150 mm</td></tr><tr><td><span class="l-en fb">Fillet leg size s</span></td><td>6 mm</td></tr><tr><td><span class="l-en fb">Vertical load V</span></td><td>20 kN</td></tr><tr><td><span class="l-en fb">Distance from the weld to the load e</span></td><td>300 mm</td></tr><tr><td><span class="l-en fb">Allowable stress of the weld</span></td><td>0.30 F<sub>EXX</sub> = 0.30 × 482 = 144.6 MPa</td></tr></table></div>
+<p><span class="l-en fb">F<sub>EXX</sub> is the tensile strength of the weld metal (E70 electrode, 482 MPa).</span></p>
+<h3 class="exh"><span class="l-en fb">2. Calculation</span></h3>
+<p><span class="l-en fb">First, the weld is treated as a line with a thickness of 1.</span></p>
+<div class="eqb"><div><i>L = 2w + 2d = 500 mm</i></div><div><i>I<sub>ux</sub> = 2 · d³ / 12 + 2 · w · (d / 2)²</i></div><div><i>= 562,500 + 1,125,000 = 1,687,500 mm³</i></div><div><i>Z<sub>ux</sub> = I<sub>ux</sub> / (d / 2) = 22,500 mm²</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">L</i> : <span class="l-en fb">total length of the weld</span></div><div class="wv"><i class="ws">I<sub>ux</sub></i> : <span class="l-en fb">moment of inertia of the line about the horizontal axis</span></div><div class="wv"><i class="ws">Z<sub>ux</sub></i> : <span class="l-en fb">section modulus of the line</span></div><div class="wv"><i class="ws">w, d</i> : <span class="l-en fb">width and depth of the weld</span></div></div></div>
+<p><span class="l-en fb">Then the throat thickness is multiplied to obtain the real stresses.</span></p>
+<div class="eqb"><div><i>t = 0.707 s = 4.24 mm</i></div><div><i>σ = V · e / (Z<sub>ux</sub> · t)</i></div><div><i>= 6,000,000 / (22,500 × 4.242) = 62.9 MPa</i></div><div><i>τ = V / (L · t)</i></div><div><i>= 20,000 / (500 × 4.242) = 9.4 MPa</i></div><div><i>R = √( σ² + τ² ) = 63.6 MPa</i></div><div><i>SF = 144.6 / 63.6 = 2.27</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">s, V, e</i> : <span class="l-en fb">leg size, load and distance in the table above</span></div><div class="wv"><i class="ws">t</i> : <span class="l-en fb">effective throat of the fillet weld</span></div><div class="wv"><i class="ws">σ</i> : <span class="l-en fb">stress by the bending moment V·e</span></div><div class="wv"><i class="ws">τ</i> : <span class="l-en fb">stress by the shear force V</span></div><div class="wv"><i class="ws">R</i> : <span class="l-en fb">resultant stress</span></div><div class="wv"><i class="ws">SF</i> : <span class="l-en fb">safety factor, allowable stress / calculated stress</span></div></div></div>
+<h3 class="exh"><span class="l-en fb">3. Result</span></h3>
+<p><span class="l-en fb">Two more layouts are calculated in the same way: only the top and bottom, and only the left and right.</span></p>
+<div class="exw"><table class="ext"><tr><th><span class="l-en fb">Weld layout</span></th><th>L (mm)</th><th>I<sub>ux</sub> (mm³)</th><th>σ (MPa)</th><th>τ (MPa)</th><th>R (MPa)</th><th><span class="l-en fb">Safety factor</span></th></tr><tr><td><span class="l-en fb">4 sides</span></td><td>500</td><td>1,687,500</td><td>62.9</td><td>9.4</td><td>63.6</td><td>2.27</td></tr><tr><td><span class="l-en fb">Top and bottom</span></td><td>200</td><td>1,125,000</td><td>94.3</td><td>23.6</td><td>97.2</td><td>1.49</td></tr><tr><td><span class="l-en fb">Left and right</span></td><td>300</td><td>562,500</td><td>188.6</td><td>15.7</td><td>189.2</td><td>0.76 (N.G)</td></tr></table></div>
+<div class="figs"><figure class="duo"><img src="images/ex_weld_1.svg" alt="The bracket and the safety factor of each weld layout." loading="lazy" width="385" height="336" style="flex:385 1 0"><img src="images/ex_weld_2.svg" alt="" loading="lazy" width="370" height="336" style="flex:370 1 0"><figcaption><span class="l-en fb">The bracket and the safety factor of each weld layout.</span></figcaption></figure></div>
+<h3 class="exh"><span class="l-en fb">4. Reading the result</span></h3>
+<p><span class="l-en fb">Left and right (300 mm) is longer than top and bottom (200 mm), but its safety factor is only 0.76, about half of 1.49.<br>The moment of inertia depends on the square of the distance from the neutral axis, so the weld far from the axis carries most of the moment.<br>That is, where the weld is placed matters more than how long it is.</span></p>
+<p><span class="l-en fb">Most of the stress comes from the moment, not from the shear force.<br>Therefore, shortening the distance e is often more effective than increasing the leg size.</span></p>
+<p><span class="l-en fb">L, I<sub>ux</sub> and Z<sub>ux</sub> can be checked in the Web App above by entering w = 100, d = 150 and s = 6 mm.<br>The strength of the base metal has to be checked separately.</span></p>
+</section>
+</article>
+</div>
+<!-- [추가 설명 끝] -->
 <details class="pd-more"><summary><span class="btn"><span class="l-fr">En savoir plus : étapes de calcul et utilisation</span></span></summary>
 <div class="grid one">
 <article>

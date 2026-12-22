@@ -30,8 +30,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+Arabic:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap">
 <!-- 모양: home/home.css(공통) + home/page.css(내부 페이지). 영어·한국어 글이 한 파일에 같이 있고 class l-en / l-ko 로 하나만 보입니다 -->
-<link rel="stylesheet" href="home/home.css?v=ebd3e762">
-<link rel="stylesheet" href="home/page.css?v=007f40eb">
+<link rel="stylesheet" href="home/home.css?v=6d6d3342">
+<link rel="stylesheet" href="home/page.css?v=38ae5c60">
 <link rel="stylesheet" href="home/pdemo.css?v=a67b6542">
 <link rel="stylesheet" href="home/theme.css?v=4a5c96fa">
 </head>
@@ -65,6 +65,27 @@
 <section class="hero3"><div class="ht"><small><span class="l-zh">计算工具</span></small><h1>PyMathcad Worksheet</h1>
 <p class="lead"><span class="l-zh">用 Python（PyQt5 和 pint）编写的 Mathcad Prime 风格计算书程序。数学区域可使用单位、用户函数、向量和 if 判定，输入时即时重新计算。可打开 Mathcad Prime .mcdx 文件、嵌入 Excel 表格，并将计算书输出为报告用的 A4 PDF。</span></p></div>
 <!-- [재생 화면 시작] home/pdemo.js + home/pdemo-mathcad.js --><section class="card pd" data-demo="mathcad" data-end="14.0" aria-label="Program replay"><div class="pd-top"><span class="pd-led"></span><b><span class="l-zh">程序画面演示</span></b><span class="pd-time"></span><div class="pd-ctl"><button type="button" data-a="play" aria-label="Pause">❚❚</button><button type="button" data-a="restart" aria-label="Restart">⟲</button><button type="button" data-a="full" aria-label="Full screen">⛶</button></div></div><div class="pd-view"><div class="pd-stage"></div><noscript><img src="images/c_gui_ex1.png" alt="" style="width:100%"></noscript></div><div class="pd-steps" style="--n:4"><div class="pd-prog"></div><button type="button" class="pd-st" data-t0="0" data-jump="0"><i>01</i><span class="l-zh">Math 输入</span></button><button type="button" class="pd-st" data-t0="6.6" data-jump="6.3"><i>02</i><span class="l-zh">填充计算书</span></button><button type="button" class="pd-st" data-t0="9.6" data-jump="9.4"><i>03</i><span class="l-zh">自动计算 · O.K 判定</span></button><button type="button" class="pd-st" data-t0="12.2" data-jump="11.9"><i>04</i><span class="l-zh">PDF 输出</span></button></div><div class="pd-caps"><p class="pd-cap" data-t0="0" data-t1="4.1"><span class="l-zh">点击要放置区域的位置，按 Math，然后定义 SRSS(a, b, c) 等函数。</span></p><p class="pd-cap" data-t0="4.1" data-t1="6.6"><span class="l-zh">输入数值时附带 N、kN、MPa 等单位。</span></p><p class="pd-cap" data-t0="6.6" data-t1="9.6"><span class="l-zh">点击 Fill Sample Sheet，锚栓校核的各区域会排列在网格上。</span></p><p class="pd-cap" data-t0="9.6" data-t1="12.2"><span class="l-zh">计算书自上而下自动计算，结果带单位显示，if() 判定为 O.K。</span></p><p class="pd-cap" data-t0="12.2" data-t1="16.7"><span class="l-zh">点击 PDF Output，计算书按屏幕样式输出为 A4 PDF。</span></p><p class="pd-cap" data-t0="16.7" data-t1="19.1"><span class="l-zh">点击 New，回到空白计算书。</span></p></div><p class="pd-note"><span class="l-zh">程序画面的简化演示。示例为使用合成数值的锚栓校核（V = 5.443 kN，T = 11.915 kN）。</span></p></section><!-- [재생 화면 끝] --><div class="hbtn"><a class="btn pri" href="zh/Download.html"><span class="l-zh">下载</span></a><a class="btn" href="zh/PyMathcad-Calculation.html"><span class="l-zh">计算步骤</span></a></div></section>
+<!-- [추가 설명 시작] -->
+<div class="grid one">
+<article>
+<section class="card sec" id="example">
+<h2><span class="l-en fb">Worked Example: Bending Check of a Bracket</span></h2>
+<p><span class="l-en fb">Let us write a short calculation that mixes kN, mm and MPa, in the order it goes into the worksheet.</span></p>
+<h3 class="exh"><span class="l-en fb">1. Given values</span></h3>
+<div class="exw"><table class="ext"><tr><th><span class="l-en fb">Item</span></th><th><span class="l-en fb">Value</span></th></tr><tr><td><span class="l-en fb">Load at the end F</span></td><td>1.5 kN</td></tr><tr><td><span class="l-en fb">Length L</span></td><td>120 mm</td></tr><tr><td><span class="l-en fb">Width b</span></td><td>60 mm</td></tr><tr><td><span class="l-en fb">Thickness t</span></td><td>10 mm</td></tr><tr><td><span class="l-en fb">Yield strength S<sub>y</sub></span></td><td>250 MPa</td></tr></table></div>
+<h3 class="exh"><span class="l-en fb">2. Calculation</span></h3>
+<div class="eqb"><div><i>M := F · L = 180 N·m</i></div><div><i>S := b · t² / 6 = 1,000 mm³</i></div><div><i>σ := M / S = 180 MPa</i></div><div><i>σ<sub>a</sub> := 0.66 · S<sub>y</sub> = 165 MPa</i></div><div><i>SF := σ<sub>a</sub> / σ = 0.92</i></div><div><i>if(SF ≥ 1, "O.K", "N.G") = "N.G"</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">F, L, b, t, S<sub>y</sub></i> : <span class="l-en fb">values in the table above</span></div><div class="wv"><i class="ws">M</i> : <span class="l-en fb">bending moment at the fixed end</span></div><div class="wv"><i class="ws">S</i> : <span class="l-en fb">section modulus of the rectangular section</span></div><div class="wv"><i class="ws">σ</i> : <span class="l-en fb">bending stress</span></div><div class="wv"><i class="ws">σ<sub>a</sub></i> : <span class="l-en fb">allowable bending stress</span></div><div class="wv"><i class="ws">SF</i> : <span class="l-en fb">safety factor</span></div></div></div>
+<p><span class="l-en fb">The safety factor is below 1, so the thickness is changed to 12 mm.<br>In the worksheet, only the value of t is changed and everything below it is recalculated.</span></p>
+<h3 class="exh"><span class="l-en fb">3. Result</span></h3>
+<div class="exw"><table class="ext"><tr><th>t (mm)</th><th>S (mm³)</th><th>σ (MPa)</th><th><span class="l-en fb">Safety factor</span></th><th><span class="l-en fb">Judgement</span></th></tr><tr><td>10</td><td>1,000</td><td>180</td><td>0.92</td><td>N.G</td></tr><tr><td>12</td><td>1,440</td><td>125</td><td>1.32</td><td>O.K</td></tr></table></div>
+<div class="figs"><figure class="duo"><img src="images/ex_pymathcad_1.svg" alt="The bracket and the bending stress for each thickness." loading="lazy" width="300" height="366" style="flex:300 1 0"><img src="images/ex_pymathcad_2.svg" alt="" loading="lazy" width="370" height="366" style="flex:370 1 0"><figcaption><span class="l-en fb">The bracket and the bending stress for each thickness.</span></figcaption></figure></div>
+<h3 class="exh"><span class="l-en fb">4. Reading the result</span></h3>
+<p><span class="l-en fb">The thickness increased by 20 %, but the stress dropped by about 31 %, because the section modulus depends on the square of the thickness (1.2² = 1.44).</span></p>
+<p><span class="l-en fb">If the same calculation is done with numbers only, 1.5 × 120 / 1,000 = 0.18 comes out.<br>This is 0.18 kN/mm², that is, 180 MPa.<br>If the unit is overlooked and it is read as 0.18 MPa, the bracket looks about 1,000 times stronger than it is.<br>In a worksheet with units, kN and mm are converted automatically, so this kind of mistake does not happen.</span></p>
+</section>
+</article>
+</div>
+<!-- [추가 설명 끝] -->
 <details class="pd-more"><summary><span class="btn"><span class="l-zh">查看详细说明（计算步骤 · 使用方法）</span></span></summary>
 <div class="grid one">
 <article>
