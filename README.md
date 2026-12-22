@@ -24,6 +24,7 @@
 | 그림 파일 | `images/` 폴더에 넣고 `.html`에서 `images/파일이름` 으로 연결 | 바로 반영 |
 | 용접 계산기 웹앱 | `tools/weld-moi-calculator.html` | 바로 반영 |
 | 검색 결과·공유 미리보기에 나오는 페이지 설명 | `_common/seo.txt` | `python build.py` |
+| 홈 아래 자료 목록 (이름은 메뉴 파일, 글은 그 페이지 소개글에서 옴) | 그림만 `images/list/페이지이름.jpg` (560×350) | `python build.py` |
 | 공유 미리보기 그림 (카카오톡·LinkedIn 썸네일) | `images/og/페이지이름.jpg` (1200×630) | `python build.py` |
 
 ## build.py 쓰는 법
