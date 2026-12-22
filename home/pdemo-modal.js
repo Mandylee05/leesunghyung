@@ -183,5 +183,5 @@ PDEMO.register('modal', function (P) {
     E.caret.style.top = (46 + E.wt.offsetHeight + 14) + 'px';
     E.toast.style.opacity = t >= tm.toast[0] && t < tm.toast[1] ? Math.min(1, (t - tm.toast[0]) * 6, (tm.toast[1] - t) * 4) : 0;
   }
-  return { follow: true, W, H, T, poster: 14.2, html, mount, render, cursor, clicks, keys };
+  return { follow: true, rate: .7, W, H, T, poster: 14.2, html, mount, render, cursor, clicks, keys };
 });
