@@ -1,5 +1,5 @@
 /* ANSYS 교육 페이지 재생 화면 공용 장면 (home/pdemo.js 엔진 위에서 동작). 로고·실제 화면 이미지 없이 직접 그립니다.
-   배치: 왼쪽 = 그래픽 화면, 오른쪽 위 = 명령어 창, 오른쪽 아래 = 실행 과정 창
+   배치: 왼쪽 = 그래픽 화면, 오른쪽 위 = 명령어 창, 오른쪽 아래 = 실행 과정 창 (휴대폰 700px 이하는 글자가 읽히게 그래픽 → 명령어 → 실행 과정 순서로 세로 배치)
    주차별 자료(home/pdemo-edu-w1.js …)가 PDEMO.edu(이름, 자료) 를 부릅니다.
    단계 설명 칸의 <div class="pshot" data-demo="이름" data-t="시각"></div> 에는 그 시각의 그래픽 화면을 정지 그림으로 넣습니다.
    자료: T 전체 길이, file 파일 이름, cmd [[입력 시작, 끝, 명령, [출력 줄]]], lay [[SVG, 나타남, 사라짐, 닦아내기 0/1]], seg [[시각, 단계 이름]], solve [[시작, 끝]] */
@@ -8,10 +8,10 @@ PDEMO.eduLay = (S, t) => S.lay.filter(l => l[1] <= t && t < l[2]).map(l => l[0])
 PDEMO.edu = function (name, S) {
   PDEMO.eduS[name] = S;
   PDEMO.register(name, function (P) {
-    const span = P.span, W = 1140, H = 640, T = S.T, CMD = S.cmd;
+    const span = P.span, sm = P.small, W = sm ? 500 : 1140, H = sm ? 781 : 640, T = S.T, CMD = S.cmd;
     const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
     const fmt = s => esc(s).replace(/^(.*\*{3,}.*)$/, '<b>$1</b>');
-    const rows = 23, orow = 15;
+    const rows = sm ? 7 : 23, orow = sm ? 5 : 15;
     function html() {
       return `<style>
 .pdg .cur{display:none}
@@ -41,6 +41,19 @@ PDEMO.edu = function (name, S) {
 .pdg .e-note .bd b{width:22px;height:22px;border-radius:50%;background:#2f6fb5;color:#fff;display:grid;place-items:center;font-size:13px}
 .pdg .e-bar{position:absolute;left:220px;top:300px;width:250px;height:12px;border:1px solid #888;background:#222;opacity:0}
 .pdg .e-bar i{display:block;height:100%;width:0;background:#6fdc8c}
+${sm ? `
+.pdg.sm .e-g{left:6px;top:6px;width:488px;height:453px}
+.pdg.sm .e-g>svg{width:488px;height:427px}
+.pdg.sm .e-tt{font-size:15px}
+.pdg.sm .e-c{left:6px;top:465px;width:488px;height:177px}
+.pdg.sm .e-code{font-size:16.5px;line-height:20.5px}
+.pdg.sm .e-code div{height:20.5px;padding-left:40px}
+.pdg.sm .e-code div::before{font-size:14px;width:30px}
+.pdg.sm .e-code .cr{height:16px}
+.pdg.sm .e-o{left:6px;top:648px;width:488px;height:127px}
+.pdg.sm .e-out{font-size:13.5px;line-height:18px}
+.pdg.sm .e-g text{font-size:18px}
+.pdg.sm .e-note{left:119px;top:180px}.pdg.sm .e-bar{left:119px;top:215px}` : ''}
 </style>
 <div class="e-win e-g"><div class="e-tt"><i></i>Graphics<span class="e-st"></span></div>
 <svg width="684" height="598" viewBox="0 0 684 598"></svg>
@@ -50,6 +63,7 @@ PDEMO.edu = function (name, S) {
     }
     let el = {};
     function mount(g) {
+      g.classList.toggle('sm', sm);
       const q = s => g.querySelector(s);
       el = { code: q('.e-code'), out: q('.e-out'), st: q('.e-st'), bar: q('.e-bar'), note: q('.e-note'), lay: null };
       el.lines = Array.from({ length: rows }, () => el.code.appendChild(document.createElement('div')));
@@ -88,7 +102,7 @@ PDEMO.edu = function (name, S) {
       S.solve.forEach(s => { if (t >= s[0] && t < s[1]) { ba = 1; bw = span(t, s[0], s[1]) } if (t >= s[1] && t < s[1] + .9) no = 1 });
       el.bar.style.opacity = ba; el.bar.firstChild.style.width = bw * 100 + '%'; el.note.style.opacity = no;
     }
-    return { W, H, T, poster: T - .6, html, mount, render, cursor: [[0, 560, 70], [T, 560, 70]], clicks: [], keys: [] };
+    return { stack: true, W, H, T, poster: T - .6, html, mount, render, cursor: [[0, 560, 70], [T, 560, 70]], clicks: [], keys: [] };
   });
 };
 (function () {

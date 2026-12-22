@@ -25,7 +25,8 @@
     const END = parseFloat(root.dataset.end || '1e9');
     let S, gui, cur, rip, key, built = '';
     function build() {
-      const l = P.lang(); if (l === built) return; built = l;
+      P.small = innerWidth <= 700;
+      const l = P.lang() + P.small; if (l === built) return; built = l;
       S = make(P); stage.innerHTML = '';
       gui = document.createElement('div'); gui.className = 'pdg'; gui.style.width = S.W + 'px'; gui.style.height = S.H + 'px';
       gui.innerHTML = S.html() + CUR + '<div class="rip"></div><div class="key"></div>';
@@ -37,9 +38,10 @@
       if (!S) return;
       const full = root.classList.contains('full');
       const w = view.clientWidth, h = full ? view.clientHeight : 1e9, k = Math.min(w / S.W, h / S.H);
-      stage.style.transform = `scale(${k})`;
+      K0 = k; FULL = full;
+      stage.style.transition = 'none'; stage.style.transform = `scale(${k})`; camKey = '';
       if (full) { stage.style.left = (w - S.W * k) / 2 + 'px'; stage.style.top = (view.clientHeight - S.H * k) / 2 + 'px'; view.style.height = '' }
-      else { stage.style.left = stage.style.top = '0px'; view.style.height = Math.round(S.H * k) + 'px' }
+      else { stage.style.left = stage.style.top = '0px'; view.style.height = Math.round(S.H * k * (follow() ? 1.35 : 1)) + 'px'; cam(true) }
     }
     /* 커서 위치: [시각, x, y] 표 사이를 부드럽게 */
     function cursorAt(t) {
@@ -47,10 +49,24 @@
       for (let i = 0; i < K.length - 1; i++) { const a = K[i], b = K[i + 1]; if (t < b[0]) { const u = P.ease((t - a[0]) / (b[0] - a[0])); return [t, a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u] } }
       return K[K.length - 1];
     }
+    /* 휴대폰에서 follow 장면(Workbench): 누르기 직전부터 직후까지 그 자리를 확대하고, 그 밖에는 전체 화면을 보여 줌.
+       확대 중심은 움직이는 커서가 아니라 누를 자리라서 화면이 흔들리지 않음 */
+    let K0 = 1, FULL = false, camKey = '';
+    const Z = 2.5, PRE = 1.3, POST = .4, follow = () => P.small && !FULL && S.follow;
+    function cam(now) {
+      if (!follow()) return;
+      const c = S.clicks.find(c => c[0] >= t - POST), z = c && c[0] <= t + PRE ? Z : 1;
+      const w = view.clientWidth, h = Math.round(S.H * K0 * 1.35), k = K0 * z, a = z > 1 ? cursorAt(c[0]) : [0, 0, 0];
+      const x = z > 1 ? P.clamp(w / 2 - a[1] * k, w - S.W * k, 0) : 0, y = z > 1 ? P.clamp(h / 2 - a[2] * k, h - S.H * k, 0) : (h - S.H * k) / 2;
+      const tf = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${k.toFixed(4)})`;
+      if (tf === camKey) return;
+      stage.style.transition = now || !camKey ? 'none' : 'transform .6s cubic-bezier(.4,0,.2,1)'; camKey = tf;
+      stage.style.transform = tf;
+    }
     let t = 0, playing = true, seen = false, last = 0, capOn = -1;
     function draw(force) {
       S.render(t, gui);
-      const c = cursorAt(t); cur.style.transform = `translate(${c[1] - 2}px,${c[2] - 2}px)`;
+      cam(); const c = cursorAt(t); cur.style.transform = `translate(${c[1] - 2}px,${c[2] - 2}px)`;
       /* 클릭: 물결 + 누른 단추 잠깐 파랗게 */
       let r = 0; gui.querySelectorAll('.press').forEach(e => e.classList.remove('press'));
       for (const k of S.clicks) { const d = t - k[0]; if (d >= 0 && d < .45) { const p = cursorAt(k[0]); rip.style.left = p[1] + 'px'; rip.style.top = p[2] + 'px'; r = 1 - d / .45; rip.style.transform = `scale(${.4 + d * 2.2})`; if (k[1] && d < .2) { const e = gui.querySelector(k[1]); e && e.classList.add('press') } } }
