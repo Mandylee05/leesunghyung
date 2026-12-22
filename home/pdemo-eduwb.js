@@ -533,7 +533,7 @@ const ICN={
         set('ch', q('.chn'), w === 'edg' && G ? `Chart of Properties Row ${G.n}: ${esc(G.txt)}` : 'Chart: No data');
         q('.g3').style.display = w === 'edg' ? '' : 'none'
       }
-      return { W, H, T, poster: T - .6, html, mount, render, cursor: cur, clicks: clk, keys: [] }
+      return { follow: true, W, H, T, poster: T - .6, html, mount, render, cursor: cur, clicks: clk, keys: [] }
     })
   };
   const GK = (GB - GT - 2) / 598, VX = -(((W - GX - 2) / GK - 684) / 2) + 20

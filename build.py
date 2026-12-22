@@ -277,6 +277,24 @@ def apply_ad(text, name, seo):
           '<script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>\n' + AD_END + "\n")
     return text[:at] + ad + text[at:]
 
+# ── 2-3-1. 교육 페이지 끝 주차 카드 (다른 주차로 이어 보기) ─────────────
+def render_weeks(name):
+    """메뉴 파일에서 ANSYS-Training-Week*.html 이 들어 있는 그룹을 찾아 카드로 만듭니다. 그림은 home/edu-guide.js 가 채웁니다."""
+    esc = lambda x: html.escape(x, quote=False)
+    menus = {}
+    for l in LANGS:
+        for title, _, children in read_menu(os.path.join(COMMON, f"menu-{l}.txt")):
+            if any(h.startswith("ANSYS-Training-Week") for _, h in children):
+                menus[l] = (title, children)
+    span = lambda pick: "".join(f'<span class="l-{l}">{esc(pick(menus[l]))}</span>' for l in LANGS if l in menus)
+    cards = ""
+    for i, (_, href) in enumerate(menus["en"][1]):
+        m = re.match(r"ANSYS-Training-Week(\d+)\.html$", href)
+        if m:
+            now = ' class="now" aria-current="page"' if href == name else ""
+            cards += f'<li><a href="{href}"{now}><span class="pic" data-w="{m.group(1)}"></span><span class="tx">{span(lambda t: t[1][i][0])}</span></a></li>'
+    return f'\n<section class="wks"><h2>{span(lambda t: t[0])}</h2><ol>{cards}</ol></section>\n'
+
 # ── 2-4. 언어 고르기 칸(드롭다운)과 처음 언어 정하기 스크립트 ─────────────
 # 언어를 더하거나 빼려면 위 LANGS 와 아래 LANG_NAMES 만 고치고 python build.py 를 실행합니다.
 LANG_NAMES = {"en": "English", "ko": "한국어", "zh": "简体中文", "zt": "繁體中文", "ja": "日本語", "es": "Español", "fr": "Français",
@@ -531,6 +549,8 @@ def main():
         if 'http-equiv="refresh"' not in old:
             new = apply_seo(new, name, seo)
             new = apply_ad(new, name, seo)
+            if "[주차 카드 시작]" in new:
+                new = replace_region(new, "주차 카드", render_weeks(name), name)
             new = apply_lang(new, name)
         new = add_versions(new)
         if new != old:
