@@ -31,7 +31,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+Arabic:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap">
 <!-- 모양: home/home.css(공통) + home/page.css(내부 페이지). 영어·한국어 글이 한 파일에 같이 있고 class l-en / l-ko 로 하나만 보입니다 -->
 <link rel="stylesheet" href="home/home.css?v=c172ddf4">
-<link rel="stylesheet" href="home/page.css?v=3579d15a">
+<link rel="stylesheet" href="home/page.css?v=de0c8ef9">
 <link rel="stylesheet" href="home/pdemo.css?v=a67b6542">
 <link rel="stylesheet" href="home/theme.css?v=4a5c96fa">
 </head>
@@ -76,24 +76,24 @@
 <div class="grid one">
 <article>
 <section class="card sec" id="example">
-<h2><span class="l-en fb">Worked Example: SRS of a 20 Hz Sine</span></h2>
-<p><span class="l-en fb">An SRS is the curve of the maximum response of many SDOF systems, each with a different natural frequency, standing on the same floor.<br>In this example, three points of the curve are calculated for a sine vibration.</span></p>
-<h3 class="exh"><span class="l-en fb">1. Given values</span></h3>
-<div class="exw"><table class="ext"><tr><th><span class="l-en fb">Item</span></th><th><span class="l-en fb">Value</span></th></tr><tr><td><span class="l-en fb">Floor motion</span></td><td>Sine 20 Hz, 0.10 g, 2 s</td></tr><tr><td><span class="l-en fb">Damping ratio ζ</span></td><td>3 %</td></tr><tr><td><span class="l-en fb">Natural frequencies of the SDOFs</span></td><td>10, 20, 50 Hz</td></tr></table></div>
-<h3 class="exh"><span class="l-en fb">2. Calculation</span></h3>
-<p><span class="l-en fb">The calculation starts from the equation of motion of an SDOF on a moving floor.</span></p>
-<div class="eqb"><div><i>m z̈ + c ż + k z = − m ü<sub>g</sub></i></div><div><i>z̈ + 2ζω<sub>n</sub> ż + ω<sub>n</sub>² z = − ü<sub>g</sub></i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">z</i> : <span class="l-en fb">displacement of the mass relative to the floor</span></div><div class="wv"><i class="ws">ü<sub>g</sub></i> : <span class="l-en fb">acceleration of the floor</span></div><div class="wv"><i class="ws">m, c, k</i> : <span class="l-en fb">mass, damping coefficient, stiffness</span></div><div class="wv"><i class="ws">ω<sub>n</sub></i> : <span class="l-en fb">natural circular frequency, √(k / m) = 2π f<sub>n</sub></span></div><div class="wv"><i class="ws">ζ</i> : <span class="l-en fb">damping ratio, c / (2 m ω<sub>n</sub>)</span></div></div></div>
-<p><span class="l-en fb">When the floor keeps shaking as a sine, the response settles to a constant size.<br>At that point, the acceleration of the mass is the floor acceleration multiplied by the factor below.</span></p>
-<div class="eqb"><div><i>TR = √[ { 1 + (2ζr)² } / { (1 − r²)² + (2ζr)² } ]</i></div><div><i>S = TR × A</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">TR</i> : <span class="l-en fb">transmissibility, ratio of the mass acceleration to the floor acceleration</span></div><div class="wv"><i class="ws">r</i> : <span class="l-en fb">frequency ratio, 20 Hz / f<sub>n</sub></span></div><div class="wv"><i class="ws">A</i> : <span class="l-en fb">floor acceleration, 0.10 g</span></div><div class="wv"><i class="ws">S</i> : <span class="l-en fb">response acceleration of the mass</span></div></div></div>
+<h2><span class="l-zt">計算例題：20 Hz 正弦振動的 SRS</span></h2>
+<p><span class="l-zt">將自然頻率各不相同的多個 SDOF 系統放在同一地板上，把各系統的最大反應連成曲線，就是 SRS。<br>本例題針對正弦振動計算曲線上的三個點。</span></p>
+<h3 class="exh"><span class="l-zt">1. 已知條件</span></h3>
+<div class="exw"><table class="ext"><tr><th><span class="l-zt">項目</span></th><th><span class="l-zt">數值</span></th></tr><tr><td><span class="l-zt">地板運動</span></td><td>Sine 20 Hz, 0.10 g, 2 s</td></tr><tr><td><span class="l-zt">阻尼比 ζ</span></td><td>3 %</td></tr><tr><td><span class="l-zt">各 SDOF 的自然頻率</span></td><td>10, 20, 50 Hz</td></tr></table></div>
+<h3 class="exh"><span class="l-zt">2. 計算</span></h3>
+<p><span class="l-zt">從地板運動時 SDOF 的運動方程式開始計算。</span></p>
+<div class="eqb"><div><i>m z̈ + c ż + k z = − m ü<sub>g</sub></i></div><div><i>z̈ + 2ζω<sub>n</sub> ż + ω<sub>n</sub>² z = − ü<sub>g</sub></i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">z</i> : <span class="l-zt">質量相對於地板的位移</span></div><div class="wv"><i class="ws">ü<sub>g</sub></i> : <span class="l-zt">地板的加速度</span></div><div class="wv"><i class="ws">m, c, k</i> : <span class="l-zt">質量、阻尼係數、勁度</span></div><div class="wv"><i class="ws">ω<sub>n</sub></i> : <span class="l-zt">自然圓頻率，√(k / m) = 2π f<sub>n</sub></span></div><div class="wv"><i class="ws">ζ</i> : <span class="l-zt">阻尼比，c / (2 m ω<sub>n</sub>)</span></div></div></div>
+<p><span class="l-zt">地板持續以正弦振動時，反應的大小會趨於固定。<br>此時，質量的加速度等於地板加速度乘上以下的倍率。</span></p>
+<div class="eqb"><div><i>TR = √[ { 1 + (2ζr)² } / { (1 − r²)² + (2ζr)² } ]</i></div><div><i>S = TR × A</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">TR</i> : <span class="l-zt">傳遞率，質量加速度與地板加速度的比值</span></div><div class="wv"><i class="ws">r</i> : <span class="l-zt">頻率比，20 Hz / f<sub>n</sub></span></div><div class="wv"><i class="ws">A</i> : <span class="l-zt">地板加速度，0.10 g</span></div><div class="wv"><i class="ws">S</i> : <span class="l-zt">質量的反應加速度</span></div></div></div>
 <div class="exw"><table class="ext"><tr><th>f<sub>n</sub> (Hz)</th><th>r</th><th>TR</th><th>S (g)</th></tr><tr><td>10</td><td>2.0</td><td>0.335</td><td>0.034</td></tr><tr><td>20</td><td>1.0</td><td>16.7</td><td>1.670</td></tr><tr><td>50</td><td>0.4</td><td>1.190</td><td>0.119</td></tr></table></div>
-<h3 class="exh"><span class="l-en fb">3. Result</span></h3>
-<p><span class="l-en fb">The same sine was entered into the Web App above with damping 3 % and 1/6 octave.<br>(The point closest to 10 Hz in the 1/6 octave spacing is 10.08 Hz.)</span></p>
-<div class="exw"><table class="ext"><tr><th>f<sub>n</sub> (Hz)</th><th><span class="l-en fb">By hand (g)</span></th><th>Web App SRS (g)</th></tr><tr><td>10</td><td>0.034</td><td>0.084</td></tr><tr><td>20</td><td>1.670</td><td>1.660</td></tr><tr><td>50</td><td>0.119</td><td>0.155</td></tr></table></div>
-<div class="figs"><figure><picture><source media="(max-width:700px)" srcset="images/ex_srs_m.svg" width="430" height="400"><img src="images/ex_srs.svg" alt="SRS of the 20 Hz sine and the values calculated by hand." loading="lazy" width="820" height="400"></picture><figcaption><span class="l-en fb">SRS of the 20 Hz sine and the values calculated by hand.</span></figcaption></figure></div>
-<h3 class="exh"><span class="l-en fb">4. Review of the result</span></h3>
-<p><span class="l-en fb">The SDOF whose natural frequency equals the input frequency (20 Hz) resonates and reaches 1.67 g, about 17 times the floor.<br>At resonance the factor is close to 1 / (2ζ), so it is about 17 at 3 % damping and 25 at 2 % damping.<br>This is why spectra should be compared only when their damping ratios are the same.</span></p>
-<p><span class="l-en fb">The 50 Hz SDOF is stiff compared with the input, so it moves almost together with the floor.<br>As the natural frequency goes up, the value approaches the maximum floor acceleration of 0.10 g.<br>This value is called the ZPA (Zero Period Acceleration).</span></p>
-<p><span class="l-en fb">At 10 Hz and 50 Hz, the SRS is larger than the hand calculation.<br>The SRS takes the maximum of the whole time history, and at the moment the vibration starts, the SDOF also shakes at its own natural frequency.<br>For a short and irregular motion such as an earthquake, this part cannot be ignored, so the time history is calculated directly instead of using the factor TR.</span></p>
+<h3 class="exh"><span class="l-zt">3. 結果</span></h3>
+<p><span class="l-zt">將同樣的正弦波輸入上方的 Web App，阻尼比設為 3 %，間隔設為 1/6 倍頻程。<br>（在 1/6 倍頻程的間隔中，最接近 10 Hz 的點為 10.08 Hz。）</span></p>
+<div class="exw"><table class="ext"><tr><th>f<sub>n</sub> (Hz)</th><th><span class="l-zt">手算 (g)</span></th><th>Web App SRS (g)</th></tr><tr><td>10</td><td>0.034</td><td>0.084</td></tr><tr><td>20</td><td>1.670</td><td>1.660</td></tr><tr><td>50</td><td>0.119</td><td>0.155</td></tr></table></div>
+<div class="figs"><figure><picture><source media="(max-width:700px)" srcset="images/ex_srs_m.svg" width="430" height="400"><img src="images/ex_srs.svg" alt="SRS of the 20 Hz sine and the values calculated by hand." loading="lazy" width="820" height="400"></picture><figcaption><span class="l-zt">20 Hz 正弦振動的 SRS 與手算值。</span></figcaption></figure></div>
+<h3 class="exh"><span class="l-zt">4. 結果檢討</span></h3>
+<p><span class="l-zt">自然頻率等於輸入頻率（20 Hz）的 SDOF 會發生共振，反應達到 1.67 g，約為地板的 17 倍。<br>共振時的倍率接近 1 / (2ζ)，因此阻尼比 3 % 時約為 17，2 % 時約為 25。<br>因此，只有阻尼比相同的反應譜才能互相比較。</span></p>
+<p><span class="l-zt">50 Hz 的 SDOF 相對於輸入而言較為剛硬，幾乎與地板一起運動。<br>自然頻率越高，數值越接近地板的最大加速度 0.10 g。<br>此值稱為 ZPA（Zero Period Acceleration）。</span></p>
+<p><span class="l-zt">在 10 Hz 與 50 Hz，SRS 大於手算值。<br>SRS 取整段時間歷程的最大值，而在振動開始的瞬間，SDOF 也會以本身的自然頻率振動。<br>對於地震這種短暫且不規則的運動，這部分不能忽略，因此不使用倍率 TR，而是直接計算時間歷程。</span></p>
 </section>
 </article>
 </div>

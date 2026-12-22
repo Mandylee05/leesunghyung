@@ -31,7 +31,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+Arabic:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap">
 <!-- 모양: home/home.css(공통) + home/page.css(내부 페이지). 영어·한국어 글이 한 파일에 같이 있고 class l-en / l-ko 로 하나만 보입니다 -->
 <link rel="stylesheet" href="home/home.css?v=c172ddf4">
-<link rel="stylesheet" href="home/page.css?v=3579d15a">
+<link rel="stylesheet" href="home/page.css?v=de0c8ef9">
 <link rel="stylesheet" href="home/pdemo.css?v=a67b6542">
 <link rel="stylesheet" href="home/theme.css?v=4a5c96fa">
 </head>
@@ -76,24 +76,24 @@
 <div class="grid one">
 <article>
 <section class="card sec" id="example">
-<h2><span class="l-en fb">Worked Example: SRS of a 20 Hz Sine</span></h2>
-<p><span class="l-en fb">An SRS is the curve of the maximum response of many SDOF systems, each with a different natural frequency, standing on the same floor.<br>In this example, three points of the curve are calculated for a sine vibration.</span></p>
-<h3 class="exh"><span class="l-en fb">1. Given values</span></h3>
-<div class="exw"><table class="ext"><tr><th><span class="l-en fb">Item</span></th><th><span class="l-en fb">Value</span></th></tr><tr><td><span class="l-en fb">Floor motion</span></td><td>Sine 20 Hz, 0.10 g, 2 s</td></tr><tr><td><span class="l-en fb">Damping ratio ζ</span></td><td>3 %</td></tr><tr><td><span class="l-en fb">Natural frequencies of the SDOFs</span></td><td>10, 20, 50 Hz</td></tr></table></div>
-<h3 class="exh"><span class="l-en fb">2. Calculation</span></h3>
-<p><span class="l-en fb">The calculation starts from the equation of motion of an SDOF on a moving floor.</span></p>
-<div class="eqb"><div><i>m z̈ + c ż + k z = − m ü<sub>g</sub></i></div><div><i>z̈ + 2ζω<sub>n</sub> ż + ω<sub>n</sub>² z = − ü<sub>g</sub></i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">z</i> : <span class="l-en fb">displacement of the mass relative to the floor</span></div><div class="wv"><i class="ws">ü<sub>g</sub></i> : <span class="l-en fb">acceleration of the floor</span></div><div class="wv"><i class="ws">m, c, k</i> : <span class="l-en fb">mass, damping coefficient, stiffness</span></div><div class="wv"><i class="ws">ω<sub>n</sub></i> : <span class="l-en fb">natural circular frequency, √(k / m) = 2π f<sub>n</sub></span></div><div class="wv"><i class="ws">ζ</i> : <span class="l-en fb">damping ratio, c / (2 m ω<sub>n</sub>)</span></div></div></div>
-<p><span class="l-en fb">When the floor keeps shaking as a sine, the response settles to a constant size.<br>At that point, the acceleration of the mass is the floor acceleration multiplied by the factor below.</span></p>
-<div class="eqb"><div><i>TR = √[ { 1 + (2ζr)² } / { (1 − r²)² + (2ζr)² } ]</i></div><div><i>S = TR × A</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">TR</i> : <span class="l-en fb">transmissibility, ratio of the mass acceleration to the floor acceleration</span></div><div class="wv"><i class="ws">r</i> : <span class="l-en fb">frequency ratio, 20 Hz / f<sub>n</sub></span></div><div class="wv"><i class="ws">A</i> : <span class="l-en fb">floor acceleration, 0.10 g</span></div><div class="wv"><i class="ws">S</i> : <span class="l-en fb">response acceleration of the mass</span></div></div></div>
+<h2><span class="l-bn">গাণিতিক উদাহরণ: 20 Hz sine-এর SRS</span></h2>
+<p><span class="l-bn">একই মেঝেতে রাখা ভিন্ন ভিন্ন স্বাভাবিক কম্পাঙ্কের অনেকগুলো SDOF সিস্টেমের সর্বোচ্চ রেসপন্সের কার্ভই SRS।<br>এই উদাহরণে একটি sine কম্পনের জন্য কার্ভের তিনটি পয়েন্ট গণনা করা হয়।</span></p>
+<h3 class="exh"><span class="l-bn">1. প্রদত্ত মান</span></h3>
+<div class="exw"><table class="ext"><tr><th><span class="l-bn">বিষয়</span></th><th><span class="l-bn">মান</span></th></tr><tr><td><span class="l-bn">মেঝের কম্পন</span></td><td>Sine 20 Hz, 0.10 g, 2 s</td></tr><tr><td><span class="l-bn">ড্যাম্পিং অনুপাত ζ</span></td><td>3 %</td></tr><tr><td><span class="l-bn">SDOF-গুলোর স্বাভাবিক কম্পাঙ্ক</span></td><td>10, 20, 50 Hz</td></tr></table></div>
+<h3 class="exh"><span class="l-bn">2. গণনা</span></h3>
+<p><span class="l-bn">কম্পমান মেঝের ওপর একটি SDOF-এর গতির সমীকরণ থেকে গণনা শুরু হয়।</span></p>
+<div class="eqb"><div><i>m z̈ + c ż + k z = − m ü<sub>g</sub></i></div><div><i>z̈ + 2ζω<sub>n</sub> ż + ω<sub>n</sub>² z = − ü<sub>g</sub></i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">z</i> : <span class="l-bn">মেঝের সাপেক্ষে ভরের সরণ</span></div><div class="wv"><i class="ws">ü<sub>g</sub></i> : <span class="l-bn">মেঝের ত্বরণ</span></div><div class="wv"><i class="ws">m, c, k</i> : <span class="l-bn">ভর, ড্যাম্পিং সহগ, দৃঢ়তা</span></div><div class="wv"><i class="ws">ω<sub>n</sub></i> : <span class="l-bn">স্বাভাবিক কৌণিক কম্পাঙ্ক, √(k / m) = 2π f<sub>n</sub></span></div><div class="wv"><i class="ws">ζ</i> : <span class="l-bn">ড্যাম্পিং অনুপাত, c / (2 m ω<sub>n</sub>)</span></div></div></div>
+<p><span class="l-bn">মেঝে sine আকারে একটানা কাঁপতে থাকলে রেসপন্সের মাত্রা স্থির হয়ে যায়।<br>তখন মেঝের ত্বরণকে নিচের গুণক দিয়ে গুণ করলে ভরের ত্বরণ পাওয়া যায়।</span></p>
+<div class="eqb"><div><i>TR = √[ { 1 + (2ζr)² } / { (1 − r²)² + (2ζr)² } ]</i></div><div><i>S = TR × A</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">TR</i> : <span class="l-bn">ট্রান্সমিসিবিলিটি (transmissibility), মেঝের ত্বরণের সাপেক্ষে ভরের ত্বরণের অনুপাত</span></div><div class="wv"><i class="ws">r</i> : <span class="l-bn">কম্পাঙ্কের অনুপাত, 20 Hz / f<sub>n</sub></span></div><div class="wv"><i class="ws">A</i> : <span class="l-bn">মেঝের ত্বরণ, 0.10 g</span></div><div class="wv"><i class="ws">S</i> : <span class="l-bn">ভরের রেসপন্স ত্বরণ</span></div></div></div>
 <div class="exw"><table class="ext"><tr><th>f<sub>n</sub> (Hz)</th><th>r</th><th>TR</th><th>S (g)</th></tr><tr><td>10</td><td>2.0</td><td>0.335</td><td>0.034</td></tr><tr><td>20</td><td>1.0</td><td>16.7</td><td>1.670</td></tr><tr><td>50</td><td>0.4</td><td>1.190</td><td>0.119</td></tr></table></div>
-<h3 class="exh"><span class="l-en fb">3. Result</span></h3>
-<p><span class="l-en fb">The same sine was entered into the Web App above with damping 3 % and 1/6 octave.<br>(The point closest to 10 Hz in the 1/6 octave spacing is 10.08 Hz.)</span></p>
-<div class="exw"><table class="ext"><tr><th>f<sub>n</sub> (Hz)</th><th><span class="l-en fb">By hand (g)</span></th><th>Web App SRS (g)</th></tr><tr><td>10</td><td>0.034</td><td>0.084</td></tr><tr><td>20</td><td>1.670</td><td>1.660</td></tr><tr><td>50</td><td>0.119</td><td>0.155</td></tr></table></div>
-<div class="figs"><figure><picture><source media="(max-width:700px)" srcset="images/ex_srs_m.svg" width="430" height="400"><img src="images/ex_srs.svg" alt="SRS of the 20 Hz sine and the values calculated by hand." loading="lazy" width="820" height="400"></picture><figcaption><span class="l-en fb">SRS of the 20 Hz sine and the values calculated by hand.</span></figcaption></figure></div>
-<h3 class="exh"><span class="l-en fb">4. Review of the result</span></h3>
-<p><span class="l-en fb">The SDOF whose natural frequency equals the input frequency (20 Hz) resonates and reaches 1.67 g, about 17 times the floor.<br>At resonance the factor is close to 1 / (2ζ), so it is about 17 at 3 % damping and 25 at 2 % damping.<br>This is why spectra should be compared only when their damping ratios are the same.</span></p>
-<p><span class="l-en fb">The 50 Hz SDOF is stiff compared with the input, so it moves almost together with the floor.<br>As the natural frequency goes up, the value approaches the maximum floor acceleration of 0.10 g.<br>This value is called the ZPA (Zero Period Acceleration).</span></p>
-<p><span class="l-en fb">At 10 Hz and 50 Hz, the SRS is larger than the hand calculation.<br>The SRS takes the maximum of the whole time history, and at the moment the vibration starts, the SDOF also shakes at its own natural frequency.<br>For a short and irregular motion such as an earthquake, this part cannot be ignored, so the time history is calculated directly instead of using the factor TR.</span></p>
+<h3 class="exh"><span class="l-bn">3. ফলাফল</span></h3>
+<p><span class="l-bn">একই sine ওপরের Web App-এ 3 % ড্যাম্পিং ও 1/6 octave দিয়ে গণনা করা হয়েছে।<br>(1/6 octave ব্যবধানে 10 Hz-এর সবচেয়ে কাছের পয়েন্ট 10.08 Hz।)</span></p>
+<div class="exw"><table class="ext"><tr><th>f<sub>n</sub> (Hz)</th><th><span class="l-bn">হাতের হিসাব (g)</span></th><th>Web App SRS (g)</th></tr><tr><td>10</td><td>0.034</td><td>0.084</td></tr><tr><td>20</td><td>1.670</td><td>1.660</td></tr><tr><td>50</td><td>0.119</td><td>0.155</td></tr></table></div>
+<div class="figs"><figure><picture><source media="(max-width:700px)" srcset="images/ex_srs_m.svg" width="430" height="400"><img src="images/ex_srs.svg" alt="SRS of the 20 Hz sine and the values calculated by hand." loading="lazy" width="820" height="400"></picture><figcaption><span class="l-bn">20 Hz sine-এর SRS ও হাতে হিসাব করা মান।</span></figcaption></figure></div>
+<h3 class="exh"><span class="l-bn">4. ফলাফল পর্যালোচনা</span></h3>
+<p><span class="l-bn">যে SDOF-এর স্বাভাবিক কম্পাঙ্ক ইনপুট কম্পাঙ্কের (20 Hz) সমান, সেটিতে অনুনাদ হয় এবং ত্বরণ 1.67 g পর্যন্ত ওঠে, যা মেঝের প্রায় 17 গুণ।<br>অনুনাদে গুণকটি 1 / (2ζ)-এর কাছাকাছি হয়, তাই 3 % ড্যাম্পিংয়ে তা প্রায় 17 এবং 2 % ড্যাম্পিংয়ে 25।<br>এ কারণে ড্যাম্পিং অনুপাত একই হলেই কেবল স্পেকট্রামের তুলনা করা উচিত।</span></p>
+<p><span class="l-bn">50 Hz-এর SDOF ইনপুটের তুলনায় দৃঢ়, তাই এটি প্রায় মেঝের সঙ্গেই নড়ে।<br>স্বাভাবিক কম্পাঙ্ক যত বাড়ে, মান তত মেঝের সর্বোচ্চ ত্বরণ 0.10 g-এর কাছাকাছি যায়।<br>এই মানকে ZPA (Zero Period Acceleration) বলা হয়।</span></p>
+<p><span class="l-bn">10 Hz ও 50 Hz-এ SRS-এর মান হাতের হিসাবের চেয়ে বেশি।<br>SRS পুরো time history-র সর্বোচ্চ মান নেয়, আর কম্পন শুরুর মুহূর্তে SDOF নিজের স্বাভাবিক কম্পাঙ্কেও কাঁপে।<br>ভূমিকম্পের মতো স্বল্পস্থায়ী ও অনিয়মিত কম্পনে এই অংশ উপেক্ষা করা যায় না, তাই গুণক TR ব্যবহার না করে time history সরাসরি গণনা করা হয়।</span></p>
 </section>
 </article>
 </div>

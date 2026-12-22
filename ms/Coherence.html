@@ -31,7 +31,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+Arabic:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap">
 <!-- 모양: home/home.css(공통) + home/page.css(내부 페이지). 영어·한국어 글이 한 파일에 같이 있고 class l-en / l-ko 로 하나만 보입니다 -->
 <link rel="stylesheet" href="home/home.css?v=c172ddf4">
-<link rel="stylesheet" href="home/page.css?v=3579d15a">
+<link rel="stylesheet" href="home/page.css?v=de0c8ef9">
 <link rel="stylesheet" href="home/pdemo.css?v=a67b6542">
 <link rel="stylesheet" href="home/theme.css?v=4a5c96fa">
 </head>
@@ -76,24 +76,24 @@
 <div class="grid one">
 <article>
 <section class="card sec" id="example">
-<h2><span class="l-en fb">Worked Example: Coherence with Two Segments</span></h2>
-<p><span class="l-en fb">Coherence shows, with a value from 0 to 1 at each frequency, how consistently two signals move together.<br>The signals are normally divided into many segments and averaged.<br>In this example, the coherence at one frequency is calculated with two segments.</span></p>
-<h3 class="exh"><span class="l-en fb">1. Given values</span></h3>
-<p><span class="l-en fb">The FFT results of the two segments at one frequency are as follows.</span></p>
-<div class="exw"><table class="ext"><tr><th><span class="l-en fb">Segment</span></th><th>X</th><th>Y</th><th><span class="l-en fb">Phase of Y − phase of X</span></th></tr><tr><td>1</td><td>2</td><td>1 + j</td><td>+45°</td></tr><tr><td>2</td><td>2j</td><td>1 + j</td><td>−45°</td></tr></table></div>
-<h3 class="exh"><span class="l-en fb">2. Calculation</span></h3>
-<div class="eqb"><div><i>C = |S<sub>xy</sub>|² / (S<sub>xx</sub> · S<sub>yy</sub>)</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">C</i> : <span class="l-en fb">coherence</span></div><div class="wv"><i class="ws">S<sub>xx</sub></i> : <span class="l-en fb">PSD of X, average of |X|² over the segments</span></div><div class="wv"><i class="ws">S<sub>yy</sub></i> : <span class="l-en fb">PSD of Y, average of |Y|² over the segments</span></div><div class="wv"><i class="ws">S<sub>xy</sub></i> : <span class="l-en fb">CSD, average of X* · Y over the segments</span></div><div class="wv"><i class="ws">X*</i> : <span class="l-en fb">complex conjugate of X (the sign of j is reversed)</span></div></div></div>
-<p><span class="l-en fb">The constant factors for the sampling frequency and the window are omitted because they cancel out in the division.</span></p>
+<h2><span class="l-ms">Contoh Pengiraan: Coherence dengan Dua Segmen</span></h2>
+<p><span class="l-ms">Coherence menunjukkan sejauh mana dua isyarat bergerak bersama secara konsisten, dengan nilai 0 hingga 1 pada setiap frekuensi.<br>Lazimnya, isyarat dibahagikan kepada banyak segmen dan dipuratakan.<br>Dalam contoh ini, Coherence pada satu frekuensi dikira dengan dua segmen.</span></p>
+<h3 class="exh"><span class="l-ms">1. Nilai yang diberi</span></h3>
+<p><span class="l-ms">Hasil FFT bagi kedua-dua segmen pada satu frekuensi adalah seperti berikut.</span></p>
+<div class="exw"><table class="ext"><tr><th><span class="l-ms">Segmen</span></th><th>X</th><th>Y</th><th><span class="l-ms">Fasa Y − fasa X</span></th></tr><tr><td>1</td><td>2</td><td>1 + j</td><td>+45°</td></tr><tr><td>2</td><td>2j</td><td>1 + j</td><td>−45°</td></tr></table></div>
+<h3 class="exh"><span class="l-ms">2. Pengiraan</span></h3>
+<div class="eqb"><div><i>C = |S<sub>xy</sub>|² / (S<sub>xx</sub> · S<sub>yy</sub>)</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">C</i> : <span class="l-ms">Coherence</span></div><div class="wv"><i class="ws">S<sub>xx</sub></i> : <span class="l-ms">PSD bagi X, purata |X|² merentas segmen</span></div><div class="wv"><i class="ws">S<sub>yy</sub></i> : <span class="l-ms">PSD bagi Y, purata |Y|² merentas segmen</span></div><div class="wv"><i class="ws">S<sub>xy</sub></i> : <span class="l-ms">CSD, purata X* · Y merentas segmen</span></div><div class="wv"><i class="ws">X*</i> : <span class="l-ms">konjugat kompleks bagi X (tanda j ditukar)</span></div></div></div>
+<p><span class="l-ms">Faktor malar bagi frekuensi pensampelan dan tetingkap tidak ditulis kerana saling membatalkan dalam pembahagian.</span></p>
 <div class="eqb"><div><i>S<sub>xx</sub> = (2² + 2²) / 2 = 4</i></div><div><i>S<sub>yy</sub> = (|1 + j|² + |1 + j|²) / 2 = (2 + 2) / 2 = 2</i></div><div><i>S<sub>xy</sub> = { 2(1 + j) + (−2j)(1 + j) } / 2</i></div><div><i>= { (2 + 2j) + (2 − 2j) } / 2 = 2</i></div><div><i>C = 2² / (4 × 2) = 0.5</i></div></div>
-<p><span class="l-en fb">Now let us use only the first segment, without averaging.</span></p>
+<p><span class="l-ms">Sekarang, pengiraan dibuat dengan segmen pertama sahaja, tanpa purata.</span></p>
 <div class="eqb"><div><i>C = |2(1 + j)|² / (2² × 2) = 8 / 8 = 1</i></div></div>
-<h3 class="exh"><span class="l-en fb">3. Result</span></h3>
-<div class="exw"><table class="ext"><tr><th><span class="l-en fb">Segments used</span></th><th>S<sub>xx</sub></th><th>S<sub>yy</sub></th><th>|S<sub>xy</sub>|²</th><th>Coherence</th></tr><tr><td><span class="l-en fb">Segment 1 only</span></td><td>4</td><td>2</td><td>8</td><td>1.0</td></tr><tr><td><span class="l-en fb">Segment 2 only</span></td><td>4</td><td>2</td><td>8</td><td>1.0</td></tr><tr><td><span class="l-en fb">Average of 1 and 2</span></td><td>4</td><td>2</td><td>4</td><td>0.5</td></tr></table></div>
-<h3 class="exh"><span class="l-en fb">4. Review of the result</span></h3>
-<p><span class="l-en fb">The sizes of X and Y are the same in both segments, but the phase difference changed from +45° to −45°.<br>So part of the CSD cancels out in the averaging, and the coherence drops to 0.5.<br>If the phase difference were the same in every segment, the coherence would be 1.</span></p>
-<p><span class="l-en fb">With only one segment, the coherence is always 1, whatever the signals are.<br>The graph below shows the mean coherence of two random signals that have nothing to do with each other.<br>The value is roughly 1 / (number of segments), and it becomes meaningful only when enough segments are averaged.</span></p>
-<div class="figs"><figure><picture><source media="(max-width:700px)" srcset="images/ex_coherence_m.svg" width="430" height="384"><img src="images/ex_coherence.svg" alt="Hann window, 50 % overlap, average of 0.5 to 50 Hz." loading="lazy" width="820" height="384"></picture><figcaption><span class="l-en fb">Hann window, 50 % overlap, average of 0.5 to 50 Hz.</span></figcaption></figure></div>
-<p><span class="l-en fb">In a seismic test, the coherence between the X, Y and Z input motions is checked to be below 0.5 to show that the directions are independent.<br>If the value is high, the length of the record and the number of segments are checked first.</span></p>
+<h3 class="exh"><span class="l-ms">3. Keputusan</span></h3>
+<div class="exw"><table class="ext"><tr><th><span class="l-ms">Segmen yang digunakan</span></th><th>S<sub>xx</sub></th><th>S<sub>yy</sub></th><th>|S<sub>xy</sub>|²</th><th>Coherence</th></tr><tr><td><span class="l-ms">Segmen 1 sahaja</span></td><td>4</td><td>2</td><td>8</td><td>1.0</td></tr><tr><td><span class="l-ms">Segmen 2 sahaja</span></td><td>4</td><td>2</td><td>8</td><td>1.0</td></tr><tr><td><span class="l-ms">Purata 1 dan 2</span></td><td>4</td><td>2</td><td>4</td><td>0.5</td></tr></table></div>
+<h3 class="exh"><span class="l-ms">4. Semakan keputusan</span></h3>
+<p><span class="l-ms">Magnitud X dan Y adalah sama dalam kedua-dua segmen, tetapi beza fasa berubah daripada +45° kepada −45°.<br>Jadi, sebahagian CSD saling membatalkan semasa dipuratakan, dan Coherence turun kepada 0.5.<br>Jika beza fasa sama dalam setiap segmen, Coherence ialah 1.</span></p>
+<p><span class="l-ms">Dengan satu segmen sahaja, Coherence sentiasa 1, tidak kira apa isyaratnya.<br>Graf di bawah menunjukkan purata Coherence bagi dua isyarat rawak yang tiada kaitan antara satu sama lain.<br>Nilainya kira-kira 1 / (bilangan segmen), dan hanya bermakna apabila cukup banyak segmen dipuratakan.</span></p>
+<div class="figs"><figure><picture><source media="(max-width:700px)" srcset="images/ex_coherence_m.svg" width="430" height="384"><img src="images/ex_coherence.svg" alt="Hann window, 50 % overlap, average of 0.5 to 50 Hz." loading="lazy" width="820" height="384"></picture><figcaption><span class="l-ms">Tetingkap Hann, pertindihan 50 %, purata 0.5 hingga 50 Hz.</span></figcaption></figure></div>
+<p><span class="l-ms">Dalam ujian seismik, Coherence antara gerakan input X, Y dan Z disemak supaya berada di bawah 0.5 bagi menunjukkan bahawa arah-arah itu tidak bersandar.<br>Jika nilainya tinggi, panjang rekod dan bilangan segmen disemak dahulu.</span></p>
 </section>
 </article>
 </div>

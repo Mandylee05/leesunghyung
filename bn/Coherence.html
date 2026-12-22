@@ -31,7 +31,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+Arabic:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap">
 <!-- 모양: home/home.css(공통) + home/page.css(내부 페이지). 영어·한국어 글이 한 파일에 같이 있고 class l-en / l-ko 로 하나만 보입니다 -->
 <link rel="stylesheet" href="home/home.css?v=c172ddf4">
-<link rel="stylesheet" href="home/page.css?v=3579d15a">
+<link rel="stylesheet" href="home/page.css?v=de0c8ef9">
 <link rel="stylesheet" href="home/pdemo.css?v=a67b6542">
 <link rel="stylesheet" href="home/theme.css?v=4a5c96fa">
 </head>
@@ -76,24 +76,24 @@
 <div class="grid one">
 <article>
 <section class="card sec" id="example">
-<h2><span class="l-en fb">Worked Example: Coherence with Two Segments</span></h2>
-<p><span class="l-en fb">Coherence shows, with a value from 0 to 1 at each frequency, how consistently two signals move together.<br>The signals are normally divided into many segments and averaged.<br>In this example, the coherence at one frequency is calculated with two segments.</span></p>
-<h3 class="exh"><span class="l-en fb">1. Given values</span></h3>
-<p><span class="l-en fb">The FFT results of the two segments at one frequency are as follows.</span></p>
-<div class="exw"><table class="ext"><tr><th><span class="l-en fb">Segment</span></th><th>X</th><th>Y</th><th><span class="l-en fb">Phase of Y − phase of X</span></th></tr><tr><td>1</td><td>2</td><td>1 + j</td><td>+45°</td></tr><tr><td>2</td><td>2j</td><td>1 + j</td><td>−45°</td></tr></table></div>
-<h3 class="exh"><span class="l-en fb">2. Calculation</span></h3>
-<div class="eqb"><div><i>C = |S<sub>xy</sub>|² / (S<sub>xx</sub> · S<sub>yy</sub>)</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">C</i> : <span class="l-en fb">coherence</span></div><div class="wv"><i class="ws">S<sub>xx</sub></i> : <span class="l-en fb">PSD of X, average of |X|² over the segments</span></div><div class="wv"><i class="ws">S<sub>yy</sub></i> : <span class="l-en fb">PSD of Y, average of |Y|² over the segments</span></div><div class="wv"><i class="ws">S<sub>xy</sub></i> : <span class="l-en fb">CSD, average of X* · Y over the segments</span></div><div class="wv"><i class="ws">X*</i> : <span class="l-en fb">complex conjugate of X (the sign of j is reversed)</span></div></div></div>
-<p><span class="l-en fb">The constant factors for the sampling frequency and the window are omitted because they cancel out in the division.</span></p>
+<h2><span class="l-bn">গাণিতিক উদাহরণ: দুটি সেগমেন্টের Coherence</span></h2>
+<p><span class="l-bn">দুটি সিগন্যাল কতটা স্থির সম্পর্ক রেখে একসঙ্গে চলে, Coherence তা প্রতিটি কম্পাঙ্কে 0 থেকে 1-এর একটি মান দিয়ে দেখায়।<br>সাধারণত সিগন্যালকে অনেক সেগমেন্টে ভাগ করে গড় নেওয়া হয়।<br>এই উদাহরণে দুটি সেগমেন্ট দিয়ে একটি কম্পাঙ্কের Coherence গণনা করা হয়।</span></p>
+<h3 class="exh"><span class="l-bn">1. প্রদত্ত মান</span></h3>
+<p><span class="l-bn">একটি কম্পাঙ্কে দুই সেগমেন্টের FFT ফলাফল নিচে দেওয়া হলো।</span></p>
+<div class="exw"><table class="ext"><tr><th><span class="l-bn">সেগমেন্ট</span></th><th>X</th><th>Y</th><th><span class="l-bn">Y-এর দশা − X-এর দশা</span></th></tr><tr><td>1</td><td>2</td><td>1 + j</td><td>+45°</td></tr><tr><td>2</td><td>2j</td><td>1 + j</td><td>−45°</td></tr></table></div>
+<h3 class="exh"><span class="l-bn">2. গণনা</span></h3>
+<div class="eqb"><div><i>C = |S<sub>xy</sub>|² / (S<sub>xx</sub> · S<sub>yy</sub>)</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">C</i> : <span class="l-bn">Coherence</span></div><div class="wv"><i class="ws">S<sub>xx</sub></i> : <span class="l-bn">X-এর PSD, সেগমেন্টগুলোর |X|²-এর গড়</span></div><div class="wv"><i class="ws">S<sub>yy</sub></i> : <span class="l-bn">Y-এর PSD, সেগমেন্টগুলোর |Y|²-এর গড়</span></div><div class="wv"><i class="ws">S<sub>xy</sub></i> : <span class="l-bn">CSD, সেগমেন্টগুলোর X* · Y-এর গড়</span></div><div class="wv"><i class="ws">X*</i> : <span class="l-bn">X-এর জটিল অনুবন্ধী (j-এর চিহ্ন উল্টানো)</span></div></div></div>
+<p><span class="l-bn">স্যাম্পলিং কম্পাঙ্ক ও উইন্ডোর ধ্রুবক গুণকগুলো বাদ দেওয়া হয়েছে, কারণ ভাগ করার সময় এগুলো কাটাকাটি হয়।</span></p>
 <div class="eqb"><div><i>S<sub>xx</sub> = (2² + 2²) / 2 = 4</i></div><div><i>S<sub>yy</sub> = (|1 + j|² + |1 + j|²) / 2 = (2 + 2) / 2 = 2</i></div><div><i>S<sub>xy</sub> = { 2(1 + j) + (−2j)(1 + j) } / 2</i></div><div><i>= { (2 + 2j) + (2 − 2j) } / 2 = 2</i></div><div><i>C = 2² / (4 × 2) = 0.5</i></div></div>
-<p><span class="l-en fb">Now let us use only the first segment, without averaging.</span></p>
+<p><span class="l-bn">এবার গড় না নিয়ে শুধু প্রথম সেগমেন্ট ব্যবহার করা হয়।</span></p>
 <div class="eqb"><div><i>C = |2(1 + j)|² / (2² × 2) = 8 / 8 = 1</i></div></div>
-<h3 class="exh"><span class="l-en fb">3. Result</span></h3>
-<div class="exw"><table class="ext"><tr><th><span class="l-en fb">Segments used</span></th><th>S<sub>xx</sub></th><th>S<sub>yy</sub></th><th>|S<sub>xy</sub>|²</th><th>Coherence</th></tr><tr><td><span class="l-en fb">Segment 1 only</span></td><td>4</td><td>2</td><td>8</td><td>1.0</td></tr><tr><td><span class="l-en fb">Segment 2 only</span></td><td>4</td><td>2</td><td>8</td><td>1.0</td></tr><tr><td><span class="l-en fb">Average of 1 and 2</span></td><td>4</td><td>2</td><td>4</td><td>0.5</td></tr></table></div>
-<h3 class="exh"><span class="l-en fb">4. Review of the result</span></h3>
-<p><span class="l-en fb">The sizes of X and Y are the same in both segments, but the phase difference changed from +45° to −45°.<br>So part of the CSD cancels out in the averaging, and the coherence drops to 0.5.<br>If the phase difference were the same in every segment, the coherence would be 1.</span></p>
-<p><span class="l-en fb">With only one segment, the coherence is always 1, whatever the signals are.<br>The graph below shows the mean coherence of two random signals that have nothing to do with each other.<br>The value is roughly 1 / (number of segments), and it becomes meaningful only when enough segments are averaged.</span></p>
-<div class="figs"><figure><picture><source media="(max-width:700px)" srcset="images/ex_coherence_m.svg" width="430" height="384"><img src="images/ex_coherence.svg" alt="Hann window, 50 % overlap, average of 0.5 to 50 Hz." loading="lazy" width="820" height="384"></picture><figcaption><span class="l-en fb">Hann window, 50 % overlap, average of 0.5 to 50 Hz.</span></figcaption></figure></div>
-<p><span class="l-en fb">In a seismic test, the coherence between the X, Y and Z input motions is checked to be below 0.5 to show that the directions are independent.<br>If the value is high, the length of the record and the number of segments are checked first.</span></p>
+<h3 class="exh"><span class="l-bn">3. ফলাফল</span></h3>
+<div class="exw"><table class="ext"><tr><th><span class="l-bn">ব্যবহৃত সেগমেন্ট</span></th><th>S<sub>xx</sub></th><th>S<sub>yy</sub></th><th>|S<sub>xy</sub>|²</th><th>Coherence</th></tr><tr><td><span class="l-bn">শুধু সেগমেন্ট 1</span></td><td>4</td><td>2</td><td>8</td><td>1.0</td></tr><tr><td><span class="l-bn">শুধু সেগমেন্ট 2</span></td><td>4</td><td>2</td><td>8</td><td>1.0</td></tr><tr><td><span class="l-bn">1 ও 2-এর গড়</span></td><td>4</td><td>2</td><td>4</td><td>0.5</td></tr></table></div>
+<h3 class="exh"><span class="l-bn">4. ফলাফল পর্যালোচনা</span></h3>
+<p><span class="l-bn">দুই সেগমেন্টে X-এর মান একই এবং Y-এর মানও একই, কিন্তু দশার পার্থক্য +45° থেকে বদলে −45° হয়েছে।<br>তাই গড় নেওয়ার সময় CSD-এর একটি অংশ কাটাকাটি হয় এবং Coherence কমে 0.5 হয়।<br>সব সেগমেন্টে দশার পার্থক্য একই হলে Coherence 1 হতো।</span></p>
+<p><span class="l-bn">সেগমেন্ট মাত্র একটি হলে সিগন্যাল যেমনই হোক, Coherence সব সময় 1 হয়।<br>নিচের গ্রাফে পরস্পর সম্পর্কহীন দুটি random সিগন্যালের গড় Coherence দেখানো হয়েছে।<br>এর মান মোটামুটি 1 / (সেগমেন্টের সংখ্যা), এবং যথেষ্টসংখ্যক সেগমেন্টের গড় নিলেই কেবল তা অর্থপূর্ণ হয়।</span></p>
+<div class="figs"><figure><picture><source media="(max-width:700px)" srcset="images/ex_coherence_m.svg" width="430" height="384"><img src="images/ex_coherence.svg" alt="Hann window, 50 % overlap, average of 0.5 to 50 Hz." loading="lazy" width="820" height="384"></picture><figcaption><span class="l-bn">Hann উইন্ডো, 50 % ওভারল্যাপ, 0.5 থেকে 50 Hz-এর গড়।</span></figcaption></figure></div>
+<p><span class="l-bn">সিসমিক টেস্টে দিকগুলো যে পরস্পর স্বাধীন, তা দেখাতে X, Y ও Z ইনপুট কম্পনের মধ্যে Coherence 0.5-এর কম কি না যাচাই করা হয়।<br>মান বেশি হলে প্রথমে রেকর্ডের দৈর্ঘ্য ও সেগমেন্টের সংখ্যা যাচাই করা হয়।</span></p>
 </section>
 </article>
 </div>

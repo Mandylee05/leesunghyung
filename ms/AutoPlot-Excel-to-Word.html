@@ -31,7 +31,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+Arabic:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap">
 <!-- 모양: home/home.css(공통) + home/page.css(내부 페이지). 영어·한국어 글이 한 파일에 같이 있고 class l-en / l-ko 로 하나만 보입니다 -->
 <link rel="stylesheet" href="home/home.css?v=c172ddf4">
-<link rel="stylesheet" href="home/page.css?v=3579d15a">
+<link rel="stylesheet" href="home/page.css?v=de0c8ef9">
 <link rel="stylesheet" href="home/pdemo.css?v=a67b6542">
 <link rel="stylesheet" href="home/theme.css?v=4a5c96fa">
 </head>
@@ -69,24 +69,24 @@
 <div class="grid one">
 <article>
 <section class="card sec" id="example">
-<h2><span class="l-en fb">Worked Example: Calculation of a New RRS</span></h2>
-<p><span class="l-en fb">When the IERS from the analysis is higher than the IERS measured in the test, the RRS has to be raised.<br>In this example, the New RRS is calculated for a single peak.</span></p>
-<h3 class="exh"><span class="l-en fb">1. Given values</span></h3>
-<div class="exw"><table class="ext"><tr><th>RRS</th><th>1 Hz</th><th>4 Hz</th><th>10 Hz</th><th>20 Hz</th><th>33 Hz</th><th>50 Hz</th></tr><tr><td><span class="l-en fb">Acceleration (g)</span></td><td>0.5</td><td>2.0</td><td>2.0</td><td>1.2</td><td>0.8</td><td>0.8</td></tr></table></div>
-<div class="exw"><table class="ext"><tr><th><span class="l-en fb">At 12 Hz, on the same device</span></th><th>IERS (g)</th></tr><tr><td><span class="l-en fb">Analysis</span></td><td>4.2</td></tr><tr><td><span class="l-en fb">Test</span></td><td>3.5</td></tr></table></div>
-<p><span class="l-en fb">IERS (In-Equipment Response Spectrum) is the response spectrum at the point where a device is mounted inside the equipment.</span></p>
-<h3 class="exh"><span class="l-en fb">2. Calculation</span></h3>
-<p><span class="l-en fb">First, the excess ratio and the RRS value at the peak frequency are calculated.<br>The RRS between the points is read by linear interpolation.</span></p>
-<div class="eqb"><div><i>r<sub>p</sub> = 4.2 / 3.5 = 1.2</i></div><div><i>RRS(12 Hz) = 2.0 + (1.2 − 2.0) × (12 − 10) / (20 − 10) = 1.84 g</i></div><div><i>g<sub>p</sub> = r<sub>p</sub> × RRS(12 Hz) = 1.2 × 1.84 = 2.208 g</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">r<sub>p</sub></i> : <span class="l-en fb">excess ratio at the peak, analysis IERS / test IERS</span></div><div class="wv"><i class="ws">g<sub>p</sub></i> : <span class="l-en fb">RRS value raised by the ratio</span></div></div></div>
-<p><span class="l-en fb">Next, the peak is widened by ±15 % to cover the uncertainty of the natural frequency, and a 10 % margin is added.</span></p>
-<div class="eqb"><div><i>0.85 × 12 = 10.2 Hz ,  1.15 × 12 = 13.8 Hz</i></div><div><i>10.2 ~ 13.8 Hz: New RRS = 1.10 × max(RRS, g<sub>p</sub>) = 1.10 × 2.208 = 2.43 g</i></div><div><i><span class="l-en fb">Other frequencies: New RRS = 1.10 × RRS</span></i></div></div>
-<h3 class="exh"><span class="l-en fb">3. Result</span></h3>
-<div class="exw"><table class="ext"><tr><th><span class="l-en fb">Frequency (Hz)</span></th><th>RRS (g)</th><th>New RRS (g)</th><th>New RRS / RRS</th></tr><tr><td>4</td><td>2.00</td><td>2.20</td><td>1.10</td></tr><tr><td>10</td><td>2.00</td><td>2.20</td><td>1.10</td></tr><tr><td>10.2</td><td>1.98</td><td>2.43</td><td>1.22</td></tr><tr><td>12</td><td>1.84</td><td>2.43</td><td>1.32</td></tr><tr><td>13.8</td><td>1.70</td><td>2.43</td><td>1.43</td></tr><tr><td>20</td><td>1.20</td><td>1.32</td><td>1.10</td></tr><tr><td>33</td><td>0.80</td><td>0.88</td><td>1.10</td></tr><tr><td>50</td><td>0.80</td><td>0.88</td><td>1.10</td></tr></table></div>
-<div class="figs"><figure><picture><source media="(max-width:700px)" srcset="images/ex_autoplot_m.svg" width="430" height="400"><img src="images/ex_autoplot.svg" alt="The RRS is raised only around the peak, and by 10 % elsewhere." loading="lazy" width="820" height="400"></picture><figcaption><span class="l-en fb">The RRS is raised only around the peak, and by 10 % elsewhere.</span></figcaption></figure></div>
-<h3 class="exh"><span class="l-en fb">4. Review of the result</span></h3>
-<p><span class="l-en fb">At 12 Hz the New RRS is 1.32 times the RRS (1.2 × 1.10).<br>If the equipment behaves linearly, the IERS in the next test also increases 1.32 times: 3.5 × 1.32 = 4.62 g.<br>This is above the 4.2 g of the analysis, with a margin of 1.10.</span></p>
-<p><span class="l-en fb">If the whole RRS is raised 1.32 times, the test becomes excessive at the frequencies that are not exceeded.<br>Therefore, the ratio is applied only around the peak.</span></p>
-<p><span class="l-en fb">The stiffness of a bolted cabinet decreases as the vibration grows, so the peak can move to a lower frequency.<br>The ±15 % range considers this, and it has to be checked again with the test result.</span></p>
+<h2><span class="l-ms">Contoh Pengiraan: Pengiraan New RRS</span></h2>
+<p><span class="l-ms">Apabila IERS daripada analisis lebih tinggi daripada IERS yang diukur dalam ujian, RRS perlu dinaikkan.<br>Dalam contoh ini, New RRS dikira bagi satu puncak.</span></p>
+<h3 class="exh"><span class="l-ms">1. Nilai yang diberi</span></h3>
+<div class="exw"><table class="ext"><tr><th>RRS</th><th>1 Hz</th><th>4 Hz</th><th>10 Hz</th><th>20 Hz</th><th>33 Hz</th><th>50 Hz</th></tr><tr><td><span class="l-ms">Pecutan (g)</span></td><td>0.5</td><td>2.0</td><td>2.0</td><td>1.2</td><td>0.8</td><td>0.8</td></tr></table></div>
+<div class="exw"><table class="ext"><tr><th><span class="l-ms">Pada 12 Hz, bagi peranti yang sama</span></th><th>IERS (g)</th></tr><tr><td><span class="l-ms">Analisis</span></td><td>4.2</td></tr><tr><td><span class="l-ms">Ujian</span></td><td>3.5</td></tr></table></div>
+<p><span class="l-ms">IERS (In-Equipment Response Spectrum) ialah spektrum tindak balas pada titik peranti dipasang di dalam peralatan.</span></p>
+<h3 class="exh"><span class="l-ms">2. Pengiraan</span></h3>
+<p><span class="l-ms">Mula-mula, nisbah lebihan dan nilai RRS pada frekuensi puncak dikira.<br>RRS di antara titik dibaca dengan interpolasi linear.</span></p>
+<div class="eqb"><div><i>r<sub>p</sub> = 4.2 / 3.5 = 1.2</i></div><div><i>RRS(12 Hz) = 2.0 + (1.2 − 2.0) × (12 − 10) / (20 − 10) = 1.84 g</i></div><div><i>g<sub>p</sub> = r<sub>p</sub> × RRS(12 Hz) = 1.2 × 1.84 = 2.208 g</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">r<sub>p</sub></i> : <span class="l-ms">nisbah lebihan pada puncak, IERS analisis / IERS ujian</span></div><div class="wv"><i class="ws">g<sub>p</sub></i> : <span class="l-ms">nilai RRS yang dinaikkan mengikut nisbah</span></div></div></div>
+<p><span class="l-ms">Seterusnya, puncak diluaskan sebanyak ±15 % untuk mengambil kira ketidakpastian frekuensi tabii, dan margin 10 % ditambah.</span></p>
+<div class="eqb"><div><i>0.85 × 12 = 10.2 Hz ,  1.15 × 12 = 13.8 Hz</i></div><div><i>10.2 ~ 13.8 Hz: New RRS = 1.10 × max(RRS, g<sub>p</sub>) = 1.10 × 2.208 = 2.43 g</i></div><div><i><span class="l-ms">Frekuensi lain: New RRS = 1.10 × RRS</span></i></div></div>
+<h3 class="exh"><span class="l-ms">3. Keputusan</span></h3>
+<div class="exw"><table class="ext"><tr><th><span class="l-ms">Frekuensi (Hz)</span></th><th>RRS (g)</th><th>New RRS (g)</th><th>New RRS / RRS</th></tr><tr><td>4</td><td>2.00</td><td>2.20</td><td>1.10</td></tr><tr><td>10</td><td>2.00</td><td>2.20</td><td>1.10</td></tr><tr><td>10.2</td><td>1.98</td><td>2.43</td><td>1.22</td></tr><tr><td>12</td><td>1.84</td><td>2.43</td><td>1.32</td></tr><tr><td>13.8</td><td>1.70</td><td>2.43</td><td>1.43</td></tr><tr><td>20</td><td>1.20</td><td>1.32</td><td>1.10</td></tr><tr><td>33</td><td>0.80</td><td>0.88</td><td>1.10</td></tr><tr><td>50</td><td>0.80</td><td>0.88</td><td>1.10</td></tr></table></div>
+<div class="figs"><figure><picture><source media="(max-width:700px)" srcset="images/ex_autoplot_m.svg" width="430" height="400"><img src="images/ex_autoplot.svg" alt="The RRS is raised only around the peak, and by 10 % elsewhere." loading="lazy" width="820" height="400"></picture><figcaption><span class="l-ms">RRS dinaikkan mengikut nisbah hanya di sekitar puncak, dan sebanyak 10 % di tempat lain.</span></figcaption></figure></div>
+<h3 class="exh"><span class="l-ms">4. Semakan keputusan</span></h3>
+<p><span class="l-ms">Pada 12 Hz, New RRS ialah 1.32 kali RRS (1.2 × 1.10).<br>Jika kelakuan peralatan adalah linear, IERS dalam ujian berikutnya juga meningkat 1.32 kali: 3.5 × 1.32 = 4.62 g.<br>Nilai ini melebihi 4.2 g daripada analisis, dengan margin 1.10.</span></p>
+<p><span class="l-ms">Jika keseluruhan RRS dinaikkan 1.32 kali, ujian menjadi berlebihan pada frekuensi yang tidak dilampaui.<br>Oleh itu, nisbah ini dikenakan hanya di sekitar puncak.</span></p>
+<p><span class="l-ms">Kekakuan kabinet yang disambung dengan bolt berkurang apabila getaran semakin besar, jadi puncak boleh beralih ke frekuensi yang lebih rendah.<br>Julat ±15 % mengambil kira perkara ini, dan perlu disemak semula dengan keputusan ujian.</span></p>
 </section>
 </article>
 </div>

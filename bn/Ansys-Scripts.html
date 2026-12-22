@@ -31,7 +31,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+Arabic:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap">
 <!-- 모양: home/home.css(공통) + home/page.css(내부 페이지). 영어·한국어 글이 한 파일에 같이 있고 class l-en / l-ko 로 하나만 보입니다 -->
 <link rel="stylesheet" href="home/home.css?v=c172ddf4">
-<link rel="stylesheet" href="home/page.css?v=3579d15a">
+<link rel="stylesheet" href="home/page.css?v=de0c8ef9">
 <link rel="stylesheet" href="home/theme.css?v=4a5c96fa">
 </head>
 <body class="pg">
@@ -72,29 +72,29 @@
 <!-- [추가 설명 시작] -->
 <div class="grid one">
 <article>
-<section class="card sec" id="about-imprint"><h2><span class="l-en fb">Imprint</span></h2>
-<p><span class="l-en fb">Imprint is drawing lines on a face so that the face is divided into smaller faces.<br>The thickness and the outer shape do not change.<br>Only the lines that the mesh has to follow are added.</span></p>
-<p><span class="l-en fb">It is mostly used around bolt holes.<br>Next to a round hole, rectangular elements are easily distorted, and this is also where the load of the bolt is concentrated.<br>If a square is imprinted around the hole, the inside is divided into even rings that follow the hole, and the outside into a regular grid.</span></p>
-<p><span class="l-en fb">The lines of the square are extended to the nearby edges of the plate.<br>If the square is left floating in the middle of the face, the face around it is still irregular and the mesh does not become regular.</span></p>
-<div class="figs"><figure class="duo"><img src="images/ex_imprint_1.svg" alt="A 200 × 100 mm plate with a 14 mm hole: the imprinted lines and the mesh made from them." loading="lazy" width="390" height="306" style="flex:390 1 0"><img src="images/ex_imprint_2.svg" alt="" loading="lazy" width="390" height="306" style="flex:390 1 0"><figcaption><span class="l-en fb">A 200 × 100 mm plate with a 14 mm hole: the imprinted lines and the mesh made from them.</span></figcaption></figure></div>
-<h3 class="exh"><span class="l-en fb">By hand and with the script</span></h3>
-<div class="exw"><table class="ext"><tr><th><span class="l-en fb">Step</span></th><th><span class="l-en fb">By hand</span></th><th>Smart Imprint</th></tr><tr><td>1</td><td><span class="l-en fb">Set a sketch plane on the face</span></td><td><span class="l-en fb">Select the face</span></td></tr><tr><td>2</td><td><span class="l-en fb">Draw a square around each hole</span></td><td><span class="l-en fb">Press the button once</span></td></tr><tr><td>3</td><td><span class="l-en fb">Extend the lines to the nearby edges</span></td><td>—</td></tr><tr><td>4</td><td><span class="l-en fb">Project the lines on the face and divide it</span></td><td>—</td></tr><tr><td>5</td><td><span class="l-en fb">Repeat for every hole and every plate</span></td><td>—</td></tr></table></div>
-<p><span class="l-en fb">In the screen at the top of this page, one face is divided into 97 faces with one press of the button.</span></p>
+<section class="card sec" id="about-imprint"><h2><span class="l-bn">Imprint</span></h2>
+<p><span class="l-bn">Imprint হলো কোনো তলের ওপর রেখা এঁকে তলটিকে ছোট ছোট তলে ভাগ করা।<br>এতে পুরুত্ব ও বাইরের আকৃতি বদলায় না।<br>শুধু যে রেখাগুলো মেশকে অনুসরণ করতে হবে, সেগুলো যোগ হয়।</span></p>
+<p><span class="l-bn">এটি মূলত বোল্টের ছিদ্রের চারপাশে ব্যবহার করা হয়।<br>গোল ছিদ্রের পাশে চতুর্ভুজ এলিমেন্ট সহজে বিকৃত হয়, আবার বোল্টের লোডও এখানেই কেন্দ্রীভূত হয়।<br>ছিদ্রের চারপাশে একটি বর্গ imprint করলে ভেতরের অংশ ছিদ্র বরাবর সমান বলয়ে এবং বাইরের অংশ নিয়মিত গ্রিডে ভাগ হয়।</span></p>
+<p><span class="l-bn">বর্গের রেখাগুলো প্লেটের কাছের কিনারা পর্যন্ত বাড়ানো হয়।<br>বর্গটি তলের মাঝখানে আলাদা থেকে গেলে তার চারপাশের তল অনিয়মিতই থাকে এবং মেশ নিয়মিত হয় না।</span></p>
+<div class="figs"><figure class="duo"><img src="images/ex_imprint_1.svg" alt="A 200 × 100 mm plate with a 14 mm hole: the imprinted lines and the mesh made from them." loading="lazy" width="390" height="306" style="flex:390 1 0"><img src="images/ex_imprint_2.svg" alt="" loading="lazy" width="390" height="306" style="flex:390 1 0"><figcaption><span class="l-bn">14 mm ছিদ্রসহ 200 × 100 mm প্লেট: imprint করা রেখা ও তা থেকে তৈরি মেশ।</span></figcaption></figure></div>
+<h3 class="exh"><span class="l-bn">হাতে ও স্ক্রিপ্ট দিয়ে</span></h3>
+<div class="exw"><table class="ext"><tr><th><span class="l-bn">ধাপ</span></th><th><span class="l-bn">হাতে</span></th><th>Smart Imprint</th></tr><tr><td>1</td><td><span class="l-bn">তলের ওপর স্কেচ প্লেন ঠিক করা</span></td><td><span class="l-bn">তল নির্বাচন করা</span></td></tr><tr><td>2</td><td><span class="l-bn">প্রতিটি ছিদ্রের চারপাশে বর্গ আঁকা</span></td><td><span class="l-bn">বাটন একবার চাপা</span></td></tr><tr><td>3</td><td><span class="l-bn">রেখাগুলো কাছের কিনারা পর্যন্ত বাড়ানো</span></td><td>—</td></tr><tr><td>4</td><td><span class="l-bn">রেখাগুলো তলে অভিক্ষেপ করে তলটি ভাগ করা</span></td><td>—</td></tr><tr><td>5</td><td><span class="l-bn">প্রতিটি ছিদ্র ও প্রতিটি প্লেটের জন্য একই কাজ করা</span></td><td>—</td></tr></table></div>
+<p><span class="l-bn">এই পৃষ্ঠার ওপরের স্ক্রিনে বাটন একবার চেপে একটি তলকে 97টি তলে ভাগ করা হয়েছে।</span></p>
 </section>
-<section class="card sec" id="example"><h2><span class="l-en fb">Worked Example: Number of Elements</span></h2>
-<p><span class="l-en fb">The number of elements is calculated for the plate in the figure above.</span></p>
-<h3 class="exh"><span class="l-en fb">1. Given values</span></h3>
-<div class="exw"><table class="ext"><tr><th><span class="l-en fb">Item</span></th><th><span class="l-en fb">Value</span></th></tr><tr><td><span class="l-en fb">Plate</span></td><td>200 × 100 mm</td></tr><tr><td><span class="l-en fb">Hole</span></td><td><span class="l-en fb">diameter 14 mm, at the center</span></td></tr><tr><td><span class="l-en fb">Imprinted square</span></td><td>40 × 40 mm</td></tr><tr><td><span class="l-en fb">Element size</span></td><td>10 mm</td></tr><tr><td><span class="l-en fb">Rings around the hole</span></td><td><span class="l-en fb">3 layers</span></td></tr></table></div>
-<h3 class="exh"><span class="l-en fb">2. Calculation</span></h3>
-<div class="eqb"><div><i><span class="l-en fb">Outside of the square: 20 × 10 − 4 × 4 = 184</span></i></div><div><i><span class="l-en fb">Inside of the square: 16 × 3 = 48</span></i></div><div><i><span class="l-en fb">Total: 184 + 48 = 232</span></i></div></div>
-<p><span class="l-en fb">The four sides of the square are divided into 4 each, so there are 16 elements around the hole.<br>At the edge of the hole, the element size becomes π × 14 / 16 = 2.75 mm.</span></p>
-<p><span class="l-en fb">What if the whole plate is meshed at 2.75 mm to get the same size at the hole?</span></p>
-<div class="eqb"><div><i><span class="l-en fb">(200 × 100 − π × 7²) / 2.75² ≈ 2,600</span></i></div></div>
-<h3 class="exh"><span class="l-en fb">3. Review of the result</span></h3>
-<p><span class="l-en fb">The element size at the hole is the same, but the number of elements is about 1/11.<br>The more plates and holes a cabinet model has, the larger the difference in the number of elements and the analysis time.</span></p>
-<h3 class="exh"><span class="l-en fb">After using the script</span></h3>
-<p><span class="l-en fb">Look for long and narrow faces between two holes that are close to each other.<br>The mesh is distorted there.<br>Check that the lines meet the edges of the plate and do not stop just before them.<br>In Mechanical, apply Face Meshing to the squares and check the element quality around the holes.</span></p>
-<p><span class="l-en fb">An example of applying a load only to an imprinted face is on the <a href="bn/ANSYS-Training-Week6.html#g3">ANSYS Training Week 6</a> page.</span></p>
+<section class="card sec" id="example"><h2><span class="l-bn">গাণিতিক উদাহরণ: এলিমেন্টের সংখ্যা</span></h2>
+<p><span class="l-bn">ওপরের চিত্রের প্লেটের জন্য এলিমেন্টের সংখ্যা গণনা করা হয়।</span></p>
+<h3 class="exh"><span class="l-bn">1. প্রদত্ত মান</span></h3>
+<div class="exw"><table class="ext"><tr><th><span class="l-bn">বিষয়</span></th><th><span class="l-bn">মান</span></th></tr><tr><td><span class="l-bn">প্লেট</span></td><td>200 × 100 mm</td></tr><tr><td><span class="l-bn">ছিদ্র</span></td><td><span class="l-bn">ব্যাস 14 mm, প্লেটের কেন্দ্রে</span></td></tr><tr><td><span class="l-bn">Imprint করা বর্গ</span></td><td>40 × 40 mm</td></tr><tr><td><span class="l-bn">এলিমেন্টের মাপ</span></td><td>10 mm</td></tr><tr><td><span class="l-bn">ছিদ্রের চারপাশের বলয়</span></td><td><span class="l-bn">3 স্তর</span></td></tr></table></div>
+<h3 class="exh"><span class="l-bn">2. গণনা</span></h3>
+<div class="eqb"><div><i><span class="l-bn">বর্গের বাইরে: 20 × 10 − 4 × 4 = 184</span></i></div><div><i><span class="l-bn">বর্গের ভেতরে: 16 × 3 = 48</span></i></div><div><i><span class="l-bn">মোট: 184 + 48 = 232</span></i></div></div>
+<p><span class="l-bn">বর্গের চার বাহুর প্রতিটি 4 ভাগে ভাগ করা হয়, তাই ছিদ্রের চারপাশে 16টি এলিমেন্ট থাকে।<br>ছিদ্রের কিনারায় এলিমেন্টের মাপ হয় π × 14 / 16 = 2.75 mm।</span></p>
+<p><span class="l-bn">ছিদ্রের কিনারায় একই মাপ পেতে পুরো প্লেট 2.75 mm মাপে মেশ করলে কী হয়?</span></p>
+<div class="eqb"><div><i><span class="l-bn">(200 × 100 − π × 7²) / 2.75² ≈ 2,600</span></i></div></div>
+<h3 class="exh"><span class="l-bn">3. ফলাফল পর্যালোচনা</span></h3>
+<p><span class="l-bn">ছিদ্রের কিনারায় এলিমেন্টের মাপ একই, কিন্তু এলিমেন্টের সংখ্যা প্রায় 1/11।<br>ক্যাবিনেট মডেলে প্লেট ও ছিদ্র যত বেশি থাকে, এলিমেন্টের সংখ্যা ও বিশ্লেষণের সময়ের পার্থক্য তত বাড়ে।</span></p>
+<h3 class="exh"><span class="l-bn">স্ক্রিপ্ট ব্যবহারের পর যা যাচাই করতে হয়</span></h3>
+<p><span class="l-bn">কাছাকাছি দুটি ছিদ্রের মাঝে লম্বা ও সরু তল আছে কি না দেখতে হয়।<br>সেখানে মেশ বিকৃত হয়।<br>রেখাগুলো প্লেটের কিনারায় মিলেছে কি না, নাকি তার ঠিক আগে থেমে গেছে, তা যাচাই করতে হয়।<br>Mechanical-এ বর্গগুলোতে Face Meshing প্রয়োগ করে ছিদ্রের চারপাশের Element Quality যাচাই করতে হয়।</span></p>
+<p><span class="l-bn">শুধু imprint করা তলে লোড দেওয়ার একটি উদাহরণ <a href="bn/ANSYS-Training-Week6.html#g3">ANSYS প্রশিক্ষণ সপ্তাহ 6</a> পৃষ্ঠায় আছে।</span></p>
 </section>
 </article>
 </div>

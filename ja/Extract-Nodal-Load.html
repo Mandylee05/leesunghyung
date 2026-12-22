@@ -31,7 +31,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+Arabic:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap">
 <!-- 모양: home/home.css(공통) + home/page.css(내부 페이지). 영어·한국어 글이 한 파일에 같이 있고 class l-en / l-ko 로 하나만 보입니다 -->
 <link rel="stylesheet" href="home/home.css?v=c172ddf4">
-<link rel="stylesheet" href="home/page.css?v=3579d15a">
+<link rel="stylesheet" href="home/page.css?v=de0c8ef9">
 <link rel="stylesheet" href="home/pdemo.css?v=a67b6542">
 <link rel="stylesheet" href="home/theme.css?v=4a5c96fa">
 </head>
@@ -69,27 +69,27 @@
 <div class="grid one">
 <article>
 <section class="card sec" id="example">
-<h2><span class="l-en fb">Worked Example: Reactions and Anchor Loads</span></h2>
-<p><span class="l-en fb">The reactions extracted from ANSYS become the loads on the anchors.<br>In this example, the reactions of equipment fixed with four anchors are obtained, and the shear and tension of an anchor are calculated.</span></p>
-<h3 class="exh"><span class="l-en fb">1. Given values</span></h3>
-<div class="exw"><table class="ext"><tr><th><span class="l-en fb">Item</span></th><th><span class="l-en fb">Value</span></th></tr><tr><td><span class="l-en fb">Mass</span></td><td>400 kg (W = 3,924 N)</td></tr><tr><td><span class="l-en fb">Height of the CG</span></td><td>h = 1.0 m</td></tr><tr><td><span class="l-en fb">Anchor spacing</span></td><td>X 0.6 m, Y 0.8 m</td></tr><tr><td>OBE</td><td><span class="l-en fb">horizontal 0.6 g, vertical 0.4 g</span></td></tr><tr><td>SSE</td><td><span class="l-en fb">horizontal 1.2 g, vertical 0.8 g</span></td></tr></table></div>
-<p><span class="l-en fb">The load is applied at the CG as an equivalent static load, one direction at a time.</span></p>
-<div class="figs"><figure class="duo"><img src="images/ex_nodal_1.svg" alt="Reactions for the OBE load in the X direction." loading="lazy" width="385" height="392" style="flex:385 1 0"><img src="images/ex_nodal_2.svg" alt="" loading="lazy" width="330" height="392" style="flex:330 1 0"><figcaption><span class="l-en fb">Reactions for the OBE load in the X direction.</span></figcaption></figure></div>
-<h3 class="exh"><span class="l-en fb">2. Calculation</span></h3>
-<p><span class="l-en fb">Let us start with the X direction of OBE.</span></p>
-<div class="eqb"><div><i>F = 0.6 × 3,924 = 2,354.4 N</i></div><div><i>FX = F / 4 = 588.6 N</i></div><div><i>FZ = F · h / (2 · s<sub>x</sub>)</i></div><div><i>= 2,354.4 × 1.0 / (2 × 0.6) = 1,962.0 N</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">F</i> : <span class="l-en fb">horizontal force at the CG</span></div><div class="wv"><i class="ws">FX</i> : <span class="l-en fb">horizontal reaction of one anchor</span></div><div class="wv"><i class="ws">FZ</i> : <span class="l-en fb">vertical reaction of one anchor. The overturning moment F·h is resisted by two anchors on each side.</span></div><div class="wv"><i class="ws">h</i> : <span class="l-en fb">height of the CG</span></div><div class="wv"><i class="ws">s<sub>x</sub></i> : <span class="l-en fb">anchor spacing in the X direction</span></div></div></div>
-<p><span class="l-en fb">In the output of ANSYS, the same result appears as one row for each node and a TOTAL row.</span></p>
+<h2><span class="l-ja">例題：反力とアンカー荷重</span></h2>
+<p><span class="l-ja">ANSYS から抽出した反力は、アンカーにかかる荷重になります。<br>この例題では、4 本のアンカーで固定した機器の反力を求め、アンカーのせん断力と引張力を計算します。</span></p>
+<h3 class="exh"><span class="l-ja">1. 計算条件</span></h3>
+<div class="exw"><table class="ext"><tr><th><span class="l-ja">項目</span></th><th><span class="l-ja">値</span></th></tr><tr><td><span class="l-ja">質量</span></td><td>400 kg (W = 3,924 N)</td></tr><tr><td><span class="l-ja">重心の高さ</span></td><td>h = 1.0 m</td></tr><tr><td><span class="l-ja">アンカー間隔</span></td><td>X 0.6 m, Y 0.8 m</td></tr><tr><td>OBE</td><td><span class="l-ja">水平 0.6 g、鉛直 0.4 g</span></td></tr><tr><td>SSE</td><td><span class="l-ja">水平 1.2 g、鉛直 0.8 g</span></td></tr></table></div>
+<p><span class="l-ja">荷重は等価静的荷重として、重心に一方向ずつ作用させます。</span></p>
+<div class="figs"><figure class="duo"><img src="images/ex_nodal_1.svg" alt="Reactions for the OBE load in the X direction." loading="lazy" width="385" height="392" style="flex:385 1 0"><img src="images/ex_nodal_2.svg" alt="" loading="lazy" width="330" height="392" style="flex:330 1 0"><figcaption><span class="l-ja">X 方向に OBE 荷重をかけたときの反力です。</span></figcaption></figure></div>
+<h3 class="exh"><span class="l-ja">2. 計算</span></h3>
+<p><span class="l-ja">まず、OBE の X 方向を計算します。</span></p>
+<div class="eqb"><div><i>F = 0.6 × 3,924 = 2,354.4 N</i></div><div><i>FX = F / 4 = 588.6 N</i></div><div><i>FZ = F · h / (2 · s<sub>x</sub>)</i></div><div><i>= 2,354.4 × 1.0 / (2 × 0.6) = 1,962.0 N</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">F</i> : <span class="l-ja">重心に作用する水平力</span></div><div class="wv"><i class="ws">FX</i> : <span class="l-ja">アンカー 1 本の水平反力</span></div><div class="wv"><i class="ws">FZ</i> : <span class="l-ja">アンカー 1 本の鉛直反力。転倒モーメント F·h は、両側それぞれ 2 本のアンカーが負担します。</span></div><div class="wv"><i class="ws">h</i> : <span class="l-ja">重心の高さ</span></div><div class="wv"><i class="ws">s<sub>x</sub></i> : <span class="l-ja">X 方向のアンカー間隔</span></div></div></div>
+<p><span class="l-ja">ANSYS の出力では、同じ結果が Node ごとの行と TOTAL 行に表示されます。</span></p>
 <div class="exw"><table class="ext"><tr><th>NODE</th><th>FX (N)</th><th>FY (N)</th><th>FZ (N)</th></tr><tr><td>1</td><td>−588.6</td><td>0.0</td><td>−1,962.0</td></tr><tr><td>2</td><td>−588.6</td><td>0.0</td><td>+1,962.0</td></tr><tr><td>3</td><td>−588.6</td><td>0.0</td><td>+1,962.0</td></tr><tr><td>4</td><td>−588.6</td><td>0.0</td><td>−1,962.0</td></tr><tr><td><b>TOTAL</b></td><td><b>−2,354.4</b></td><td><b>0.0</b></td><td><b>0.0</b></td></tr></table></div>
-<p><span class="l-en fb">The Y direction (spacing 0.8 m) and the vertical direction are calculated in the same way.<br>The three directions do not reach their maximum at the same time, so they are combined by SRSS.</span></p>
-<div class="exw"><table class="ext"><tr><th><span class="l-en fb">OBE, one anchor (N)</span></th><th><span class="l-en fb">X load</span></th><th><span class="l-en fb">Y load</span></th><th><span class="l-en fb">Z load</span></th><th>SRSS</th></tr><tr><td>FX</td><td>588.6</td><td>0.0</td><td>0.0</td><td>588.6</td></tr><tr><td>FY</td><td>0.0</td><td>588.6</td><td>0.0</td><td>588.6</td></tr><tr><td>FZ</td><td>1,962.0</td><td>1,471.5</td><td>392.4</td><td>2,483.7</td></tr></table></div>
-<div class="eqb"><div><i>V = √( FX² + FY² )</i></div><div><i>T = FZ − W / 4</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">V</i> : <span class="l-en fb">shear force of one anchor</span></div><div class="wv"><i class="ws">T</i> : <span class="l-en fb">tension of one anchor. The weight shared by one anchor (981 N) is subtracted.</span></div><div class="wv"><i class="ws">W</i> : <span class="l-en fb">weight, 3,924 N</span></div></div></div>
-<h3 class="exh"><span class="l-en fb">3. Result</span></h3>
-<div class="exw"><table class="ext"><tr><th><span class="l-en fb">One anchor (N)</span></th><th>OBE</th><th>SSE</th></tr><tr><td><span class="l-en fb">Shear force V</span></td><td>832</td><td>1,665</td></tr><tr><td><span class="l-en fb">FZ by the earthquake</span></td><td>2,484</td><td>4,967</td></tr><tr><td><span class="l-en fb">Tension T (after subtracting the weight)</span></td><td>1,503</td><td>3,986</td></tr></table></div>
-<h3 class="exh"><span class="l-en fb">4. Review of the result</span></h3>
-<p><span class="l-en fb">First, look at the TOTAL row.<br>The total of FX is −2,354.4 N, equal in size to the applied force, and the total of FZ is 0.<br>If the total does not match (mass × acceleration), the mass, the units or the supports of the model have to be checked before the anchor loads are used.</span></p>
-<p><span class="l-en fb">Response spectrum results have no sign, so the rows do not cancel out and this check does not work.<br>In that case, the check is made with the dead weight case, where the total of FZ must equal the weight.</span></p>
-<p><span class="l-en fb">Most of the tension comes from overturning, so the narrower side governs.<br>If the X spacing were 0.4 m instead of 0.6 m, FZ of the X direction would increase 1.5 times, from 1,962 N to 2,943 N.</span></p>
-<p><span class="l-en fb">SSE is exactly twice OBE here, but the tension becomes 2.65 times (1,503 N to 3,986 N), because the weight does not increase with the earthquake.<br>Therefore, the tension for SSE is calculated separately, not as twice the OBE result.</span></p>
+<p><span class="l-ja">Y 方向（間隔 0.8 m）と鉛直方向も同じ方法で計算します。<br>3方向は同時に最大にならないため、SRSS で組み合わせます。</span></p>
+<div class="exw"><table class="ext"><tr><th><span class="l-ja">OBE、アンカー 1 本 (N)</span></th><th><span class="l-ja">X 方向荷重</span></th><th><span class="l-ja">Y 方向荷重</span></th><th><span class="l-ja">Z 方向荷重</span></th><th>SRSS</th></tr><tr><td>FX</td><td>588.6</td><td>0.0</td><td>0.0</td><td>588.6</td></tr><tr><td>FY</td><td>0.0</td><td>588.6</td><td>0.0</td><td>588.6</td></tr><tr><td>FZ</td><td>1,962.0</td><td>1,471.5</td><td>392.4</td><td>2,483.7</td></tr></table></div>
+<div class="eqb"><div><i>V = √( FX² + FY² )</i></div><div><i>T = FZ − W / 4</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">V</i> : <span class="l-ja">アンカー 1 本のせん断力</span></div><div class="wv"><i class="ws">T</i> : <span class="l-ja">アンカー 1 本の引張力。アンカー 1 本が負担する自重（981 N）を差し引きます。</span></div><div class="wv"><i class="ws">W</i> : <span class="l-ja">自重、3,924 N</span></div></div></div>
+<h3 class="exh"><span class="l-ja">3. 結果</span></h3>
+<div class="exw"><table class="ext"><tr><th><span class="l-ja">アンカー 1 本 (N)</span></th><th>OBE</th><th>SSE</th></tr><tr><td><span class="l-ja">せん断力 V</span></td><td>832</td><td>1,665</td></tr><tr><td><span class="l-ja">地震による FZ</span></td><td>2,484</td><td>4,967</td></tr><tr><td><span class="l-ja">引張力 T（自重を差し引いた値）</span></td><td>1,503</td><td>3,986</td></tr></table></div>
+<h3 class="exh"><span class="l-ja">4. 結果の検討</span></h3>
+<p><span class="l-ja">まず、TOTAL 行を確認します。<br>FX の合計は −2,354.4 N で、加えた力と大きさが等しく、FZ の合計は 0 です。<br>合計が（質量 × 加速度）と一致しない場合は、アンカー荷重として使う前に、モデルの質量、単位、拘束条件を確認する必要があります。</span></p>
+<p><span class="l-ja">応答スペクトル解析の結果には符号がないため、各行が打ち消し合わず、この方法では確認できません。<br>この場合は自重解析の結果を使い、FZ の合計が自重と等しいことを確認します。</span></p>
+<p><span class="l-ja">引張力の大部分は転倒モーメントによるものなので、アンカー間隔の狭い方向が支配的になります。<br>X 方向の間隔が 0.6 m ではなく 0.4 m であれば、X 方向の FZ は 1,962 N から 2,943 N へと 1.5 倍になります。</span></p>
+<p><span class="l-ja">この例題の SSE は OBE のちょうど 2 倍ですが、自重は地震によって増えないため、引張力は 2.65 倍（1,503 N から 3,986 N）になります。<br>そのため、SSE の引張力は OBE の結果を 2 倍にするのではなく、別に計算します。</span></p>
 </section>
 </article>
 </div>
