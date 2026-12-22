@@ -31,7 +31,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+Arabic:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap">
 <!-- 모양: home/home.css(공통) + home/page.css(내부 페이지). 영어·한국어 글이 한 파일에 같이 있고 class l-en / l-ko 로 하나만 보입니다 -->
-<link rel="stylesheet" href="home/home.css?v=ebd3e762">
+<link rel="stylesheet" href="home/home.css?v=c172ddf4">
 <link rel="stylesheet" href="home/page.css?v=38ae5c60">
 <link rel="stylesheet" href="home/pdemo.css?v=a67b6542">
 <link rel="stylesheet" href="home/theme.css?v=4a5c96fa">
@@ -70,8 +70,8 @@
 <div class="grid one">
 <article>
 <section class="card sec" id="example">
-<h2><span class="l-ko">계산 예제: Modal 표의 숫자가 나오는 과정</span></h2>
-<p><span class="l-ko">이 프로그램이 만드는 표에는 모드별 고유진동수, Participation Factor, Ratio, Effective Mass가 들어갑니다.<br>2자유도 모델로 각 숫자를 직접 구해보겠습니다.</span></p>
+<h2><span class="l-ko">계산 예제: 2자유도 모델의 유효질량</span></h2>
+<p><span class="l-ko">이 프로그램이 만드는 표에는 모드별 고유진동수, Participation Factor, Ratio, Effective Mass가 들어갑니다.<br>이번 예제에서는 2자유도 모델을 대상으로 각 값을 계산합니다.</span></p>
 <h3 class="exh"><span class="l-ko">1. 주어진 값</span></h3>
 <div class="exw"><table class="ext"><tr><th><span class="l-ko">마디 (아래부터)</span></th><th><span class="l-ko">질량 (kg)</span></th><th><span class="l-ko">강성 (N/m)</span></th></tr><tr><td>1</td><td>240</td><td>1.2 × 10⁷</td></tr><tr><td>2</td><td>160</td><td>1.2 × 10⁷</td></tr><tr><td><span class="l-ko">합계</span></td><td>400</td><td></td></tr></table></div>
 <h3 class="exh"><span class="l-ko">2. 계산</span></h3>
@@ -83,12 +83,12 @@
 <h3 class="exh"><span class="l-ko">3. 결과</span></h3>
 <div class="exw"><table class="ext"><tr><th><span class="l-ko">모드</span></th><th>Frequency (Hz)</th><th>Partic. Factor</th><th>Ratio</th><th>Effective Mass (kg)</th><th><span class="l-ko">전체 질량 대비</span></th></tr><tr><td>1</td><td>25.16</td><td>19.596</td><td>1.000</td><td>384.0</td><td>0.960</td></tr><tr><td>2</td><td>61.64</td><td>−4.000</td><td>0.204</td><td>16.0</td><td>0.040</td></tr><tr><td><b><span class="l-ko">합계</span></b></td><td><b></b></td><td><b></b></td><td><b></b></td><td><b>400.0</b></td><td><b>1.000</b></td></tr></table></div>
 <div class="figs"><figure class="duo"><img src="images/ex_modal_1.svg" alt="Mode shapes and the effective mass of each mode." loading="lazy" width="330" height="384" style="flex:330 1 0"><img src="images/ex_modal_2.svg" alt="" loading="lazy" width="345" height="384" style="flex:345 1 0"><figcaption><span class="l-ko">Mode Shape와 모드별 Effective Mass입니다.</span></figcaption></figure></div>
-<h3 class="exh"><span class="l-ko">4. 결과 읽기</span></h3>
+<h3 class="exh"><span class="l-ko">4. 결과 검토</span></h3>
 <p><span class="l-ko">Ratio는 각 Participation Factor를 가장 큰 값으로 나눈 것입니다.<br>따라서 Ratio가 1.000인 모드가 지배 모드입니다.<br>프로그램은 이 모드를 찾아서 Effective Mass를 굵게 표시합니다.</span></p>
-<p><span class="l-ko">50 Hz까지만 모드를 추출하면 어떻게 될까요?<br>2차 모드(61.64 Hz)가 빠지지만, CUMULATIVE MASS FRACTION은 여전히 1.000으로 나옵니다.<br>추출한 모드만 가지고 계산한 비율이기 때문입니다.<br>RATIO EFF.MASS TO TOTAL MASS를 보면 0.960이므로, 4 %(16 kg)가 빠졌다는 것을 알 수 있습니다.<br>확인해야 하는 값은 이쪽입니다.</span></p>
-<p><span class="l-ko">빠진 16 kg은 바닥과 함께 움직이므로, 힘은 16 kg × ZPA로 구합니다.<br><a href="ko/APDL-Seismic-Analysis.html#example">APDL 내진해석 예제</a>의 FRS를 그대로 쓰면, 25.16 Hz의 S<sub>a</sub>는 OBE 0.4377 g, SSE 0.7295 g이고 ZPA는 각각 0.3 g, 0.5 g입니다.</span></p>
+<p><span class="l-ko">50 Hz까지만 모드를 추출하면 어떻게 될까요?<br>2차 모드(61.64 Hz)가 빠지지만, CUMULATIVE MASS FRACTION은 여전히 1.000으로 나옵니다.<br>추출한 모드만 가지고 계산한 비율이기 때문입니다.<br>RATIO EFF.MASS TO TOTAL MASS를 보면 0.960이므로, 4 %(16 kg)가 누락되었음을 알 수 있습니다.<br>따라서 누락된 질량은 이 값으로 확인합니다.</span></p>
+<p><span class="l-ko">누락된 16 kg은 바닥과 함께 움직이므로, 힘은 16 kg × ZPA로 구합니다.<br><a href="ko/APDL-Seismic-Analysis.html#example">APDL 내진해석 예제</a>의 FRS를 그대로 쓰면, 25.16 Hz의 S<sub>a</sub>는 OBE 0.4377 g, SSE 0.7295 g이고 ZPA는 각각 0.3 g, 0.5 g입니다.</span></p>
 <div class="exw"><table class="ext"><tr><th><span class="l-ko">밑단 전단력 (N)</span></th><th>OBE</th><th>SSE</th></tr><tr><td><span class="l-ko">1차 모드: 384 kg × S<sub>a</sub></span></td><td>1,649</td><td>2,748</td></tr><tr><td><span class="l-ko">Missing Mass: 16 kg × ZPA</span></td><td>47</td><td>78</td></tr></table></div>
-<p><span class="l-ko">이 예제에서는 더해지는 힘이 작지만, 단단한 부품이 많은 모델에서는 빠진 질량이 커질 수 있습니다.<br>유효질량이 작다고 해서 빼는 것이 아니라, Missing Mass로 더해 줍니다.</span></p>
+<p><span class="l-ko">이 예제에서는 더해지는 힘이 작지만, 강성이 큰 부품이 많은 모델에서는 누락되는 질량이 커질 수 있습니다.<br>따라서 유효질량이 작은 모드도 제외하지 않고 Missing Mass로 고려합니다.</span></p>
 </section>
 </article>
 </div>

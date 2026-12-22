@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+Arabic:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap">
 <!-- 홈 전용 모양: home/home.css. 영어·한국어 글이 한 파일에 같이 있고 class l-en / l-ko 로 하나만 보입니다 -->
-<link rel="stylesheet" href="home/home.css?v=ebd3e762">
+<link rel="stylesheet" href="home/home.css?v=c172ddf4">
 <link rel="stylesheet" href="home/theme.css?v=4a5c96fa">
 </head>
 <body>
@@ -108,6 +108,42 @@
     <div id="tl" class="list"></div>
   </div>
 </div>
+<!-- [홈 목록 시작] 이 사이는 메뉴와 각 페이지 소개글로 build.py 가 자동으로 채웁니다. 직접 고치지 마세요 -->
+<main class="hlist">
+<section><h2><span class="l-zh">背景知识</span></h2><div>
+<a href="zh/Seismic-Analysis.html"><img src="images/list/Seismic-Analysis.jpg" alt="" loading="lazy" width="560" height="350"><span class="tx"><b><span class="l-zh">抗震分析</span></b><span class="ds"><span class="l-zh">核电厂安全相关设备必须在设计基准地震（SSE）期间及之后保持结构完整性并执行其安全功能。这一点通过依据 IEEE Std 344（现为 IEC/IEEE 60980-344）进行的抗震鉴定来证明。</span></span></span></a>
+<a href="zh/Floor-Response-Spectrum.html"><img src="images/list/Floor-Response-Spectrum.jpg" alt="" loading="lazy" width="560" height="350"><span class="tx"><b><span class="l-zh">楼层反应谱</span></b><span class="ds"><span class="l-zh">核电厂中的设备并非直接受地面运动激励，而是受其安装楼层运动的激励。建筑物会对地震动进行滤波和放大，因此楼层反应谱（FRS）由建筑物的时程分析生成：将各楼层的绝对加速度施加于 0.5 Hz 至 50 Hz 的单自由度（SDOF）振子，其峰值响应构成原始谱。</span></span></span></a>
+</div></section>
+<section><h2><span class="l-zh">Spectrum 工具</span></h2><div>
+<a href="zh/Coherence.html"><img src="images/list/Coherence.jpg" alt="" loading="lazy" width="560" height="350"><span class="tx"><b><span class="l-zh">Coherence</span></b><span class="ds"><span class="l-zh">信号处理中用于分析两个信号或数据集之间相关性的统计工具。如果测量时间能够代表整个系统 (各态历经过程，ergodic process) 且系统是线性的， 则可用于估计两个信号之间的因果关系。</span></span></span></a>
+<a href="zh/SRS-Analysis-Transfer.html"><img src="images/list/SRS-Analysis-Transfer.jpg" alt="" loading="lazy" width="560" height="350"><span class="tx"><b><span class="l-zh">SRS Analysis Transfer</span></b><span class="ds"><span class="l-zh">一种在频域中分析承受冲击荷载的结构最大响应的方法。将结构假定为具有各阶固有频率的单自由度（SDOF）系统。</span></span></span></a>
+<a href="zh/FFT-Analyzer.html"><img src="images/list/FFT-Analyzer.jpg" alt="" loading="lazy" width="560" height="350"><span class="tx"><b><span class="l-zh">FFT Analyzer</span></b><span class="ds"><span class="l-zh">利用 FFT（快速傅里叶变换）将加速度时程转换到频域的工具。以 G 为单位绘制单边幅值谱，并自动找出主频率。</span></span></span></a>
+<a href="zh/RRS-Verification.html"><img src="images/list/RRS-Verification.jpg" alt="" loading="lazy" width="560" height="350"><span class="tx"><b><span class="l-zh">RRS Verification</span></b><span class="ds"><span class="l-zh">将鉴定试验的要求响应谱（RRS）叠加到楼层响应谱（FRS）图像上的工具。通过 OCR 读取 Direction 标注，自动查找绘图网格，并在双对数坐标轴上绘制 RRS。</span></span></span></a>
+</div></section>
+<section><h2><span class="l-zh">ANSYS 工具</span></h2><div>
+<a href="zh/Ansys-Scripts.html"><img src="images/list/Ansys-Scripts.jpg" alt="" loading="lazy" width="560" height="350"><span class="tx"><b><span class="l-zh">Ansys Scripts</span></b><span class="ds"><span class="l-zh">用于 hexa/rectangle 网格划分的 Imprint 可以降低有限元模型的计算量。但手动 Imprint 既繁琐又耗时。</span></span></span></a>
+<a href="zh/APDL-Seismic-Analysis.html"><img src="images/list/APDL-Seismic-Analysis.jpg" alt="" loading="lazy" width="560" height="350"><span class="tx"><b><span class="l-zh">APDL Seismic Analysis</span></b><span class="ds"><span class="l-zh">一款根据 Workbench 模型文件 (.dat) 生成设备抗震分析用 ANSYS APDL 输入文件的工具。它读取模型，只需少量设置即可编写模态分析和反应谱分析命令，并以 batch 模式运行 ANSYS。</span></span></span></a>
+<a href="zh/Extract-Nodal-Load.html"><img src="images/list/Extract-Nodal-Load.jpg" alt="" loading="lazy" width="560" height="350"><span class="tx"><b><span class="l-zh">Extract Nodal Load</span></b><span class="ds"><span class="l-zh">将 ANSYS APDL 分析的反力汇总到 Excel 的工具。读取 PRRSOL 文本输出，提取 TOTAL VALUES 行或所有节点行，并拆分 APDL 中粘连输出的数字。</span></span></span></a>
+<a href="zh/Modal-to-Word.html"><img src="images/list/Modal-to-Word.jpg" alt="" loading="lazy" width="560" height="350"><span class="tx"><b><span class="l-zh">Modal to Word</span></b><span class="ds"><span class="l-zh">将 ANSYS 模态参与系数输出转换为 Word 表格的工具。读取 X、Y、Z 块，找出各方向的控制模态，并保留所选模态。</span></span></span></a>
+</div></section>
+<section><h2><span class="l-zh">ANSYS 培训</span></h2><div>
+<a href="zh/ANSYS-Training-Week1.html"><img src="images/list/ANSYS-Training-Week1.jpg" alt="" loading="lazy" width="560" height="350"><span class="tx"><b><span class="l-zh">第 1 周：APDL 基础</span></b><span class="ds"><span class="l-zh">第 1 周用 APDL 命令创建几何、划分网格，并完成第一次分析。共有 9 个例题。</span></span></span></a>
+<a href="zh/ANSYS-Training-Week2.html"><img src="images/list/ANSYS-Training-Week2.jpg" alt="" loading="lazy" width="560" height="350"><span class="tx"><b><span class="l-zh">第2周 APDL 耦合与非线性</span></b><span class="ds"><span class="l-zh">第2周用 APDL 连接分别建立的模型，并求解热应力、塑性、接触和摩擦。共有 9 个例题。</span></span></span></a>
+<a href="zh/ANSYS-Training-Week3.html"><img src="images/list/ANSYS-Training-Week3.jpg" alt="" loading="lazy" width="560" height="350"><span class="tx"><b><span class="l-zh">第3周 APDL 大变形、接触与屈曲</span></b><span class="ds"><span class="l-zh">第3周用 APDL 求解变形很大、形状明显改变的问题，以及接触、螺栓反力、屈曲和橡胶。共有 9 个例题。</span></span></span></a>
+<a href="zh/ANSYS-Training-Week4.html"><img src="images/list/ANSYS-Training-Week4.jpg" alt="" loading="lazy" width="560" height="350"><span class="tx"><b><span class="l-zh">第4周 APDL 动力分析与楼层反应谱</span></b><span class="ds"><span class="l-zh">第4周用 APDL 求解随时间和频率振动的问题。从求固有频率的模态分析开始，依次学习共振、突加载荷、跌落、楼层反应谱和反应谱分析。</span></span></span></a>
+<a href="zh/ANSYS-Training-Week5.html"><img src="images/list/ANSYS-Training-Week5.jpg" alt="" loading="lazy" width="560" height="350"><span class="tx"><b><span class="l-zh">第5周 APDL 接管载荷与应力评定</span></b><span class="ds"><span class="l-zh">第5周用 APDL 学习把分析结果用于设计评定的过程。从管道求出接管载荷并加到储罐上，再把壁内应力分成各个成分，与限值比较。</span></span></span></a>
+<a href="zh/ANSYS-Training-Week6.html"><img src="images/list/ANSYS-Training-Week6.jpg" alt="" loading="lazy" width="560" height="350"><span class="tx"><b><span class="l-zh">第6周 Workbench 第一个项目、接触、模态分析</span></b><span class="ds"><span class="l-zh">从第6周开始，不再输入命令，而是在 Workbench 中点击画面来求解。先用一块板熟悉顺序：导入、网格、约束和载荷、求解、查看结果。</span></span></span></a>
+<a href="zh/ANSYS-Training-Week7.html"><img src="images/list/ANSYS-Training-Week7.jpg" alt="" loading="lazy" width="560" height="350"><span class="tx"><b><span class="l-zh">第7周 远程点、螺栓、关节、谐响应</span></b><span class="ds"><span class="l-zh">第7周讲解零件的连接方法和载荷的施加方法。依次使用代表孔的远程点、代替螺栓的梁、可以运动的关节，以及轴压在孔上的轴承载荷。</span></span></span></a>
+<a href="zh/ANSYS-Training-Week8.html"><img src="images/list/ANSYS-Training-Week8.jpg" alt="" loading="lazy" width="560" height="350"><span class="tx"><b><span class="l-zh">第8周 大变形、橡胶、响应谱、疲劳、热</span></b><span class="ds"><span class="l-zh">第8周讲解力与位移不成正比的问题，以及地震、疲劳和热。先依次求解弯曲很大的钢带、压入孔中的环、拉长到两倍的橡胶和旋转的叶片。</span></span></span></a>
+</div></section>
+<section><h2><span class="l-zh">计算工具</span></h2><div>
+<a href="zh/Weld-Moment-of-Inertia.html"><img src="images/list/Weld-Moment-of-Inertia.jpg" alt="" loading="lazy" width="560" height="350"><span class="tx"><b><span class="l-zh">焊缝惯性矩</span></b><span class="ds"><span class="l-zh">采用线法（Line Method）求角焊缝组惯性矩和截面模量的计算器。支持 2 线、3 面（C 形）和 4 面（周边围焊）布置，适用于连续焊缝或断续焊缝。</span></span></span></a>
+<a href="zh/AutoPlot-Excel-to-Word.html"><img src="images/list/AutoPlot-Excel-to-Word.jpg" alt="" loading="lazy" width="560" height="350"><span class="tx"><b><span class="l-zh">AutoPlot Excel to Word</span></b><span class="ds"><span class="l-zh">一款将 Excel 中的抗震分析结果转换为可直接用于报告的 Word 图表的工具。它读取时程和 IERS 工作表，按组叠加 RRS 和试验 IERS，并标注超限比。</span></span></span></a>
+<a href="zh/PyMathcad-Worksheet.html"><img src="images/list/PyMathcad-Worksheet.jpg" alt="" loading="lazy" width="560" height="350"><span class="tx"><b><span class="l-zh">PyMathcad Worksheet</span></b><span class="ds"><span class="l-zh">用 Python（PyQt5 和 pint）编写的 Mathcad Prime 风格计算书程序。数学区域可使用单位、用户函数、向量和 if 判定，输入时即时重新计算。</span></span></span></a>
+<a href="zh/Modern-Portfolio-Theory.html"><img src="images/list/Modern-Portfolio-Theory.jpg" alt="" loading="lazy" width="560" height="350"><span class="tx"><b><span class="l-zh">现代投资组合理论</span></b><span class="ds"><span class="l-zh">为什么要以 60:40 持有股票和债券？许多人投资股市以增加资产。</span></span></span></a>
+</div></section>
+</main>
+<!-- [홈 목록 끝] -->
 <footer class="foot"><span><span class="l-zh">© 2025 Lee Sunghyung · 上述试验是采用示例谱进行的仿真，并非真实试验记录。</span> · <a class="pp" href="zh/Privacy.html"><span class="l-zh">隐私政策</span></a></span><a href="mailto:mguklee0505@naver.com">mguklee0505@naver.com</a></footer>
 <script src="home/three.min.js?v=7a7802bf"></script>
 <script src="home/cabinet.js?v=bcbb72a0"></script><script src="home/frs_record.js?v=a87acc4d"></script><script src="home/lab.js?v=299c6557"></script>

@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+Arabic:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap">
 <!-- 홈 전용 모양: home/home.css. 영어·한국어 글이 한 파일에 같이 있고 class l-en / l-ko 로 하나만 보입니다 -->
-<link rel="stylesheet" href="home/home.css?v=ebd3e762">
+<link rel="stylesheet" href="home/home.css?v=c172ddf4">
 <link rel="stylesheet" href="home/theme.css?v=4a5c96fa">
 </head>
 <body>
@@ -108,6 +108,42 @@
     <div id="tl" class="list"></div>
   </div>
 </div>
+<!-- [홈 목록 시작] 이 사이는 메뉴와 각 페이지 소개글로 build.py 가 자동으로 채웁니다. 직접 고치지 마세요 -->
+<main class="hlist">
+<section><h2><span class="l-ja">背景理論</span></h2><div>
+<a href="ja/Seismic-Analysis.html"><img src="images/list/Seismic-Analysis.jpg" alt="" loading="lazy" width="560" height="350"><span class="tx"><b><span class="l-ja">耐震解析</span></b><span class="ds"><span class="l-ja">原子力発電所の安全関連機器は、設計基準地震（SSE）の最中および後においても、構造健全性を維持し、安全機能を果たさなければなりません。これは IEEE Std 344（現 IEC/IEEE 60980-344）に基づく耐震検証によって実証されます。</span></span></span></a>
+<a href="ja/Floor-Response-Spectrum.html"><img src="images/list/Floor-Response-Spectrum.jpg" alt="" loading="lazy" width="560" height="350"><span class="tx"><b><span class="l-ja">床応答スペクトル</span></b><span class="ds"><span class="l-ja">原子力発電所の機器は、地盤の揺れによって直接加振されるのではなく、設置されている床の揺れによって加振されます。建屋は地震動をフィルタリングし増幅するため、床応答スペクトル(FRS)は建屋の時刻歴解析から作成されます。</span></span></span></a>
+</div></section>
+<section><h2><span class="l-ja">スペクトルツール</span></h2><div>
+<a href="ja/Coherence.html"><img src="images/list/Coherence.jpg" alt="" loading="lazy" width="560" height="350"><span class="tx"><b><span class="l-ja">Coherence</span></b><span class="ds"><span class="l-ja">信号処理において、2つの信号またはデータセット間の相関を分析するために用いられる統計的ツールです。測定時間が系全体を代表し（エルゴード過程、Ergodic process）、系が線形であれば、 2つの信号間の因果関係の推定にも用いることができます。</span></span></span></a>
+<a href="ja/SRS-Analysis-Transfer.html"><img src="images/list/SRS-Analysis-Transfer.jpg" alt="" loading="lazy" width="560" height="350"><span class="tx"><b><span class="l-ja">SRS Analysis Transfer</span></b><span class="ds"><span class="l-ja">衝撃荷重を受ける構造物の最大応答を周波数領域で解析する手法です。構造物を、それぞれの固有振動数をもつ 1 自由度（SDOF）系と仮定します。</span></span></span></a>
+<a href="ja/FFT-Analyzer.html"><img src="images/list/FFT-Analyzer.jpg" alt="" loading="lazy" width="560" height="350"><span class="tx"><b><span class="l-ja">FFT Analyzer</span></b><span class="ds"><span class="l-ja">FFT(高速フーリエ変換)を用いて、加速度時刻歴を周波数領域に変換するツールです。片側振幅スペクトルを G 単位で描き、卓越周波数を自動で検出します。</span></span></span></a>
+<a href="ja/RRS-Verification.html"><img src="images/list/RRS-Verification.jpg" alt="" loading="lazy" width="560" height="350"><span class="tx"><b><span class="l-ja">RRS Verification</span></b><span class="ds"><span class="l-ja">検証試験の要求応答スペクトル（RRS）を、床応答スペクトル（FRS）のグラフ画像に重ねて描くツールです。Direction 表記を OCR で読み取り、プロットのグリッドを自動で検出して、両対数軸上に RRS を描きます。</span></span></span></a>
+</div></section>
+<section><h2><span class="l-ja">ANSYSツール</span></h2><div>
+<a href="ja/Ansys-Scripts.html"><img src="images/list/Ansys-Scripts.jpg" alt="" loading="lazy" width="560" height="350"><span class="tx"><b><span class="l-ja">Ansys Scripts</span></b><span class="ds"><span class="l-ja">Hexa/RectangleメッシュのためのImprintは、FEモデルの計算量を減らすために利用できます。しかし、手作業でのImprintは面倒で時間がかかります。</span></span></span></a>
+<a href="ja/APDL-Seismic-Analysis.html"><img src="images/list/APDL-Seismic-Analysis.jpg" alt="" loading="lazy" width="560" height="350"><span class="tx"><b><span class="l-ja">APDL Seismic Analysis</span></b><span class="ds"><span class="l-ja">Workbenchのモデルファイル（.dat）から、機器の耐震解析用のANSYS APDL入力を作成するツールです。モデルを読み込み、いくつかの設定からModal解析と応答スペクトル解析のコマンドを作成し、ANSYSをバッチモードで実行します。</span></span></span></a>
+<a href="ja/Extract-Nodal-Load.html"><img src="images/list/Extract-Nodal-Load.jpg" alt="" loading="lazy" width="560" height="350"><span class="tx"><b><span class="l-ja">Extract Nodal Load</span></b><span class="ds"><span class="l-ja">ANSYS APDL 解析の反力を Excel に整理するツールです。PRRSOL で出力したテキストを読み込み、TOTAL VALUES 行または全 Node 行を取り出し、連結して出力された APDL の数値も分離します。</span></span></span></a>
+<a href="ja/Modal-to-Word.html"><img src="images/list/Modal-to-Word.jpg" alt="" loading="lazy" width="560" height="350"><span class="tx"><b><span class="l-ja">Modal to Word</span></b><span class="ds"><span class="l-ja">ANSYS のモード刺激係数(Modal Participation Factor)出力を Word の表に変換するツールです。X, Y, Z の各ブロックを読み込み、方向ごとに支配モードを見つけ、選択したモードだけを残します。</span></span></span></a>
+</div></section>
+<section><h2><span class="l-ja">ANSYS 教育</span></h2><div>
+<a href="ja/ANSYS-Training-Week1.html"><img src="images/list/ANSYS-Training-Week1.jpg" alt="" loading="lazy" width="560" height="350"><span class="tx"><b><span class="l-ja">第 1 週：APDL の基礎</span></b><span class="ds"><span class="l-ja">第 1 週では、APDL コマンドで形状を作り、メッシュを分割し、最初の解析まで行います。例題は 9 個です。</span></span></span></a>
+<a href="ja/ANSYS-Training-Week2.html"><img src="images/list/ANSYS-Training-Week2.jpg" alt="" loading="lazy" width="560" height="350"><span class="tx"><b><span class="l-ja">第2週 APDL 連成・非線形</span></b><span class="ds"><span class="l-ja">第2週は、別々に作ったモデルをつなぐ方法と、熱応力、塑性、接触、摩擦を APDL で解きます。例題は 9 個です。</span></span></span></a>
+<a href="ja/ANSYS-Training-Week3.html"><img src="images/list/ANSYS-Training-Week3.jpg" alt="" loading="lazy" width="560" height="350"><span class="tx"><b><span class="l-ja">第3週 APDL 大変形・接触・座屈</span></b><span class="ds"><span class="l-ja">第3週は、変形が大きくて形が変わる問題と、接触、ボルト反力、座屈、ゴムを APDL で解きます。例題は 9 個です。</span></span></span></a>
+<a href="ja/ANSYS-Training-Week4.html"><img src="images/list/ANSYS-Training-Week4.jpg" alt="" loading="lazy" width="560" height="350"><span class="tx"><b><span class="l-ja">第4週 APDL 動解析・床応答スペクトル</span></b><span class="ds"><span class="l-ja">第4週は、時間や周波数によって揺れる問題を APDL で解きます。固有振動数を求めるモーダル解析から始めて、共振、急にかけた荷重、落下、床応答スペクトル、スペクトル解析へ進みます。</span></span></span></a>
+<a href="ja/ANSYS-Training-Week5.html"><img src="images/list/ANSYS-Training-Week5.jpg" alt="" loading="lazy" width="560" height="350"><span class="tx"><b><span class="l-ja">第5週 APDL ノズル荷重・応力評価</span></b><span class="ds"><span class="l-ja">第5週は、解析結果を設計評価に使う流れを APDL で解きます。配管からノズル荷重を求めてタンクにかけ、壁の応力を成分に分けて限界値と比べます。</span></span></span></a>
+<a href="ja/ANSYS-Training-Week6.html"><img src="images/list/ANSYS-Training-Week6.jpg" alt="" loading="lazy" width="560" height="350"><span class="tx"><b><span class="l-ja">第6週 Workbenchの最初のプロジェクト・接触・モード解析</span></b><span class="ds"><span class="l-ja">第6週からは、コマンドを入力する代わりに画面をクリックして解くWorkbenchを扱います。まず板1枚で、読み込み、メッシュ、拘束と荷重、求解、結果という順序を身につけます。</span></span></span></a>
+<a href="ja/ANSYS-Training-Week7.html"><img src="images/list/ANSYS-Training-Week7.jpg" alt="" loading="lazy" width="560" height="350"><span class="tx"><b><span class="l-ja">第7週 リモートポイント・ボルト・ジョイント・調和応答</span></b><span class="ds"><span class="l-ja">第7週では、部品のつなぎ方と荷重のかけ方を扱います。穴を代表するリモートポイント、ボルトの代わりになる梁、動くジョイント、軸が穴を押すベアリング荷重を順に使います。</span></span></span></a>
+<a href="ja/ANSYS-Training-Week8.html"><img src="images/list/ANSYS-Training-Week8.jpg" alt="" loading="lazy" width="560" height="350"><span class="tx"><b><span class="l-ja">第8週 大変形・ゴム・応答スペクトル・疲労・熱</span></b><span class="ds"><span class="l-ja">第8週では、力と変位が比例しない問題と、地震、疲労、熱を扱います。大きく曲がる帯、穴に押し込んだリング、2倍に伸ばしたゴム、回る翼を順に解きます。</span></span></span></a>
+</div></section>
+<section><h2><span class="l-ja">計算ツール</span></h2><div>
+<a href="ja/Weld-Moment-of-Inertia.html"><img src="images/list/Weld-Moment-of-Inertia.jpg" alt="" loading="lazy" width="560" height="350"><span class="tx"><b><span class="l-ja">溶接部の断面二次モーメント</span></b><span class="ds"><span class="l-ja">すみ肉溶接群の断面二次モーメントと断面係数を線材法（Line Method）で求める計算ツールです。2 線、3 面（C 字形）、4 面（全周）のパターンと、連続溶接・断続溶接に対応しています。</span></span></span></a>
+<a href="ja/AutoPlot-Excel-to-Word.html"><img src="images/list/AutoPlot-Excel-to-Word.jpg" alt="" loading="lazy" width="560" height="350"><span class="tx"><b><span class="l-ja">AutoPlot Excel to Word</span></b><span class="ds"><span class="l-ja">Excelにまとめた耐震解析結果を、報告書用のWordグラフに変換するツールです。時刻歴シートとIERSシートを読み込み、グループごとにRRSと試験IERSを重ねて描き、超過比を表示します。</span></span></span></a>
+<a href="ja/PyMathcad-Worksheet.html"><img src="images/list/PyMathcad-Worksheet.jpg" alt="" loading="lazy" width="560" height="350"><span class="tx"><b><span class="l-ja">PyMathcad Worksheet</span></b><span class="ds"><span class="l-ja">PyQt5 と pint を用いて Python で作成した、Mathcad Prime 形式の計算書プログラムです。Math 領域では単位、ユーザー関数、ベクトル、if 判定を使うことができ、入力と同時に再計算されます。</span></span></span></a>
+<a href="ja/Modern-Portfolio-Theory.html"><img src="images/list/Modern-Portfolio-Theory.jpg" alt="" loading="lazy" width="560" height="350"><span class="tx"><b><span class="l-ja">現代ポートフォリオ理論</span></b><span class="ds"><span class="l-ja">なぜ株式と債券を 60:40 で保有するのでしょうか?多くの人が資産を増やすために株式市場に投資しています。</span></span></span></a>
+</div></section>
+</main>
+<!-- [홈 목록 끝] -->
 <footer class="foot"><span><span class="l-ja">© 2025 Lee Sunghyung · 上記の試験は例示スペクトルを用いたシミュレーションであり、実際の試験記録ではありません。</span> · <a class="pp" href="ja/Privacy.html"><span class="l-ja">プライバシーポリシー</span></a></span><a href="mailto:mguklee0505@naver.com">mguklee0505@naver.com</a></footer>
 <script src="home/three.min.js?v=7a7802bf"></script>
 <script src="home/cabinet.js?v=bcbb72a0"></script><script src="home/frs_record.js?v=a87acc4d"></script><script src="home/lab.js?v=299c6557"></script>

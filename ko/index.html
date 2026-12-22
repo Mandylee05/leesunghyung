@@ -31,7 +31,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+Arabic:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap">
 <!-- 홈 전용 모양: home/home.css. 영어·한국어 글이 한 파일에 같이 있고 class l-en / l-ko 로 하나만 보입니다 -->
-<link rel="stylesheet" href="home/home.css?v=ebd3e762">
+<link rel="stylesheet" href="home/home.css?v=c172ddf4">
 <link rel="stylesheet" href="home/theme.css?v=4a5c96fa">
 </head>
 <body>
@@ -109,6 +109,42 @@
     <div id="tl" class="list"></div>
   </div>
 </div>
+<!-- [홈 목록 시작] 이 사이는 메뉴와 각 페이지 소개글로 build.py 가 자동으로 채웁니다. 직접 고치지 마세요 -->
+<main class="hlist">
+<section><h2><span class="l-ko">배경 이론</span></h2><div>
+<a href="ko/Seismic-Analysis.html"><img src="images/list/Seismic-Analysis.jpg" alt="" loading="lazy" width="560" height="350"><span class="tx"><b><span class="l-ko">내진해석</span></b><span class="ds"><span class="l-ko">원자력발전소의 안전성 관련 기기는 설계기준지진(SSE) 동안과 그 이후에도 구조 건전성을 유지하고 안전 기능을 수행해야 합니다. 이를 입증하는 것이 IEEE Std 344(현재 IEC/IEEE 60980-344)에 따른 내진검증(Seismic Qualification)입니다.</span></span></span></a>
+<a href="ko/Floor-Response-Spectrum.html"><img src="images/list/Floor-Response-Spectrum.jpg" alt="" loading="lazy" width="560" height="350"><span class="tx"><b><span class="l-ko">층응답스펙트럼(FRS)</span></b><span class="ds"><span class="l-ko">원자력발전소의 기기는 지반 운동을 직접 받는 것이 아니라, 설치된 층의 움직임을 받습니다. 건물이 지진을 걸러내고 증폭시키기 때문에, 층응답스펙트럼(FRS)은 건물의 시간이력해석 결과로 만듭니다.</span></span></span></a>
+</div></section>
+<section><h2><span class="l-ko">Spectrum 도구</span></h2><div>
+<a href="ko/Coherence.html"><img src="images/list/Coherence.jpg" alt="" loading="lazy" width="560" height="350"><span class="tx"><b><span class="l-ko">Coherence</span></b><span class="ds"><span class="l-ko">신호처리에서 두 신호(또는 데이터) 사이의 상관관계를 분석하는 통계적 도구입니다. 측정 시간이 전체 시스템을 대표하고(Ergodic Process) 시스템이 선형이라면, 두 신호 사이의 인과관계를 추정하는 데에도 쓸 수 있습니다.</span></span></span></a>
+<a href="ko/SRS-Analysis-Transfer.html"><img src="images/list/SRS-Analysis-Transfer.jpg" alt="" loading="lazy" width="560" height="350"><span class="tx"><b><span class="l-ko">SRS 분석</span></b><span class="ds"><span class="l-ko">충격 하중을 받는 구조물의 최대 응답을 주파수 영역에서 분석하는 방법입니다. 구조물을 각 고유진동수를 갖는 단자유도(SDOF) 시스템으로 가정합니다.</span></span></span></a>
+<a href="ko/FFT-Analyzer.html"><img src="images/list/FFT-Analyzer.jpg" alt="" loading="lazy" width="560" height="350"><span class="tx"><b><span class="l-ko">FFT 분석기</span></b><span class="ds"><span class="l-ko">가속도 시간이력을 FFT(Fast Fourier Transform)로 주파수 영역으로 바꿔주는 도구입니다. G 단위의 단측 Amplitude Spectrum을 그리고, 지배 주파수를 자동으로 찾아줍니다.</span></span></span></a>
+<a href="ko/RRS-Verification.html"><img src="images/list/RRS-Verification.jpg" alt="" loading="lazy" width="560" height="350"><span class="tx"><b><span class="l-ko">RRS 검증</span></b><span class="ds"><span class="l-ko">검증시험의 RRS(Required Response Spectrum)를 FRS(층응답스펙트럼) 그래프 이미지 위에 겹쳐 그리는 프로그램입니다. 그래프 하단의 Direction 표기를 OCR로 읽고, 그래프 격자를 자동으로 찾아서 Log-Log 축 위에 RRS를 그립니다.</span></span></span></a>
+</div></section>
+<section><h2><span class="l-ko">ANSYS 도구</span></h2><div>
+<a href="ko/Ansys-Scripts.html"><img src="images/list/Ansys-Scripts.jpg" alt="" loading="lazy" width="560" height="350"><span class="tx"><b><span class="l-ko">Ansys Scripts</span></b><span class="ds"><span class="l-ko">Hexa/Rectangle Mesh를 위한 Imprint는 FE 모델의 계산량을 줄이는 데에 쓸 수 있습니다. 하지만 Imprint를 수작업으로 하면 번거롭고 시간이 많이 걸립니다.</span></span></span></a>
+<a href="ko/APDL-Seismic-Analysis.html"><img src="images/list/APDL-Seismic-Analysis.jpg" alt="" loading="lazy" width="560" height="350"><span class="tx"><b><span class="l-ko">APDL 내진해석</span></b><span class="ds"><span class="l-ko">Workbench 모델 파일(.dat)로 기기 내진해석용 ANSYS APDL Input file을 만드는 프로그램입니다. 모델을 읽고 몇 가지 설정값만 넣으면 Modal 해석·Response Spectrum 해석 명령을 작성하고, ANSYS를 Batch 모드로 실행합니다.</span></span></span></a>
+<a href="ko/Extract-Nodal-Load.html"><img src="images/list/Extract-Nodal-Load.jpg" alt="" loading="lazy" width="560" height="350"><span class="tx"><b><span class="l-ko">Nodal Load 추출</span></b><span class="ds"><span class="l-ko">ANSYS APDL 해석의 반력을 Excel로 정리하는 프로그램입니다. PRRSOL 출력 텍스트에서 TOTAL VALUES 행이나 전체 Node 행을 읽고, 서로 붙어서 출력된 APDL 숫자도 분리합니다.</span></span></span></a>
+<a href="ko/Modal-to-Word.html"><img src="images/list/Modal-to-Word.jpg" alt="" loading="lazy" width="560" height="350"><span class="tx"><b><span class="l-ko">Modal 결과 Word 변환</span></b><span class="ds"><span class="l-ko">ANSYS의 Modal Participation Factor 출력을 Word 표로 바꿔주는 도구입니다. X, Y, Z 블록을 읽어서 방향마다 지배 모드를 찾고, 필요한 모드만 남깁니다.</span></span></span></a>
+</div></section>
+<section><h2><span class="l-ko">ANSYS 교육</span></h2><div>
+<a href="ko/ANSYS-Training-Week1.html"><img src="images/list/ANSYS-Training-Week1.jpg" alt="" loading="lazy" width="560" height="350"><span class="tx"><b><span class="l-ko">1주차 APDL 기초</span></b><span class="ds"><span class="l-ko">1주차에는 APDL 명령으로 형상을 만들고 Mesh를 나눈 뒤, 첫 해석까지 풀어 봅니다. 예제는 9개이고, 예제마다 개념도와 재생 화면을 먼저 본 뒤 코드를 작업 단계별로 묶어 설명합니다.</span></span></span></a>
+<a href="ko/ANSYS-Training-Week2.html"><img src="images/list/ANSYS-Training-Week2.jpg" alt="" loading="lazy" width="560" height="350"><span class="tx"><b><span class="l-ko">2주차 APDL 연성·비선형</span></b><span class="ds"><span class="l-ko">2주차에는 따로 만든 모델을 잇는 방법과 열응력, 소성, 접촉, 마찰을 APDL로 풀어 봅니다. 예제는 9개이고, 예제마다 개념도와 재생 화면을 먼저 본 뒤 코드를 작업 단계별로 묶어 설명합니다.</span></span></span></a>
+<a href="ko/ANSYS-Training-Week3.html"><img src="images/list/ANSYS-Training-Week3.jpg" alt="" loading="lazy" width="560" height="350"><span class="tx"><b><span class="l-ko">3주차 APDL 큰 변형·접촉·좌굴</span></b><span class="ds"><span class="l-ko">3주차에는 변형이 커서 모양이 바뀌는 문제와 접촉, 볼트 반력, 좌굴, 고무를 APDL로 풀어 봅니다. 예제는 9개이고, 예제마다 개념도와 재생 화면을 먼저 본 뒤 코드를 작업 단계별로 묶어 설명합니다.</span></span></span></a>
+<a href="ko/ANSYS-Training-Week4.html"><img src="images/list/ANSYS-Training-Week4.jpg" alt="" loading="lazy" width="560" height="350"><span class="tx"><b><span class="l-ko">4주차 APDL 동해석·층응답스펙트럼</span></b><span class="ds"><span class="l-ko">4주차에는 시간과 주파수에 따라 흔들리는 문제를 APDL로 풀어 봅니다. 고유진동수를 구하는 모달해석에서 시작해 공진, 갑자기 건 하중, 낙하, 층응답스펙트럼, 스펙트럼 해석까지 이어집니다.</span></span></span></a>
+<a href="ko/ANSYS-Training-Week5.html"><img src="images/list/ANSYS-Training-Week5.jpg" alt="" loading="lazy" width="560" height="350"><span class="tx"><b><span class="l-ko">5주차 APDL 노즐 하중·하중 조합·응력 평가</span></b><span class="ds"><span class="l-ko">5주차에는 해석 결과를 설계 평가에 쓰는 과정을 APDL로 풀어 봅니다. 배관에서 노즐 하중을 구해 탱크에 걸고, 벽의 응력을 성분으로 나눠 한계값과 비교합니다.</span></span></span></a>
+<a href="ko/ANSYS-Training-Week6.html"><img src="images/list/ANSYS-Training-Week6.jpg" alt="" loading="lazy" width="560" height="350"><span class="tx"><b><span class="l-ko">6주차 Workbench 첫 프로젝트·접촉·모달해석</span></b><span class="ds"><span class="l-ko">6주차부터는 명령어 대신 화면을 클릭해서 푸는 Workbench를 다룹니다. 판 하나를 불러와 Mesh, 구속·하중, 풀이, 결과까지 가는 순서를 먼저 익힙니다.</span></span></span></a>
+<a href="ko/ANSYS-Training-Week7.html"><img src="images/list/ANSYS-Training-Week7.jpg" alt="" loading="lazy" width="560" height="350"><span class="tx"><b><span class="l-ko">7주차 Remote Point·볼트·Joint·조화응답</span></b><span class="ds"><span class="l-ko">7주차에서는 부품을 잇는 방법과 하중을 거는 방법을 다룹니다. 구멍을 한 점으로 잡는 Remote Point, 볼트를 대신하는 Beam, 움직이는 Joint, 축이 누르는 Bearing Load를 차례로 씁니다.</span></span></span></a>
+<a href="ko/ANSYS-Training-Week8.html"><img src="images/list/ANSYS-Training-Week8.jpg" alt="" loading="lazy" width="560" height="350"><span class="tx"><b><span class="l-ko">8주차 큰 변형·고무·응답스펙트럼·피로·열</span></b><span class="ds"><span class="l-ko">8주차에서는 힘과 변위가 비례하지 않는 문제, 지진과 피로, 열을 다룹니다. 크게 휘는 띠, 억지로 끼운 링, 두 배로 늘린 고무, 도는 날개를 차례로 풉니다.</span></span></span></a>
+</div></section>
+<section><h2><span class="l-ko">계산 도구</span></h2><div>
+<a href="ko/Weld-Moment-of-Inertia.html"><img src="images/list/Weld-Moment-of-Inertia.jpg" alt="" loading="lazy" width="560" height="350"><span class="tx"><b><span class="l-ko">용접부 단면2차모멘트</span></b><span class="ds"><span class="l-ko">필릿 용접군의 단면2차모멘트와 단면계수를 선 방법(Line Method)으로 계산하는 프로그램입니다. 2줄, 3면(C자형), 4면(전둘레) 용접 형태와 연속·단속 용접을 모두 다룰 수 있습니다.</span></span></span></a>
+<a href="ko/AutoPlot-Excel-to-Word.html"><img src="images/list/AutoPlot-Excel-to-Word.jpg" alt="" loading="lazy" width="560" height="350"><span class="tx"><b><span class="l-ko">AutoPlot Excel→Word</span></b><span class="ds"><span class="l-ko">Excel에 정리한 내진해석 결과를 보고서용 Word 그래프로 만들어주는 프로그램입니다. 시간이력과 IERS 시트를 읽어서, 그룹마다 RRS와 시험 IERS를 겹쳐 그리고 초과 비율을 표시합니다.</span></span></span></a>
+<a href="ko/PyMathcad-Worksheet.html"><img src="images/list/PyMathcad-Worksheet.jpg" alt="" loading="lazy" width="560" height="350"><span class="tx"><b><span class="l-ko">PyMathcad Worksheet</span></b><span class="ds"><span class="l-ko">PyQt5와 pint로 만든, Mathcad Prime 방식의 Python 계산서 프로그램입니다. 수식 영역에서 단위, 사용자 함수, Vector, if 판정을 쓸 수 있고, 값을 입력하는 즉시 다시 계산됩니다.</span></span></span></a>
+<a href="ko/Modern-Portfolio-Theory.html"><img src="images/list/Modern-Portfolio-Theory.jpg" alt="" loading="lazy" width="560" height="350"><span class="tx"><b><span class="l-ko">현대 포트폴리오 이론</span></b><span class="ds"><span class="l-ko">왜 주식과 채권을 6:4로 보유해야 하나요? 많은 사람들이 자산증식을 위해 증권시장에서 투자를 합니다.</span></span></span></a>
+</div></section>
+</main>
+<!-- [홈 목록 끝] -->
 <footer class="foot"><span><span class="l-ko">© 2025 이성형 · 위 시험은 예제 스펙트럼으로 계산한 시뮬레이션이며, 실제 시험 기록이 아닙니다.</span> · <a class="pp" href="ko/Privacy.html"><span class="l-ko">개인정보처리방침</span></a></span><a href="mailto:mguklee0505@naver.com">mguklee0505@naver.com</a></footer>
 <script src="home/three.min.js?v=7a7802bf"></script>
 <script src="home/cabinet.js?v=bcbb72a0"></script><script src="home/frs_record.js?v=a87acc4d"></script><script src="home/lab.js?v=299c6557"></script>

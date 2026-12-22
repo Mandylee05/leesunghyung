@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+Arabic:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap">
 <!-- 모양: home/home.css(공통) + home/page.css(내부 페이지). 영어·한국어 글이 한 파일에 같이 있고 class l-en / l-ko 로 하나만 보입니다 -->
-<link rel="stylesheet" href="home/home.css?v=ebd3e762">
+<link rel="stylesheet" href="home/home.css?v=c172ddf4">
 <link rel="stylesheet" href="home/page.css?v=38ae5c60">
 <link rel="stylesheet" href="home/theme.css?v=4a5c96fa">
 </head>
@@ -68,11 +68,11 @@
 <section class="card sec" id="block-1"><div class="figs">
 <figure><img src="images/K-002.gif" alt="" loading="lazy" width="1068" height="716"></figure>
 <figure><img src="images/K-003.gif" alt="" loading="lazy" width="1068" height="716"></figure></div>
-<p><span class="l-zt">為了進行六面體／矩形網格（Mesh）劃分而使用 Imprint，可降低有限元素模型的計算負擔。<br><br>但手動 Imprint 既繁瑣又費時。<br><br>Smart Imprint 腳本以一鍵（One-Click）自動化此流程，解決了這個問題。</span></p></section></article></div>
+<p data-intro><span class="l-zt">為了進行六面體／矩形網格（Mesh）劃分而使用 Imprint，可降低有限元素模型的計算負擔。<br><br>但手動 Imprint 既繁瑣又費時。<br><br>Smart Imprint 腳本以一鍵（One-Click）自動化此流程，解決了這個問題。</span></p></section></article></div>
 <!-- [추가 설명 시작] -->
 <div class="grid one">
 <article>
-<section class="card sec" id="about-imprint"><h2><span class="l-en fb">What Imprint Is and Why It Is Used</span></h2>
+<section class="card sec" id="about-imprint"><h2><span class="l-en fb">Imprint</span></h2>
 <p><span class="l-en fb">Imprint is drawing lines on a face so that the face is divided into smaller faces.<br>The thickness and the outer shape do not change.<br>Only the lines that the mesh has to follow are added.</span></p>
 <p><span class="l-en fb">It is mostly used around bolt holes.<br>Next to a round hole, rectangular elements are easily distorted, and this is also where the load of the bolt is concentrated.<br>If a square is imprinted around the hole, the inside is divided into even rings that follow the hole, and the outside into a regular grid.</span></p>
 <p><span class="l-en fb">The lines of the square are extended to the nearby edges of the plate.<br>If the square is left floating in the middle of the face, the face around it is still irregular and the mesh does not become regular.</span></p>
@@ -81,8 +81,8 @@
 <div class="exw"><table class="ext"><tr><th><span class="l-en fb">Step</span></th><th><span class="l-en fb">By hand</span></th><th>Smart Imprint</th></tr><tr><td>1</td><td><span class="l-en fb">Set a sketch plane on the face</span></td><td><span class="l-en fb">Select the face</span></td></tr><tr><td>2</td><td><span class="l-en fb">Draw a square around each hole</span></td><td><span class="l-en fb">Press the button once</span></td></tr><tr><td>3</td><td><span class="l-en fb">Extend the lines to the nearby edges</span></td><td>—</td></tr><tr><td>4</td><td><span class="l-en fb">Project the lines on the face and divide it</span></td><td>—</td></tr><tr><td>5</td><td><span class="l-en fb">Repeat for every hole and every plate</span></td><td>—</td></tr></table></div>
 <p><span class="l-en fb">In the screen at the top of this page, one face is divided into 97 faces with one press of the button.</span></p>
 </section>
-<section class="card sec" id="example"><h2><span class="l-en fb">Worked Example: How Many Elements Are Saved</span></h2>
-<p><span class="l-en fb">Let us count the elements of the plate in the figure above.</span></p>
+<section class="card sec" id="example"><h2><span class="l-en fb">Worked Example: Number of Elements</span></h2>
+<p><span class="l-en fb">The number of elements is calculated for the plate in the figure above.</span></p>
 <h3 class="exh"><span class="l-en fb">1. Given values</span></h3>
 <div class="exw"><table class="ext"><tr><th><span class="l-en fb">Item</span></th><th><span class="l-en fb">Value</span></th></tr><tr><td><span class="l-en fb">Plate</span></td><td>200 × 100 mm</td></tr><tr><td><span class="l-en fb">Hole</span></td><td><span class="l-en fb">diameter 14 mm, at the center</span></td></tr><tr><td><span class="l-en fb">Imprinted square</span></td><td>40 × 40 mm</td></tr><tr><td><span class="l-en fb">Element size</span></td><td>10 mm</td></tr><tr><td><span class="l-en fb">Rings around the hole</span></td><td><span class="l-en fb">3 layers</span></td></tr></table></div>
 <h3 class="exh"><span class="l-en fb">2. Calculation</span></h3>
@@ -90,8 +90,8 @@
 <p><span class="l-en fb">The four sides of the square are divided into 4 each, so there are 16 elements around the hole.<br>At the edge of the hole, the element size becomes π × 14 / 16 = 2.75 mm.</span></p>
 <p><span class="l-en fb">What if the whole plate is meshed at 2.75 mm to get the same size at the hole?</span></p>
 <div class="eqb"><div><i><span class="l-en fb">(200 × 100 − π × 7²) / 2.75² ≈ 2,600</span></i></div></div>
-<h3 class="exh"><span class="l-en fb">3. Reading the result</span></h3>
-<p><span class="l-en fb">The element size at the hole is the same, but the number of elements is about 1/11.<br>In a cabinet with dozens of plates and hundreds of holes, this becomes a large difference in the analysis time.</span></p>
+<h3 class="exh"><span class="l-en fb">3. Review of the result</span></h3>
+<p><span class="l-en fb">The element size at the hole is the same, but the number of elements is about 1/11.<br>The more plates and holes a cabinet model has, the larger the difference in the number of elements and the analysis time.</span></p>
 <h3 class="exh"><span class="l-en fb">After using the script</span></h3>
 <p><span class="l-en fb">Look for long and narrow faces between two holes that are close to each other.<br>The mesh is distorted there.<br>Check that the lines meet the edges of the plate and do not stop just before them.<br>In Mechanical, apply Face Meshing to the squares and check the element quality around the holes.</span></p>
 <p><span class="l-en fb">An example of applying a load only to an imprinted face is on the <a href="zh-tw/ANSYS-Training-Week6.html#g3">ANSYS Training Week 6</a> page.</span></p>

@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+Arabic:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap">
 <!-- 모양: home/home.css(공통) + home/page.css(내부 페이지). 영어·한국어 글이 한 파일에 같이 있고 class l-en / l-ko 로 하나만 보입니다 -->
-<link rel="stylesheet" href="home/home.css?v=ebd3e762">
+<link rel="stylesheet" href="home/home.css?v=c172ddf4">
 <link rel="stylesheet" href="home/page.css?v=38ae5c60">
 <link rel="stylesheet" href="home/pdemo.css?v=a67b6542">
 <link rel="stylesheet" href="home/theme.css?v=4a5c96fa">
@@ -69,8 +69,8 @@
 <div class="grid one">
 <article>
 <section class="card sec" id="example">
-<h2><span class="l-en fb">Worked Example: Where the Numbers in the Modal Table Come From</span></h2>
-<p><span class="l-en fb">The table made by this program contains the frequency, participation factor, ratio and effective mass of each mode.<br>Let us calculate each of them by hand with a 2-DOF model.</span></p>
+<h2><span class="l-en fb">Worked Example: Effective Mass of a 2-DOF Model</span></h2>
+<p><span class="l-en fb">The table made by this program contains the frequency, participation factor, ratio and effective mass of each mode.<br>In this example, each of them is calculated with a 2-DOF model.</span></p>
 <h3 class="exh"><span class="l-en fb">1. Given values</span></h3>
 <div class="exw"><table class="ext"><tr><th><span class="l-en fb">Node (from the bottom)</span></th><th><span class="l-en fb">Mass (kg)</span></th><th><span class="l-en fb">Stiffness (N/m)</span></th></tr><tr><td>1</td><td>240</td><td>1.2 × 10⁷</td></tr><tr><td>2</td><td>160</td><td>1.2 × 10⁷</td></tr><tr><td><span class="l-en fb">Sum</span></td><td>400</td><td></td></tr></table></div>
 <h3 class="exh"><span class="l-en fb">2. Calculation</span></h3>
@@ -82,12 +82,12 @@
 <h3 class="exh"><span class="l-en fb">3. Result</span></h3>
 <div class="exw"><table class="ext"><tr><th><span class="l-en fb">Mode</span></th><th>Frequency (Hz)</th><th>Partic. Factor</th><th>Ratio</th><th>Effective Mass (kg)</th><th><span class="l-en fb">Ratio to total mass</span></th></tr><tr><td>1</td><td>25.16</td><td>19.596</td><td>1.000</td><td>384.0</td><td>0.960</td></tr><tr><td>2</td><td>61.64</td><td>−4.000</td><td>0.204</td><td>16.0</td><td>0.040</td></tr><tr><td><b><span class="l-en fb">Sum</span></b></td><td><b></b></td><td><b></b></td><td><b></b></td><td><b>400.0</b></td><td><b>1.000</b></td></tr></table></div>
 <div class="figs"><figure class="duo"><img src="images/ex_modal_1.svg" alt="Mode shapes and the effective mass of each mode." loading="lazy" width="330" height="384" style="flex:330 1 0"><img src="images/ex_modal_2.svg" alt="" loading="lazy" width="345" height="384" style="flex:345 1 0"><figcaption><span class="l-en fb">Mode shapes and the effective mass of each mode.</span></figcaption></figure></div>
-<h3 class="exh"><span class="l-en fb">4. Reading the result</span></h3>
+<h3 class="exh"><span class="l-en fb">4. Review of the result</span></h3>
 <p><span class="l-en fb">Ratio is each participation factor divided by the largest one, so the mode with 1.000 is the dominant mode.<br>The program finds this mode and makes its effective mass bold.</span></p>
-<p><span class="l-en fb">What happens if only the modes up to 50 Hz are extracted?<br>Mode 2 (61.64 Hz) is left out, but CUMULATIVE MASS FRACTION still shows 1.000, because it is calculated only with the extracted modes.<br>RATIO EFF.MASS TO TOTAL MASS shows 0.960, which tells us that 4 % (16 kg) is missing.<br>This is the value to check.</span></p>
+<p><span class="l-en fb">What happens if only the modes up to 50 Hz are extracted?<br>Mode 2 (61.64 Hz) is left out, but CUMULATIVE MASS FRACTION still shows 1.000, because it is calculated only with the extracted modes.<br>RATIO EFF.MASS TO TOTAL MASS shows 0.960, which means that 4 % (16 kg) is missing.<br>Therefore, the missing mass is checked with this value.</span></p>
 <p><span class="l-en fb">The missing 16 kg moves with the floor, so its force is 16 kg × ZPA.<br>With the FRS of the <a href="es/APDL-Seismic-Analysis.html#example">APDL Seismic Analysis example</a>, S<sub>a</sub> at 25.16 Hz is 0.4377 g for OBE and 0.7295 g for SSE, and the ZPA is 0.3 g and 0.5 g.</span></p>
 <div class="exw"><table class="ext"><tr><th><span class="l-en fb">Base shear (N)</span></th><th>OBE</th><th>SSE</th></tr><tr><td><span class="l-en fb">Mode 1: 384 kg × S<sub>a</sub></span></td><td>1,649</td><td>2,748</td></tr><tr><td><span class="l-en fb">Missing Mass: 16 kg × ZPA</span></td><td>47</td><td>78</td></tr></table></div>
-<p><span class="l-en fb">In this example the added force is small, but in a model with many stiff parts the missing mass can be large.<br>The mode is not dropped because its effective mass is small.<br>It is added as Missing Mass instead.</span></p>
+<p><span class="l-en fb">In this example the added force is small, but in a model with many stiff parts the missing mass can be large.<br>Therefore, modes with a small effective mass are also considered, as Missing Mass.</span></p>
 </section>
 </article>
 </div>

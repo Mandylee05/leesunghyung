@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+Arabic:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap">
 <!-- 홈 전용 모양: home/home.css. 영어·한국어 글이 한 파일에 같이 있고 class l-en / l-ko 로 하나만 보입니다 -->
-<link rel="stylesheet" href="home/home.css?v=ebd3e762">
+<link rel="stylesheet" href="home/home.css?v=c172ddf4">
 <link rel="stylesheet" href="home/theme.css?v=4a5c96fa">
 </head>
 <body>
@@ -108,6 +108,42 @@
     <div id="tl" class="list"></div>
   </div>
 </div>
+<!-- [홈 목록 시작] 이 사이는 메뉴와 각 페이지 소개글로 build.py 가 자동으로 채웁니다. 직접 고치지 마세요 -->
+<main class="hlist">
+<section><h2><span class="l-zt">背景理論</span></h2><div>
+<a href="zh-tw/Seismic-Analysis.html"><img src="images/list/Seismic-Analysis.jpg" alt="" loading="lazy" width="560" height="350"><span class="tx"><b><span class="l-zt">耐震分析</span></b><span class="ds"><span class="l-zt">核能電廠的安全相關設備必須在設計基準地震（SSE）期間及之後維持結構完整性，並執行其安全功能。這是依據 IEEE Std 344（現為 IEC/IEEE 60980-344）透過耐震驗證來證明。</span></span></span></a>
+<a href="zh-tw/Floor-Response-Spectrum.html"><img src="images/list/Floor-Response-Spectrum.jpg" alt="" loading="lazy" width="560" height="350"><span class="tx"><b><span class="l-zt">樓層反應譜</span></b><span class="ds"><span class="l-zt">核能電廠中的設備並非直接受到地表運動作用，而是受到其安裝樓層運動的作用。建築物會對地震進行濾波與放大，因此樓層反應譜（FRS）是由建築物的時間歷程分析產生：將各樓層的絕對加速度輸入 0.5 Hz 至 50 Hz 的單自由度（SDOF）振子，以各振子的最大反應構成原始反應譜。</span></span></span></a>
+</div></section>
+<section><h2><span class="l-zt">Spectrum 工具</span></h2><div>
+<a href="zh-tw/Coherence.html"><img src="images/list/Coherence.jpg" alt="" loading="lazy" width="560" height="350"><span class="tx"><b><span class="l-zt">Coherence</span></b><span class="ds"><span class="l-zt">一種在訊號處理中用於分析兩個訊號或資料集之間相關性的統計工具。若量測時間足以代表整個系統（遍歷過程，Ergodic）且系統為線性， 即可用來推估兩個訊號之間的因果關係。</span></span></span></a>
+<a href="zh-tw/SRS-Analysis-Transfer.html"><img src="images/list/SRS-Analysis-Transfer.jpg" alt="" loading="lazy" width="560" height="350"><span class="tx"><b><span class="l-zt">SRS Analysis Transfer</span></b><span class="ds"><span class="l-zt">一種在頻率域中分析結構承受衝擊載重時最大反應的方法。將結構依其各自然頻率假設為單自由度（SDOF）系統。</span></span></span></a>
+<a href="zh-tw/FFT-Analyzer.html"><img src="images/list/FFT-Analyzer.jpg" alt="" loading="lazy" width="560" height="350"><span class="tx"><b><span class="l-zt">FFT Analyzer</span></b><span class="ds"><span class="l-zt">利用 FFT（快速傅立葉轉換）將加速度時間歷程轉換到頻率域的工具。以 G 為單位繪製單邊振幅頻譜，並自動找出主控頻率。</span></span></span></a>
+<a href="zh-tw/RRS-Verification.html"><img src="images/list/RRS-Verification.jpg" alt="" loading="lazy" width="560" height="350"><span class="tx"><b><span class="l-zt">RRS Verification</span></b><span class="ds"><span class="l-zt">將驗證試驗的需求反應譜（RRS）疊繪於樓層反應譜（FRS）圖形影像上的工具。以 OCR 讀取 Direction 標籤，自動找出繪圖網格，並在雙對數座標軸上繪製 RRS。</span></span></span></a>
+</div></section>
+<section><h2><span class="l-zt">ANSYS 工具</span></h2><div>
+<a href="zh-tw/Ansys-Scripts.html"><img src="images/list/Ansys-Scripts.jpg" alt="" loading="lazy" width="560" height="350"><span class="tx"><b><span class="l-zt">Ansys Scripts</span></b><span class="ds"><span class="l-zt">為了進行六面體／矩形網格（Mesh）劃分而使用 Imprint，可降低有限元素模型的計算負擔。但手動 Imprint 既繁瑣又費時。</span></span></span></a>
+<a href="zh-tw/APDL-Seismic-Analysis.html"><img src="images/list/APDL-Seismic-Analysis.jpg" alt="" loading="lazy" width="560" height="350"><span class="tx"><b><span class="l-zt">APDL Seismic Analysis</span></b><span class="ds"><span class="l-zt">一款以 Workbench 模型檔（.dat）建立設備耐震分析用 ANSYS APDL Input file 的程式。讀取模型後，只需輸入幾項設定值，即可撰寫模態（Modal）分析與反應譜（Response Spectrum）分析指令，並以批次（Batch）模式執行 ANSYS。</span></span></span></a>
+<a href="zh-tw/Extract-Nodal-Load.html"><img src="images/list/Extract-Nodal-Load.jpg" alt="" loading="lazy" width="560" height="350"><span class="tx"><b><span class="l-zt">Extract Nodal Load</span></b><span class="ds"><span class="l-zt">一款將 ANSYS APDL 分析的反力彙整到 Excel 的程式。它讀取 PRRSOL 文字清單，擷取 TOTAL VALUES 列或所有節點列，並拆開黏在一起的 APDL 數字。</span></span></span></a>
+<a href="zh-tw/Modal-to-Word.html"><img src="images/list/Modal-to-Word.jpg" alt="" loading="lazy" width="560" height="350"><span class="tx"><b><span class="l-zt">Modal to Word</span></b><span class="ds"><span class="l-zt">將 ANSYS 模態參與因子輸出轉換為 Word 表格的工具。讀取 X、Y、Z 區塊，找出各方向的主控模態，並保留您選擇的模態。</span></span></span></a>
+</div></section>
+<section><h2><span class="l-zt">ANSYS 訓練</span></h2><div>
+<a href="zh-tw/ANSYS-Training-Week1.html"><img src="images/list/ANSYS-Training-Week1.jpg" alt="" loading="lazy" width="560" height="350"><span class="tx"><b><span class="l-zt">第 1 週：APDL 基礎</span></b><span class="ds"><span class="l-zt">第 1 週用 APDL 指令建立幾何、分割網格，並完成第一次分析。共有 9 個例題。</span></span></span></a>
+<a href="zh-tw/ANSYS-Training-Week2.html"><img src="images/list/ANSYS-Training-Week2.jpg" alt="" loading="lazy" width="560" height="350"><span class="tx"><b><span class="l-zt">第2週 APDL 耦合與非線性</span></b><span class="ds"><span class="l-zt">第2週用 APDL 連接分別建立的模型，並求解熱應力、塑性、接觸和摩擦。共有 9 個例題。</span></span></span></a>
+<a href="zh-tw/ANSYS-Training-Week3.html"><img src="images/list/ANSYS-Training-Week3.jpg" alt="" loading="lazy" width="560" height="350"><span class="tx"><b><span class="l-zt">第3週 APDL 大變形、接觸與挫屈</span></b><span class="ds"><span class="l-zt">第3週用 APDL 求解變形很大、形狀明顯改變的問題，以及接觸、螺栓反力、挫屈和橡膠。共有 9 個例題。</span></span></span></a>
+<a href="zh-tw/ANSYS-Training-Week4.html"><img src="images/list/ANSYS-Training-Week4.jpg" alt="" loading="lazy" width="560" height="350"><span class="tx"><b><span class="l-zt">第4週 APDL 動力分析與樓層反應譜</span></b><span class="ds"><span class="l-zt">第4週用 APDL 求解隨時間和頻率振動的問題。從求自然頻率的模態分析開始，依序學習共振、突加負載、落下、樓層反應譜和反應譜分析。</span></span></span></a>
+<a href="zh-tw/ANSYS-Training-Week5.html"><img src="images/list/ANSYS-Training-Week5.jpg" alt="" loading="lazy" width="560" height="350"><span class="tx"><b><span class="l-zt">第5週 APDL 接管負載與應力評估</span></b><span class="ds"><span class="l-zt">第5週用 APDL 學習把分析結果用於設計評估的過程。從管線求出接管負載並加到儲槽上，再把壁內應力分成各個成分，與限值比較。</span></span></span></a>
+<a href="zh-tw/ANSYS-Training-Week6.html"><img src="images/list/ANSYS-Training-Week6.jpg" alt="" loading="lazy" width="560" height="350"><span class="tx"><b><span class="l-zt">第6週 Workbench 第一個專案、接觸、模態分析</span></b><span class="ds"><span class="l-zt">從第6週開始，不再輸入指令，而是在 Workbench 中點選畫面來求解。先用一塊板熟悉順序：匯入、網格、拘束和負載、求解、查看結果。</span></span></span></a>
+<a href="zh-tw/ANSYS-Training-Week7.html"><img src="images/list/ANSYS-Training-Week7.jpg" alt="" loading="lazy" width="560" height="350"><span class="tx"><b><span class="l-zt">第7週 遠端點、螺栓、接頭、諧響應</span></b><span class="ds"><span class="l-zt">第7週講解零件的連接方法和負載的施加方法。依次使用代表孔的遠端點、代替螺栓的梁、可以運動的接頭，以及軸壓在孔上的軸承負載。</span></span></span></a>
+<a href="zh-tw/ANSYS-Training-Week8.html"><img src="images/list/ANSYS-Training-Week8.jpg" alt="" loading="lazy" width="560" height="350"><span class="tx"><b><span class="l-zt">第8週 大變形、橡膠、反應譜、疲勞、熱</span></b><span class="ds"><span class="l-zt">第8週講解力與位移不成正比的問題，以及地震、疲勞和熱。先依序求解彎曲很大的鋼帶、壓入孔中的環、拉長到兩倍的橡膠和旋轉的葉片。</span></span></span></a>
+</div></section>
+<section><h2><span class="l-zt">計算工具</span></h2><div>
+<a href="zh-tw/Weld-Moment-of-Inertia.html"><img src="images/list/Weld-Moment-of-Inertia.jpg" alt="" loading="lazy" width="560" height="350"><span class="tx"><b><span class="l-zt">銲道慣性矩</span></b><span class="ds"><span class="l-zt">以線法（Line Method）求填角銲銲道群慣性矩與斷面模數的計算工具。支援 2 線、3 邊（C 形）與 4 邊（全周）配置，以及連續銲或間斷銲。</span></span></span></a>
+<a href="zh-tw/AutoPlot-Excel-to-Word.html"><img src="images/list/AutoPlot-Excel-to-Word.jpg" alt="" loading="lazy" width="560" height="350"><span class="tx"><b><span class="l-zt">AutoPlot Excel to Word</span></b><span class="ds"><span class="l-zt">一款將 Excel 中的耐震分析結果轉換為可直接用於 Word 報告之圖表的程式。它讀取時間歷程與 IERS 工作表，依群組將 RRS 與試驗 IERS 疊加繪製，並標示超越比。</span></span></span></a>
+<a href="zh-tw/PyMathcad-Worksheet.html"><img src="images/list/PyMathcad-Worksheet.jpg" alt="" loading="lazy" width="560" height="350"><span class="tx"><b><span class="l-zt">PyMathcad Worksheet</span></b><span class="ds"><span class="l-zt">以 Python 搭配 PyQt5 與 pint 撰寫的 Mathcad Prime 風格計算表。數學區塊可帶單位、使用者函數、向量與 if 檢核，並在輸入時即時重新計算。</span></span></span></a>
+<a href="zh-tw/Modern-Portfolio-Theory.html"><img src="images/list/Modern-Portfolio-Theory.jpg" alt="" loading="lazy" width="560" height="350"><span class="tx"><b><span class="l-zt">現代投資組合理論</span></b><span class="ds"><span class="l-zt">為什麼要以 60:40 持有股票和債券？許多人投資股市以增加資產。</span></span></span></a>
+</div></section>
+</main>
+<!-- [홈 목록 끝] -->
 <footer class="foot"><span><span class="l-zt">© 2025 Lee Sunghyung · 上方試驗為使用範例反應譜的模擬，並非實際試驗紀錄。</span> · <a class="pp" href="zh-tw/Privacy.html"><span class="l-zt">隱私權政策</span></a></span><a href="mailto:mguklee0505@naver.com">mguklee0505@naver.com</a></footer>
 <script src="home/three.min.js?v=7a7802bf"></script>
 <script src="home/cabinet.js?v=bcbb72a0"></script><script src="home/frs_record.js?v=a87acc4d"></script><script src="home/lab.js?v=299c6557"></script>

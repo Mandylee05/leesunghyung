@@ -31,7 +31,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+Arabic:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap">
 <!-- 모양: home/home.css(공통) + home/page.css(내부 페이지). 영어·한국어 글이 한 파일에 같이 있고 class l-en / l-ko 로 하나만 보입니다 -->
-<link rel="stylesheet" href="home/home.css?v=ebd3e762">
+<link rel="stylesheet" href="home/home.css?v=c172ddf4">
 <link rel="stylesheet" href="home/page.css?v=38ae5c60">
 <link rel="stylesheet" href="home/pdemo.css?v=a67b6542">
 <link rel="stylesheet" href="home/theme.css?v=4a5c96fa">
@@ -70,8 +70,8 @@
 <div class="grid one">
 <article>
 <section class="card sec" id="example">
-<h2><span class="l-ko">계산 예제: 꺾이는 점 사이에서 RRS 확인하기</span></h2>
-<p><span class="l-ko">RRS는 모든 진동수에서 FRS보다 낮으면 안 됩니다.<br>RRS의 꺾이는 점만 비교하면 무엇을 놓칠 수 있는지, RRS 두 개로 확인해보겠습니다.</span></p>
+<h2><span class="l-ko">계산 예제: 꺾이는 점 사이의 RRS 확인</span></h2>
+<p><span class="l-ko">RRS는 모든 진동수에서 FRS보다 낮으면 안 됩니다.<br>만일 RRS의 꺾이는 점에서만 FRS와 비교하면 어떻게 될까요?<br>RRS 2개를 대상으로 확인해보겠습니다.</span></p>
 <h3 class="exh"><span class="l-ko">1. 주어진 값</span></h3>
 <p><span class="l-ko">FRS는 SSE, Damping 3 %입니다.<br>두 RRS는 두 번째 꺾이는 점(3.5 Hz와 5 Hz)만 다릅니다.</span></p>
 <div class="exw"><table class="ext"><tr><th><span class="l-ko">곡선</span></th><th><span class="l-ko">점 1</span></th><th><span class="l-ko">점 2</span></th><th><span class="l-ko">점 3</span></th><th><span class="l-ko">점 4</span></th><th><span class="l-ko">점 5</span></th></tr><tr><td>FRS</td><td>0.5 Hz<br>0.10 g</td><td>4 Hz<br>1.50 g</td><td>15 Hz<br>1.50 g</td><td>33 Hz<br>0.50 g</td><td>50 Hz<br>0.50 g</td></tr><tr><td>RRS‑1</td><td>0.5 Hz<br>0.12 g</td><td>3.5 Hz<br>1.80 g</td><td>17 Hz<br>1.80 g</td><td>33 Hz<br>0.60 g</td><td>50 Hz<br>0.60 g</td></tr><tr><td>RRS‑2</td><td>0.5 Hz<br>0.12 g</td><td>5 Hz<br>1.80 g</td><td>17 Hz<br>1.80 g</td><td>33 Hz<br>0.60 g</td><td>50 Hz<br>0.60 g</td></tr></table></div>
@@ -84,10 +84,10 @@
 <p><span class="l-ko">같은 계산을 FRS와 두 RRS의 모든 꺾이는 점에서 반복합니다.</span></p>
 <div class="exw"><table class="ext"><tr><th><span class="l-ko">진동수 (Hz)</span></th><th>FRS (g)</th><th>RRS-1 (g)</th><th>RRS-1 / FRS</th><th>RRS-2 (g)</th><th>RRS-2 / FRS</th></tr><tr><td>0.5</td><td>0.10</td><td>0.12</td><td>1.20</td><td>0.12</td><td>1.20</td></tr><tr><td>3.5</td><td>1.26</td><td>1.80</td><td>1.43</td><td>1.18</td><td><b>0.94 (N.G)</b></td></tr><tr><td>4</td><td>1.50</td><td>1.80</td><td>1.20</td><td>1.38</td><td><b>0.92 (N.G)</b></td></tr><tr><td>5</td><td>1.50</td><td>1.80</td><td>1.20</td><td>1.80</td><td>1.20</td></tr><tr><td>15</td><td>1.50</td><td>1.80</td><td>1.20</td><td>1.80</td><td>1.20</td></tr><tr><td>17</td><td>1.26</td><td>1.80</td><td>1.43</td><td>1.80</td><td>1.43</td></tr><tr><td>33</td><td>0.50</td><td>0.60</td><td>1.20</td><td>0.60</td><td>1.20</td></tr><tr><td>50</td><td>0.50</td><td>0.60</td><td>1.20</td><td>0.60</td><td>1.20</td></tr></table></div>
 <div class="figs"><figure><picture><source media="(max-width:700px)" srcset="images/ex_rrs_m.svg" width="430" height="640"><img src="images/ex_rrs.svg" alt="RRS-2 is below the FRS in the shaded range." loading="lazy" width="820" height="420"></picture><figcaption><span class="l-ko">색칠한 구간에서 RRS-2가 FRS보다 낮습니다.</span></figcaption></figure></div>
-<h3 class="exh"><span class="l-ko">4. 결과 읽기</span></h3>
-<p><span class="l-ko">RRS-2를 자기 꺾이는 점(0.5, 5, 17, 33, 50 Hz)에서만 확인하면 모두 1.2배 이상이어서 문제가 없어 보입니다.<br>하지만 4 Hz에서는 FRS의 0.92배밖에 되지 않고, 2.1~4.3 Hz 구간이 모두 FRS보다 낮습니다.<br>꺾이는 점 하나를 3.5 Hz에서 5 Hz로 옮긴 것만으로 생긴 차이입니다.</span></p>
+<h3 class="exh"><span class="l-ko">4. 결과 검토</span></h3>
+<p><span class="l-ko">RRS-2를 자기 꺾이는 점(0.5, 5, 17, 33, 50 Hz)에서만 확인하면 모두 1.2배 이상이어서 문제가 없어 보입니다.<br>하지만 4 Hz에서는 FRS의 0.92배밖에 되지 않고, 2.1~4.3 Hz 구간이 모두 FRS보다 낮습니다.<br>두 RRS는 두 번째 꺾이는 점의 진동수(3.5 Hz, 5 Hz)만 다릅니다.</span></p>
 <p><span class="l-ko">두 곡선 모두 Log-Log 축에서 직선이므로, 비율이 가장 작은 곳은 항상 둘 중 한 곡선의 꺾이는 점입니다.<br>즉, FRS와 RRS의 꺾이는 점을 모두 확인하면 가장 낮은 비율을 찾을 수 있습니다.</span></p>
-<p><span class="l-ko">RRS-1은 전체 구간에서 FRS의 1.20~1.43배이므로 사용할 수 있습니다.<br>그렇다고 RRS를 무작정 높이면 기기를 필요 이상으로 가혹하게 시험하게 됩니다.<br>따라서 가장 작은 비율과 함께 가장 큰 비율도 확인하는 것이 좋습니다.</span></p>
+<p><span class="l-ko">RRS-1은 전체 구간에서 FRS의 1.20~1.43배이므로 사용할 수 있습니다.<br>다만 RRS를 필요 이상으로 높이면 기기에 과도한 하중이 가해집니다.<br>따라서 RRS / FRS의 최소값과 최대값을 모두 확인합니다.</span></p>
 </section>
 </article>
 </div>

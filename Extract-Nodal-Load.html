@@ -31,7 +31,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+Arabic:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap">
 <!-- 모양: home/home.css(공통) + home/page.css(내부 페이지). 영어·한국어 글이 한 파일에 같이 있고 class l-en / l-ko 로 하나만 보입니다 -->
-<link rel="stylesheet" href="home/home.css?v=ebd3e762">
+<link rel="stylesheet" href="home/home.css?v=c172ddf4">
 <link rel="stylesheet" href="home/page.css?v=38ae5c60">
 <link rel="stylesheet" href="home/pdemo.css?v=a67b6542">
 <link rel="stylesheet" href="home/theme.css?v=4a5c96fa">
@@ -70,8 +70,8 @@
 <div class="grid one">
 <article>
 <section class="card sec" id="example">
-<h2><span class="l-en">Worked Example: From Reactions to Anchor Loads</span><span class="l-ko">계산 예제: 반력에서 앵커 하중까지</span></h2>
-<p><span class="l-en">The reactions extracted from ANSYS become the loads on the anchors.<br>With a box small enough to calculate by hand, let us see how the FX, FY, FZ values are checked and combined.</span><span class="l-ko">ANSYS에서 추출한 반력은 앵커에 걸리는 하중이 됩니다.<br>손으로 계산할 수 있는 간단한 상자로, FX, FY, FZ 값을 어떻게 확인하고 조합하는지 살펴보겠습니다.</span></p>
+<h2><span class="l-en">Worked Example: Reactions and Anchor Loads</span><span class="l-ko">계산 예제: 반력과 앵커 하중</span></h2>
+<p><span class="l-en">The reactions extracted from ANSYS become the loads on the anchors.<br>In this example, the reactions of equipment fixed with four anchors are obtained, and the shear and tension of an anchor are calculated.</span><span class="l-ko">ANSYS에서 추출한 반력은 앵커에 걸리는 하중이 됩니다.<br>이번 예제에서는 앵커 4개로 고정된 기기를 대상으로 반력을 구하고, 앵커의 전단력과 인장력을 계산합니다.</span></p>
 <h3 class="exh"><span class="l-en">1. Given values</span><span class="l-ko">1. 주어진 값</span></h3>
 <div class="exw"><table class="ext"><tr><th><span class="l-en">Item</span><span class="l-ko">항목</span></th><th><span class="l-en">Value</span><span class="l-ko">값</span></th></tr><tr><td><span class="l-en">Mass</span><span class="l-ko">질량</span></td><td>400 kg (W = 3,924 N)</td></tr><tr><td><span class="l-en">Height of the CG</span><span class="l-ko">무게중심 높이</span></td><td>h = 1.0 m</td></tr><tr><td><span class="l-en">Anchor spacing</span><span class="l-ko">앵커 간격</span></td><td>X 0.6 m, Y 0.8 m</td></tr><tr><td>OBE</td><td><span class="l-en">horizontal 0.6 g, vertical 0.4 g</span><span class="l-ko">수평 0.6 g, 수직 0.4 g</span></td></tr><tr><td>SSE</td><td><span class="l-en">horizontal 1.2 g, vertical 0.8 g</span><span class="l-ko">수평 1.2 g, 수직 0.8 g</span></td></tr></table></div>
 <p><span class="l-en">The load is applied at the CG as an equivalent static load, one direction at a time.</span><span class="l-ko">하중은 등가정적 하중으로 무게중심에 한 방향씩 줍니다.</span></p>
@@ -86,11 +86,11 @@
 <div class="eqb"><div><i>V = √( FX² + FY² )</i></div><div><i>T = FZ − W / 4</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">V</i> : <span class="l-en">shear force of one anchor</span><span class="l-ko">앵커 1개의 전단력</span></div><div class="wv"><i class="ws">T</i> : <span class="l-en">tension of one anchor. The weight shared by one anchor (981 N) is subtracted.</span><span class="l-ko">앵커 1개의 인장력. 앵커 1개가 나누어 받는 자중(981 N)을 뺍니다.</span></div><div class="wv"><i class="ws">W</i> : <span class="l-en">weight, 3,924 N</span><span class="l-ko">자중, 3,924 N</span></div></div></div>
 <h3 class="exh"><span class="l-en">3. Result</span><span class="l-ko">3. 결과</span></h3>
 <div class="exw"><table class="ext"><tr><th><span class="l-en">One anchor (N)</span><span class="l-ko">앵커 1개 (N)</span></th><th>OBE</th><th>SSE</th></tr><tr><td><span class="l-en">Shear force V</span><span class="l-ko">전단력 V</span></td><td>832</td><td>1,665</td></tr><tr><td><span class="l-en">FZ by the earthquake</span><span class="l-ko">지진에 의한 FZ</span></td><td>2,484</td><td>4,967</td></tr><tr><td><span class="l-en">Tension T (after subtracting the weight)</span><span class="l-ko">인장력 T (자중을 뺀 값)</span></td><td>1,503</td><td>3,986</td></tr></table></div>
-<h3 class="exh"><span class="l-en">4. Reading the result</span><span class="l-ko">4. 결과 읽기</span></h3>
+<h3 class="exh"><span class="l-en">4. Review of the result</span><span class="l-ko">4. 결과 검토</span></h3>
 <p><span class="l-en">First, look at the TOTAL row.<br>The total of FX is −2,354.4 N, equal in size to the applied force, and the total of FZ is 0.<br>If the total does not match (mass × acceleration), the mass, the units or the supports of the model have to be checked before the anchor loads are used.</span><span class="l-ko">우선, TOTAL 행을 확인합니다.<br>FX의 합계는 −2,354.4 N으로 가한 힘과 크기가 같고, FZ의 합계는 0입니다.<br>합계가 (질량 × 가속도)와 맞지 않으면, 앵커 하중으로 쓰기 전에 모델의 질량, 단위, 구속 조건부터 확인해야 합니다.</span></p>
-<p><span class="l-en">Response spectrum results have no sign, so the rows do not cancel out and this check does not work.<br>In that case, the check is made with the dead weight case, where the total of FZ must equal the weight.</span><span class="l-ko">Response Spectrum 해석 결과에는 부호가 없기 때문에, 값이 서로 지워지지 않아서 이 방법으로 확인할 수 없습니다.<br>이때는 자중 해석 결과에서 FZ의 합계가 자중과 같은지를 확인합니다.</span></p>
+<p><span class="l-en">Response spectrum results have no sign, so the rows do not cancel out and this check does not work.<br>In that case, the check is made with the dead weight case, where the total of FZ must equal the weight.</span><span class="l-ko">Response Spectrum 해석 결과에는 부호가 없기 때문에, 합계가 상쇄되지 않아 이 방법으로 확인할 수 없습니다.<br>이때는 자중 해석 결과에서 FZ의 합계가 자중과 같은지를 확인합니다.</span></p>
 <p><span class="l-en">Most of the tension comes from overturning, so the narrower side governs.<br>If the X spacing were 0.4 m instead of 0.6 m, FZ of the X direction would increase 1.5 times, from 1,962 N to 2,943 N.</span><span class="l-ko">인장력은 대부분 전도 모멘트에서 나오므로, 앵커 간격이 좁은 방향이 지배합니다.<br>X 방향 간격이 0.6 m가 아니라 0.4 m라면, X 방향의 FZ는 1,962 N에서 2,943 N으로 1.5배가 됩니다.</span></p>
-<p><span class="l-en">SSE is exactly twice OBE here, but the tension becomes 2.65 times (1,503 N to 3,986 N), because the weight does not increase with the earthquake.<br>So the tension for SSE cannot be obtained by simply doubling the OBE value.</span><span class="l-ko">이 예제에서 SSE는 OBE의 정확히 2배이지만, 인장력은 1,503 N에서 3,986 N으로 2.65배가 됩니다.<br>지진이 커져도 자중은 그대로이기 때문입니다.<br>따라서 SSE의 인장력은 OBE 값을 단순히 2배 해서 구하면 안 됩니다.</span></p>
+<p><span class="l-en">SSE is exactly twice OBE here, but the tension becomes 2.65 times (1,503 N to 3,986 N), because the weight does not increase with the earthquake.<br>Therefore, the tension for SSE is calculated separately, not as twice the OBE result.</span><span class="l-ko">이 예제에서 SSE는 OBE의 정확히 2배이지만, 인장력은 1,503 N에서 3,986 N으로 2.65배가 됩니다.<br>지진하중은 2배가 되지만 자중은 변하지 않기 때문입니다.<br>따라서 SSE의 인장력은 OBE 결과의 2배로 구하지 않고 따로 계산합니다.</span></p>
 </section>
 </article>
 </div>

@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+Arabic:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap">
 <!-- 모양: home/home.css(공통) + home/page.css(내부 페이지). 영어·한국어 글이 한 파일에 같이 있고 class l-en / l-ko 로 하나만 보입니다 -->
-<link rel="stylesheet" href="home/home.css?v=ebd3e762">
+<link rel="stylesheet" href="home/home.css?v=c172ddf4">
 <link rel="stylesheet" href="home/page.css?v=38ae5c60">
 <link rel="stylesheet" href="home/pdemo.css?v=a67b6542">
 <link rel="stylesheet" href="home/theme.css?v=4a5c96fa">
@@ -77,7 +77,7 @@
 <article>
 <section class="card sec" id="example">
 <h2><span class="l-en fb">Worked Example: SRS of a 20 Hz Sine</span></h2>
-<p><span class="l-en fb">An SRS is the curve of the maximum response of many SDOF systems, each with a different natural frequency, standing on the same floor.<br>Let us calculate three points of the curve by hand, using a sine vibration that has a simple solution.</span></p>
+<p><span class="l-en fb">An SRS is the curve of the maximum response of many SDOF systems, each with a different natural frequency, standing on the same floor.<br>In this example, three points of the curve are calculated for a sine vibration.</span></p>
 <h3 class="exh"><span class="l-en fb">1. Given values</span></h3>
 <div class="exw"><table class="ext"><tr><th><span class="l-en fb">Item</span></th><th><span class="l-en fb">Value</span></th></tr><tr><td><span class="l-en fb">Floor motion</span></td><td>Sine 20 Hz, 0.10 g, 2 s</td></tr><tr><td><span class="l-en fb">Damping ratio ζ</span></td><td>3 %</td></tr><tr><td><span class="l-en fb">Natural frequencies of the SDOFs</span></td><td>10, 20, 50 Hz</td></tr></table></div>
 <h3 class="exh"><span class="l-en fb">2. Calculation</span></h3>
@@ -90,7 +90,7 @@
 <p><span class="l-en fb">The same sine was entered into the Web App above with damping 3 % and 1/6 octave.<br>(The point closest to 10 Hz in the 1/6 octave spacing is 10.08 Hz.)</span></p>
 <div class="exw"><table class="ext"><tr><th>f<sub>n</sub> (Hz)</th><th><span class="l-en fb">By hand (g)</span></th><th>Web App SRS (g)</th></tr><tr><td>10</td><td>0.034</td><td>0.084</td></tr><tr><td>20</td><td>1.670</td><td>1.660</td></tr><tr><td>50</td><td>0.119</td><td>0.155</td></tr></table></div>
 <div class="figs"><figure><picture><source media="(max-width:700px)" srcset="images/ex_srs_m.svg" width="430" height="400"><img src="images/ex_srs.svg" alt="SRS of the 20 Hz sine and the values calculated by hand." loading="lazy" width="820" height="400"></picture><figcaption><span class="l-en fb">SRS of the 20 Hz sine and the values calculated by hand.</span></figcaption></figure></div>
-<h3 class="exh"><span class="l-en fb">4. Reading the result</span></h3>
+<h3 class="exh"><span class="l-en fb">4. Review of the result</span></h3>
 <p><span class="l-en fb">The SDOF whose natural frequency equals the input frequency (20 Hz) resonates and reaches 1.67 g, about 17 times the floor.<br>At resonance the factor is close to 1 / (2ζ), so it is about 17 at 3 % damping and 25 at 2 % damping.<br>This is why spectra should be compared only when their damping ratios are the same.</span></p>
 <p><span class="l-en fb">The 50 Hz SDOF is stiff compared with the input, so it moves almost together with the floor.<br>As the natural frequency goes up, the value approaches the maximum floor acceleration of 0.10 g.<br>This value is called the ZPA (Zero Period Acceleration).</span></p>
 <p><span class="l-en fb">At 10 Hz and 50 Hz, the SRS is larger than the hand calculation.<br>The SRS takes the maximum of the whole time history, and at the moment the vibration starts, the SDOF also shakes at its own natural frequency.<br>For a short and irregular motion such as an earthquake, this part cannot be ignored, so the time history is calculated directly instead of using the factor TR.</span></p>

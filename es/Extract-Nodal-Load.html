@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+Arabic:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap">
 <!-- 모양: home/home.css(공통) + home/page.css(내부 페이지). 영어·한국어 글이 한 파일에 같이 있고 class l-en / l-ko 로 하나만 보입니다 -->
-<link rel="stylesheet" href="home/home.css?v=ebd3e762">
+<link rel="stylesheet" href="home/home.css?v=c172ddf4">
 <link rel="stylesheet" href="home/page.css?v=38ae5c60">
 <link rel="stylesheet" href="home/pdemo.css?v=a67b6542">
 <link rel="stylesheet" href="home/theme.css?v=4a5c96fa">
@@ -69,8 +69,8 @@
 <div class="grid one">
 <article>
 <section class="card sec" id="example">
-<h2><span class="l-en fb">Worked Example: From Reactions to Anchor Loads</span></h2>
-<p><span class="l-en fb">The reactions extracted from ANSYS become the loads on the anchors.<br>With a box small enough to calculate by hand, let us see how the FX, FY, FZ values are checked and combined.</span></p>
+<h2><span class="l-en fb">Worked Example: Reactions and Anchor Loads</span></h2>
+<p><span class="l-en fb">The reactions extracted from ANSYS become the loads on the anchors.<br>In this example, the reactions of equipment fixed with four anchors are obtained, and the shear and tension of an anchor are calculated.</span></p>
 <h3 class="exh"><span class="l-en fb">1. Given values</span></h3>
 <div class="exw"><table class="ext"><tr><th><span class="l-en fb">Item</span></th><th><span class="l-en fb">Value</span></th></tr><tr><td><span class="l-en fb">Mass</span></td><td>400 kg (W = 3,924 N)</td></tr><tr><td><span class="l-en fb">Height of the CG</span></td><td>h = 1.0 m</td></tr><tr><td><span class="l-en fb">Anchor spacing</span></td><td>X 0.6 m, Y 0.8 m</td></tr><tr><td>OBE</td><td><span class="l-en fb">horizontal 0.6 g, vertical 0.4 g</span></td></tr><tr><td>SSE</td><td><span class="l-en fb">horizontal 1.2 g, vertical 0.8 g</span></td></tr></table></div>
 <p><span class="l-en fb">The load is applied at the CG as an equivalent static load, one direction at a time.</span></p>
@@ -85,11 +85,11 @@
 <div class="eqb"><div><i>V = √( FX² + FY² )</i></div><div><i>T = FZ − W / 4</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">V</i> : <span class="l-en fb">shear force of one anchor</span></div><div class="wv"><i class="ws">T</i> : <span class="l-en fb">tension of one anchor. The weight shared by one anchor (981 N) is subtracted.</span></div><div class="wv"><i class="ws">W</i> : <span class="l-en fb">weight, 3,924 N</span></div></div></div>
 <h3 class="exh"><span class="l-en fb">3. Result</span></h3>
 <div class="exw"><table class="ext"><tr><th><span class="l-en fb">One anchor (N)</span></th><th>OBE</th><th>SSE</th></tr><tr><td><span class="l-en fb">Shear force V</span></td><td>832</td><td>1,665</td></tr><tr><td><span class="l-en fb">FZ by the earthquake</span></td><td>2,484</td><td>4,967</td></tr><tr><td><span class="l-en fb">Tension T (after subtracting the weight)</span></td><td>1,503</td><td>3,986</td></tr></table></div>
-<h3 class="exh"><span class="l-en fb">4. Reading the result</span></h3>
+<h3 class="exh"><span class="l-en fb">4. Review of the result</span></h3>
 <p><span class="l-en fb">First, look at the TOTAL row.<br>The total of FX is −2,354.4 N, equal in size to the applied force, and the total of FZ is 0.<br>If the total does not match (mass × acceleration), the mass, the units or the supports of the model have to be checked before the anchor loads are used.</span></p>
 <p><span class="l-en fb">Response spectrum results have no sign, so the rows do not cancel out and this check does not work.<br>In that case, the check is made with the dead weight case, where the total of FZ must equal the weight.</span></p>
 <p><span class="l-en fb">Most of the tension comes from overturning, so the narrower side governs.<br>If the X spacing were 0.4 m instead of 0.6 m, FZ of the X direction would increase 1.5 times, from 1,962 N to 2,943 N.</span></p>
-<p><span class="l-en fb">SSE is exactly twice OBE here, but the tension becomes 2.65 times (1,503 N to 3,986 N), because the weight does not increase with the earthquake.<br>So the tension for SSE cannot be obtained by simply doubling the OBE value.</span></p>
+<p><span class="l-en fb">SSE is exactly twice OBE here, but the tension becomes 2.65 times (1,503 N to 3,986 N), because the weight does not increase with the earthquake.<br>Therefore, the tension for SSE is calculated separately, not as twice the OBE result.</span></p>
 </section>
 </article>
 </div>

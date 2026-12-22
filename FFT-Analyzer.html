@@ -31,7 +31,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+Arabic:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap">
 <!-- 모양: home/home.css(공통) + home/page.css(내부 페이지). 영어·한국어 글이 한 파일에 같이 있고 class l-en / l-ko 로 하나만 보입니다 -->
-<link rel="stylesheet" href="home/home.css?v=ebd3e762">
+<link rel="stylesheet" href="home/home.css?v=c172ddf4">
 <link rel="stylesheet" href="home/page.css?v=38ae5c60">
 <link rel="stylesheet" href="home/pdemo.css?v=a67b6542">
 <link rel="stylesheet" href="home/theme.css?v=4a5c96fa">
@@ -77,8 +77,8 @@
 <div class="grid one">
 <article>
 <section class="card sec" id="example">
-<h2><span class="l-en">Worked Example: FFT of 8 Samples</span><span class="l-ko">계산 예제: 8개 데이터로 해보는 FFT</span></h2>
-<p><span class="l-en">Let us follow the calculation of the program by hand with only 8 samples.<br>The order of the calculation is the same as for a real test record with thousands of samples.</span><span class="l-ko">프로그램이 하는 계산을 데이터 8개로 줄여서 손으로 따라가 보겠습니다.<br>데이터가 수천 개인 실제 시험 기록도 계산 순서는 똑같습니다.</span></p>
+<h2><span class="l-en">Worked Example: FFT of 8 Samples</span><span class="l-ko">계산 예제: 데이터 8개의 FFT</span></h2>
+<p><span class="l-en">In this example, the FFT of 8 samples is calculated.<br>A real test record has thousands of samples or more, but the calculation is the same.</span><span class="l-ko">이번 예제에서는 데이터 8개를 대상으로 FFT를 계산합니다.<br>실제 시험 기록은 데이터가 수천 개 이상이지만, 계산과정은 동일합니다.</span></p>
 <h3 class="exh"><span class="l-en">1. Given values</span><span class="l-ko">1. 주어진 값</span></h3>
 <p><span class="l-en">The signal is the sum of a 25 Hz component (0.30 G) and a 50 Hz component (0.10 G).<br>It is read 8 times at an interval of 0.005 s.</span><span class="l-ko">신호는 25 Hz 성분(0.30 G)과 50 Hz 성분(0.10 G)을 더한 값입니다.<br>이 신호를 0.005초 간격으로 8번 읽습니다.</span></p>
 <div class="eqb"><div><i>x(t) = 0.30 sin(2π·25 t) + 0.10 sin(2π·50 t)</i></div></div>
@@ -94,8 +94,8 @@
 <p><span class="l-en">The other frequencies are calculated in the same way.<br>(0 Hz and 100 Hz have no pair, so they are not doubled.)</span><span class="l-ko">나머지 주파수도 같은 방법으로 계산하면 아래와 같습니다.<br>(0 Hz와 100 Hz는 짝이 없으므로 2배를 하지 않습니다.)</span></p>
 <div class="exw"><table class="ext"><tr><th>k</th><th><span class="l-en">Frequency (Hz)</span><span class="l-ko">주파수 (Hz)</span></th><th>|X[k]|</th><th><span class="l-en">Amplitude (G)</span><span class="l-ko">Amplitude (G)</span></th></tr><tr><td>0</td><td>0</td><td>0.000</td><td>0.00</td></tr><tr><td>1</td><td>25</td><td>1.200</td><td>0.30</td></tr><tr><td>2</td><td>50</td><td>0.400</td><td>0.10</td></tr><tr><td>3</td><td>75</td><td>0.000</td><td>0.00</td></tr><tr><td>4</td><td>100</td><td>0.000</td><td>0.00</td></tr></table></div>
 <div class="figs"><figure class="duo"><img src="images/ex_fft_1.svg" alt="Left: the 8 samples on the original signal. Right: the calculated amplitude at each frequency." loading="lazy" width="400" height="380" style="flex:400 1 0"><img src="images/ex_fft_2.svg" alt="" loading="lazy" width="390" height="380" style="flex:390 1 0"><figcaption><span class="l-en">Left: the 8 samples on the original signal. Right: the calculated amplitude at each frequency.</span><span class="l-ko">왼쪽은 원래 신호와 8개의 데이터, 오른쪽은 계산한 주파수별 Amplitude입니다.</span></figcaption></figure></div>
-<h3 class="exh"><span class="l-en">4. Reading the result</span><span class="l-ko">4. 결과 읽기</span></h3>
-<p><span class="l-en">The 25 Hz, 0.30 G and 50 Hz, 0.10 G components come out exactly as they were put in.<br>That is, two components that cannot be told apart in the time history are separated by frequency.</span><span class="l-ko">신호에 넣었던 25 Hz의 0.30 G와 50 Hz의 0.10 G가 그대로 나왔습니다.<br>즉, 시간 그래프에서는 구분되지 않던 두 성분이 주파수별로 나누어진 것입니다.</span></p>
+<h3 class="exh"><span class="l-en">4. Review of the result</span><span class="l-ko">4. 결과 검토</span></h3>
+<p><span class="l-en">The 25 Hz, 0.30 G and 50 Hz, 0.10 G components come out exactly as they were put in.<br>The two components, which are hard to separate in the time history, appear at their own frequencies.</span><span class="l-ko">신호에 넣었던 25 Hz의 0.30 G와 50 Hz의 0.10 G가 그대로 나왔습니다.<br>즉, 시간이력에서 구분하기 어려운 두 성분이 주파수별로 나누어 나타납니다.</span></p>
 <p><span class="l-en">What if the signal frequency is not a multiple of Δf?<br>A 0.30 G sine at 37.5 Hz gives 0.056, 0.214, 0.181, 0.064 and 0.025 G at the same five frequencies.<br>The 0.30 G appears nowhere because it is spread over the neighbouring frequencies.<br>This is called leakage.</span><span class="l-ko">신호의 주파수가 Δf의 배수가 아니면 어떻게 될까요?<br>37.5 Hz, 0.30 G의 Sine을 같은 조건으로 계산하면 다섯 주파수에서 0.056, 0.214, 0.181, 0.064, 0.025 G가 나옵니다.<br>0.30 G가 옆 주파수로 나누어져서 어디에도 나타나지 않는데, 이를 Leakage라고 부릅니다.</span></p>
 <p><span class="l-en">To reduce this error, Δf has to be made smaller.<br>Since Δf = 1 / (N·Δt) = 1 / (record length), a longer record is needed, not faster sampling.<br>For example, a 20 s record gives Δf = 0.05 Hz.</span><span class="l-ko">이 오차를 줄이려면 Δf를 작게 해야 합니다.<br>Δf = 1 / (N·Δt) = 1 / (기록 시간)이므로, Sampling을 빠르게 하는 것이 아니라 기록을 길게 해야 합니다.<br>예를 들어, 20초 기록이면 Δf는 0.05 Hz가 됩니다.</span></p>
 <p><span class="l-en">The same values can be checked by pasting the time and acceleration columns of the first table into the Web App above.</span><span class="l-ko">첫 번째 표의 시간과 가속도 두 열을 위의 Web App에 붙여넣으면 같은 값을 확인할 수 있습니다.</span></p>
