@@ -301,21 +301,3 @@ body.vmaxon{overflow:hidden}
 @media (max-width:700px){.trow .wi.wk{width:34px;height:34px}}
 .tabs{overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
 .tabs{gap:2px}.tabs button{padding:5px 11px}.tabs button>span{padding:0}.trow em{white-space:nowrap;flex:none}
-/* 홈 아래쪽 설명(처음 온 사람용): 3D 화면 다음, 바닥글 위 */
-.learn{max-width:1180px;margin:0 auto;padding:44px 24px 18px;color:var(--body);font-size:15px;line-height:1.75}
-.learn h2{text-align:center;font-size:30px;line-height:1.25;margin:0 0 12px}.learn>p{text-align:center;margin:0 auto 8px;max-width:860px}
-.learn .lh{font-size:20px;text-align:center;margin:38px 0 14px}
-.lcards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.lcard{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px;font-size:14px;line-height:1.7}
-.lcard>i{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:var(--soft);display:grid;place-items:center;font:600 14px "Inter Tight",Inter,sans-serif;color:var(--ink)}
-.lcard h3{font-size:16.5px;margin:10px 0 4px}.lcard p{margin:0 0 12px;flex:1}.lcard a{font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
-.lt{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-table.ltab{width:100%;border-collapse:collapse;font-size:14.5px}.ltab th{background:var(--soft);font-weight:600;color:var(--ink)}
-.ltab :is(th,td){padding:10px 16px;text-align:left;vertical-align:top}.ltab td{border-top:1px solid var(--line)}.ltab td:first-child{width:190px;font-weight:600;color:var(--ink)}
-.lord{list-style:none;counter-reset:n;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px 14px}
-.lord li{counter-increment:n;display:grid;grid-template-columns:30px 1fr;column-gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px}
-.lord li::before{content:counter(n);grid-row:span 2;font:600 20px "Inter Tight",Inter,sans-serif;color:var(--acc)}
-.lord a{font-weight:600;font-size:15px;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
-[dir=rtl] .ltab :is(th,td){text-align:right}
-@media(max-width:1024px){.learn{padding:30px 14px 10px}.lcards{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:700px){.learn{padding:26px 12px 8px;font-size:14.5px}.learn h2{font-size:24px}.learn>p{text-align:left}.learn .lh{font-size:18px;margin-top:30px}.lcards,.lord{grid-template-columns:1fr}.ltab :is(th,td){padding:9px 11px}.ltab td:first-child{width:104px;padding-right:4px;font-size:13.5px}}
