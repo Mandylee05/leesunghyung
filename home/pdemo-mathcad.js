@@ -212,5 +212,5 @@ PDEMO.register('mathcad', function (P) {
     E.pv.style.opacity = po; E.pv.style.visibility = po > 0 ? 'visible' : 'hidden'; E.pv.style.transform = `translate(${(1 - pin) * 50}px,${pout * 30}px)`;
     E.toast.style.opacity = t >= tm.toast[0] && t < tm.toast[1] ? Math.min(1, (t - tm.toast[0]) * 6, (tm.toast[1] - t) * 4) : 0;
   }
-  return { follow: true, W, H, T, poster: 11.8, html, mount, render, cursor, clicks, keys };
+  return { follow: true, rate: .7, W, H, T, poster: 11.8, html, mount, render, cursor, clicks, keys };
 });

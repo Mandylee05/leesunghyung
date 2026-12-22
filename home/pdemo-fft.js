@@ -124,5 +124,5 @@ PDEMO.register('fft', function (P) {
     const f2 = Math.floor(span(t, ...tm.x2fill) * 11);
     if (f2 !== x2fill) { x2fill = f2; E.c2.forEach(e => { const r = parseInt(e.dataset.c), c = e.dataset.c.slice(-1); if (r) e.textContent = r <= f2 ? (c === 'a' ? F[r + 19].toFixed(1) : num(A[r + 19])) : '' }) }
   }
-  return { follow: true, W, H, T, poster: 13.4, html, mount, render, cursor, clicks, keys };
+  return { follow: true, rate: .7, W, H, T, poster: 13.4, html, mount, render, cursor, clicks, keys };
 });

@@ -267,5 +267,5 @@ PDEMO.register('apdl', function (P) {
     const ei = ease(span(t, ...tm.ex)), eo = ease(span(t, ...tm.exOut)); win(E.ex, ei * (1 - eo), 0, (1 - ei) * 16);
     E.fade.style.opacity = t >= tm.fade[0] && t < tm.fade[1] ? 1 - Math.abs(t - tm.reset) / (tm.reset - tm.fade[0]) : 0;
   }
-  return { follow: true, W, H, T, poster: 17.0, html, mount, render, cursor, clicks, keys };
+  return { follow: true, rate: .7, W, H, T, poster: 17.0, html, mount, render, cursor, clicks, keys };
 });

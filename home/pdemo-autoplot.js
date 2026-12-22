@@ -251,5 +251,5 @@ PDEMO.register('autoplot', function (P) {
       set('b' + i, t >= f[1] + .25, v => { E.bl[i].style.opacity = v ? 1 : 0 });
     });
   }
-  return { follow: true, W, H, T, poster: 15.2, html, mount, render, cursor, clicks, keys: [] };
+  return { follow: true, rate: .7, W, H, T, poster: 15.2, html, mount, render, cursor, clicks, keys: [] };
 });

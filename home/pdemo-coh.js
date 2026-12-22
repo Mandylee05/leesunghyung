@@ -218,6 +218,6 @@
       plot(fr, fl ? 1 : (!cleared && t >= tm.peak ? 1 : 0), fl ? +fl.toFixed(2) : 0);
       E.toast.style.opacity = t >= tm.toast[0] && t < tm.toast[1] ? Math.min(1, (t - tm.toast[0]) * 6, (tm.toast[1] - t) * 4) : 0;
     }
-    return { follow: true, W, H, T, poster: 15.2, html, mount, render, cursor, clicks, keys };
+    return { follow: true, rate: .7, W, H, T, poster: 15.2, html, mount, render, cursor, clicks, keys };
   });
 })();
