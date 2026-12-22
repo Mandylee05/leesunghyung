@@ -31,7 +31,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+Arabic:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap">
 <!-- 모양: home/home.css(공통) + home/page.css(내부 페이지). 영어·한국어 글이 한 파일에 같이 있고 class l-en / l-ko 로 하나만 보입니다 -->
 <link rel="stylesheet" href="home/home.css?v=c172ddf4">
-<link rel="stylesheet" href="home/page.css?v=3579d15a">
+<link rel="stylesheet" href="home/page.css?v=e2d16a4c">
 <link rel="stylesheet" href="home/pdemo.css?v=a67b6542">
 <link rel="stylesheet" href="home/theme.css?v=4a5c96fa">
 </head>
@@ -69,27 +69,27 @@
 <div class="grid one">
 <article>
 <section class="card sec" id="example">
-<h2><span class="l-en fb">Worked Example: Reactions and Anchor Loads</span></h2>
-<p><span class="l-en fb">The reactions extracted from ANSYS become the loads on the anchors.<br>In this example, the reactions of equipment fixed with four anchors are obtained, and the shear and tension of an anchor are calculated.</span></p>
-<h3 class="exh"><span class="l-en fb">1. Given values</span></h3>
-<div class="exw"><table class="ext"><tr><th><span class="l-en fb">Item</span></th><th><span class="l-en fb">Value</span></th></tr><tr><td><span class="l-en fb">Mass</span></td><td>400 kg (W = 3,924 N)</td></tr><tr><td><span class="l-en fb">Height of the CG</span></td><td>h = 1.0 m</td></tr><tr><td><span class="l-en fb">Anchor spacing</span></td><td>X 0.6 m, Y 0.8 m</td></tr><tr><td>OBE</td><td><span class="l-en fb">horizontal 0.6 g, vertical 0.4 g</span></td></tr><tr><td>SSE</td><td><span class="l-en fb">horizontal 1.2 g, vertical 0.8 g</span></td></tr></table></div>
-<p><span class="l-en fb">The load is applied at the CG as an equivalent static load, one direction at a time.</span></p>
-<div class="figs"><figure class="duo"><img src="images/ex_nodal_1.svg" alt="Reactions for the OBE load in the X direction." loading="lazy" width="385" height="392" style="flex:385 1 0"><img src="images/ex_nodal_2.svg" alt="" loading="lazy" width="330" height="392" style="flex:330 1 0"><figcaption><span class="l-en fb">Reactions for the OBE load in the X direction.</span></figcaption></figure></div>
-<h3 class="exh"><span class="l-en fb">2. Calculation</span></h3>
-<p><span class="l-en fb">Let us start with the X direction of OBE.</span></p>
-<div class="eqb"><div><i>F = 0.6 × 3,924 = 2,354.4 N</i></div><div><i>FX = F / 4 = 588.6 N</i></div><div><i>FZ = F · h / (2 · s<sub>x</sub>)</i></div><div><i>= 2,354.4 × 1.0 / (2 × 0.6) = 1,962.0 N</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">F</i> : <span class="l-en fb">horizontal force at the CG</span></div><div class="wv"><i class="ws">FX</i> : <span class="l-en fb">horizontal reaction of one anchor</span></div><div class="wv"><i class="ws">FZ</i> : <span class="l-en fb">vertical reaction of one anchor. The overturning moment F·h is resisted by two anchors on each side.</span></div><div class="wv"><i class="ws">h</i> : <span class="l-en fb">height of the CG</span></div><div class="wv"><i class="ws">s<sub>x</sub></i> : <span class="l-en fb">anchor spacing in the X direction</span></div></div></div>
-<p><span class="l-en fb">In the output of ANSYS, the same result appears as one row for each node and a TOTAL row.</span></p>
+<h2><span class="l-zh">计算例题：反力与锚栓载荷</span></h2>
+<p><span class="l-zh">从 ANSYS 提取的反力就是作用在锚栓上的载荷。<br>本例针对用四个锚栓固定的设备求出反力，并计算单个锚栓的剪力和拉力。</span></p>
+<h3 class="exh"><span class="l-zh">1. 已知条件</span></h3>
+<div class="exw"><table class="ext"><tr><th><span class="l-zh">项目</span></th><th><span class="l-zh">数值</span></th></tr><tr><td><span class="l-zh">质量</span></td><td>400 kg (W = 3,924 N)</td></tr><tr><td><span class="l-zh">重心高度</span></td><td>h = 1.0 m</td></tr><tr><td><span class="l-zh">锚栓间距</span></td><td>X 0.6 m, Y 0.8 m</td></tr><tr><td>OBE</td><td><span class="l-zh">水平 0.6 g，竖向 0.4 g</span></td></tr><tr><td>SSE</td><td><span class="l-zh">水平 1.2 g，竖向 0.8 g</span></td></tr></table></div>
+<p><span class="l-zh">载荷以等效静力的形式施加在重心处，每次只施加一个方向。</span></p>
+<div class="figs"><figure class="duo"><img src="images/ex_nodal_1.svg" alt="Reactions for the OBE load in the X direction." loading="lazy" width="385" height="392" style="flex:385 1 0"><img src="images/ex_nodal_2.svg" alt="" loading="lazy" width="330" height="392" style="flex:330 1 0"><figcaption><span class="l-zh">施加 X 方向 OBE 载荷时的反力。</span></figcaption></figure></div>
+<h3 class="exh"><span class="l-zh">2. 计算</span></h3>
+<p><span class="l-zh">先从 OBE 的 X 方向开始计算。</span></p>
+<div class="eqb"><div><i>F = 0.6 × 3,924 = 2,354.4 N</i></div><div><i>FX = F / 4 = 588.6 N</i></div><div><i>FZ = F · h / (2 · s<sub>x</sub>)</i></div><div><i>= 2,354.4 × 1.0 / (2 × 0.6) = 1,962.0 N</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">F</i> : <span class="l-zh">作用在重心处的水平力</span></div><div class="wv"><i class="ws">FX</i> : <span class="l-zh">单个锚栓的水平反力</span></div><div class="wv"><i class="ws">FZ</i> : <span class="l-zh">单个锚栓的竖向反力。倾覆力矩 F·h 由两侧各两个锚栓承担。</span></div><div class="wv"><i class="ws">h</i> : <span class="l-zh">重心高度</span></div><div class="wv"><i class="ws">s<sub>x</sub></i> : <span class="l-zh">X 方向的锚栓间距</span></div></div></div>
+<p><span class="l-zh">在 ANSYS 的输出中，同样的结果按每个节点一行列出，最后是 TOTAL 行。</span></p>
 <div class="exw"><table class="ext"><tr><th>NODE</th><th>FX (N)</th><th>FY (N)</th><th>FZ (N)</th></tr><tr><td>1</td><td>−588.6</td><td>0.0</td><td>−1,962.0</td></tr><tr><td>2</td><td>−588.6</td><td>0.0</td><td>+1,962.0</td></tr><tr><td>3</td><td>−588.6</td><td>0.0</td><td>+1,962.0</td></tr><tr><td>4</td><td>−588.6</td><td>0.0</td><td>−1,962.0</td></tr><tr><td><b>TOTAL</b></td><td><b>−2,354.4</b></td><td><b>0.0</b></td><td><b>0.0</b></td></tr></table></div>
-<p><span class="l-en fb">The Y direction (spacing 0.8 m) and the vertical direction are calculated in the same way.<br>The three directions do not reach their maximum at the same time, so they are combined by SRSS.</span></p>
-<div class="exw"><table class="ext"><tr><th><span class="l-en fb">OBE, one anchor (N)</span></th><th><span class="l-en fb">X load</span></th><th><span class="l-en fb">Y load</span></th><th><span class="l-en fb">Z load</span></th><th>SRSS</th></tr><tr><td>FX</td><td>588.6</td><td>0.0</td><td>0.0</td><td>588.6</td></tr><tr><td>FY</td><td>0.0</td><td>588.6</td><td>0.0</td><td>588.6</td></tr><tr><td>FZ</td><td>1,962.0</td><td>1,471.5</td><td>392.4</td><td>2,483.7</td></tr></table></div>
-<div class="eqb"><div><i>V = √( FX² + FY² )</i></div><div><i>T = FZ − W / 4</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">V</i> : <span class="l-en fb">shear force of one anchor</span></div><div class="wv"><i class="ws">T</i> : <span class="l-en fb">tension of one anchor. The weight shared by one anchor (981 N) is subtracted.</span></div><div class="wv"><i class="ws">W</i> : <span class="l-en fb">weight, 3,924 N</span></div></div></div>
-<h3 class="exh"><span class="l-en fb">3. Result</span></h3>
-<div class="exw"><table class="ext"><tr><th><span class="l-en fb">One anchor (N)</span></th><th>OBE</th><th>SSE</th></tr><tr><td><span class="l-en fb">Shear force V</span></td><td>832</td><td>1,665</td></tr><tr><td><span class="l-en fb">FZ by the earthquake</span></td><td>2,484</td><td>4,967</td></tr><tr><td><span class="l-en fb">Tension T (after subtracting the weight)</span></td><td>1,503</td><td>3,986</td></tr></table></div>
-<h3 class="exh"><span class="l-en fb">4. Review of the result</span></h3>
-<p><span class="l-en fb">First, look at the TOTAL row.<br>The total of FX is −2,354.4 N, equal in size to the applied force, and the total of FZ is 0.<br>If the total does not match (mass × acceleration), the mass, the units or the supports of the model have to be checked before the anchor loads are used.</span></p>
-<p><span class="l-en fb">Response spectrum results have no sign, so the rows do not cancel out and this check does not work.<br>In that case, the check is made with the dead weight case, where the total of FZ must equal the weight.</span></p>
-<p><span class="l-en fb">Most of the tension comes from overturning, so the narrower side governs.<br>If the X spacing were 0.4 m instead of 0.6 m, FZ of the X direction would increase 1.5 times, from 1,962 N to 2,943 N.</span></p>
-<p><span class="l-en fb">SSE is exactly twice OBE here, but the tension becomes 2.65 times (1,503 N to 3,986 N), because the weight does not increase with the earthquake.<br>Therefore, the tension for SSE is calculated separately, not as twice the OBE result.</span></p>
+<p><span class="l-zh">Y 方向（间距 0.8 m）和竖向用同样的方法计算。<br>三个方向不会同时达到最大值，因此用 SRSS 组合。</span></p>
+<div class="exw"><table class="ext"><tr><th><span class="l-zh">OBE，单个锚栓 (N)</span></th><th><span class="l-zh">X 载荷</span></th><th><span class="l-zh">Y 载荷</span></th><th><span class="l-zh">Z 载荷</span></th><th>SRSS</th></tr><tr><td>FX</td><td>588.6</td><td>0.0</td><td>0.0</td><td>588.6</td></tr><tr><td>FY</td><td>0.0</td><td>588.6</td><td>0.0</td><td>588.6</td></tr><tr><td>FZ</td><td>1,962.0</td><td>1,471.5</td><td>392.4</td><td>2,483.7</td></tr></table></div>
+<div class="eqb"><div><i>V = √( FX² + FY² )</i></div><div><i>T = FZ − W / 4</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">V</i> : <span class="l-zh">单个锚栓的剪力</span></div><div class="wv"><i class="ws">T</i> : <span class="l-zh">单个锚栓的拉力。已减去单个锚栓分担的自重（981 N）。</span></div><div class="wv"><i class="ws">W</i> : <span class="l-zh">自重，3,924 N</span></div></div></div>
+<h3 class="exh"><span class="l-zh">3. 结果</span></h3>
+<div class="exw"><table class="ext"><tr><th><span class="l-zh">单个锚栓 (N)</span></th><th>OBE</th><th>SSE</th></tr><tr><td><span class="l-zh">剪力 V</span></td><td>832</td><td>1,665</td></tr><tr><td><span class="l-zh">地震引起的 FZ</span></td><td>2,484</td><td>4,967</td></tr><tr><td><span class="l-zh">拉力 T（减去自重后）</span></td><td>1,503</td><td>3,986</td></tr></table></div>
+<h3 class="exh"><span class="l-zh">4. 结果分析</span></h3>
+<p><span class="l-zh">首先查看 TOTAL 行。<br>FX 的合计为 −2,354.4 N，与施加的力大小相等，FZ 的合计为 0。<br>如果合计与（质量 × 加速度）不符，在使用锚栓载荷之前，必须先检查模型的质量、单位和约束。</span></p>
+<p><span class="l-zh">反应谱分析的结果没有正负号，各行不会相互抵消，因此不能用这种方法检查。<br>这时用自重工况检查，FZ 的合计必须等于自重。</span></p>
+<p><span class="l-zh">拉力大部分来自倾覆，因此间距较小的方向起控制作用。<br>如果 X 方向的间距不是 0.6 m 而是 0.4 m，X 方向的 FZ 会从 1,962 N 增大到 2,943 N，变为 1.5 倍。</span></p>
+<p><span class="l-zh">本例中 SSE 恰好是 OBE 的两倍，但拉力变为 2.65 倍（从 1,503 N 到 3,986 N），因为自重不随地震增大。<br>因此，SSE 的拉力要单独计算，不能取 OBE 结果的两倍。</span></p>
 </section>
 </article>
 </div>

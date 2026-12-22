@@ -31,7 +31,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+Arabic:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap">
 <!-- 모양: home/home.css(공통) + home/page.css(내부 페이지). 영어·한국어 글이 한 파일에 같이 있고 class l-en / l-ko 로 하나만 보입니다 -->
 <link rel="stylesheet" href="home/home.css?v=c172ddf4">
-<link rel="stylesheet" href="home/page.css?v=3579d15a">
+<link rel="stylesheet" href="home/page.css?v=e2d16a4c">
 <link rel="stylesheet" href="home/pdemo.css?v=a67b6542">
 <link rel="stylesheet" href="home/theme.css?v=4a5c96fa">
 </head>
@@ -69,24 +69,24 @@
 <div class="grid one">
 <article>
 <section class="card sec" id="example">
-<h2><span class="l-en fb">Worked Example: Calculation of a New RRS</span></h2>
-<p><span class="l-en fb">When the IERS from the analysis is higher than the IERS measured in the test, the RRS has to be raised.<br>In this example, the New RRS is calculated for a single peak.</span></p>
-<h3 class="exh"><span class="l-en fb">1. Given values</span></h3>
-<div class="exw"><table class="ext"><tr><th>RRS</th><th>1 Hz</th><th>4 Hz</th><th>10 Hz</th><th>20 Hz</th><th>33 Hz</th><th>50 Hz</th></tr><tr><td><span class="l-en fb">Acceleration (g)</span></td><td>0.5</td><td>2.0</td><td>2.0</td><td>1.2</td><td>0.8</td><td>0.8</td></tr></table></div>
-<div class="exw"><table class="ext"><tr><th><span class="l-en fb">At 12 Hz, on the same device</span></th><th>IERS (g)</th></tr><tr><td><span class="l-en fb">Analysis</span></td><td>4.2</td></tr><tr><td><span class="l-en fb">Test</span></td><td>3.5</td></tr></table></div>
-<p><span class="l-en fb">IERS (In-Equipment Response Spectrum) is the response spectrum at the point where a device is mounted inside the equipment.</span></p>
-<h3 class="exh"><span class="l-en fb">2. Calculation</span></h3>
-<p><span class="l-en fb">First, the excess ratio and the RRS value at the peak frequency are calculated.<br>The RRS between the points is read by linear interpolation.</span></p>
-<div class="eqb"><div><i>r<sub>p</sub> = 4.2 / 3.5 = 1.2</i></div><div><i>RRS(12 Hz) = 2.0 + (1.2 − 2.0) × (12 − 10) / (20 − 10) = 1.84 g</i></div><div><i>g<sub>p</sub> = r<sub>p</sub> × RRS(12 Hz) = 1.2 × 1.84 = 2.208 g</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">r<sub>p</sub></i> : <span class="l-en fb">excess ratio at the peak, analysis IERS / test IERS</span></div><div class="wv"><i class="ws">g<sub>p</sub></i> : <span class="l-en fb">RRS value raised by the ratio</span></div></div></div>
-<p><span class="l-en fb">Next, the peak is widened by ±15 % to cover the uncertainty of the natural frequency, and a 10 % margin is added.</span></p>
-<div class="eqb"><div><i>0.85 × 12 = 10.2 Hz ,  1.15 × 12 = 13.8 Hz</i></div><div><i>10.2 ~ 13.8 Hz: New RRS = 1.10 × max(RRS, g<sub>p</sub>) = 1.10 × 2.208 = 2.43 g</i></div><div><i><span class="l-en fb">Other frequencies: New RRS = 1.10 × RRS</span></i></div></div>
-<h3 class="exh"><span class="l-en fb">3. Result</span></h3>
-<div class="exw"><table class="ext"><tr><th><span class="l-en fb">Frequency (Hz)</span></th><th>RRS (g)</th><th>New RRS (g)</th><th>New RRS / RRS</th></tr><tr><td>4</td><td>2.00</td><td>2.20</td><td>1.10</td></tr><tr><td>10</td><td>2.00</td><td>2.20</td><td>1.10</td></tr><tr><td>10.2</td><td>1.98</td><td>2.43</td><td>1.22</td></tr><tr><td>12</td><td>1.84</td><td>2.43</td><td>1.32</td></tr><tr><td>13.8</td><td>1.70</td><td>2.43</td><td>1.43</td></tr><tr><td>20</td><td>1.20</td><td>1.32</td><td>1.10</td></tr><tr><td>33</td><td>0.80</td><td>0.88</td><td>1.10</td></tr><tr><td>50</td><td>0.80</td><td>0.88</td><td>1.10</td></tr></table></div>
-<div class="figs"><figure><picture><source media="(max-width:700px)" srcset="images/ex_autoplot_m.svg" width="430" height="400"><img src="images/ex_autoplot.svg" alt="The RRS is raised only around the peak, and by 10 % elsewhere." loading="lazy" width="820" height="400"></picture><figcaption><span class="l-en fb">The RRS is raised only around the peak, and by 10 % elsewhere.</span></figcaption></figure></div>
-<h3 class="exh"><span class="l-en fb">4. Review of the result</span></h3>
-<p><span class="l-en fb">At 12 Hz the New RRS is 1.32 times the RRS (1.2 × 1.10).<br>If the equipment behaves linearly, the IERS in the next test also increases 1.32 times: 3.5 × 1.32 = 4.62 g.<br>This is above the 4.2 g of the analysis, with a margin of 1.10.</span></p>
-<p><span class="l-en fb">If the whole RRS is raised 1.32 times, the test becomes excessive at the frequencies that are not exceeded.<br>Therefore, the ratio is applied only around the peak.</span></p>
-<p><span class="l-en fb">The stiffness of a bolted cabinet decreases as the vibration grows, so the peak can move to a lower frequency.<br>The ±15 % range considers this, and it has to be checked again with the test result.</span></p>
+<h2><span class="l-bn">গাণিতিক উদাহরণ: New RRS গণনা</span></h2>
+<p><span class="l-bn">বিশ্লেষণ থেকে পাওয়া IERS টেস্টে মাপা IERS-এর চেয়ে বেশি হলে RRS বাড়াতে হয়।<br>এই উদাহরণে একটিমাত্র শীর্ষের জন্য New RRS গণনা করা হয়।</span></p>
+<h3 class="exh"><span class="l-bn">1. প্রদত্ত মান</span></h3>
+<div class="exw"><table class="ext"><tr><th>RRS</th><th>1 Hz</th><th>4 Hz</th><th>10 Hz</th><th>20 Hz</th><th>33 Hz</th><th>50 Hz</th></tr><tr><td><span class="l-bn">ত্বরণ (g)</span></td><td>0.5</td><td>2.0</td><td>2.0</td><td>1.2</td><td>0.8</td><td>0.8</td></tr></table></div>
+<div class="exw"><table class="ext"><tr><th><span class="l-bn">12 Hz-এ, একই ডিভাইসে</span></th><th>IERS (g)</th></tr><tr><td><span class="l-bn">বিশ্লেষণ</span></td><td>4.2</td></tr><tr><td><span class="l-bn">টেস্ট</span></td><td>3.5</td></tr></table></div>
+<p><span class="l-bn">IERS (In-Equipment Response Spectrum) হলো যন্ত্রের ভেতরে ডিভাইস যেখানে বসানো থাকে, সেই বিন্দুর রেসপন্স স্পেকট্রাম।</span></p>
+<h3 class="exh"><span class="l-bn">2. গণনা</span></h3>
+<p><span class="l-bn">প্রথমে শীর্ষের কম্পাঙ্কে অতিক্রম অনুপাত ও RRS-এর মান গণনা করা হয়।<br>বিন্দুগুলোর মাঝখানে RRS-এর মান লিনিয়ার ইন্টারপোলেশন দিয়ে পড়া হয়।</span></p>
+<div class="eqb"><div><i>r<sub>p</sub> = 4.2 / 3.5 = 1.2</i></div><div><i>RRS(12 Hz) = 2.0 + (1.2 − 2.0) × (12 − 10) / (20 − 10) = 1.84 g</i></div><div><i>g<sub>p</sub> = r<sub>p</sub> × RRS(12 Hz) = 1.2 × 1.84 = 2.208 g</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">r<sub>p</sub></i> : <span class="l-bn">শীর্ষে অতিক্রম অনুপাত, বিশ্লেষণ IERS / টেস্ট IERS</span></div><div class="wv"><i class="ws">g<sub>p</sub></i> : <span class="l-bn">এই অনুপাতে বাড়ানো RRS-এর মান</span></div></div></div>
+<p><span class="l-bn">এরপর স্বাভাবিক কম্পাঙ্কের অনিশ্চয়তা বিবেচনায় শীর্ষকে ±15 % প্রসারিত করা হয় এবং 10 % মার্জিন যোগ করা হয়।</span></p>
+<div class="eqb"><div><i>0.85 × 12 = 10.2 Hz ,  1.15 × 12 = 13.8 Hz</i></div><div><i>10.2 ~ 13.8 Hz: New RRS = 1.10 × max(RRS, g<sub>p</sub>) = 1.10 × 2.208 = 2.43 g</i></div><div><i><span class="l-bn">অন্যান্য কম্পাঙ্ক: New RRS = 1.10 × RRS</span></i></div></div>
+<h3 class="exh"><span class="l-bn">3. ফলাফল</span></h3>
+<div class="exw"><table class="ext"><tr><th><span class="l-bn">কম্পাঙ্ক (Hz)</span></th><th>RRS (g)</th><th>New RRS (g)</th><th>New RRS / RRS</th></tr><tr><td>4</td><td>2.00</td><td>2.20</td><td>1.10</td></tr><tr><td>10</td><td>2.00</td><td>2.20</td><td>1.10</td></tr><tr><td>10.2</td><td>1.98</td><td>2.43</td><td>1.22</td></tr><tr><td>12</td><td>1.84</td><td>2.43</td><td>1.32</td></tr><tr><td>13.8</td><td>1.70</td><td>2.43</td><td>1.43</td></tr><tr><td>20</td><td>1.20</td><td>1.32</td><td>1.10</td></tr><tr><td>33</td><td>0.80</td><td>0.88</td><td>1.10</td></tr><tr><td>50</td><td>0.80</td><td>0.88</td><td>1.10</td></tr></table></div>
+<div class="figs"><figure><picture><source media="(max-width:700px)" srcset="images/ex_autoplot_m.svg" width="430" height="400"><img src="images/ex_autoplot.svg" alt="The RRS is raised only around the peak, and by 10 % elsewhere." loading="lazy" width="820" height="400"></picture><figcaption><span class="l-bn">RRS শুধু শীর্ষের আশপাশে এই অনুপাতে বাড়ে, অন্য কম্পাঙ্কে 10 % বাড়ে।</span></figcaption></figure></div>
+<h3 class="exh"><span class="l-bn">4. ফলাফল পর্যালোচনা</span></h3>
+<p><span class="l-bn">12 Hz-এ New RRS হলো RRS-এর 1.32 গুণ (1.2 × 1.10)।<br>যন্ত্রের আচরণ রৈখিক হলে পরের টেস্টের IERS-ও 1.32 গুণ হয়: 3.5 × 1.32 = 4.62 g।<br>এটি বিশ্লেষণের 4.2 g-এর চেয়ে বেশি এবং মার্জিন 1.10।</span></p>
+<p><span class="l-bn">পুরো RRS 1.32 গুণ করলে যেসব কম্পাঙ্কে অতিক্রম হয়নি, সেখানেও টেস্ট মাত্রাতিরিক্ত হয়।<br>তাই অনুপাতটি শুধু শীর্ষের আশপাশে প্রয়োগ করা হয়।</span></p>
+<p><span class="l-bn">কম্পন বাড়লে বোল্ট দিয়ে জোড়া ক্যাবিনেটের দৃঢ়তা কমে, তাই শীর্ষ নিচের কম্পাঙ্কের দিকে সরে যেতে পারে।<br>±15 % পরিসরে এটি বিবেচনা করা হয়েছে, আর টেস্টের ফলাফল দিয়ে তা আবার যাচাই করতে হয়।</span></p>
 </section>
 </article>
 </div>

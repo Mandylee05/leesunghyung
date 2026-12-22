@@ -242,3 +242,6 @@ figure.duo{display:flex;flex-wrap:wrap;align-items:flex-start;gap:0 10px}figure.
 .exw table.frt td{text-align:left}.exw table.frt td:first-child{font-weight:600;white-space:nowrap}
 html[dir=rtl] .exw table.frt td{text-align:right}
 @media(max-width:700px){.exw table.frn :is(th,td){padding:4px 2px}}
+[dir=rtl] table.ext :is(th,td){unicode-bidi:plaintext}
+[dir=rtl] .eqb .ws{display:inline-block;direction:ltr;unicode-bidi:isolate}
+@media(max-width:700px){.exw table.ext{hyphens:auto}:is(:lang(ja),:lang(zh)) .exw table.ext td:first-child{word-break:keep-all}}

@@ -31,7 +31,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+Arabic:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap">
 <!-- 모양: home/home.css(공통) + home/page.css(내부 페이지). 영어·한국어 글이 한 파일에 같이 있고 class l-en / l-ko 로 하나만 보입니다 -->
 <link rel="stylesheet" href="home/home.css?v=c172ddf4">
-<link rel="stylesheet" href="home/page.css?v=3579d15a">
+<link rel="stylesheet" href="home/page.css?v=e2d16a4c">
 <link rel="stylesheet" href="home/pdemo.css?v=a67b6542">
 <link rel="stylesheet" href="home/theme.css?v=4a5c96fa">
 </head>
@@ -69,19 +69,19 @@
 <div class="grid one">
 <article>
 <section class="card sec" id="example">
-<h2><span class="l-en fb">Worked Example: Bending Check of a Bracket</span></h2>
-<p><span class="l-en fb">In this example, the bending stress of a bracket is checked in the order of the worksheet.<br>The units kN, mm and MPa are used together.</span></p>
-<h3 class="exh"><span class="l-en fb">1. Given values</span></h3>
-<div class="exw"><table class="ext"><tr><th><span class="l-en fb">Item</span></th><th><span class="l-en fb">Value</span></th></tr><tr><td><span class="l-en fb">Load at the end F</span></td><td>1.5 kN</td></tr><tr><td><span class="l-en fb">Length L</span></td><td>120 mm</td></tr><tr><td><span class="l-en fb">Width b</span></td><td>60 mm</td></tr><tr><td><span class="l-en fb">Thickness t</span></td><td>10 mm</td></tr><tr><td><span class="l-en fb">Yield strength S<sub>y</sub></span></td><td>250 MPa</td></tr></table></div>
-<h3 class="exh"><span class="l-en fb">2. Calculation</span></h3>
-<div class="eqb"><div><i>M := F · L = 180 N·m</i></div><div><i>S := b · t² / 6 = 1,000 mm³</i></div><div><i>σ := M / S = 180 MPa</i></div><div><i>σ<sub>a</sub> := 0.66 · S<sub>y</sub> = 165 MPa</i></div><div><i>SF := σ<sub>a</sub> / σ = 0.92</i></div><div><i>if(SF ≥ 1, "O.K", "N.G") = "N.G"</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">F, L, b, t, S<sub>y</sub></i> : <span class="l-en fb">values in the table above</span></div><div class="wv"><i class="ws">M</i> : <span class="l-en fb">bending moment at the fixed end</span></div><div class="wv"><i class="ws">S</i> : <span class="l-en fb">section modulus of the rectangular section</span></div><div class="wv"><i class="ws">σ</i> : <span class="l-en fb">bending stress</span></div><div class="wv"><i class="ws">σ<sub>a</sub></i> : <span class="l-en fb">allowable bending stress</span></div><div class="wv"><i class="ws">SF</i> : <span class="l-en fb">safety factor</span></div></div></div>
-<p><span class="l-en fb">The safety factor is below 1, so the thickness is changed to 12 mm.<br>In the worksheet, only the value of t is changed and everything below it is recalculated.</span></p>
-<h3 class="exh"><span class="l-en fb">3. Result</span></h3>
-<div class="exw"><table class="ext"><tr><th>t (mm)</th><th>S (mm³)</th><th>σ (MPa)</th><th><span class="l-en fb">Safety factor</span></th><th><span class="l-en fb">Judgement</span></th></tr><tr><td>10</td><td>1,000</td><td>180</td><td>0.92</td><td>N.G</td></tr><tr><td>12</td><td>1,440</td><td>125</td><td>1.32</td><td>O.K</td></tr></table></div>
-<div class="figs"><figure class="duo"><img src="images/ex_pymathcad_1.svg" alt="The bracket and the bending stress for each thickness." loading="lazy" width="300" height="366" style="flex:300 1 0"><img src="images/ex_pymathcad_2.svg" alt="" loading="lazy" width="370" height="366" style="flex:370 1 0"><figcaption><span class="l-en fb">The bracket and the bending stress for each thickness.</span></figcaption></figure></div>
-<h3 class="exh"><span class="l-en fb">4. Review of the result</span></h3>
-<p><span class="l-en fb">The thickness increased by 20 %, but the stress dropped by about 31 %, because the section modulus depends on the square of the thickness (1.2² = 1.44).</span></p>
-<p><span class="l-en fb">If the same calculation is done with numbers only, 1.5 × 120 / 1,000 = 0.18 comes out.<br>This is 0.18 kN/mm², that is, 180 MPa.<br>If it is misread as 0.18 MPa, the stress is evaluated as 1/1,000 of the actual value.<br>In a worksheet with units, kN and mm are converted automatically, so this kind of mistake does not happen.</span></p>
+<h2><span class="l-de">Rechenbeispiel: Biegenachweis einer Konsole</span></h2>
+<p><span class="l-de">In diesem Beispiel wird die Biegespannung einer Konsole in der Reihenfolge des Rechenblatts geprüft.<br>Die Einheiten kN, mm und MPa werden gemeinsam verwendet.</span></p>
+<h3 class="exh"><span class="l-de">1. Gegebene Werte</span></h3>
+<div class="exw"><table class="ext"><tr><th><span class="l-de">Punkt</span></th><th><span class="l-de">Wert</span></th></tr><tr><td><span class="l-de">Last F am Ende</span></td><td>1.5 kN</td></tr><tr><td><span class="l-de">Länge L</span></td><td>120 mm</td></tr><tr><td><span class="l-de">Breite b</span></td><td>60 mm</td></tr><tr><td><span class="l-de">Dicke t</span></td><td>10 mm</td></tr><tr><td><span class="l-de">Streckgrenze S<sub>y</sub></span></td><td>250 MPa</td></tr></table></div>
+<h3 class="exh"><span class="l-de">2. Berechnung</span></h3>
+<div class="eqb"><div><i>M := F · L = 180 N·m</i></div><div><i>S := b · t² / 6 = 1,000 mm³</i></div><div><i>σ := M / S = 180 MPa</i></div><div><i>σ<sub>a</sub> := 0.66 · S<sub>y</sub> = 165 MPa</i></div><div><i>SF := σ<sub>a</sub> / σ = 0.92</i></div><div><i>if(SF ≥ 1, "O.K", "N.G") = "N.G"</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">F, L, b, t, S<sub>y</sub></i> : <span class="l-de">Werte aus der Tabelle oben</span></div><div class="wv"><i class="ws">M</i> : <span class="l-de">Biegemoment an der Einspannung</span></div><div class="wv"><i class="ws">S</i> : <span class="l-de">Widerstandsmoment des Rechteckquerschnitts</span></div><div class="wv"><i class="ws">σ</i> : <span class="l-de">Biegespannung</span></div><div class="wv"><i class="ws">σ<sub>a</sub></i> : <span class="l-de">zulässige Biegespannung</span></div><div class="wv"><i class="ws">SF</i> : <span class="l-de">Sicherheitsfaktor</span></div></div></div>
+<p><span class="l-de">Der Sicherheitsfaktor liegt unter 1, daher wird die Dicke auf 12 mm geändert.<br>Im Rechenblatt wird nur der Wert von t geändert, und alles darunter wird neu berechnet.</span></p>
+<h3 class="exh"><span class="l-de">3. Ergebnis</span></h3>
+<div class="exw"><table class="ext"><tr><th>t (mm)</th><th>S (mm³)</th><th>σ (MPa)</th><th><span class="l-de">Sicherheitsfaktor</span></th><th><span class="l-de">Nachweis</span></th></tr><tr><td>10</td><td>1,000</td><td>180</td><td>0.92</td><td>N.G</td></tr><tr><td>12</td><td>1,440</td><td>125</td><td>1.32</td><td>O.K</td></tr></table></div>
+<div class="figs"><figure class="duo"><img src="images/ex_pymathcad_1.svg" alt="The bracket and the bending stress for each thickness." loading="lazy" width="300" height="366" style="flex:300 1 0"><img src="images/ex_pymathcad_2.svg" alt="" loading="lazy" width="370" height="366" style="flex:370 1 0"><figcaption><span class="l-de">Die Konsole und die Biegespannung für jede Dicke.</span></figcaption></figure></div>
+<h3 class="exh"><span class="l-de">4. Bewertung des Ergebnisses</span></h3>
+<p><span class="l-de">Die Dicke nimmt um 20 % zu, die Spannung sinkt jedoch um etwa 31 %, weil das Widerstandsmoment vom Quadrat der Dicke abhängt (1.2² = 1.44).</span></p>
+<p><span class="l-de">Rechnet man nur mit Zahlen, ergibt sich 1.5 × 120 / 1,000 = 0.18.<br>Das sind 0.18 kN/mm², also 180 MPa.<br>Wird der Wert fälschlich als 0.18 MPa gelesen, wird die Spannung mit 1/1,000 des tatsächlichen Werts bewertet.<br>In einem Rechenblatt mit Einheiten werden kN und mm automatisch umgerechnet, sodass ein solcher Fehler nicht auftritt.</span></p>
 </section>
 </article>
 </div>
