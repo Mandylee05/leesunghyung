@@ -31,8 +31,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+Arabic:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap">
 <!-- 모양: home/home.css(공통) + home/page.css(내부 페이지). 영어·한국어 글이 한 파일에 같이 있고 class l-en / l-ko 로 하나만 보입니다 -->
-<link rel="stylesheet" href="home/home.css?v=ebd3e762">
-<link rel="stylesheet" href="home/page.css?v=007f40eb">
+<link rel="stylesheet" href="home/home.css?v=6d6d3342">
+<link rel="stylesheet" href="home/page.css?v=38ae5c60">
 <link rel="stylesheet" href="home/pdemo.css?v=a67b6542">
 <link rel="stylesheet" href="home/theme.css?v=4a5c96fa">
 </head>
@@ -73,6 +73,32 @@
 <p class="appnote"><span class="l-ko">이 계산기는 화면이 넓어야 제대로 보입니다.<br>PC 화면에서 확인해 주세요.</span></p></section>
 </article>
 </div>
+<!-- [추가 설명 시작] -->
+<div class="grid one">
+<article>
+<section class="card sec" id="example">
+<h2><span class="l-ko">계산 예제: 브래킷 필릿 용접부의 안전율</span></h2>
+<p><span class="l-ko">Line Method로 용접부의 단면 특성을 구하고, 안전율까지 이어서 계산해보겠습니다.<br>기둥에 전둘레 용접한 브래킷 끝에 수직하중이 걸리는 경우입니다.</span></p>
+<h3 class="exh"><span class="l-ko">1. 주어진 값</span></h3>
+<div class="exw"><table class="ext"><tr><th><span class="l-ko">항목</span></th><th><span class="l-ko">값</span></th></tr><tr><td><span class="l-ko">용접 너비 w × 깊이 d</span></td><td>100 mm × 150 mm</td></tr><tr><td><span class="l-ko">필릿 다리길이 s</span></td><td>6 mm</td></tr><tr><td><span class="l-ko">수직하중 V</span></td><td>20 kN</td></tr><tr><td><span class="l-ko">용접부에서 하중까지의 거리 e</span></td><td>300 mm</td></tr><tr><td><span class="l-ko">용접부 허용응력</span></td><td>0.30 F<sub>EXX</sub> = 0.30 × 482 = 144.6 MPa</td></tr></table></div>
+<p><span class="l-ko">F<sub>EXX</sub>는 용접금속의 인장강도입니다(E70 용접봉, 482 MPa).</span></p>
+<h3 class="exh"><span class="l-ko">2. 계산</span></h3>
+<p><span class="l-ko">우선, 용접부를 두께가 1인 선으로 보고 계산합니다.</span></p>
+<div class="eqb"><div><i>L = 2w + 2d = 500 mm</i></div><div><i>I<sub>ux</sub> = 2 · d³ / 12 + 2 · w · (d / 2)²</i></div><div><i>= 562,500 + 1,125,000 = 1,687,500 mm³</i></div><div><i>Z<sub>ux</sub> = I<sub>ux</sub> / (d / 2) = 22,500 mm²</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">L</i> : <span class="l-ko">용접선의 전체 길이</span></div><div class="wv"><i class="ws">I<sub>ux</sub></i> : <span class="l-ko">수평축에 대한 선의 단면2차모멘트</span></div><div class="wv"><i class="ws">Z<sub>ux</sub></i> : <span class="l-ko">선의 단면계수</span></div><div class="wv"><i class="ws">w, d</i> : <span class="l-ko">용접 너비와 깊이</span></div></div></div>
+<p><span class="l-ko">여기에 목두께를 곱해서 실제 응력을 구합니다.</span></p>
+<div class="eqb"><div><i>t = 0.707 s = 4.24 mm</i></div><div><i>σ = V · e / (Z<sub>ux</sub> · t)</i></div><div><i>= 6,000,000 / (22,500 × 4.242) = 62.9 MPa</i></div><div><i>τ = V / (L · t)</i></div><div><i>= 20,000 / (500 × 4.242) = 9.4 MPa</i></div><div><i>R = √( σ² + τ² ) = 63.6 MPa</i></div><div><i>SF = 144.6 / 63.6 = 2.27</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">s, V, e</i> : <span class="l-ko">위 표의 다리길이, 하중, 거리</span></div><div class="wv"><i class="ws">t</i> : <span class="l-ko">필릿 용접의 유효 목두께</span></div><div class="wv"><i class="ws">σ</i> : <span class="l-ko">굽힘 모멘트 V·e에 의한 응력</span></div><div class="wv"><i class="ws">τ</i> : <span class="l-ko">전단력 V에 의한 응력</span></div><div class="wv"><i class="ws">R</i> : <span class="l-ko">두 응력을 합친 값</span></div><div class="wv"><i class="ws">SF</i> : <span class="l-ko">안전율, 허용응력 / 계산응력</span></div></div></div>
+<h3 class="exh"><span class="l-ko">3. 결과</span></h3>
+<p><span class="l-ko">위·아래만 용접한 경우와 좌·우만 용접한 경우도 같은 방법으로 계산하면 아래와 같습니다.</span></p>
+<div class="exw"><table class="ext"><tr><th><span class="l-ko">용접 형태</span></th><th>L (mm)</th><th>I<sub>ux</sub> (mm³)</th><th>σ (MPa)</th><th>τ (MPa)</th><th>R (MPa)</th><th><span class="l-ko">안전율</span></th></tr><tr><td><span class="l-ko">4면</span></td><td>500</td><td>1,687,500</td><td>62.9</td><td>9.4</td><td>63.6</td><td>2.27</td></tr><tr><td><span class="l-ko"><span style="white-space:nowrap">위·아래</span></span></td><td>200</td><td>1,125,000</td><td>94.3</td><td>23.6</td><td>97.2</td><td>1.49</td></tr><tr><td><span class="l-ko"><span style="white-space:nowrap">좌·우</span></span></td><td>300</td><td>562,500</td><td>188.6</td><td>15.7</td><td>189.2</td><td>0.76 (N.G)</td></tr></table></div>
+<div class="figs"><figure class="duo"><img src="images/ex_weld_1.svg" alt="The bracket and the safety factor of each weld layout." loading="lazy" width="385" height="336" style="flex:385 1 0"><img src="images/ex_weld_2.svg" alt="" loading="lazy" width="370" height="336" style="flex:370 1 0"><figcaption><span class="l-ko">브래킷과 용접 형태별 안전율입니다.</span></figcaption></figure></div>
+<h3 class="exh"><span class="l-ko">4. 결과 읽기</span></h3>
+<p><span class="l-ko">좌·우 용접(300 mm)은 위·아래 용접(200 mm)보다 용접 길이가 길지만, 안전율은 0.76로 1.49의 절반 정도입니다.<br>단면2차모멘트는 중립축에서 떨어진 거리의 제곱에 비례하므로, 축에서 먼 용접선이 모멘트를 대부분 받기 때문입니다.<br>즉, 용접은 길이보다 어디에 놓느냐가 더 중요합니다.</span></p>
+<p><span class="l-ko">응력의 대부분은 전단력이 아니라 모멘트에서 나옵니다(4면 용접에서 σ 62.9 MPa, τ 9.4 MPa).<br>따라서 다리길이를 키우는 것보다, 하중까지의 거리 e를 줄이는 것이 더 효과적일 때가 많습니다.</span></p>
+<p><span class="l-ko">L, I<sub>ux</sub>, Z<sub>ux</sub>는 위의 Web App에 w = 100, d = 150, s = 6 mm를 넣어서 확인할 수 있습니다.<br>모재의 강도는 별도로 확인해야 합니다.</span></p>
+</section>
+</article>
+</div>
+<!-- [추가 설명 끝] -->
 <details class="pd-more"><summary><span class="btn"><span class="l-ko">자세한 설명 보기 (계산 단계 · 사용 방법)</span></span></summary>
 <div class="grid one">
 <article>

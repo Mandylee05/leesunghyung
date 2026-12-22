@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="30 0 385 336" width="385" height="336" font-family="Inter,Arial,sans-serif">
+<rect x="30" width="385" height="336" fill="#fbfcf8"/>
+<text x="180.0" y="32.0" font-size="16" text-anchor="middle" fill="#2e3a31" font-weight="600">Bracket (side view)</text>
+<text x="590.0" y="32.0" font-size="16" text-anchor="middle" fill="#2e3a31" font-weight="600">Weld layout (front view) and safety factor</text>
+<rect x="44.0" y="70.0" width="28.0" height="250.0" rx="0" fill="#d5dcd0" stroke="#c9d3c3" stroke-width="1"/>
+<rect x="72.0" y="120.0" width="230.0" height="130.0" rx="0" fill="#eef2ea" stroke="#55645a" stroke-width="1.6"/>
+<polygon fill="#d8762f" points="72,120 72,104 90,120"/><polygon fill="#d8762f" points="72,250 72,266 90,250"/>
+<line x1="280.0" y1="60.0" x2="280.0" y2="112.0" stroke="#2e3a31" stroke-width="3"/>
+<polygon fill="#2e3a31" points="280.0,118.0 283.7,109.8 276.3,109.8"/>
+<text x="268.0" y="78.0" font-size="15" text-anchor="end" fill="#2e3a31" font-weight="600">V = 20 kN</text>
+<line x1="176.0" y1="290.0" x2="78.0" y2="290.0" stroke="#55645a" stroke-width="1.2"/>
+<polygon fill="#55645a" points="72.0,290.0 80.2,293.7 80.2,286.3"/>
+<line x1="176.0" y1="290.0" x2="274.0" y2="290.0" stroke="#55645a" stroke-width="1.2"/>
+<polygon fill="#55645a" points="280.0,290.0 271.8,286.3 271.8,293.7"/>
+<text x="176.0" y="309.0" font-size="14" text-anchor="middle" fill="#55645a" font-weight="400">e = 300 mm</text>
+<line x1="326.0" y1="185.0" x2="326.0" y2="244.0" stroke="#55645a" stroke-width="1.2"/>
+<polygon fill="#55645a" points="326.0,250.0 329.7,241.8 322.3,241.8"/>
+<line x1="326.0" y1="185.0" x2="326.0" y2="126.0" stroke="#55645a" stroke-width="1.2"/>
+<polygon fill="#55645a" points="326.0,120.0 322.3,128.2 329.7,128.2"/>
+<text x="318.0" y="190.0" font-size="14" text-anchor="end" fill="#55645a" font-weight="400"></text>
+<text x="332.0" y="190.0" font-size="14" text-anchor="start" fill="#55645a" font-weight="400">d = 150 mm</text>
+<rect x="436.0" y="90.0" width="72.0" height="108.0" rx="0" fill="#eef2ea" stroke="#c9d3c3" stroke-width="1"/>
+<line x1="433.0" y1="90.0" x2="511.0" y2="90.0" stroke="#d8762f" stroke-width="6"/>
+<line x1="433.0" y1="198.0" x2="511.0" y2="198.0" stroke="#d8762f" stroke-width="6"/>
+<line x1="436.0" y1="87.0" x2="436.0" y2="201.0" stroke="#d8762f" stroke-width="6"/>
+<line x1="508.0" y1="87.0" x2="508.0" y2="201.0" stroke="#d8762f" stroke-width="6"/>
+<text x="472.0" y="228.0" font-size="14" text-anchor="middle" fill="#2e3a31" font-weight="600">4 sides</text>
+<text x="472.0" y="250.0" font-size="14" text-anchor="middle" fill="#55645a" font-weight="400">L = 500 mm</text>
+<text x="472.0" y="288.0" font-size="17" text-anchor="middle" fill="#2e3a31" font-weight="600">SF = 2.27</text>
+<text x="472.0" y="312.0" font-size="15" text-anchor="middle" fill="#1c7a55" font-weight="600">O.K</text>
+<rect x="566.0" y="90.0" width="72.0" height="108.0" rx="0" fill="#eef2ea" stroke="#c9d3c3" stroke-width="1"/>
+<line x1="563.0" y1="90.0" x2="641.0" y2="90.0" stroke="#d8762f" stroke-width="6"/>
+<line x1="563.0" y1="198.0" x2="641.0" y2="198.0" stroke="#d8762f" stroke-width="6"/>
+<text x="602.0" y="228.0" font-size="14" text-anchor="middle" fill="#2e3a31" font-weight="600">Top and bottom</text>
+<text x="602.0" y="250.0" font-size="14" text-anchor="middle" fill="#55645a" font-weight="400">L = 200 mm</text>
+<text x="602.0" y="288.0" font-size="17" text-anchor="middle" fill="#2e3a31" font-weight="600">SF = 1.49</text>
+<text x="602.0" y="312.0" font-size="15" text-anchor="middle" fill="#1c7a55" font-weight="600">O.K</text>
+<rect x="696.0" y="90.0" width="72.0" height="108.0" rx="0" fill="#eef2ea" stroke="#c9d3c3" stroke-width="1"/>
+<line x1="696.0" y1="87.0" x2="696.0" y2="201.0" stroke="#d8762f" stroke-width="6"/>
+<line x1="768.0" y1="87.0" x2="768.0" y2="201.0" stroke="#d8762f" stroke-width="6"/>
+<text x="732.0" y="228.0" font-size="14" text-anchor="middle" fill="#2e3a31" font-weight="600">Left and right</text>
+<text x="732.0" y="250.0" font-size="14" text-anchor="middle" fill="#55645a" font-weight="400">L = 300 mm</text>
+<text x="732.0" y="288.0" font-size="17" text-anchor="middle" fill="#2e3a31" font-weight="600">SF = 0.76</text>
+<text x="732.0" y="312.0" font-size="15" text-anchor="middle" fill="#b3372c" font-weight="600">N.G</text>
+</svg>

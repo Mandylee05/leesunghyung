@@ -31,7 +31,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+Arabic:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap">
 <!-- 홈 전용 모양: home/home.css. 영어·한국어 글이 한 파일에 같이 있고 class l-en / l-ko 로 하나만 보입니다 -->
-<link rel="stylesheet" href="home/home.css?v=ebd3e762">
+<link rel="stylesheet" href="home/home.css?v=6d6d3342">
 <link rel="stylesheet" href="home/theme.css?v=4a5c96fa">
 </head>
 <body>
@@ -109,6 +109,20 @@
     <div id="tl" class="list"></div>
   </div>
 </div>
+<!-- [추가 설명 시작] -->
+<section class="learn" id="learn">
+<h2><span class="l-ko">이 사이트에서 배울 수 있는 것</span></h2>
+<p><span class="l-ko">원자력 발전소의 기기는 지진이 나도 제자리에서 버티고, 맡은 기능을 유지해야 합니다.<br>이를 시험이나 해석으로 확인하는 일을 내진검증이라고 부릅니다.<br>위 화면에서 그 과정을 눈으로 보고, 계산으로 하나씩 따라가 볼 수 있습니다.</span></p>
+<h3 class="lh"><span class="l-ko">내진검증의 네 단계</span></h3>
+<div class="lcards"><div class="lcard"><i>1</i><h3><span class="l-ko">바닥의 흔들림을 구합니다</span></h3><p><span class="l-ko">지진이 나면 건물이 흔들리고, 건물의 바닥이 그 위의 기기를 흔듭니다. 고유진동수별로 기기가 얼마나 크게 응답하는지를 나타낸 곡선이 FRS입니다.</span></p><a href="ko/Floor-Response-Spectrum.html"><span class="l-ko">FRS 구하는 과정 보기</span> →</a></div><div class="lcard"><i>2</i><h3><span class="l-ko">입력 조건을 정합니다</span></h3><p><span class="l-ko">시험과 해석에 쓰는 입력이 RRS입니다. OBE와 SSE에 대해 각각 정하며, 어느 진동수에서도 FRS보다 낮으면 안 됩니다.</span></p><a href="ko/RRS-Verification.html#example"><span class="l-ko">RRS 확인 예제 보기</span> →</a></div><div class="lcard"><i>3</i><h3><span class="l-ko">시험하거나 해석합니다</span></h3><p><span class="l-ko">기기를 내진테이블에 올려 실제로 흔들어 보거나, 유한요소 모델로 응답을 계산합니다. 위 화면의 내진시험, 내진해석 버튼으로 두 가지를 모두 볼 수 있습니다.</span></p><a href="ko/Seismic-Analysis.html"><span class="l-ko">내진해석 과정 보기</span> →</a></div><div class="lcard"><i>4</i><h3><span class="l-ko">결과를 판정합니다</span></h3><p><span class="l-ko">시험에서는 흔들기 전과 후에 기능과 구조에 이상이 없는지를 봅니다. 해석에서는 응력과 앵커 하중의 안전율이 1 이상인지를 확인합니다.</span></p><a href="ko/APDL-Seismic-Analysis.html#example"><span class="l-ko">안전율까지 계산한 예제 보기</span> →</a></div></div>
+<h3 class="lh"><span class="l-ko">위 화면의 시험에서 볼 것</span></h3>
+<div class="lt"><table class="ltab"><tr><th><span class="l-ko">단계</span></th><th><span class="l-ko">볼 것</span></th></tr><tr><td><span class="l-ko">입고, 설치</span></td><td><span class="l-ko">캐비닛을 현장과 같은 방식으로 앵커 볼트로 고정합니다. 고정 방법이 달라지면 고유진동수도 달라지기 때문입니다.</span></td></tr><tr><td>Resonance search</td><td><span class="l-ko">작은 진동으로 진동수를 천천히 바꿔 가며 고유진동수를 찾습니다. 증폭비가 커지는 순간을 보면 됩니다.</span></td></tr><tr><td>OBE</td><td><span class="l-ko">작은 지진을 먼저 줍니다. 이 화면에서는 SSE의 절반 크기입니다.</span></td></tr><tr><td>SSE</td><td><span class="l-ko">고려해야 하는 가장 큰 지진입니다. 내진테이블에서 측정한 TRS가 목표 곡선보다 위에 있어야 합니다.</span></td></tr><tr><td><span class="l-ko">판정</span></td><td><span class="l-ko">시험 중의 신호를 확인하고, 볼트 풀림이나 손상이 없는지 눈으로 검사합니다.</span></td></tr></table></div>
+<h3 class="lh"><span class="l-ko">처음이라면 이 순서로</span></h3>
+<ol class="lord"><li><a href="ko/Floor-Response-Spectrum.html"><span class="l-ko">층응답스펙트럼(FRS)</span></a><span><span class="l-ko">3층 건물 예제로 응답스펙트럼이 무엇인지 알아봅니다</span></span></li><li><a href="ko/Seismic-Analysis.html"><span class="l-ko">내진해석</span></a><span><span class="l-ko">운동방정식에서 모드 조합까지 2자유도 예제로 풀어봅니다</span></span></li><li><a href="ko/FFT-Analyzer.html#example"><span class="l-ko">프로그램별 계산 예제</span></a><span><span class="l-ko">FFT, SRS, 용접, 앵커 하중 등을 손으로 따라갈 수 있는 크기로 계산합니다</span></span></li><li><a href="ko/ANSYS-Training-Week1.html"><span class="l-ko">ANSYS 교육 8주</span></a><span><span class="l-ko">첫 모델부터 비선형, 지진 문제까지 67개 예제입니다</span></span></li></ol>
+<h3 class="lh"><span class="l-ko">자주 나오는 용어</span></h3>
+<div class="lt"><table class="ltab"><tr><th><span class="l-ko">용어</span></th><th><span class="l-ko">뜻</span></th></tr><tr><td>OBE</td><td><span class="l-ko">Operating Basis Earthquake (운전기준지진). 발전소가 안전하게 운전을 계속할 수 있어야 하는 지진입니다.</span></td></tr><tr><td>SSE</td><td><span class="l-ko">Safe Shutdown Earthquake (안전정지지진). 설계에서 고려하는 가장 큰 지진으로, 원자로를 안전하게 정지시키는 데 필요한 기기는 기능을 유지해야 합니다.</span></td></tr><tr><td>FRS</td><td><span class="l-ko">Floor Response Spectrum (층응답스펙트럼). 기기가 설치된 층의 응답스펙트럼입니다.</span></td></tr><tr><td>RRS</td><td><span class="l-ko">Required Response Spectrum (요구응답스펙트럼). 시험이나 해석에서 만족해야 하는 응답스펙트럼입니다.</span></td></tr><tr><td>TRS</td><td><span class="l-ko">Test Response Spectrum (시험응답스펙트럼). 내진테이블에서 측정한 진동으로 구한 응답스펙트럼입니다.</span></td></tr><tr><td>IERS</td><td><span class="l-ko">In-Equipment Response Spectrum (기기 내 응답스펙트럼). 기기 안에서 부품이 설치된 위치의 응답스펙트럼입니다.</span></td></tr><tr><td>ZPA</td><td><span class="l-ko">Zero Period Acceleration (영주기 가속도). 높은 진동수에서 스펙트럼이 일정해지는 값으로, 바닥의 최대가속도와 같습니다.</span></td></tr><tr><td>Damping</td><td><span class="l-ko">진동이 얼마나 빨리 줄어드는지를 나타내는 값입니다. 작을수록 응답스펙트럼이 높아집니다.</span></td></tr></table></div>
+</section>
+<!-- [추가 설명 끝] -->
 <footer class="foot"><span><span class="l-ko">© 2025 이성형 · 위 시험은 예제 스펙트럼으로 계산한 시뮬레이션이며, 실제 시험 기록이 아닙니다.</span> · <a class="pp" href="ko/Privacy.html"><span class="l-ko">개인정보처리방침</span></a></span><a href="mailto:mguklee0505@naver.com">mguklee0505@naver.com</a></footer>
 <script src="home/three.min.js?v=7a7802bf"></script>
 <script src="home/cabinet.js?v=bcbb72a0"></script><script src="home/frs_record.js?v=a87acc4d"></script><script src="home/lab.js?v=299c6557"></script>
