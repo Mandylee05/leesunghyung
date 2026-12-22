@@ -22,7 +22,9 @@ adsense = ca-pub-2481485017653035
 # 본문 끝('다음' 버튼 위) 광고 단위 번호. 애드센스 [광고 → 광고 단위 기준]의 "본문 끝 (내부 페이지)" data-ad-slot 값. 비우면 광고 칸을 모두 뺍니다
 adsense-slot = 8620536983
 # 광고를 넣지 않을 페이지 (빈칸으로 구분). 홈(index.html)은 늘 빠집니다
-adsense-skip = About.html Download.html Privacy.html
+adsense-skip = About.html Download.html Privacy.html Ansys-Scripts.html
+# 검색·광고에 내보낼 언어 (빈칸으로 구분). 나머지 언어 폴더는 화면에서는 그대로 볼 수 있지만 noindex 로 두고 sitemap·광고에서 뺍니다. 비우면 모든 언어
+search-langs = en ko
 
 [index.html]
 title-en = Nuclear Equipment Seismic Qualification

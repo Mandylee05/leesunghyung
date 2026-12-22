@@ -9,7 +9,8 @@
 <title>SRS Analysis Transfer 計算 · Lee Sunghyung</title>
 <meta name="description" content="SRS 程式的計算過程:SDOF 運動方程式的直接積分法,以及以 FFT 為基礎的傳遞函數法,並以地震輸入範例進行驗證。">
 <link rel="canonical" href="https://www.leesunghyung.com/zh-tw/SRS-Analysis-Calculation.html">
-<link rel="alternate" hreflang="en" data-l="en" href="https://www.leesunghyung.com/SRS-Analysis-Calculation.html"><link rel="alternate" hreflang="ko" data-l="ko" href="https://www.leesunghyung.com/ko/SRS-Analysis-Calculation.html"><link rel="alternate" hreflang="zh-Hans" data-l="zh" href="https://www.leesunghyung.com/zh/SRS-Analysis-Calculation.html"><link rel="alternate" hreflang="zh-Hant" data-l="zt" href="https://www.leesunghyung.com/zh-tw/SRS-Analysis-Calculation.html"><link rel="alternate" hreflang="ja" data-l="ja" href="https://www.leesunghyung.com/ja/SRS-Analysis-Calculation.html"><link rel="alternate" hreflang="es" data-l="es" href="https://www.leesunghyung.com/es/SRS-Analysis-Calculation.html"><link rel="alternate" hreflang="fr" data-l="fr" href="https://www.leesunghyung.com/fr/SRS-Analysis-Calculation.html"><link rel="alternate" hreflang="de" data-l="de" href="https://www.leesunghyung.com/de/SRS-Analysis-Calculation.html"><link rel="alternate" hreflang="vi" data-l="vi" href="https://www.leesunghyung.com/vi/SRS-Analysis-Calculation.html"><link rel="alternate" hreflang="id" data-l="id" href="https://www.leesunghyung.com/id/SRS-Analysis-Calculation.html"><link rel="alternate" hreflang="ms" data-l="ms" href="https://www.leesunghyung.com/ms/SRS-Analysis-Calculation.html"><link rel="alternate" hreflang="hi" data-l="hi" href="https://www.leesunghyung.com/hi/SRS-Analysis-Calculation.html"><link rel="alternate" hreflang="bn" data-l="bn" href="https://www.leesunghyung.com/bn/SRS-Analysis-Calculation.html"><link rel="alternate" hreflang="ar" data-l="ar" href="https://www.leesunghyung.com/ar/SRS-Analysis-Calculation.html"><link rel="alternate" hreflang="x-default" href="https://www.leesunghyung.com/SRS-Analysis-Calculation.html">
+<meta name="robots" content="noindex, follow">
+<link rel="alternate" hreflang="en" data-l="en" href="https://www.leesunghyung.com/SRS-Analysis-Calculation.html"><link rel="alternate" hreflang="ko" data-l="ko" href="https://www.leesunghyung.com/ko/SRS-Analysis-Calculation.html"><link rel="alternate" data-l="zh" href="https://www.leesunghyung.com/zh/SRS-Analysis-Calculation.html"><link rel="alternate" data-l="zt" href="https://www.leesunghyung.com/zh-tw/SRS-Analysis-Calculation.html"><link rel="alternate" data-l="ja" href="https://www.leesunghyung.com/ja/SRS-Analysis-Calculation.html"><link rel="alternate" data-l="es" href="https://www.leesunghyung.com/es/SRS-Analysis-Calculation.html"><link rel="alternate" data-l="fr" href="https://www.leesunghyung.com/fr/SRS-Analysis-Calculation.html"><link rel="alternate" data-l="de" href="https://www.leesunghyung.com/de/SRS-Analysis-Calculation.html"><link rel="alternate" data-l="vi" href="https://www.leesunghyung.com/vi/SRS-Analysis-Calculation.html"><link rel="alternate" data-l="id" href="https://www.leesunghyung.com/id/SRS-Analysis-Calculation.html"><link rel="alternate" data-l="ms" href="https://www.leesunghyung.com/ms/SRS-Analysis-Calculation.html"><link rel="alternate" data-l="hi" href="https://www.leesunghyung.com/hi/SRS-Analysis-Calculation.html"><link rel="alternate" data-l="bn" href="https://www.leesunghyung.com/bn/SRS-Analysis-Calculation.html"><link rel="alternate" data-l="ar" href="https://www.leesunghyung.com/ar/SRS-Analysis-Calculation.html"><link rel="alternate" hreflang="x-default" href="https://www.leesunghyung.com/SRS-Analysis-Calculation.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Lee Sunghyung · 이성형">
 <meta property="og:title" content="SRS Analysis Transfer 計算">
@@ -22,8 +23,6 @@
 <meta name="twitter:card" content="summary_large_image">
 <script data-goatcounter="https://leesunghyung.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script src="home/visits.js" defer></script>
-<meta name="google-adsense-account" content="ca-pub-2481485017653035">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2481485017653035" crossorigin="anonymous"></script>
 <!-- [검색·공유 끝] -->
 <meta name="menu-here" content="SRS-Analysis-Transfer.html">
 <meta name="theme-color" content="#e6ebe3">
@@ -99,10 +98,7 @@
 <h2><span class="l-zt">地震輸入範例</span></h2>
 <p><span class="l-zt">本範例計算網頁應用程式範例資料中的 IERS 1（人工合成的加速度時間歷程，20 s，PGA 0.30 g，dt = 0.001 s）。<br>阻尼為 3 %，即核能電廠設備驗證所用的 SSE 值（OBE 為 2 %），SRS 在 0.5 Hz 至 50 Hz 的 1/3 倍頻程頻率上計算。<br>為了比較，同一輸入也以原始 dt 直接積分，不做重新取樣。<br>6.35 Hz 以下兩者結果相差在 0.03 % 以內，8 Hz 至 20 Hz 相差在 0.4 % 以內。<br>25 Hz 以上，因 512 Hz 重新取樣，Smallwood 的結果低 0.8–1.9 %。<br>（對原始 dt 套用相同的遞迴，會得到與直接積分相同的值。）<br>SRS 峰值為 1.365 g，出現在 16.00 Hz。</span></p><div class="figs" style="grid-template-columns:1fr">
 <figure><img src="images/srs_ex_input.png" alt="" loading="lazy" width="1600" height="544"></figure>
-<figure><img src="images/srs_ex_result.png" alt="" loading="lazy" width="1555" height="860"></figure></div></section><!-- [광고 시작] 이 사이는 _common/seo.txt 의 adsense-slot 으로 build.py 가 자동으로 채웁니다. 직접 고치지 마세요 -->
-<aside class="adwrap"><span class="adlb"><span class="l-zt">廣告</span></span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2481485017653035" data-ad-slot="8620536983" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
-<!-- [광고 끝] -->
-</article></div>
+<figure><img src="images/srs_ex_result.png" alt="" loading="lazy" width="1555" height="860"></figure></div></section></article></div>
 <!-- 본문 끝 -->
 </main>
 <footer class="foot"><span><span class="l-zt">© 2025 Lee Sunghyung</span> · <a class="pp" href="zh-tw/Privacy.html"><span class="l-zt">隱私權政策</span></a></span><a href="mailto:mguklee0505@naver.com">mguklee0505@naver.com</a></footer>

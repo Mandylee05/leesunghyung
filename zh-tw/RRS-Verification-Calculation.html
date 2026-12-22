@@ -9,7 +9,8 @@
 <title>RRS Verification 計算 · Lee Sunghyung</title>
 <meta name="description" content="RRS Verification 的計算過程:OCR 方向辨識、格線辨識、對數對應與疊圖檢查,並以儀控機櫃重新試驗的範例進行驗證。">
 <link rel="canonical" href="https://www.leesunghyung.com/zh-tw/RRS-Verification-Calculation.html">
-<link rel="alternate" hreflang="en" data-l="en" href="https://www.leesunghyung.com/RRS-Verification-Calculation.html"><link rel="alternate" hreflang="ko" data-l="ko" href="https://www.leesunghyung.com/ko/RRS-Verification-Calculation.html"><link rel="alternate" hreflang="zh-Hans" data-l="zh" href="https://www.leesunghyung.com/zh/RRS-Verification-Calculation.html"><link rel="alternate" hreflang="zh-Hant" data-l="zt" href="https://www.leesunghyung.com/zh-tw/RRS-Verification-Calculation.html"><link rel="alternate" hreflang="ja" data-l="ja" href="https://www.leesunghyung.com/ja/RRS-Verification-Calculation.html"><link rel="alternate" hreflang="es" data-l="es" href="https://www.leesunghyung.com/es/RRS-Verification-Calculation.html"><link rel="alternate" hreflang="fr" data-l="fr" href="https://www.leesunghyung.com/fr/RRS-Verification-Calculation.html"><link rel="alternate" hreflang="de" data-l="de" href="https://www.leesunghyung.com/de/RRS-Verification-Calculation.html"><link rel="alternate" hreflang="vi" data-l="vi" href="https://www.leesunghyung.com/vi/RRS-Verification-Calculation.html"><link rel="alternate" hreflang="id" data-l="id" href="https://www.leesunghyung.com/id/RRS-Verification-Calculation.html"><link rel="alternate" hreflang="ms" data-l="ms" href="https://www.leesunghyung.com/ms/RRS-Verification-Calculation.html"><link rel="alternate" hreflang="hi" data-l="hi" href="https://www.leesunghyung.com/hi/RRS-Verification-Calculation.html"><link rel="alternate" hreflang="bn" data-l="bn" href="https://www.leesunghyung.com/bn/RRS-Verification-Calculation.html"><link rel="alternate" hreflang="ar" data-l="ar" href="https://www.leesunghyung.com/ar/RRS-Verification-Calculation.html"><link rel="alternate" hreflang="x-default" href="https://www.leesunghyung.com/RRS-Verification-Calculation.html">
+<meta name="robots" content="noindex, follow">
+<link rel="alternate" hreflang="en" data-l="en" href="https://www.leesunghyung.com/RRS-Verification-Calculation.html"><link rel="alternate" hreflang="ko" data-l="ko" href="https://www.leesunghyung.com/ko/RRS-Verification-Calculation.html"><link rel="alternate" data-l="zh" href="https://www.leesunghyung.com/zh/RRS-Verification-Calculation.html"><link rel="alternate" data-l="zt" href="https://www.leesunghyung.com/zh-tw/RRS-Verification-Calculation.html"><link rel="alternate" data-l="ja" href="https://www.leesunghyung.com/ja/RRS-Verification-Calculation.html"><link rel="alternate" data-l="es" href="https://www.leesunghyung.com/es/RRS-Verification-Calculation.html"><link rel="alternate" data-l="fr" href="https://www.leesunghyung.com/fr/RRS-Verification-Calculation.html"><link rel="alternate" data-l="de" href="https://www.leesunghyung.com/de/RRS-Verification-Calculation.html"><link rel="alternate" data-l="vi" href="https://www.leesunghyung.com/vi/RRS-Verification-Calculation.html"><link rel="alternate" data-l="id" href="https://www.leesunghyung.com/id/RRS-Verification-Calculation.html"><link rel="alternate" data-l="ms" href="https://www.leesunghyung.com/ms/RRS-Verification-Calculation.html"><link rel="alternate" data-l="hi" href="https://www.leesunghyung.com/hi/RRS-Verification-Calculation.html"><link rel="alternate" data-l="bn" href="https://www.leesunghyung.com/bn/RRS-Verification-Calculation.html"><link rel="alternate" data-l="ar" href="https://www.leesunghyung.com/ar/RRS-Verification-Calculation.html"><link rel="alternate" hreflang="x-default" href="https://www.leesunghyung.com/RRS-Verification-Calculation.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Lee Sunghyung · 이성형">
 <meta property="og:title" content="RRS Verification 計算">
@@ -22,8 +23,6 @@
 <meta name="twitter:card" content="summary_large_image">
 <script data-goatcounter="https://leesunghyung.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script src="home/visits.js" defer></script>
-<meta name="google-adsense-account" content="ca-pub-2481485017653035">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2481485017653035" crossorigin="anonymous"></script>
 <!-- [검색·공유 끝] -->
 <meta name="menu-here" content="RRS-Verification.html">
 <meta name="theme-color" content="#e6ebe3">
@@ -89,10 +88,7 @@
 <h2><span class="l-zt">儀器架重新試驗範例</span></h2>
 <p><span class="l-zt">本範例將安全相關儀器架重新試驗的垂直向試驗反應譜與樓層反應譜進行比對（SSE、3 % 阻尼、V-S 方向、0.5 至 50 Hz）。振動台限制了 14 Hz 以上的垂直向輸入，19 個 RRS 點係從 Excel 貼上。程式將 Direction 標籤讀取為 V-S，找出繪圖區（x 102 至 837 px、y 112 至 568 px），並繪製 RRS 線。紅線在 13.9 至 24.0 Hz 之間低於 FRS，最小裕度為 19.8 Hz 處的 0.70，因此 RRS 未能包絡 FRS，此範圍必須重新試驗或提出合理性說明。</span></p><div class="figs">
 <figure><img src="images/r_ex2_input.png" alt="" loading="lazy" width="1449" height="642"></figure>
-<figure><img src="images/r_ex2_result.png" alt="" loading="lazy" width="1512" height="693"></figure></div></section><!-- [광고 시작] 이 사이는 _common/seo.txt 의 adsense-slot 으로 build.py 가 자동으로 채웁니다. 직접 고치지 마세요 -->
-<aside class="adwrap"><span class="adlb"><span class="l-zt">廣告</span></span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2481485017653035" data-ad-slot="8620536983" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
-<!-- [광고 끝] -->
-</article></div>
+<figure><img src="images/r_ex2_result.png" alt="" loading="lazy" width="1512" height="693"></figure></div></section></article></div>
 <!-- 본문 끝 -->
 </main>
 <footer class="foot"><span><span class="l-zt">© 2025 Lee Sunghyung</span> · <a class="pp" href="zh-tw/Privacy.html"><span class="l-zt">隱私權政策</span></a></span><a href="mailto:mguklee0505@naver.com">mguklee0505@naver.com</a></footer>

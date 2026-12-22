@@ -143,6 +143,11 @@ def home_titles():
                 out.setdefault(m.group(1), t.group(1))
     return out
 
+def search_langs(seo):
+    """검색·광고에 내보낼 언어 (_common/seo.txt [사이트] search-langs). 비우면 모든 언어"""
+    want = seo.get("사이트", {}).get("search-langs", "").split()
+    return [l for l in LANGS if l == "en" or not want or l in want]
+
 def render_seo(name, text, seo, lang="en"):
     """<title>, 설명, canonical, 언어별 주소(hreflang), 공유 미리보기(og·twitter) 태그. 언어마다 그 언어 제목·설명만 넣습니다."""
     info, site = seo.get(name, {}), seo.get("사이트", {})
@@ -170,7 +175,11 @@ def render_seo(name, text, seo, lang="en"):
            f'<meta name="description" content="{a(desc)}">',
            f'<link rel="canonical" href="{url}">']
     # 언어별 주소: 같은 글의 다른 언어 판을 검색 사이트에 알려줌 (언어 메뉴도 이 목록으로 해당 주소로 이동)
-    out.append("".join(f'<link rel="alternate" hreflang="{HREFLANG[l]}" data-l="{l}" href="{lang_url(name, l)}">' for l in LANG_ORDER if l in LANGS)
+    # search-langs 에 없는 언어는 hreflang 없이 넣음 (언어 메뉴가 주소를 찾는 데만 씀)
+    shown = search_langs(seo)
+    if lang not in shown:
+        out.append('<meta name="robots" content="noindex, follow">')
+    out.append("".join('<link rel="alternate" ' + (f'hreflang="{HREFLANG[l]}" ' if l in shown else "") + f'data-l="{l}" href="{lang_url(name, l)}">' for l in LANG_ORDER if l in LANGS)
                + f'<link rel="alternate" hreflang="x-default" href="{lang_url(name)}">')
     out += [f'<meta property="og:type" content="{"website" if name == "index.html" else "article"}">',
            '<meta property="og:site_name" content="Lee Sunghyung · 이성형">',
@@ -186,7 +195,7 @@ def render_seo(name, text, seo, lang="en"):
         # 방문자 수 집계 (GoatCounter). 쿠키를 쓰지 않고, canonical 주소(언어별 주소) 단위로 집계됩니다
         out.append(f'<script data-goatcounter="https://{a(site["goatcounter"])}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>')
         out.append('<script src="home/visits.js" defer></script>')   # 바닥글에 오늘·전체 방문자 수 표시
-    if site.get("adsense"):
+    if site.get("adsense") and lang in shown:
         # 구글 애드센스(광고). 게시자 ID(ca-pub-숫자)만 넣으면 모든 페이지에 소유권 표시와 광고 코드가 들어갑니다.
         # 이 코드만으로는 광고가 보이지 않습니다. 광고는 애드센스 화면의 '광고 단위'를 페이지에 넣거나 '자동 광고'를 켤 때만 나옵니다
         pub = a(site["adsense"])
@@ -391,6 +400,8 @@ def make_copy(text, name, lang, seo, page_names):
     d = LANG_DIR[lang] + "/"
     here = d + ("" if name == "index.html" else name)
     text = keep_one_lang(text, lang)
+    if lang not in search_langs(seo):   # 검색에 내보내지 않는 언어에는 광고도 넣지 않음
+        text = re.sub(r"<!-- \[광고 시작\][^>]*-->.*?<!-- \[광고 끝\] -->\n?", "", text, flags=re.S)
     text = re.sub(r'<html lang="en"', f'<html lang="{lang}"' + (' dir="rtl"' if lang == "ar" else "") + f' data-lp="{d}"', text, count=1)
     text = re.sub(r'(<meta charset="[^"]*">)', r'\1<base href="../">', text, count=1)
     text = replace_region(text, "검색·공유", render_seo(name, text, seo, lang), name)
@@ -457,7 +468,7 @@ def git_date(path):
     except Exception:
         return None
 
-def write_sitemap(pages):
+def write_sitemap(pages, seo):
     path = os.path.join(ROOT, "sitemap.xml")
     old = open(path, encoding="utf-8").read() if os.path.isfile(path) else ""
     old_dates = dict(re.findall(r"<loc>([^<]+)</loc><lastmod>([^<]+)</lastmod>", old))
@@ -468,7 +479,7 @@ def write_sitemap(pages):
         if 'http-equiv="refresh"' in text:   # 예전 주소를 넘겨주는 짧은 파일은 넣지 않음
             continue
         d = git_date(p) or old_dates.get(page_url(name))   # git 이 없는 PC에서는 예전 날짜 유지
-        for k, l in enumerate(l for l in LANG_ORDER if l in LANGS):   # 언어별 주소 모두
+        for k, l in enumerate(l for l in LANG_ORDER if l in search_langs(seo)):   # 검색에 내보낼 언어 주소만
             rows.append((0 if name == "index.html" else 1, name, k,
                          f"  <url><loc>{lang_url(name, l)}</loc>" + (f"<lastmod>{d}</lastmod>" if d else "") + "</url>"))
     xml = ('<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -529,7 +540,7 @@ def main():
     print(f"페이지 {len(pages)}개 확인, {changed}개 갱신")
     fix_old_ko(pages)
     write_copies(pages, seo)
-    write_sitemap(pages)
+    write_sitemap(pages, seo)
     check_links(pages)
 
 # ── 3. 깨진 링크·이미지 검사 ────────────────────────────────────────

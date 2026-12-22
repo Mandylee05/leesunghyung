@@ -9,7 +9,8 @@
 <title>Cálculo de Coherence · Lee Sunghyung</title>
 <meta name="description" content="El cálculo de la aplicación Coherence paso a paso: ecuaciones de FFT, PSD, CSD y Coherence, verificadas con un ejemplo de entrada sísmica en tres direcciones.">
 <link rel="canonical" href="https://www.leesunghyung.com/es/Coherence-Calculation.html">
-<link rel="alternate" hreflang="en" data-l="en" href="https://www.leesunghyung.com/Coherence-Calculation.html"><link rel="alternate" hreflang="ko" data-l="ko" href="https://www.leesunghyung.com/ko/Coherence-Calculation.html"><link rel="alternate" hreflang="zh-Hans" data-l="zh" href="https://www.leesunghyung.com/zh/Coherence-Calculation.html"><link rel="alternate" hreflang="zh-Hant" data-l="zt" href="https://www.leesunghyung.com/zh-tw/Coherence-Calculation.html"><link rel="alternate" hreflang="ja" data-l="ja" href="https://www.leesunghyung.com/ja/Coherence-Calculation.html"><link rel="alternate" hreflang="es" data-l="es" href="https://www.leesunghyung.com/es/Coherence-Calculation.html"><link rel="alternate" hreflang="fr" data-l="fr" href="https://www.leesunghyung.com/fr/Coherence-Calculation.html"><link rel="alternate" hreflang="de" data-l="de" href="https://www.leesunghyung.com/de/Coherence-Calculation.html"><link rel="alternate" hreflang="vi" data-l="vi" href="https://www.leesunghyung.com/vi/Coherence-Calculation.html"><link rel="alternate" hreflang="id" data-l="id" href="https://www.leesunghyung.com/id/Coherence-Calculation.html"><link rel="alternate" hreflang="ms" data-l="ms" href="https://www.leesunghyung.com/ms/Coherence-Calculation.html"><link rel="alternate" hreflang="hi" data-l="hi" href="https://www.leesunghyung.com/hi/Coherence-Calculation.html"><link rel="alternate" hreflang="bn" data-l="bn" href="https://www.leesunghyung.com/bn/Coherence-Calculation.html"><link rel="alternate" hreflang="ar" data-l="ar" href="https://www.leesunghyung.com/ar/Coherence-Calculation.html"><link rel="alternate" hreflang="x-default" href="https://www.leesunghyung.com/Coherence-Calculation.html">
+<meta name="robots" content="noindex, follow">
+<link rel="alternate" hreflang="en" data-l="en" href="https://www.leesunghyung.com/Coherence-Calculation.html"><link rel="alternate" hreflang="ko" data-l="ko" href="https://www.leesunghyung.com/ko/Coherence-Calculation.html"><link rel="alternate" data-l="zh" href="https://www.leesunghyung.com/zh/Coherence-Calculation.html"><link rel="alternate" data-l="zt" href="https://www.leesunghyung.com/zh-tw/Coherence-Calculation.html"><link rel="alternate" data-l="ja" href="https://www.leesunghyung.com/ja/Coherence-Calculation.html"><link rel="alternate" data-l="es" href="https://www.leesunghyung.com/es/Coherence-Calculation.html"><link rel="alternate" data-l="fr" href="https://www.leesunghyung.com/fr/Coherence-Calculation.html"><link rel="alternate" data-l="de" href="https://www.leesunghyung.com/de/Coherence-Calculation.html"><link rel="alternate" data-l="vi" href="https://www.leesunghyung.com/vi/Coherence-Calculation.html"><link rel="alternate" data-l="id" href="https://www.leesunghyung.com/id/Coherence-Calculation.html"><link rel="alternate" data-l="ms" href="https://www.leesunghyung.com/ms/Coherence-Calculation.html"><link rel="alternate" data-l="hi" href="https://www.leesunghyung.com/hi/Coherence-Calculation.html"><link rel="alternate" data-l="bn" href="https://www.leesunghyung.com/bn/Coherence-Calculation.html"><link rel="alternate" data-l="ar" href="https://www.leesunghyung.com/ar/Coherence-Calculation.html"><link rel="alternate" hreflang="x-default" href="https://www.leesunghyung.com/Coherence-Calculation.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Lee Sunghyung · 이성형">
 <meta property="og:title" content="Cálculo de Coherence">
@@ -22,8 +23,6 @@
 <meta name="twitter:card" content="summary_large_image">
 <script data-goatcounter="https://leesunghyung.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script src="home/visits.js" defer></script>
-<meta name="google-adsense-account" content="ca-pub-2481485017653035">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2481485017653035" crossorigin="anonymous"></script>
 <!-- [검색·공유 끝] -->
 <meta name="menu-here" content="Coherence.html">
 <meta name="theme-color" content="#e6ebe3">
@@ -91,10 +90,7 @@
 <h2><span class="l-es">Ejemplo de entrada sísmica en tres direcciones</span></h2>
 <p><span class="l-es">Este ejemplo verifica la Coherence entre aceleraciones sísmicas sintéticas en tres direcciones (X e Y: PGA 0.30 g, Z: PGA 0.20 g, 20 s, dt = 0.005 s). La Coherence se calcula con el método de Welch (ventana Hann, 1024 puntos, solapamiento del 50 %) y se promedia en bandas de 1/3 de octava de 0.5 Hz a 50 Hz. La Coherence media de cada par es de aproximadamente 0.23 a 0.25 y los coeficientes de correlación son inferiores a 0.05, lo que muestra que las entradas de las tres direcciones no están correlacionadas entre sí.</span></p><div class="figs">
 <figure><img src="images/coh_input.png" alt="" loading="lazy" width="1600" height="832"></figure>
-<figure><img src="images/coh_result.png" alt="" loading="lazy" width="1480" height="893"></figure></div></section><!-- [광고 시작] 이 사이는 _common/seo.txt 의 adsense-slot 으로 build.py 가 자동으로 채웁니다. 직접 고치지 마세요 -->
-<aside class="adwrap"><span class="adlb"><span class="l-es">Publicidad</span></span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2481485017653035" data-ad-slot="8620536983" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
-<!-- [광고 끝] -->
-</article></div>
+<figure><img src="images/coh_result.png" alt="" loading="lazy" width="1480" height="893"></figure></div></section></article></div>
 <!-- 본문 끝 -->
 </main>
 <footer class="foot"><span><span class="l-es">© 2025 Lee Sunghyung</span> · <a class="pp" href="es/Privacy.html"><span class="l-es">Política de privacidad</span></a></span><a href="mailto:mguklee0505@naver.com">mguklee0505@naver.com</a></footer>
