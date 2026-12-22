@@ -9,7 +9,8 @@
 <title>FFT Analyzer গণনা · Lee Sunghyung</title>
 <meta name="description" content="FFT Analyzer-এর গণনা: স্যাম্পলিং যাচাই, Nyquist কম্পাঙ্ক, FFT ও পিক শনাক্তকরণ, ফ্লোর ত্বরণ স্পেকট্রামের উদাহরণ দিয়ে যাচাই করা।">
 <link rel="canonical" href="https://www.leesunghyung.com/bn/FFT-Analyzer-Calculation.html">
-<link rel="alternate" hreflang="en" data-l="en" href="https://www.leesunghyung.com/FFT-Analyzer-Calculation.html"><link rel="alternate" hreflang="ko" data-l="ko" href="https://www.leesunghyung.com/ko/FFT-Analyzer-Calculation.html"><link rel="alternate" hreflang="zh-Hans" data-l="zh" href="https://www.leesunghyung.com/zh/FFT-Analyzer-Calculation.html"><link rel="alternate" hreflang="zh-Hant" data-l="zt" href="https://www.leesunghyung.com/zh-tw/FFT-Analyzer-Calculation.html"><link rel="alternate" hreflang="ja" data-l="ja" href="https://www.leesunghyung.com/ja/FFT-Analyzer-Calculation.html"><link rel="alternate" hreflang="es" data-l="es" href="https://www.leesunghyung.com/es/FFT-Analyzer-Calculation.html"><link rel="alternate" hreflang="fr" data-l="fr" href="https://www.leesunghyung.com/fr/FFT-Analyzer-Calculation.html"><link rel="alternate" hreflang="de" data-l="de" href="https://www.leesunghyung.com/de/FFT-Analyzer-Calculation.html"><link rel="alternate" hreflang="vi" data-l="vi" href="https://www.leesunghyung.com/vi/FFT-Analyzer-Calculation.html"><link rel="alternate" hreflang="id" data-l="id" href="https://www.leesunghyung.com/id/FFT-Analyzer-Calculation.html"><link rel="alternate" hreflang="ms" data-l="ms" href="https://www.leesunghyung.com/ms/FFT-Analyzer-Calculation.html"><link rel="alternate" hreflang="hi" data-l="hi" href="https://www.leesunghyung.com/hi/FFT-Analyzer-Calculation.html"><link rel="alternate" hreflang="bn" data-l="bn" href="https://www.leesunghyung.com/bn/FFT-Analyzer-Calculation.html"><link rel="alternate" hreflang="ar" data-l="ar" href="https://www.leesunghyung.com/ar/FFT-Analyzer-Calculation.html"><link rel="alternate" hreflang="x-default" href="https://www.leesunghyung.com/FFT-Analyzer-Calculation.html">
+<meta name="robots" content="noindex, follow">
+<link rel="alternate" hreflang="en" data-l="en" href="https://www.leesunghyung.com/FFT-Analyzer-Calculation.html"><link rel="alternate" hreflang="ko" data-l="ko" href="https://www.leesunghyung.com/ko/FFT-Analyzer-Calculation.html"><link rel="alternate" data-l="zh" href="https://www.leesunghyung.com/zh/FFT-Analyzer-Calculation.html"><link rel="alternate" data-l="zt" href="https://www.leesunghyung.com/zh-tw/FFT-Analyzer-Calculation.html"><link rel="alternate" data-l="ja" href="https://www.leesunghyung.com/ja/FFT-Analyzer-Calculation.html"><link rel="alternate" data-l="es" href="https://www.leesunghyung.com/es/FFT-Analyzer-Calculation.html"><link rel="alternate" data-l="fr" href="https://www.leesunghyung.com/fr/FFT-Analyzer-Calculation.html"><link rel="alternate" data-l="de" href="https://www.leesunghyung.com/de/FFT-Analyzer-Calculation.html"><link rel="alternate" data-l="vi" href="https://www.leesunghyung.com/vi/FFT-Analyzer-Calculation.html"><link rel="alternate" data-l="id" href="https://www.leesunghyung.com/id/FFT-Analyzer-Calculation.html"><link rel="alternate" data-l="ms" href="https://www.leesunghyung.com/ms/FFT-Analyzer-Calculation.html"><link rel="alternate" data-l="hi" href="https://www.leesunghyung.com/hi/FFT-Analyzer-Calculation.html"><link rel="alternate" data-l="bn" href="https://www.leesunghyung.com/bn/FFT-Analyzer-Calculation.html"><link rel="alternate" data-l="ar" href="https://www.leesunghyung.com/ar/FFT-Analyzer-Calculation.html"><link rel="alternate" hreflang="x-default" href="https://www.leesunghyung.com/FFT-Analyzer-Calculation.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Lee Sunghyung · 이성형">
 <meta property="og:title" content="FFT Analyzer গণনা">
@@ -22,8 +23,6 @@
 <meta name="twitter:card" content="summary_large_image">
 <script data-goatcounter="https://leesunghyung.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script src="home/visits.js" defer></script>
-<meta name="google-adsense-account" content="ca-pub-2481485017653035">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2481485017653035" crossorigin="anonymous"></script>
 <!-- [검색·공유 끝] -->
 <meta name="menu-here" content="FFT-Analyzer.html">
 <meta name="theme-color" content="#e6ebe3">
@@ -89,10 +88,7 @@
 <h2><span class="l-bn">Floor Acceleration Spectrum-এর উদাহরণ</span></h2>
 <p><span class="l-bn">এই উদাহরণে একটি পারমাণবিক ভবনের synthetic floor acceleration time history বিশ্লেষণ করা হয়েছে (N = 4000, dt = 0.005 s, Fs = 200 Hz, PGA 1.20 G)। রেকর্ডটিকে 0.5-50 Hz-এ band-limit করে 3 % damping সহ তিনটি structural mode-এর মধ্য দিয়ে পাঠানো হয়েছে। FFT Analyzer 0.05 Hz frequency resolution দেয় এবং 0.05 G ন্যূনতম amplitude-এর ওপরে 3.20 Hz (0.123 G), 8.35 Hz (0.104 G) ও 14.20 Hz (0.099 G)-এ প্রধান peak-গুলো খুঁজে পায়।</span></p><div class="figs">
 <figure><img src="images/fft_ex2_input.png" alt="" loading="lazy" width="2100" height="630"></figure>
-<figure><img src="images/fft_ex2_result.png" alt="" loading="lazy" width="1638" height="756"></figure></div></section><!-- [광고 시작] 이 사이는 _common/seo.txt 의 adsense-slot 으로 build.py 가 자동으로 채웁니다. 직접 고치지 마세요 -->
-<aside class="adwrap"><span class="adlb"><span class="l-bn">বিজ্ঞাপন</span></span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2481485017653035" data-ad-slot="8620536983" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
-<!-- [광고 끝] -->
-</article></div>
+<figure><img src="images/fft_ex2_result.png" alt="" loading="lazy" width="1638" height="756"></figure></div></section></article></div>
 <!-- 본문 끝 -->
 </main>
 <footer class="foot"><span><span class="l-bn">© 2025 Lee Sunghyung</span> · <a class="pp" href="bn/Privacy.html"><span class="l-bn">গোপনীয়তা নীতি</span></a></span><a href="mailto:mguklee0505@naver.com">mguklee0505@naver.com</a></footer>
