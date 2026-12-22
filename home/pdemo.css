@@ -76,6 +76,9 @@ body.pd-lock{overflow:hidden}
 .pdg .rip{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:3px solid #5e7a64;z-index:19;pointer-events:none;opacity:0}
 .pdg .key{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);z-index:21;background:#2e3a31e6;color:#f5f7f1;font:600 26px Inter,"Segoe UI",sans-serif;padding:12px 22px;border-radius:14px;opacity:0;letter-spacing:.02em}
 .pdg .key kbd{font:inherit;background:#f5f7f1;color:#2e3a31;border-radius:7px;padding:2px 10px;margin:0 4px;box-shadow:0 3px 0 #aab2a3}
+/* 휴대폰 확대 장면: 단축키 표시는 확대되는 그림 밖(보이는 칸 아래쪽)에 둠 */
+.pd-view>.key{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:21;background:#2e3a31e6;color:#f5f7f1;font:600 15px Inter,"Segoe UI",sans-serif;padding:8px 13px;border-radius:11px;opacity:0;white-space:nowrap;pointer-events:none}
+.pd-view>.key kbd{font:inherit;background:#f5f7f1;color:#2e3a31;border-radius:5px;padding:1px 7px;margin:0 3px;box-shadow:0 2px 0 #aab2a3}
 .pdg .toast{position:absolute;background:#2e3a31;color:#f5f7f1;border-radius:8px;padding:6px 12px;font-size:13px;opacity:0;white-space:nowrap;z-index:15}
 .pdg .busy{position:absolute;background:#ffffffe6;border:1px solid #c9c9c9;border-radius:8px;padding:10px 14px;font-size:13px;opacity:0;z-index:5;box-shadow:0 8px 20px -10px #0005}
 .pdg .busy .bar{height:6px;border-radius:3px;background:#e3e3e3;margin-top:8px;overflow:hidden}

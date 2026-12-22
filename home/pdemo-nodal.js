@@ -241,5 +241,5 @@ PDEMO.register('nodal', function (P) {
     once('fl', flash, f => E.v.forEach(e => e.classList.toggle('f', f)));
     E.toast.style.opacity = t >= tm.toast[0] && t < tm.toast[1] ? Math.min(1, (t - tm.toast[0]) * 6, (tm.toast[1] - t) * 4) : 0;
   }
-  return { W, H, T, poster: 11.6, html, mount, render, cursor, clicks, keys };
+  return { follow: true, W, H, T, poster: 11.6, html, mount, render, cursor, clicks, keys };
 });
