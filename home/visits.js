@@ -29,9 +29,8 @@
       var t = String(d[0].count).replace(/ |\s/g, ","), a = String(d[1].count).replace(/ |\s/g, ",");
       var el = document.createElement("span");
       el.className = "vc";
-      el.innerHTML = Object.keys(L).map(function (k) {
-        return '<span class="l-' + k + '">' + L[k][0] + " <b>" + t + "</b> · " + L[k][1] + " <b>" + a + "</b></span>";
-      }).join("");
+      var w = L[document.documentElement.lang] || L.en;   // 페이지마다 그 언어 글만 (언어를 바꾸면 그 언어 주소로 이동하므로)
+      el.innerHTML = w[0] + " <b>" + t + "</b> · " + w[1] + " <b>" + a + "</b>";
       var mail = foot.querySelector("a[href^='mailto:']");
       foot.insertBefore(el, mail || null);
     }).catch(function () {});

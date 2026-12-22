@@ -27,10 +27,12 @@ window.I18N = {
       if (on && focus) { var c = w.querySelector('.lpop button[aria-checked=true]') || items[0]; c.focus() } };
     cur.addEventListener('click', function (e) { e.stopPropagation(); document.body.classList.remove('menu'); open(!w.classList.contains('open'), e.detail === 0) });
     /* 메뉴에서 직접 고른 언어만 기억 (자동으로 정한 언어는 기억하지 않음 → 다음 방문에도 브라우저·나라 기준으로 다시 정함) */
-    /* 언어마다 주소가 따로 있으면(<link rel=alternate data-l>) 그 주소로 이동, 같은 주소면 이 자리에서 바꿈 */
+    /* 언어마다 주소가 따로 있으면(<link rel=alternate data-l>) 그 주소로 이동, 같은 주소면 이 자리에서 바꿈.
+       고른 언어를 기억하지 못하는 브라우저(저장 차단)는 ?lang=en 을 붙여, 영어 주소가 다시 브라우저 언어로 넘기지 않게 함 */
     items.forEach(function (b) { b.addEventListener('click', function () { try { localStorage.setItem('langPick', b.dataset.l) } catch (e) {} open(false);
-      var alt = document.querySelector('link[rel=alternate][data-l="' + b.dataset.l + '"]');
-      if (alt) { var u = new URL(alt.href); if (u.pathname !== location.pathname) { location.href = u.pathname + location.hash; return } }
+      var alt = document.querySelector('link[rel=alternate][data-l="' + b.dataset.l + '"]'), kept = false;
+      try { kept = localStorage.getItem('langPick') === b.dataset.l } catch (e) {}
+      if (alt) { var u = new URL(alt.href); if (u.pathname !== location.pathname) { location.href = u.pathname + (b.dataset.l === 'en' && !kept ? '?lang=en' : '') + location.hash; return } }
       onPick(b.dataset.l); cur.focus() }) });
     w.addEventListener('keydown', function (e) {
       var i = items.indexOf(document.activeElement);
@@ -44,7 +46,7 @@ window.I18N = {
   }
 };
 
-/* 언어 폴더 사본(/ko/… 등, <html data-lp="ko/">): 스크립트가 나중에 만드는 링크(홈 목록·검색 결과 등)도 같은 언어 주소로 바꿈.
+/* 언어 폴더 페이지(/ko/… 등, <html data-lp="ko/">): 스크립트가 나중에 만드는 링크(홈 목록·검색 결과 등)도 같은 언어 주소로 바꿈.
    그림·스크립트는 <base href="../"> 로 맨 위 폴더 것을 씀 */
 (function () {
   var lp = document.documentElement.getAttribute('data-lp'); if (!lp) return;
