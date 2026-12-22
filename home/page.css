@@ -239,3 +239,6 @@ figure.duo{display:flex;flex-wrap:wrap;align-items:flex-start;gap:0 10px}figure.
 .dlx h3{text-align:left;margin:30px 0 4px}.dlx>h3:first-child{margin-top:4px}.sec .dlx p{text-align:left;margin:0 0 4px}.sec .dlx p.dlnote{margin-top:18px}
 .tw .dl3{table-layout:fixed}.tw .dl3 :is(th,td):nth-child(1){width:29%}.tw .dl3 :is(th,td):nth-child(3){width:14%}.dl3 small{margin-left:4px;font-weight:400}.tw .dl3 td{padding-top:9px;padding-bottom:9px;line-height:1.5}.tw .dl3 td:first-child{font-weight:600}
 @media(max-width:700px){figure.duo img{flex:0 0 auto!important;width:100%;max-width:400px;margin:0 auto 10px}.exw table.ext :is(th,td){padding:4px 5px}.dlx p{font-size:14px}.tw .dl3.pg :is(th,td):nth-child(3){width:62px}.tw .dl3 :is(th,td):nth-child(1){width:33%}.tw .dl3 :is(th,td):nth-child(3){width:104px;padding-right:4px}.tw .dl3 a.wa{padding:3px 8px;gap:5px}.tw .dl3 a.dl{white-space:normal}#contents table.ext td:first-child{white-space:normal}}
+.exw table.frt td{text-align:left}.exw table.frt td:first-child{font-weight:600;white-space:nowrap}
+html[dir=rtl] .exw table.frt td{text-align:right}
+@media(max-width:700px){.exw table.frn :is(th,td){padding:4px 2px}}

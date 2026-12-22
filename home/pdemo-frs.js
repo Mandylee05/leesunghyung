@@ -106,7 +106,9 @@
       }
     }
     const raw = []; for (let j = 0; j < NO; j++) raw.push(RM[j * (NF + 1) + NF]);
-    const brd = r => raw.map((_, j) => Math.max(...raw.slice(Math.max(0, j - r), j + r + 1)));
+    /* ±w 확장: f/(1+w) ~ f/(1-w) 안의 원본 최대값 (격자점 + 양 끝은 log-log 보간) */
+    const rawAt = f => { if (f <= FR[0]) return raw[0]; if (f >= FR[NO - 1]) return raw[NO - 1]; let i = 0; while (FR[i + 1] < f) i++; const u = Math.log(f / FR[i]) / Math.log(FR[i + 1] / FR[i]); return Math.exp(lerp(Math.log(raw[i]), Math.log(raw[i + 1]), u)) };
+    const brd = w => FR.map(f => { const a = f / (1 + w), b = f / (1 - w); return Math.max(rawAt(a), rawAt(b), ...raw.filter((_, i) => FR[i] >= a && FR[i] <= b)) });
     /* 시간이력 그림용 (칸마다 최소·최대, g) */
     const COLS = 340, thG = [], thR = []; let pga = 0, pfa = 0;
     for (let c = 0; c < COLS; c++) {
@@ -119,7 +121,7 @@
     const runG = new Float32Array(NF + 1), runR = new Float32Array(NF + 1);
     for (let n = 1; n <= N; n++) { pga = Math.max(pga, Math.abs(ag[n]) / G); pfa = Math.max(pfa, Math.abs(aR[n]) / G); if (n % ST === 0) { runG[n / ST] = pga; runR[n / ST] = pfa } }
     let ugm = 0, urm = 0; for (let i = 0; i <= NF; i++) { ugm = Math.max(ugm, Math.abs(UG[i])); urm = Math.max(urm, Math.abs(UF[3 * i + 2])) }
-    C = { UF, UG, UO, AO, RM, WMN, WMX, RTN, IMN, IMX, GRS: [...GRS], raw, b1: brd(1), b2: brd(2), thG, thR, runG, runR, pga, pfa, ugm, urm };
+    C = { UF, UG, UO, AO, RM, WMN, WMX, RTN, IMN, IMX, GRS: [...GRS], raw, b1: brd(.075), b2: brd(.15), thG, thR, runG, runR, pga, pfa, ugm, urm };
     window.__frsAnim = { raw: C.raw, b2: C.b2, grs: C.GRS, pga, pfa, FR };   // 화면 확인용(검증 스크립트)
     return C;
   }
@@ -382,7 +384,7 @@
       for (let j = 0; j <= nR; j++) ptsR.push([XB(FR[j]), BY0 + c.raw[j] * GY]);
       if (rawOn > 0 && rawOn < 1 && nR < NO - 1) { const u = rawOn * (NO - 1) - nR; ptsR.push([lerp(XB(FR[nR]), XB(FR[nR + 1]), u), BY0 + lerp(c.raw[nR], c.raw[nR + 1], u) * GY]) }
       S.lnRaw.visible = rawOn > 0 && bo > .01; if (S.lnRaw.visible) ribbon(S.lnRaw, ptsR, .045); S.lnRaw.material.opacity = bo;
-      /* ±15 %: 이웃 1칸(±6 %) → 2칸(±12 %, 창 ±15 % 안의 격자) 순서로 넓어짐 */
+      /* ±15 %: 원본 → ±7.5 % → ±15 % 순서로 넓어짐 */
       S.lnBr.visible = brU > 0 && bo > .01;
       if (S.lnBr.visible) { const u = Math.min(1, Math.max(0, brU)) * 2, a = u < 1 ? c.raw : c.b1, b = u < 1 ? c.b1 : c.b2, w = ss(u < 1 ? u : u - 1);
         ribbon(S.lnBr, FR.map((f, j) => [XB(f), BY0 + lerp(a[j], b[j], w) * GY]), .05, [.16, .1]); S.lnBr.material.opacity = bo }
@@ -416,7 +418,7 @@
           z1.innerHTML = `${L('Roof peak acceleration', '지붕 최대 가속도')} <b>${pf} g</b>`; z2.innerHTML = `50 Hz SDOF ${L('peak', '최대')} <b>${a80} g</b>` }
         if (zB > .01) { const p = proj(XB(50), BY0 + c.raw[NO - 1] * GY, BZ); z3.style.left = p[0] + 'px'; z3.style.top = p[1] + 'px'; z3.innerHTML = `<b>ZPA ${a80} g</b><span>≈ ${L('Roof peak acceleration', '지붕 최대 가속도')} ${pf} g</span>` } }
       const br = gui0.querySelector('.fx-br'), bvis = ss((t - T_BR0) / .6) * (1 - ss((t - T_GR + .5) / .8)); on(br, bvis);
-      if (bvis > .01) { const yy = BY0 + c.raw[J424] * GY + .3, a = proj(XB(FR[J424] / 1.15), yy, BZ), b = proj(XB(FR[J424] * 1.15), yy, BZ); br.style.left = a[0] + 'px'; br.style.top = a[1] + 'px'; br.style.width = (b[0] - a[0]) + 'px'; br.innerHTML = '<span>±15 %</span>' }
+      if (bvis > .01) { const yy = BY0 + c.raw[J424] * GY + .3, a = proj(XB(FR[J424] * .85), yy, BZ), b = proj(XB(FR[J424] * 1.15), yy, BZ); br.style.left = a[0] + 'px'; br.style.top = a[1] + 'px'; br.style.width = (b[0] - a[0]) + 'px'; br.innerHTML = '<span>±15 %</span>' }
       on(gui0.querySelector('.fx-home'), Math.abs(UA.ty) + Math.abs(UA.tp) > .02 ? 1 : 0); on(gui0.querySelector('.fx-hint'), ss((t - 14.6) / .6) * (1 - ss((t - 19.5) / .6)) * (Math.abs(UA.ty) + Math.abs(UA.tp) > .02 ? 0 : 1));
       { const nt = NT(t), sp = (tau(OT(nt + .05)) - tau(OT(nt - .05))) / .1; spd.textContent = ta > 0 && ta < 20 ? '× ' + (Math.round(sp * 10) / 10).toFixed(1) : '' } on(spd, ta > 0 && ta < 20 ? 1 : 0);
     }

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 312" width="820" height="312" font-family="Inter,Arial,sans-serif">
+<rect x="0" width="820" height="312" fill="#fbfcf8"/>
+<text x="136.7" y="30.0" font-size="16" text-anchor="middle" fill="#2e3a31" font-weight="600">Mode 1</text>
+<text x="136.7" y="50.0" font-size="14.5" text-anchor="middle" fill="#55645a" font-weight="400">4.50 Hz</text>
+<line x1="136.7" y1="290.0" x2="136.7" y2="80.0" stroke="#c9d3c3" stroke-width="1.6" stroke-dasharray="4 4"/>
+<line x1="102.7" y1="290.0" x2="170.7" y2="290.0" stroke="#2e3a31" stroke-width="2.2"/>
+<polyline fill="none" stroke="#1c7a55" stroke-width="2.6" stroke-linejoin="round" points="136.7,290.0 153.6,220.0 170.5,150.0 182.7,80.0"/>
+<circle cx="153.6" cy="220.0" r="7" fill="#1c7a55" stroke="#fff" stroke-width="2"/>
+<text x="165.6" y="225.0" font-size="13.5" text-anchor="start" fill="#2e3a31" font-weight="600">0.37</text>
+<circle cx="170.5" cy="150.0" r="7" fill="#1c7a55" stroke="#fff" stroke-width="2"/>
+<text x="182.5" y="155.0" font-size="13.5" text-anchor="start" fill="#2e3a31" font-weight="600">0.74</text>
+<circle cx="182.7" cy="80.0" r="7" fill="#1c7a55" stroke="#fff" stroke-width="2"/>
+<text x="194.7" y="85.0" font-size="13.5" text-anchor="start" fill="#2e3a31" font-weight="600">1.00</text>
+<text x="410.0" y="30.0" font-size="16" text-anchor="middle" fill="#2e3a31" font-weight="600">Mode 2</text>
+<text x="410.0" y="50.0" font-size="14.5" text-anchor="middle" fill="#55645a" font-weight="400">11.10 Hz</text>
+<line x1="410.0" y1="290.0" x2="410.0" y2="80.0" stroke="#c9d3c3" stroke-width="1.6" stroke-dasharray="4 4"/>
+<line x1="376.0" y1="290.0" x2="444.0" y2="290.0" stroke="#2e3a31" stroke-width="2.2"/>
+<polyline fill="none" stroke="#1c7a55" stroke-width="2.6" stroke-linejoin="round" points="410.0,290.0 372.2,220.0 381.9,150.0 456.0,80.0"/>
+<circle cx="372.2" cy="220.0" r="7" fill="#1c7a55" stroke="#fff" stroke-width="2"/>
+<text x="360.2" y="225.0" font-size="13.5" text-anchor="end" fill="#2e3a31" font-weight="600">−0.82</text>
+<circle cx="381.9" cy="150.0" r="7" fill="#1c7a55" stroke="#fff" stroke-width="2"/>
+<text x="369.9" y="155.0" font-size="13.5" text-anchor="end" fill="#2e3a31" font-weight="600">−0.61</text>
+<circle cx="456.0" cy="80.0" r="7" fill="#1c7a55" stroke="#fff" stroke-width="2"/>
+<text x="468.0" y="85.0" font-size="13.5" text-anchor="start" fill="#2e3a31" font-weight="600">1.00</text>
+<text x="683.3" y="30.0" font-size="16" text-anchor="middle" fill="#2e3a31" font-weight="600">Mode 3</text>
+<text x="683.3" y="50.0" font-size="14.5" text-anchor="middle" fill="#55645a" font-weight="400">16.00 Hz</text>
+<line x1="683.3" y1="290.0" x2="683.3" y2="80.0" stroke="#c9d3c3" stroke-width="1.6" stroke-dasharray="4 4"/>
+<line x1="649.3" y1="290.0" x2="717.3" y2="290.0" stroke="#2e3a31" stroke-width="2.2"/>
+<polyline fill="none" stroke="#1c7a55" stroke-width="2.6" stroke-linejoin="round" points="683.3,290.0 729.3,220.0 642.7,150.0 700.7,80.0"/>
+<circle cx="729.3" cy="220.0" r="7" fill="#1c7a55" stroke="#fff" stroke-width="2"/>
+<text x="741.3" y="225.0" font-size="13.5" text-anchor="start" fill="#2e3a31" font-weight="600">2.65</text>
+<circle cx="642.7" cy="150.0" r="7" fill="#1c7a55" stroke="#fff" stroke-width="2"/>
+<text x="630.7" y="155.0" font-size="13.5" text-anchor="end" fill="#2e3a31" font-weight="600">−2.34</text>
+<circle cx="700.7" cy="80.0" r="7" fill="#1c7a55" stroke="#fff" stroke-width="2"/>
+<text x="712.7" y="85.0" font-size="13.5" text-anchor="start" fill="#2e3a31" font-weight="600">1.00</text>
+</svg>
