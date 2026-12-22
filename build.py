@@ -295,6 +295,43 @@ def render_weeks(name):
             cards += f'<li><a href="{href}"{now}><span class="pic" data-w="{m.group(1)}"></span><span class="tx">{span(lambda t: t[1][i][0])}</span></a></li>'
     return f'\n<section class="wks"><h2>{span(lambda t: t[0])}</h2><ol>{cards}</ol></section>\n'
 
+# ── 2-3-2. 홈 아래 자료 목록 (메뉴 그룹 → 그림, 메뉴 이름, 그 페이지 소개글 앞 두 문장) ─────────────
+# 글은 따로 쓰지 않습니다. 이름은 _common/menu-*.txt, 소개글은 각 페이지에서 가져오므로 그쪽을 고치고 build.py 를 실행하면 함께 바뀝니다.
+#   소개글 = <p class="lead">. 다른 문단을 쓰려면 그 <p> 에 data-intro 를 붙입니다(여러 개면 이어 붙임).
+#   그림   = images/list/페이지이름.jpg (560×350). 그림이 없는 페이지는 목록에서 빠집니다.
+_SENT_END = re.compile(r'(?<=[.?!])(?=\s)|(?<=[^\W\d_)][.?!])(?=[A-Z가-힣])|(?<=\)[.?!])(?=[A-Z가-힣])|(?<=[。？！।])|(?<=؟)(?=\s)')
+
+def intro_text(name, count=2):
+    """페이지 소개글의 앞 문장 count 개를 언어별로 {언어: 글}"""
+    text = open(os.path.join(ROOT, name), encoding="utf-8").read()
+    ps = re.findall(r'<p\b[^>]*\bdata-intro\b[^>]*>(.*?)</p>', text, re.S) or re.findall(r'<p class="lead">(.*?)</p>', text, re.S)[:1]
+    out = {}
+    for l in LANGS:
+        got = [m.group(1) for m in (re.search(rf'<span class="l-{l}">(.*?)</span>(?=\s*(?:<span class="l-|$))', p, re.S) for p in ps) if m]
+        if len(got) < len(ps) or not got:
+            continue
+        plain = html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", re.sub(r"(?:<br\s*/?>)+", " ", " ".join(got))))).strip()
+        parts = [x.strip() for x in _SENT_END.split(plain) if x.strip()]
+        out[l] = ("" if l in ("zh", "zt", "ja") else " ").join(parts[:count])
+    return out
+
+def render_home_list():
+    esc = lambda x: html.escape(x, quote=False)
+    menus = {l: read_menu(os.path.join(COMMON, f"menu-{l}.txt")) for l in LANGS}
+    span = lambda d: "".join(f'<span class="l-{l}">{esc(d[l])}</span>' for l in LANGS if l in d)
+    out = ""
+    for g, (_, _, children) in enumerate(menus["en"]):
+        cards = ""
+        for i, (_, href) in enumerate(children):
+            pic = f"images/list/{href[:-5]}.jpg"
+            if not os.path.isfile(os.path.join(ROOT, pic)):
+                continue
+            cards += (f'<a href="{href}"><img src="{pic}" alt="" loading="lazy" width="560" height="350"><span class="tx"><b>'
+                      + span({l: menus[l][g][2][i][0] for l in LANGS}) + '</b><span class="ds">' + span(intro_text(href)) + "</span></span></a>\n")
+        if cards:
+            out += f'<section><h2>{span({l: menus[l][g][0] for l in LANGS})}</h2><div>\n{cards}</div></section>\n'
+    return f'\n<main class="hlist">\n{out}</main>\n'
+
 # ── 2-4. 언어 고르기 칸(드롭다운)과 처음 언어 정하기 스크립트 ─────────────
 # 언어를 더하거나 빼려면 위 LANGS 와 아래 LANG_NAMES 만 고치고 python build.py 를 실행합니다.
 LANG_NAMES = {"en": "English", "ko": "한국어", "zh": "简体中文", "zt": "繁體中文", "ja": "日本語", "es": "Español", "fr": "Français",
@@ -551,6 +588,8 @@ def main():
             new = apply_ad(new, name, seo)
             if "[주차 카드 시작]" in new:
                 new = replace_region(new, "주차 카드", render_weeks(name), name)
+            if "[홈 목록 시작]" in new:
+                new = replace_region(new, "홈 목록", render_home_list(), name)
             new = apply_lang(new, name)
         new = add_versions(new)
         if new != old:

@@ -301,3 +301,25 @@ body.vmaxon{overflow:hidden}
 @media (max-width:700px){.trow .wi.wk{width:34px;height:34px}}
 .tabs{overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
 .tabs{gap:2px}.tabs button{padding:5px 11px}.tabs button>span{padding:0}.trow em{white-space:nowrap;flex:none}
+
+/* 홈 아래 자료 목록 (build.py render_home_list) */
+.hlist{max-width:1240px;margin:0 auto;padding:40px 24px 26px;color:var(--body)}
+.hlist section{margin-bottom:38px}
+.hlist h2{font:700 21px/1.3 "Inter Tight",Inter,"Noto Sans KR",sans-serif;color:var(--ink);margin:0;padding-bottom:10px;border-bottom:2px solid var(--ink)}
+.hlist section>div{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:16px}
+.hlist a{display:flex;flex-direction:column;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;color:inherit;text-decoration:none}
+.hlist a:hover b{text-decoration:underline;text-underline-offset:3px}
+.hlist img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-bottom:1px solid var(--line)}
+.hlist .tx{display:block;min-width:0;padding:12px 14px 15px}
+.hlist b{display:block;color:var(--ink);font-size:16px;font-weight:600;line-height:1.4;margin-bottom:5px;overflow-wrap:break-word}
+.hlist .ds{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font-size:14.5px;line-height:1.6}
+.hlist section:first-child>div{grid-template-columns:1fr 1fr}
+.hlist section:first-child a{flex-direction:row}
+.hlist section:first-child img{width:46%;flex:none;border-bottom:0;border-inline-end:1px solid var(--line);aspect-ratio:auto}
+.hlist section:first-child .tx{flex:1}
+.hlist section:first-child .ds{-webkit-line-clamp:5}
+@media(max-width:1024px){.hlist section>div{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.hlist{padding:26px 14px 16px}.hlist section{margin-bottom:28px}
+.hlist section>div,.hlist section:first-child>div{grid-template-columns:1fr;gap:10px;margin-top:12px}
+.hlist a{flex-direction:row}.hlist img,.hlist section:first-child img{width:122px;flex:none;aspect-ratio:auto;border-bottom:0;border-inline-end:1px solid var(--line)}
+.hlist .tx{padding:10px 12px;flex:1}.hlist b{font-size:15px}.hlist .ds,.hlist section:first-child .ds{font-size:13.5px;-webkit-line-clamp:2}}
