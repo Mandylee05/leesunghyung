@@ -77,7 +77,7 @@
 <article>
 <section class="card sec" id="example">
 <h2><span class="l-en fb">Worked Example: FFT of 8 Samples</span></h2>
-<p><span class="l-en fb">Let us follow the calculation of the program by hand with only 8 samples.<br>The order of the calculation is the same as for a real test record with thousands of samples.</span></p>
+<p><span class="l-en fb">In this example, the FFT of 8 samples is calculated.<br>A real test record has thousands of samples or more, but the calculation is the same.</span></p>
 <h3 class="exh"><span class="l-en fb">1. Given values</span></h3>
 <p><span class="l-en fb">The signal is the sum of a 25 Hz component (0.30 G) and a 50 Hz component (0.10 G).<br>It is read 8 times at an interval of 0.005 s.</span></p>
 <div class="eqb"><div><i>x(t) = 0.30 sin(2π·25 t) + 0.10 sin(2π·50 t)</i></div></div>
@@ -93,8 +93,8 @@
 <p><span class="l-en fb">The other frequencies are calculated in the same way.<br>(0 Hz and 100 Hz have no pair, so they are not doubled.)</span></p>
 <div class="exw"><table class="ext"><tr><th>k</th><th><span class="l-en fb">Frequency (Hz)</span></th><th>|X[k]|</th><th><span class="l-en fb">Amplitude (G)</span></th></tr><tr><td>0</td><td>0</td><td>0.000</td><td>0.00</td></tr><tr><td>1</td><td>25</td><td>1.200</td><td>0.30</td></tr><tr><td>2</td><td>50</td><td>0.400</td><td>0.10</td></tr><tr><td>3</td><td>75</td><td>0.000</td><td>0.00</td></tr><tr><td>4</td><td>100</td><td>0.000</td><td>0.00</td></tr></table></div>
 <div class="figs"><figure class="duo"><img src="images/ex_fft_1.svg" alt="Left: the 8 samples on the original signal. Right: the calculated amplitude at each frequency." loading="lazy" width="400" height="380" style="flex:400 1 0"><img src="images/ex_fft_2.svg" alt="" loading="lazy" width="390" height="380" style="flex:390 1 0"><figcaption><span class="l-en fb">Left: the 8 samples on the original signal. Right: the calculated amplitude at each frequency.</span></figcaption></figure></div>
-<h3 class="exh"><span class="l-en fb">4. Reading the result</span></h3>
-<p><span class="l-en fb">The 25 Hz, 0.30 G and 50 Hz, 0.10 G components come out exactly as they were put in.<br>That is, two components that cannot be told apart in the time history are separated by frequency.</span></p>
+<h3 class="exh"><span class="l-en fb">4. Review of the result</span></h3>
+<p><span class="l-en fb">The 25 Hz, 0.30 G and 50 Hz, 0.10 G components come out exactly as they were put in.<br>The two components, which are hard to separate in the time history, appear at their own frequencies.</span></p>
 <p><span class="l-en fb">What if the signal frequency is not a multiple of Δf?<br>A 0.30 G sine at 37.5 Hz gives 0.056, 0.214, 0.181, 0.064 and 0.025 G at the same five frequencies.<br>The 0.30 G appears nowhere because it is spread over the neighbouring frequencies.<br>This is called leakage.</span></p>
 <p><span class="l-en fb">To reduce this error, Δf has to be made smaller.<br>Since Δf = 1 / (N·Δt) = 1 / (record length), a longer record is needed, not faster sampling.<br>For example, a 20 s record gives Δf = 0.05 Hz.</span></p>
 <p><span class="l-en fb">The same values can be checked by pasting the time and acceleration columns of the first table into the Web App above.</span></p>

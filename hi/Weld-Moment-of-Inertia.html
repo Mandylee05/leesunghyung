@@ -77,7 +77,7 @@
 <article>
 <section class="card sec" id="example">
 <h2><span class="l-en fb">Worked Example: Fillet Weld of a Bracket</span></h2>
-<p><span class="l-en fb">Let us follow the Line Method, from the section properties of the weld to the safety factor.<br>The example is a bracket welded all around to a column, with a vertical load at its end.</span></p>
+<p><span class="l-en fb">In this example, a bracket is welded all around to a column and a vertical load acts at its end.<br>The section properties of the weld are obtained with the Line Method, and then the safety factor is calculated.</span></p>
 <h3 class="exh"><span class="l-en fb">1. Given values</span></h3>
 <div class="exw"><table class="ext"><tr><th><span class="l-en fb">Item</span></th><th><span class="l-en fb">Value</span></th></tr><tr><td><span class="l-en fb">Weld width w × depth d</span></td><td>100 mm × 150 mm</td></tr><tr><td><span class="l-en fb">Fillet leg size s</span></td><td>6 mm</td></tr><tr><td><span class="l-en fb">Vertical load V</span></td><td>20 kN</td></tr><tr><td><span class="l-en fb">Distance from the weld to the load e</span></td><td>300 mm</td></tr><tr><td><span class="l-en fb">Allowable stress of the weld</span></td><td>0.30 F<sub>EXX</sub> = 0.30 × 482 = 144.6 MPa</td></tr></table></div>
 <p><span class="l-en fb">F<sub>EXX</sub> is the tensile strength of the weld metal (E70 electrode, 482 MPa).</span></p>
@@ -90,9 +90,9 @@
 <p><span class="l-en fb">Two more layouts are calculated in the same way: only the top and bottom, and only the left and right.</span></p>
 <div class="exw"><table class="ext"><tr><th><span class="l-en fb">Weld layout</span></th><th>L (mm)</th><th>I<sub>ux</sub> (mm³)</th><th>σ (MPa)</th><th>τ (MPa)</th><th>R (MPa)</th><th><span class="l-en fb">Safety factor</span></th></tr><tr><td><span class="l-en fb">4 sides</span></td><td>500</td><td>1,687,500</td><td>62.9</td><td>9.4</td><td>63.6</td><td>2.27</td></tr><tr><td><span class="l-en fb">Top and bottom</span></td><td>200</td><td>1,125,000</td><td>94.3</td><td>23.6</td><td>97.2</td><td>1.49</td></tr><tr><td><span class="l-en fb">Left and right</span></td><td>300</td><td>562,500</td><td>188.6</td><td>15.7</td><td>189.2</td><td>0.76 (N.G)</td></tr></table></div>
 <div class="figs"><figure class="duo"><img src="images/ex_weld_1.svg" alt="The bracket and the safety factor of each weld layout." loading="lazy" width="385" height="336" style="flex:385 1 0"><img src="images/ex_weld_2.svg" alt="" loading="lazy" width="370" height="336" style="flex:370 1 0"><figcaption><span class="l-en fb">The bracket and the safety factor of each weld layout.</span></figcaption></figure></div>
-<h3 class="exh"><span class="l-en fb">4. Reading the result</span></h3>
-<p><span class="l-en fb">Left and right (300 mm) is longer than top and bottom (200 mm), but its safety factor is only 0.76, about half of 1.49.<br>The moment of inertia depends on the square of the distance from the neutral axis, so the weld far from the axis carries most of the moment.<br>That is, where the weld is placed matters more than how long it is.</span></p>
-<p><span class="l-en fb">Most of the stress comes from the moment, not from the shear force.<br>Therefore, shortening the distance e is often more effective than increasing the leg size.</span></p>
+<h3 class="exh"><span class="l-en fb">4. Review of the result</span></h3>
+<p><span class="l-en fb">Left and right (300 mm) is longer than top and bottom (200 mm), but its safety factor is only 0.76, about half of 1.49.<br>The moment of inertia depends on the square of the distance from the neutral axis, so the weld far from the axis carries most of the moment.<br>That is, a weld under a moment is affected more by the position of the weld lines than by their length.</span></p>
+<p><span class="l-en fb">Most of the stress comes from the moment, not from the shear force.<br>Therefore, the stress can be reduced considerably by shortening the distance e.</span></p>
 <p><span class="l-en fb">L, I<sub>ux</sub> and Z<sub>ux</sub> can be checked in the Web App above by entering w = 100, d = 150 and s = 6 mm.<br>The strength of the base metal has to be checked separately.</span></p>
 </section>
 </article>

@@ -78,7 +78,7 @@
 <article>
 <section class="card sec" id="example">
 <h2><span class="l-ko">계산 예제: 브래킷 필릿 용접부의 안전율</span></h2>
-<p><span class="l-ko">Line Method로 용접부의 단면 특성을 구하고, 안전율까지 이어서 계산해보겠습니다.<br>기둥에 전둘레 용접한 브래킷 끝에 수직하중이 걸리는 경우입니다.</span></p>
+<p><span class="l-ko">이번 예제에서는 기둥에 전둘레 용접한 브래킷의 끝에 수직하중이 작용하는 경우를 대상으로 합니다.<br>Line Method로 용접부의 단면 특성을 구한 뒤, 안전율을 계산합니다.</span></p>
 <h3 class="exh"><span class="l-ko">1. 주어진 값</span></h3>
 <div class="exw"><table class="ext"><tr><th><span class="l-ko">항목</span></th><th><span class="l-ko">값</span></th></tr><tr><td><span class="l-ko">용접 너비 w × 깊이 d</span></td><td>100 mm × 150 mm</td></tr><tr><td><span class="l-ko">필릿 다리길이 s</span></td><td>6 mm</td></tr><tr><td><span class="l-ko">수직하중 V</span></td><td>20 kN</td></tr><tr><td><span class="l-ko">용접부에서 하중까지의 거리 e</span></td><td>300 mm</td></tr><tr><td><span class="l-ko">용접부 허용응력</span></td><td>0.30 F<sub>EXX</sub> = 0.30 × 482 = 144.6 MPa</td></tr></table></div>
 <p><span class="l-ko">F<sub>EXX</sub>는 용접금속의 인장강도입니다(E70 용접봉, 482 MPa).</span></p>
@@ -91,9 +91,9 @@
 <p><span class="l-ko">위·아래만 용접한 경우와 좌·우만 용접한 경우도 같은 방법으로 계산하면 아래와 같습니다.</span></p>
 <div class="exw"><table class="ext"><tr><th><span class="l-ko">용접 형태</span></th><th>L (mm)</th><th>I<sub>ux</sub> (mm³)</th><th>σ (MPa)</th><th>τ (MPa)</th><th>R (MPa)</th><th><span class="l-ko">안전율</span></th></tr><tr><td><span class="l-ko">4면</span></td><td>500</td><td>1,687,500</td><td>62.9</td><td>9.4</td><td>63.6</td><td>2.27</td></tr><tr><td><span class="l-ko"><span style="white-space:nowrap">위·아래</span></span></td><td>200</td><td>1,125,000</td><td>94.3</td><td>23.6</td><td>97.2</td><td>1.49</td></tr><tr><td><span class="l-ko"><span style="white-space:nowrap">좌·우</span></span></td><td>300</td><td>562,500</td><td>188.6</td><td>15.7</td><td>189.2</td><td>0.76 (N.G)</td></tr></table></div>
 <div class="figs"><figure class="duo"><img src="images/ex_weld_1.svg" alt="The bracket and the safety factor of each weld layout." loading="lazy" width="385" height="336" style="flex:385 1 0"><img src="images/ex_weld_2.svg" alt="" loading="lazy" width="370" height="336" style="flex:370 1 0"><figcaption><span class="l-ko">브래킷과 용접 형태별 안전율입니다.</span></figcaption></figure></div>
-<h3 class="exh"><span class="l-ko">4. 결과 읽기</span></h3>
-<p><span class="l-ko">좌·우 용접(300 mm)은 위·아래 용접(200 mm)보다 용접 길이가 길지만, 안전율은 0.76로 1.49의 절반 정도입니다.<br>단면2차모멘트는 중립축에서 떨어진 거리의 제곱에 비례하므로, 축에서 먼 용접선이 모멘트를 대부분 받기 때문입니다.<br>즉, 용접은 길이보다 어디에 놓느냐가 더 중요합니다.</span></p>
-<p><span class="l-ko">응력의 대부분은 전단력이 아니라 모멘트에서 나옵니다(4면 용접에서 σ 62.9 MPa, τ 9.4 MPa).<br>따라서 다리길이를 키우는 것보다, 하중까지의 거리 e를 줄이는 것이 더 효과적일 때가 많습니다.</span></p>
+<h3 class="exh"><span class="l-ko">4. 결과 검토</span></h3>
+<p><span class="l-ko">좌·우 용접(300 mm)은 위·아래 용접(200 mm)보다 용접 길이가 길지만, 안전율은 0.76로 1.49의 절반 정도입니다.<br>단면2차모멘트는 중립축에서 떨어진 거리의 제곱에 비례하므로, 축에서 먼 용접선이 모멘트를 대부분 받기 때문입니다.<br>즉, 모멘트를 받는 용접부는 용접 길이보다 용접선의 위치에 더 큰 영향을 받습니다.</span></p>
+<p><span class="l-ko">응력의 대부분은 전단력이 아니라 모멘트에서 나옵니다(4면 용접에서 σ 62.9 MPa, τ 9.4 MPa).<br>따라서 하중까지의 거리 e를 줄이면 응력을 크게 낮출 수 있습니다.</span></p>
 <p><span class="l-ko">L, I<sub>ux</sub>, Z<sub>ux</sub>는 위의 Web App에 w = 100, d = 150, s = 6 mm를 넣어서 확인할 수 있습니다.<br>모재의 강도는 별도로 확인해야 합니다.</span></p>
 </section>
 </article>

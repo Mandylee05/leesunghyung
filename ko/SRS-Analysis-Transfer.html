@@ -78,7 +78,7 @@
 <article>
 <section class="card sec" id="example">
 <h2><span class="l-ko">계산 예제: 20 Hz Sine 진동의 SRS</span></h2>
-<p><span class="l-ko">SRS는 고유진동수가 서로 다른 SDOF들을 같은 바닥에 올려놓았을 때, 각각의 최대 응답가속도를 이어서 그린 곡선입니다.<br>계산이 간단한 Sine 진동으로, 곡선의 점 3개를 직접 구해보겠습니다.</span></p>
+<p><span class="l-ko">SRS는 고유진동수가 서로 다른 SDOF들을 같은 바닥에 올려놓았을 때, 각각의 최대 응답가속도를 이어서 그린 곡선입니다.<br>이번 예제에서는 Sine 진동을 대상으로 곡선의 점 3개를 계산합니다.</span></p>
 <h3 class="exh"><span class="l-ko">1. 주어진 값</span></h3>
 <div class="exw"><table class="ext"><tr><th><span class="l-ko">항목</span></th><th><span class="l-ko">값</span></th></tr><tr><td><span class="l-ko">바닥 진동</span></td><td>Sine 20 Hz, 0.10 g, 2 s</td></tr><tr><td><span class="l-ko">감쇠비 ζ</span></td><td>3 %</td></tr><tr><td><span class="l-ko">SDOF의 고유진동수</span></td><td>10, 20, 50 Hz</td></tr></table></div>
 <h3 class="exh"><span class="l-ko">2. 계산</span></h3>
@@ -91,7 +91,7 @@
 <p><span class="l-ko">같은 Sine을 위의 Web App에 넣고 Damping 3 %, 1/6 Octave로 계산한 값과 비교하면 아래와 같습니다.<br>(1/6 Octave 간격에서 10 Hz와 가장 가까운 점은 10.08 Hz입니다.)</span></p>
 <div class="exw"><table class="ext"><tr><th>f<sub>n</sub> (Hz)</th><th><span class="l-ko">손계산 (g)</span></th><th>Web App SRS (g)</th></tr><tr><td>10</td><td>0.034</td><td>0.084</td></tr><tr><td>20</td><td>1.670</td><td>1.660</td></tr><tr><td>50</td><td>0.119</td><td>0.155</td></tr></table></div>
 <div class="figs"><figure><picture><source media="(max-width:700px)" srcset="images/ex_srs_m.svg" width="430" height="400"><img src="images/ex_srs.svg" alt="SRS of the 20 Hz sine and the values calculated by hand." loading="lazy" width="820" height="400"></picture><figcaption><span class="l-ko">20 Hz Sine의 SRS와 손으로 계산한 값입니다.</span></figcaption></figure></div>
-<h3 class="exh"><span class="l-ko">4. 결과 읽기</span></h3>
+<h3 class="exh"><span class="l-ko">4. 결과 검토</span></h3>
 <p><span class="l-ko">고유진동수가 입력 주파수와 같은 SDOF(20 Hz)는 공진해서, 바닥의 약 17배인 1.67 g까지 커집니다.<br>공진할 때의 배율은 1 / (2ζ)에 가까우므로, Damping이 3 %이면 약 17배, 2 %이면 약 25배입니다.<br>따라서 Spectrum은 Damping이 같은 것끼리 비교해야 합니다.</span></p>
 <p><span class="l-ko">50 Hz SDOF는 입력에 비해 단단해서 바닥과 거의 같이 움직입니다.<br>고유진동수가 더 높아질수록 바닥의 최대가속도인 0.10 g에 가까워지는데, 이 값을 ZPA(Zero Period Acceleration)라고 부릅니다.</span></p>
 <p><span class="l-ko">10 Hz와 50 Hz에서는 SRS가 손계산보다 큽니다.<br>SRS는 시간이력 전체에서 최대값을 읽는데, 진동이 시작되는 순간에는 SDOF가 자기 고유진동수로도 함께 흔들리기 때문입니다.<br>지진처럼 짧고 불규칙한 진동에서는 이 부분을 무시할 수 없으므로, 배율 TR을 쓰지 않고 시간이력을 직접 계산합니다.</span></p>
