@@ -7,7 +7,8 @@ leesunghyung.com 메뉴 반영 + 링크 검사 스크립트
     메뉴 파일이 없는 언어는 건너뜁니다(그 언어에선 영어 메뉴가 보임).
   - home/ 폴더 파일(js·css) 주소 끝에 ?v=지문 을 붙여 휴대폰 캐시에 예전 파일이 남지 않게 합니다.
   - _common/seo.txt 로 페이지마다 검색·공유 정보(제목, 설명, 공유 미리보기 그림)와 방문자 수 집계(GoatCounter) 스크립트를 <head>에 넣고 sitemap.xml 을 만듭니다.
-  - 영어 페이지(맨 위 폴더)로 13개 언어 사본(/ko/, /ja/ … 폴더)을 만들어 언어마다 검색에 따로 잡히게 합니다(hreflang). 사본은 직접 고치지 마세요.
+  - 원본은 _src/ 폴더의 .html 입니다(한 파일에 14개 언어 글이 같이 있음). 글은 여기만 고칩니다.
+    이 원본으로 영어 페이지(맨 위 폴더)와 13개 언어 페이지(/ko/, /ja/ … 폴더)를 만듭니다. 페이지마다 그 언어 글만 들어갑니다. 만들어진 페이지는 직접 고치지 마세요.
   - 끝나면 깨진 링크·없는 이미지가 있는지 검사해서 알려줍니다.
   - 파이썬 기본 기능만 씁니다(설치할 것 없음). 인터넷·AI 사용 안 함.
 
@@ -19,8 +20,8 @@ from urllib.parse import unquote
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 COMMON = os.path.join(ROOT, "_common")
-SKIP = {"Home.html", "KO-Home.html"}
-LANGS = ["en", "ko", "zh", "ja", "es", "fr", "de", "vi", "hi", "ar", "bn", "id", "ms", "zt"]   # 사이트 언어 (en 이 기본, ar 은 오른쪽→왼쪽)   # 홈(./)으로 넘겨주는 짧은 파일이라 제외 (KO-Home.html 은 ./?lang=ko 로 이동)
+SRC = os.path.join(ROOT, "_src")   # 원본 페이지(모든 언어). 밑줄로 시작하는 폴더라 웹사이트에는 올라가지 않음
+LANGS = ["en", "ko", "zh", "ja", "es", "fr", "de", "vi", "hi", "ar", "bn", "id", "ms", "zt"]   # 사이트 언어 (en 이 기본, ar 은 오른쪽→왼쪽)
 # E안 스타일 페이지(홈·내부 페이지)는 [홈 메뉴] 칸만 채웁니다. 모든 언어 메뉴를 다 넣고 언어 드롭다운으로 하나만 보임
 # 지금 페이지는 <meta name="menu-here" content="파일이름"> 으로 알려줌 (계산과정 페이지는 부모 도구 이름)
 
@@ -106,12 +107,9 @@ def read_seo(path):
             sys.exit(f"[오류] seo.txt {no}번째 줄을 읽을 수 없습니다: {line}")
     return data
 
-def page_url(name):
-    return SITE if name == "index.html" else SITE + name
-
 # ── 2-0. 언어별 주소 (검색 사이트가 언어마다 따로 찾을 수 있게) ─────────────
-# 영어는 맨 위 폴더(지금 주소 그대로), 다른 언어는 폴더에 사본을 만듭니다: /ko/Floor-Response-Spectrum.html, /ja/ …
-# 사본은 build.py 가 영어 페이지에서 통째로 만들어 덮어쓰므로 직접 고치지 마세요(원본 = 맨 위 폴더 .html).
+# 영어는 맨 위 폴더(지금 주소 그대로), 다른 언어는 언어 폴더: /ko/Floor-Response-Spectrum.html, /ja/ …
+# 모두 build.py 가 원본(_src/ 폴더 .html)에서 통째로 만들어 덮어쓰므로 직접 고치지 마세요.
 LANG_DIR = {"ko": "ko", "zh": "zh", "zt": "zh-tw", "ja": "ja", "es": "es", "fr": "fr", "de": "de", "vi": "vi",
             "hi": "hi", "ar": "ar", "bn": "bn", "id": "id", "ms": "ms"}
 HREFLANG = {"en": "en", "ko": "ko", "zh": "zh-Hans", "zt": "zh-Hant", "ja": "ja", "es": "es", "fr": "fr", "de": "de",
@@ -303,7 +301,7 @@ _SENT_END = re.compile(r'(?<=[.?!])(?=\s)|(?<=[^\W\d_)][.?!])(?=[A-Z가-힣])|(?
 
 def intro_text(name, count=2):
     """페이지 소개글의 앞 문장 count 개를 언어별로 {언어: 글}"""
-    text = open(os.path.join(ROOT, name), encoding="utf-8").read()
+    text = open(os.path.join(SRC, name), encoding="utf-8").read()
     ps = re.findall(r'<p\b[^>]*\bdata-intro\b[^>]*>(.*?)</p>', text, re.S) or re.findall(r'<p class="lead">(.*?)</p>', text, re.S)[:1]
     out = {}
     for l in LANGS:
@@ -351,9 +349,12 @@ def render_lang_picker():
     return (f'<div class="lang" id="lang"><button type="button" class="lcur" aria-haspopup="true" aria-expanded="false" aria-label="Language">'
             f'{GLOBE}<b></b><i aria-hidden="true">▾</i></button><div class="lpop" role="menu">{items}</div></div>')
 
-def render_lang_boot():
+def render_lang_boot(name):
+    """영어 페이지: 처음 언어를 정해서, 영어가 아니면 그 언어 주소(/ko/ 등)로 넘김. 페이지에는 영어 글만 있음.
+    넘길 때 ?lang= 만 빼고 나머지 주소(#위치, 광고·유입 표시)는 그대로 두고, 처음 들어온 경로는 방문 집계가 쓰도록 언어 페이지에 전해 줌"""
     import json
-    js = ("(function(){var L=" + json.dumps(LANGS) + ",Z=" + json.dumps(LANG_TZ) + ",h=document.documentElement,l=null,n,f,z='',i,c;"
+    page = "" if name == "index.html" else name
+    js = ("(function(){var L=" + json.dumps(LANGS) + ",Z=" + json.dumps(LANG_TZ) + ",D=" + json.dumps(LANG_DIR) + ",h=document.documentElement,l=null,n,f,z='',i,c,q='';"
           "function C(s){s=(s||'').toLowerCase();return /^zh-(tw|hk|mo|hant)/.test(s)?'zt':s.slice(0,2)}"
           "try{l=C(new URLSearchParams(location.search).get('lang')||localStorage.getItem('langPick')||'')}catch(e){}"
           "if(L.indexOf(l)<0){l=null;n=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''];"
@@ -361,21 +362,29 @@ def render_lang_boot():
           "if(!l){try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}l=Z[z]||null}"
           "if(!l)for(i=0;i<n.length;i++){c=C(n[i]);if(L.indexOf(c)>=0){l=c;break}}"
           "if(!l)l='en'}"
-          "h.lang=l;h.dir=l==='ar'?'rtl':'ltr';var t=h.getAttribute('data-title-'+l);if(t)document.title=t})();")
+          "if(l==='en')return;"
+          # 여기부터는 다른 언어 주소로 넘어가는 경우: 영어 글이 잠깐 보이거나, 방문·광고가 두 번 세어지지 않게 함
+          "h.style.visibility='hidden';setTimeout(function(){h.style.visibility=''},3000);"
+          "window.goatcounter={no_onload:true};(window.adsbygoogle=window.adsbygoogle||[]).pauseAdRequests=1;"
+          "try{q=new URLSearchParams(location.search);q.delete('lang');q=q.toString();q=q?'?'+q:''}catch(e){}"
+          "window.name='langRef:'+document.referrer;"      # 브라우저에 저장하지 않고 이 탭 안에서만 넘김 (언어 페이지가 읽고 바로 지움)
+          "location.replace(D[l]+'/" + page + "'+q+location.hash)})();")
     return ("<script>/* 언어: 주소 ?lang=xx → 메뉴에서 직접 고른 언어 → 브라우저 첫 언어(영어 아닐 때) → 시간대로 본 나라(방글라데시·인도네시아·말레이시아)"
-            " → 브라우저 다른 언어 → 영어. 중국어는 zh-TW·HK·MO·Hant 이면 번체(zt). build.py 가 LANGS 로 만듭니다 */" + js + "</script>")
+            " → 브라우저 다른 언어 → 영어. 중국어는 zh-TW·HK·MO·Hant 이면 번체(zt). 영어가 아니면 그 언어 주소로 넘김. build.py 가 LANGS 로 만듭니다 */" + js + "</script>")
 
 def apply_lang(text, name):
     text, n1 = re.subn(r'<div class="lang" id="lang">.*?</div></div>', lambda m: render_lang_picker(), text, count=1, flags=re.S)
-    text, n2 = re.subn(r'<script>/\* 언어: [^\n]*?</script>', lambda m: render_lang_boot(), text, count=1)
+    text, n2 = re.subn(r'<script>/\* 언어: [^\n]*?</script>', lambda m: render_lang_boot(name), text, count=1)
     if not (n1 and n2):
         print(f"  [경고] {name}: 언어 칸({n1})·언어 스크립트({n2})를 못 찾음")
     return text
 
-# ── 2-5. 언어별 사본 만들기 (/ko/…, /ja/… ) ───────────────────────────
+# ── 2-5. 원본(_src/)에서 언어별 페이지 만들기 (영어 = 맨 위 폴더, 나머지 = /ko/…, /ja/… ) ───────────────────────────
 def render_lang_boot_fixed(lang):
-    """언어 폴더 사본: 주소의 언어로 고정 (검색에서 들어온 사람·검색 로봇 모두 그 언어로 봄)"""
-    t = "var t=h.getAttribute('data-title-" + lang + "');if(t)document.title=t;" 
+    """언어 폴더 사본: 주소의 언어로 고정 (검색에서 들어온 사람·검색 로봇 모두 그 언어로 봄).
+    영어 주소에서 넘어온 방문이면 처음 들어온 경로(langRef, 직접 들어왔으면 빈칸)를 방문 집계(GoatCounter)에 알려 줌"""
+    t = ("var t=h.getAttribute('data-title-" + lang + "');if(t)document.title=t;"
+         "if(window.name.indexOf('langRef:')===0){if(document.referrer.indexOf(location.origin+'/')===0)window.goatcounter={referrer:window.name.slice(8)};window.name=''}")
     return ("<script>/* 언어: 이 페이지는 언어 폴더 사본이라 언어가 정해져 있습니다. build.py 가 만듭니다 */"
             "(function(){var h=document.documentElement;h.lang='" + lang + "';h.dir='" + ("rtl" if lang == "ar" else "ltr") + "';" + t + "})();</script>")
 
@@ -402,6 +411,10 @@ def _lang_elements(text):
             depth[tag] = max(d - 1, 0)
             continue
         if attrs.rstrip().endswith("/") or tag in _VOID:
+            c = _LANG_CLASS.search(attrs) if cur is None else None      # 닫는 태그가 없는 것: <img class="l-ko" …> 처럼 언어별 그림
+            ls = set(lang_re.findall(c.group(1))) if c else None
+            if ls:
+                out.append((m.start(), m.end(), ls))
             continue
         depth[tag] = depth.get(tag, 0) + 1
         if cur is None:
@@ -413,9 +426,9 @@ def _lang_elements(text):
     return out
 
 def keep_one_lang(text, lang):
-    """언어 폴더 사본에는 그 언어 글만 남깁니다(검색 로봇이 언어마다 다른 페이지로 보도록).
+    """그 언어 글만 남깁니다(검색 로봇이 언어마다 다른 페이지로 보도록).
     나란히 붙은 l-en·l-ko·l-zh… 묶음에서 그 언어 것만 남기고, 그 언어 번역이 없는 묶음은 영어(l-en)를 남겨 .fb 로 보이게 합니다.
-    영어 원본(맨 위 폴더)은 그대로 둡니다."""
+    원본(_src/)은 그대로 둡니다."""
     for _ in range(6):             # 안쪽에 든 묶음까지 차례로 정리 (바뀐 것이 없으면 끝)
         els = _lang_elements(text)
         if not els:
@@ -448,8 +461,8 @@ def keep_one_lang(text, lang):
     return text
 
 def make_copy(text, name, lang, seo, page_names):
-    """영어 페이지(완성본)에서 언어 사본을 만듭니다.
-    - 그 언어 글만 남김(keep_one_lang). 영어 원본에는 모든 언어가 들어 있지만, 사본까지 같으면 구글이 중복 페이지로 봅니다
+    """원본에서 언어 폴더 페이지를 만듭니다.
+    - 그 언어 글만 남김(keep_one_lang). 원본에는 모든 언어가 들어 있지만, 언어마다 같은 글이 다 들어 있으면 구글이 중복 페이지로 봅니다
     - <base href="../"> 로 그림·스크립트·웹앱 주소는 맨 위 폴더 것을 그대로 씀
     - 사이트 안 페이지 링크(메뉴·다음 버튼 등)는 같은 언어 폴더로, 페이지 안 #목차 링크는 이 페이지로"""
     d = LANG_DIR[lang] + "/"
@@ -477,14 +490,52 @@ def make_copy(text, name, lang, seo, page_names):
     text = re.sub(r'(<a\b[^>]*?\shref=")([^"]*)"', fix, text)
     return text
 
+MADE = "<!-- build.py 가 _src/{name} 로 만든 영어 페이지입니다. 직접 고치지 마세요(다음 실행 때 지워짐). 고칠 곳은 _src/{name} 입니다 -->"
+_OTHER_LANG = re.compile(r'\bclass="[^"]*\bl-(?:' + "|".join(l for l in LANGS if l != "en") + r')\b')
+
+def make_english(text, name):
+    """원본에서 영어 페이지(맨 위 폴더)를 만듭니다. 영어 글과 영어 제목만 남기고, 둘째 줄에 '만들어진 페이지' 표시를 넣습니다."""
+    text = keep_one_lang(text, "en")
+    text = re.sub(r"<html\b[^>]*>", lambda m: re.sub(r'\sdata-title-(?!en=)[\w-]+="[^"]*"', "", m.group(0)), text, count=1)
+    head, body = text.split("\n", 1)
+    return head + "\n" + MADE.format(name=name) + "\n" + body
+
+def write_english(pages):
+    made = 0
+    for p in pages:
+        name = os.path.basename(p)
+        out = os.path.join(ROOT, name)
+        new = make_english(open(p, encoding="utf-8").read(), name)
+        old = open(out, encoding="utf-8", newline="").read() if os.path.isfile(out) else None
+        if old is not None and _OTHER_LANG.search(old):   # 여러 언어가 든 예전 방식 파일 (예전 브랜치를 합쳤거나 예전 도구로 만든 경우)
+            print(f"  [경고] {name}: 맨 위 폴더 파일에 여러 언어 글이 들어 있어 덮어쓰지 않았습니다. 새로 고친 문장이 있으면 _src/{name} 에 옮겨 적고, 맨 위 {name} 를 지운 뒤 다시 실행하세요")
+            continue
+        if new != old:
+            open(out, "w", encoding="utf-8", newline="").write(new)
+            made += 1
+    print(f"영어 페이지: {len(pages)}개 확인, {made}개 갱신")
+
+def check_sources(pages):
+    """원본 폴더 점검: 만들어진 페이지(한 언어만 든 것)가 원본 자리에 들어왔으면 멈추고, 원본이 없는 페이지를 알려 줌"""
+    bad = [os.path.basename(p) for p in pages if re.search(r'<!-- build\.py 가 _src/|<html[^>]*\sdata-lp="', open(p, encoding="utf-8").read()[:5000])]
+    if bad:
+        sys.exit(f"[오류] _src/ 에 만들어진 페이지가 들어 있습니다: {', '.join(bad)}\n       한 언어만 들어 있어 그대로 실행하면 다른 언어 글이 모두 사라집니다. 원본을 되돌리고(git checkout -- _src/파일이름), 고친 문장만 옮겨 적으세요.")
+    names = {os.path.basename(p) for p in pages}
+    left = {}
+    for d in [""] + sorted(LANG_DIR.values()):
+        for p in glob.glob(os.path.join(ROOT, d, "*.html")):
+            name = os.path.basename(p)
+            if name not in names and 'http-equiv="refresh"' not in open(p, encoding="utf-8").read():
+                left.setdefault(name, []).append(d + "/" + name if d else name)
+    for name, files in left.items():
+        print(f"  [경고] {name}: _src/ 에 원본이 없습니다. 새 페이지면 _src/ 폴더로 옮기고, 없앤 페이지면 이 파일도 지우세요 → {', '.join(files)}")
+
 def write_copies(pages, seo):
     names = {os.path.basename(p) for p in pages}
     made = 0
     for p in pages:
         name = os.path.basename(p)
         text = open(p, encoding="utf-8").read()
-        if 'http-equiv="refresh"' in text:
-            continue
         for l in LANGS:
             if l == "en":
                 continue
@@ -497,7 +548,7 @@ def write_copies(pages, seo):
                 made += 1
     print(f"언어별 사본: {len(LANGS) - 1}개 언어, {made}개 갱신")
 
-def fix_old_ko(pages):
+def fix_old_ko():
     """예전 한국어 주소(KO-….html)는 새 한국어 주소(/ko/…)로 넘겨줌"""
     for p in glob.glob(os.path.join(ROOT, "KO-*.html")):
         text = open(p, encoding="utf-8").read()
@@ -514,10 +565,11 @@ def fix_old_ko(pages):
             open(p, "w", encoding="utf-8", newline="").write(new)
 
 # ── 2-2. sitemap.xml (검색 사이트가 읽는 페이지 목록) ───────────────
-def git_date(path):
+def git_date(rel):
+    """그 페이지 파일(예: ko/About.html)이 마지막으로 바뀐 날"""
     try:
         import subprocess
-        r = subprocess.run(["git", "log", "-1", "--format=%cs", "--", os.path.basename(path)],
+        r = subprocess.run(["git", "log", "-1", "--format=%cs", "--", rel],
                            cwd=ROOT, capture_output=True, text=True, timeout=20)
         return r.stdout.strip() or None
     except Exception:
@@ -530,11 +582,8 @@ def write_sitemap(pages, seo):
     rows = []
     for p in pages:
         name = os.path.basename(p)
-        text = open(p, encoding="utf-8").read()
-        if 'http-equiv="refresh"' in text:   # 예전 주소를 넘겨주는 짧은 파일은 넣지 않음
-            continue
-        d = git_date(p) or old_dates.get(page_url(name))   # git 이 없는 PC에서는 예전 날짜 유지
         for k, l in enumerate(l for l in LANG_ORDER if l in search_langs(seo)):   # 검색에 내보낼 언어 주소만
+            d = git_date((LANG_DIR[l] + "/" if l != "en" else "") + name) or old_dates.get(lang_url(name, l))   # git 이 없는 PC에서는 예전 날짜 유지
             rows.append((0 if name == "index.html" else 1, name, k,
                          f"  <url><loc>{lang_url(name, l)}</loc>" + (f"<lastmod>{d}</lastmod>" if d else "") + "</url>"))
     xml = ('<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -564,7 +613,11 @@ def check_menus():
 
 def main():
     check_menus()
-    pages = sorted(p for p in glob.glob(os.path.join(ROOT, "*.html")) if os.path.basename(p) not in SKIP)
+    pages = sorted(glob.glob(os.path.join(SRC, "*.html")))
+    if not pages:
+        sys.exit("[오류] _src/ 폴더에 원본 페이지가 없습니다.")
+    moved = sorted(p for p in glob.glob(os.path.join(ROOT, "*.html")) if 'http-equiv="refresh"' in open(p, encoding="utf-8").read())   # 예전 주소를 넘겨주는 짧은 파일
+    check_sources(pages)
     version_css()   # css 안 그림 주소 먼저 (css 지문이 이걸 반영하도록)
     seo = read_seo(os.path.join(COMMON, "seo.txt"))
     HOME_TITLES.update(home_titles()); I18N_SEO.update(read_i18n_seo())
@@ -581,29 +634,30 @@ def main():
             menu = ("\n    ".join(n for n, _ in rendered) + '\n    <div class="sheet" id="sheet"><div class="srbox"><input class="sr" type="search" aria-label="search"><div class="sres"></div></div>'
                     + "".join(sh for _, sh in rendered) + "</div>")
             new = replace_region(new, "홈 메뉴", "\n    " + menu + "\n    ", name)
-        elif 'http-equiv="refresh"' not in old:   # 예전 주소(KO- 페이지 등)를 넘겨주는 짧은 파일은 제외
+        else:
             print(f"  [경고] {name}: [홈 메뉴] 표시가 없어 건너뜀")
-        if 'http-equiv="refresh"' not in old:
-            new = apply_seo(new, name, seo)
-            new = apply_ad(new, name, seo)
-            if "[주차 카드 시작]" in new:
-                new = replace_region(new, "주차 카드", render_weeks(name), name)
-            if "[홈 목록 시작]" in new:
-                new = replace_region(new, "홈 목록", render_home_list(), name)
-            new = apply_lang(new, name)
+        new = apply_seo(new, name, seo)
+        new = apply_ad(new, name, seo)
+        if "[주차 카드 시작]" in new:
+            new = replace_region(new, "주차 카드", render_weeks(name), name)
+        if "[홈 목록 시작]" in new:
+            new = replace_region(new, "홈 목록", render_home_list(), name)
+        new = apply_lang(new, name)
         new = add_versions(new)
         if new != old:
             with open(p, "w", encoding="utf-8", newline="") as f:
                 f.write(new)
             changed += 1
-    print(f"페이지 {len(pages)}개 확인, {changed}개 갱신")
-    fix_old_ko(pages)
+    print(f"원본(_src) {len(pages)}개 확인, {changed}개 갱신")
+    fix_old_ko()
+    write_english(pages)
     write_copies(pages, seo)
     write_sitemap(pages, seo)
-    check_links(pages)
+    check_links(pages + moved)
 
 # ── 3. 깨진 링크·이미지 검사 ────────────────────────────────────────
 def check_links(pages):
+    """원본과 넘김 파일의 링크를 봅니다. 원본의 주소는 맨 위 폴더 기준입니다(영어 페이지가 그 자리에 만들어지므로)"""
     problems = 0
     for p in pages:
         text = open(p, encoding="utf-8").read()
