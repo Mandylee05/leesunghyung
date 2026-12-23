@@ -4,7 +4,7 @@
 <meta charset="utf-8"><base href="../">
 <meta name="color-scheme" content="only light">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>/* 언어: 이 페이지는 언어 폴더 사본이라 언어가 정해져 있습니다. build.py 가 만듭니다 */(function(){var h=document.documentElement;h.lang='ko';h.dir='ltr';var t=h.getAttribute('data-title-ko');if(t)document.title=t;try{var r=sessionStorage.getItem('langRef');if(r){sessionStorage.removeItem('langRef');window.goatcounter={referrer:r}}}catch(e){}})();</script>
+<script>/* 언어: 이 페이지는 언어 폴더 사본이라 언어가 정해져 있습니다. build.py 가 만듭니다 */(function(){var h=document.documentElement;h.lang='ko';h.dir='ltr';var t=h.getAttribute('data-title-ko');if(t)document.title=t;if(window.name.indexOf('langRef:')===0){if(document.referrer.indexOf(location.origin+'/')===0)window.goatcounter={referrer:window.name.slice(8)};window.name=''}})();</script>
 <!-- [검색·공유 시작] 이 사이는 _common/seo.txt 로 build.py 가 자동으로 채웁니다. 직접 고치지 마세요 -->
 <title>이성형 · 원자력 기기 내진검증</title>
 <meta name="description" content="KEPIC END 2000(IEEE 344)에 따른 원자력 기기 내진검증 과정을 소개합니다. 층응답스펙트럼, 내진해석, 내진테이블 시험과 Python·ANSYS 도구를 정리했습니다.">

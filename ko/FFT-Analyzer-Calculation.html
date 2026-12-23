@@ -4,7 +4,7 @@
 <meta charset="utf-8"><base href="../">
 <meta name="color-scheme" content="only light">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>/* 언어: 이 페이지는 언어 폴더 사본이라 언어가 정해져 있습니다. build.py 가 만듭니다 */(function(){var h=document.documentElement;h.lang='ko';h.dir='ltr';var t=h.getAttribute('data-title-ko');if(t)document.title=t;try{var r=sessionStorage.getItem('langRef');if(r){sessionStorage.removeItem('langRef');window.goatcounter={referrer:r}}}catch(e){}})();</script>
+<script>/* 언어: 이 페이지는 언어 폴더 사본이라 언어가 정해져 있습니다. build.py 가 만듭니다 */(function(){var h=document.documentElement;h.lang='ko';h.dir='ltr';var t=h.getAttribute('data-title-ko');if(t)document.title=t;if(window.name.indexOf('langRef:')===0){if(document.referrer.indexOf(location.origin+'/')===0)window.goatcounter={referrer:window.name.slice(8)};window.name=''}})();</script>
 <!-- [검색·공유 시작] 이 사이는 _common/seo.txt 로 build.py 가 자동으로 채웁니다. 직접 고치지 마세요 -->
 <title>FFT 분석기 계산과정 · 이성형</title>
 <meta name="description" content="FFT 분석기의 계산과정입니다. Sampling 확인, Nyquist 주파수, FFT 계산, Peak 검출을 단계별로 설명하고, 층 가속도 Spectrum 예제로 확인합니다.">

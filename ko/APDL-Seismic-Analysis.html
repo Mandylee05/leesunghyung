@@ -4,7 +4,7 @@
 <meta charset="utf-8"><base href="../">
 <meta name="color-scheme" content="only light">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>/* 언어: 이 페이지는 언어 폴더 사본이라 언어가 정해져 있습니다. build.py 가 만듭니다 */(function(){var h=document.documentElement;h.lang='ko';h.dir='ltr';var t=h.getAttribute('data-title-ko');if(t)document.title=t;try{var r=sessionStorage.getItem('langRef');if(r){sessionStorage.removeItem('langRef');window.goatcounter={referrer:r}}}catch(e){}})();</script>
+<script>/* 언어: 이 페이지는 언어 폴더 사본이라 언어가 정해져 있습니다. build.py 가 만듭니다 */(function(){var h=document.documentElement;h.lang='ko';h.dir='ltr';var t=h.getAttribute('data-title-ko');if(t)document.title=t;if(window.name.indexOf('langRef:')===0){if(document.referrer.indexOf(location.origin+'/')===0)window.goatcounter={referrer:window.name.slice(8)};window.name=''}})();</script>
 <!-- [검색·공유 시작] 이 사이는 _common/seo.txt 로 build.py 가 자동으로 채웁니다. 직접 고치지 마세요 -->
 <title>APDL 내진해석 · 이성형</title>
 <meta name="description" content="Workbench 모델 파일(.dat)로 기기 내진해석용 APDL Input file을 만들고, Modal·Response Spectrum 해석을 Batch로 실행해 X, Y, Z 결과를 SRSS로 조합하는 프로그램입니다.">
