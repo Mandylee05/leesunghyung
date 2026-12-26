@@ -10,10 +10,10 @@ Spectrum টুলস
   - FFT Analyzer | FFT-Analyzer.html
   - RRS Verification | RRS-Verification.html
 ANSYS টুলস
-  - Ansys Scripts | Ansys-Scripts.html
   - APDL Seismic Analysis | APDL-Seismic-Analysis.html
   - Extract Nodal Load | Extract-Nodal-Load.html
   - Modal to Word | Modal-to-Word.html
+ANSYS স্ক্রিপ্ট | Ansys-Scripts.html
 ANSYS প্রশিক্ষণ
   - সপ্তাহ 1: APDL-এর মূল বিষয় | ANSYS-Training-Week1.html
   - সপ্তাহ 2: সংযুক্ত ও অরৈখিক APDL | ANSYS-Training-Week2.html

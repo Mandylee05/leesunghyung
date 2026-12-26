@@ -318,14 +318,14 @@ def render_home_list():
     menus = {l: read_menu(os.path.join(COMMON, f"menu-{l}.txt")) for l in LANGS}
     span = lambda d: "".join(f'<span class="l-{l}">{esc(d[l])}</span>' for l in LANGS if l in d)
     out = ""
-    for g, (_, _, children) in enumerate(menus["en"]):
+    for g, (_, top, children) in enumerate(menus["en"]):
         cards = ""
-        for i, (_, href) in enumerate(children):
+        for i, (_, href) in enumerate(children or [("", top)]):   # 하위 항목이 없는 메뉴(예: ANSYS 스크립트)는 그 페이지 하나를 카드로
             pic = f"images/list/{href[:-5]}.jpg"
             if not os.path.isfile(os.path.join(ROOT, pic)):
                 continue
             cards += (f'<a href="{href}"><img src="{pic}" alt="" loading="lazy" width="560" height="350"><span class="tx"><b>'
-                      + span({l: menus[l][g][2][i][0] for l in LANGS}) + '</b><span class="ds">' + span(intro_text(href)) + "</span></span></a>\n")
+                      + span({l: menus[l][g][2][i][0] if children else menus[l][g][0] for l in LANGS}) + '</b><span class="ds">' + span(intro_text(href)) + "</span></span></a>\n")
         if cards:
             out += f'<section><h2>{span({l: menus[l][g][0] for l in LANGS})}</h2><div>\n{cards}</div></section>\n'
     return f'\n<main class="hlist">\n{out}</main>\n'

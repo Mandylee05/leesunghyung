@@ -10,10 +10,10 @@
   - FFT Analyzer | FFT-Analyzer.html
   - RRS Verification | RRS-Verification.html
 أدوات ANSYS
-  - Ansys Scripts | Ansys-Scripts.html
   - APDL Seismic Analysis | APDL-Seismic-Analysis.html
   - Extract Nodal Load | Extract-Nodal-Load.html
   - Modal to Word | Modal-to-Word.html
+سكربتات ANSYS | Ansys-Scripts.html
 تدريب ANSYS
   - الأسبوع 1: أساسيات APDL | ANSYS-Training-Week1.html
   - الأسبوع 2: APDL المقترن وغير الخطي | ANSYS-Training-Week2.html

@@ -62,3 +62,22 @@ window.I18N = {
     .observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['href'] });
   document.addEventListener('DOMContentLoaded', function () { scan(document.body) });
 })();
+
+/* 상단 메뉴 폭 맞추기: 한 줄에 다 들어갈 때까지 nav1 → nav2 → nav3 → nav4(☰ 단추) 순서로 줄임. 모양은 home/home.css 맨 아래 */
+(function () {
+  var h = document.documentElement, S = ['nav1', 'nav2', 'nav3', 'nav4'], was = '';
+  function fits() {
+    var n = [].slice.call(document.querySelectorAll('.hnav')).filter(function (e) { return e.offsetWidth })[0]; if (!n) return true;
+    var a = n.firstElementChild.getBoundingClientRect(), b = n.lastElementChild.getBoundingClientRect();
+    return Math.max(a.right, b.right) - Math.min(a.left, b.left) <= n.getBoundingClientRect().width + 1;
+  }
+  function fitNav() {
+    var s = document.querySelector('.top .search'); if (s && s.contains(document.activeElement)) return;   /* 검색을 쓰는 동안은 그대로 */
+    S.forEach(function (c) { h.classList.remove(c) });
+    for (var i = 0; !fits() && i < S.length; i++) { if (i) h.classList.remove(S[i - 1]); h.classList.add(S[i]) }
+    var now = h.classList.contains('nav4') ? '4' : ''; if (was === '4' && now === '') document.body.classList.remove('menu'); was = now;
+  }
+  fitNav(); addEventListener('resize', fitNav); addEventListener('load', fitNav);
+  if (document.fonts) { document.fonts.ready.then(fitNav); document.fonts.addEventListener && document.fonts.addEventListener('loadingdone', fitNav) }
+  new MutationObserver(fitNav).observe(h, { attributes: true, attributeFilter: ['lang'] });
+})();
