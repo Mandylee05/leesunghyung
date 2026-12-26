@@ -13,7 +13,7 @@
     const set = (e, k, m) => { e.querySelector('.sx-bar i').style.transform = 'scaleX(' + k / m + ')'; e.querySelector('.sx-n').textContent = Math.round(k) + ' / ' + m };
     const mv = (e, p) => e.querySelector('.cur').style.transform = 'translate(' + p[0] / 4.4 + '%,' + p[1] / 2.62 + '%)';
     const clr = e => { all(e).forEach(x => x.classList.remove('on')); set(e, 0, e === A ? WM : M) };
-    let t = []; const L = (ms, f) => t.push(setTimeout(f, ms)), D = Math.max(560, Math.min(1500, 12000 / S)), ck = B.querySelector('.ck');
+    let t = []; const L = (ms, f) => t.push(setTimeout(f, ms)), D = Math.max(440, Math.min(1500, 12000 / S)), ck = B.querySelector('.ck');
     const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'sx-play';
     btn.setAttribute('aria-label', (PLAY[document.documentElement.lang] || PLAY.en) + ': ' + [...s.querySelectorAll('h3 span')].filter(e => e.offsetWidth).map(e => e.textContent).join(''));
     btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>'; two.append(btn);
@@ -29,7 +29,4 @@
     btn.addEventListener('click', run);
     new IntersectionObserver(e => { if (cur === stop && !e[e.length - 1].isIntersecting) stop() }).observe(s)
   });
-  /* 다운로드 표에서 Smart Imprint 로 들어오면 접힌 설명을 펼침 */
-  const open = () => { const d = document.getElementById('smart-imprint'); if (d && location.hash.length > 1 && (location.hash === '#smart-imprint' || d.querySelector(CSS.escape ? '#' + CSS.escape(location.hash.slice(1)) : 'x'))) { d.open = true; (document.getElementById(location.hash.slice(1)) || d).scrollIntoView() } };
-  addEventListener('hashchange', open); open()
 })();
