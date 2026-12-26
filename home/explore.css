@@ -32,13 +32,19 @@
 .xmap .shk{animation:xshk .5s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){.xmap .shk{animation:none}}
 @media(max-width:760px){
- .xmap{height:640px;max-height:86svh;min-height:500px;margin:16px 10px 0}
+ .xmap{height:calc((100vw - 20px)*2.06 + 46px);min-height:500px;margin:16px 10px 0}
  .xc,.xmap.open .xz{display:none}
  .xz{left:8px;top:auto;bottom:8px;flex-direction:row}.xz button+button{border-top:0;border-inline-start:1px solid var(--line)}
- .xp{left:8px;right:8px;top:auto;bottom:8px;width:auto;height:46%;padding:10px 12px}
+ .xp{left:8px;right:8px;top:auto;bottom:8px;width:auto;height:40%;padding:10px 12px}
  .xi{display:grid;grid-template-columns:104px 1fr}.xi img{height:100%;aspect-ratio:auto}.xi p{display:none}.xi>div{padding:10px;display:grid;gap:8px}
- .xa span{font-size:14px;padding:0 10px;min-height:36px}.xn span{font-size:12px;padding:3px 5px}
+ .xa span{font-size:clamp(12px,3.3vw,14px);padding:0 9px;min-height:32px}
 }
+/* 좁은 화면: 건물 이름을 작게, 전체 보기에서는 세 줄까지 (구역을 열면 다섯 줄까지) */
+.xmap.p .xn span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font-size:clamp(9.5px,2.75vw,12px);line-height:1.25;letter-spacing:-.02em;padding:0 2px}
+.xmap.p.open .xn span{-webkit-line-clamp:5;font-size:clamp(10px,2.9vw,12.5px)}
+.xmap.p .xn span:lang(ar){line-height:1.4}
+.xmap.p .xn.on span::before{display:inline-block;margin-inline-end:4px}
+.xp.more{-webkit-mask-image:linear-gradient(#000 calc(100% - 46px),#0003);mask-image:linear-gradient(#000 calc(100% - 46px),#0003)}
 /* 내진해석 화면 안내 문구 (예전 오른쪽 요약 칸에 있던 글) */
 .vana .anote{font-size:12px;color:var(--mute);line-height:1.45;margin:0 4px}
 @media(min-width:1025px){.vana .anote{position:absolute;right:16px;bottom:16px;z-index:2;max-width:350px;margin:0;padding:8px 12px;border-radius:12px;background:var(--glass2)}}
