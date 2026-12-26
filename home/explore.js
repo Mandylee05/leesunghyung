@@ -88,27 +88,26 @@
   const COLS = { l: { N: 2, W: 2, E: 4, S: 4 }, p: { N: 2, W: 1, E: 2, S: 4 } };
   function layout(p) {
     const regs = ['N', 'E', 'S', 'W'].map(k => { const g = SEC.filter(s => s.at === k); return { k, g, name: k === 'E' ? X[7] : k === 'W' ? X[8] : g.map(s => s.name).join(' · ') } }).filter(r => r.g.length);
-    const R = p ? { N: [230, 60, 540, 280], W: [20, 460, 280, 0], E: [600, 460, 380, 0], S: [100, 0, 800, 0] } : { N: [560, 30, 480, 250], W: [40, 300, 450, 0], E: [1080, 300, 650, 0], S: [470, 0, 660, 0] };
-    const pitch = p ? 180 : 195, nodes = [], c = COLS[p ? 'p' : 'l'];
+    const R = p ? { N: [230, 60, 540, 280], W: [20, 440, 230, 0], E: [540, 440, 440, 0], S: [100, 0, 800, 0] } : { N: [560, 30, 480, 250], W: [40, 300, 450, 0], E: [1080, 300, 650, 0], S: [470, 0, 660, 0] };
+    const pitch = p ? 240 : 195, nodes = [], c = COLS[p ? 'p' : 'l'];
     const put = (r, y0, step) => { const b = R[r.k], cw = b[2] / c[r.k]; let row = 0;
       if (p && r.k === 'E') r.g.forEach((s, j) => s.ids.forEach((id, i) => { nodes.push({ id, kind: s.kind, reg: r.k, x: b[0] + cw * (j + .5), y: b[1] + y0 + step * i, cw }); row = Math.max(row, i + 1) }));
       else { let i = 0; r.g.forEach(s => { s.ids.forEach(id => { nodes.push({ id, kind: s.kind, reg: r.k, x: b[0] + cw * (i % c[r.k] + .5), y: b[1] + y0 + step * (i / c[r.k] | 0), cw }); i++ }); if (r.k === 'E') i = Math.ceil(i / c.E) * c.E }); row = Math.ceil(i / c[r.k]) }
       return row };
     const by = k => regs.find(r => r.k === k);
-    let mid = 0; for (const k of ['W', 'E']) if (by(k)) mid = Math.max(mid, put(by(k), 155, pitch));
-    R.W[3] = R.E[3] = 155 + pitch * (mid - 1) + 80;
+    let mid = 0; for (const k of ['W', 'E']) if (by(k)) mid = Math.max(mid, put(by(k), p ? 178 : 155, pitch));
+    R.W[3] = R.E[3] = (p ? 208 : 155) + pitch * (mid - 1) + 80;
     if (by('N')) put(by('N'), p ? 195 : 170, 180);
     R.S[1] = R.W[1] + R.W[3] + (p ? 90 : 15);
-    const sr = by('S') ? put(by('S'), 128, 164) : 1; R.S[3] = 128 + 164 * (sr - 1) + 74;
+    const sr = by('S') ? put(by('S'), p ? 165 : 128, p ? 190 : 164) : 1; R.S[3] = (p ? 165 : 128) + (p ? 190 : 164) * (sr - 1) + 84;
     regs.forEach(r => r.r = R[r.k]);
-    if (p) nodes.forEach(n => { if (n.reg === 'W') n.cw = 190 });
-    const cx = p ? 450 : 800, cy = R.W[1] + R.W[3] / 2 - (p ? 0 : 15);
+    const cx = p ? 395 : 800, cy = R.W[1] + R.W[3] / 2 - (p ? 0 : 15);
     return { w: p ? 1000 : 1770, h: R.S[1] + R.S[3] + 40, p, regs, nodes, R, cx, cy };
   }
   function picture(L) {
     const { w, h, p, regs, nodes, R, cx, cy } = L;
     let s = rc(-1500, -1500, w + 3000, h + 3000, '#d3ddcd'), g = '';
-    for (let i = -1520; i < w + 1500; i += 80) g += `M${i} -1500V${h + 1500}`; for (let i = -1520; i < h + 1500; i += 80) g += `M-1500 ${i}H${w + 1500}`; s += ln(g, '#cbd6c5', 1.5);
+    for (let i = -1520; i < w + 1500; i += 80) g += `M${i} -1500V${h + 1500}`; for (let i = -1520; i < h + 1500; i += 80) g += `M-1500 ${i}H${w + 1500}`; s += ln(g, '#5e7a64', 1.5, 'opacity=".1"');   // 연한 색 대신 투명도: 휴대폰이 화면을 강제로 어둡게 바꿔도 선이 튀지 않음
     const road = (a, b, c, d) => [['#b9c4b5', 52, ''], ['#aab6a7', 40, ''], ['#f3f1e4', 3, 'stroke-dasharray="16 16"']].map(q => ln(`M${a} ${b}L${c} ${d}`, q[0], q[1], q[2] + ' style="stroke-linecap:butt"')).join('');
     s += road(cx, R.N[1] + 100, cx, R.S[1] + 100) + road(R.W[0] + 100, cy, R.E[0] + 100, cy);
     const isl = (r, c) => rc(r[0] + 6, r[1] + 16, r[2], r[3], '#2e3a31', 34, 'opacity=".13"') + rc(r[0], r[1] + 10, r[2], r[3], c[1], 32) + rc(r[0], r[1], r[2], r[3], c[0], 32) + rc(r[0] + 12, r[1] + 12, r[2] - 24, r[3] - 24, 'none', 22, 'stroke="#fff" stroke-opacity=".5" stroke-width="2.5"');
@@ -119,7 +118,7 @@
     const wk = nodes.filter(n => n.reg === 'S'); let d = '';
     wk.forEach((n, i) => { const y = n.y + 8, q = wk[i - 1]; if (!q) d = `M${n.x} ${y}`; else if (q.y === n.y) d += `H${n.x}`; else { const m = n.y - 108; d += `C${q.x + 100} ${q.y + 8} ${q.x + 100} ${m} ${q.x} ${m}H${n.x}C${n.x - 100} ${m} ${n.x - 100} ${y} ${n.x} ${y}` } });
     if (d) s += ln(d, '#f8f6ea', 12);
-    const b = R.S[1], T = p ? [[90, 120], [150, 190], [70, 260], [880, 110], [930, 210], [840, 290], [420, 430], [640, 400], [50, b + 80], [45, b + 260], [955, b + 120], [950, b + 300], [380, b - 60], [560, b - 160], [370, 600]]
+    const b = R.S[1], T = p ? [[90, 120], [150, 190], [70, 260], [880, 110], [930, 210], [840, 290], [330, 430], [470, 400], [50, b + 80], [45, b + 260], [955, b + 120], [950, b + 300], [320, b - 90], [480, b - 190], [310, 600]]
       : [[430, 100], [380, 190], [480, 235], [1140, 100], [1230, 180], [1330, 110], [1480, 200], [200, 170], [110, 240], [1620, 150], [260, b + 120], [380, b + 70], [150, b + 270], [330, b + 250], [90, b + 110], [1260, b + 100], [1400, b + 190], [1220, b + 300], [1560, b + 120], [1660, b + 270], [600, 375], [985, 370], [600, cy + 160], [990, cy + 165]];
     s += T.map((t, i) => tree(t[0], t[1], 1 + i % 3 * .18)).join('');
     s += nodes.slice().sort((a, b) => a.y - b.y).map(n => `<g data-n="${n.id}">${rc(n.x - 56, n.y - 122, 112, 142, 'transparent')}${bld(n.id, n.x, n.y, n.kind)}</g>`).join('');
@@ -137,7 +136,8 @@
       let x = (e.x - S.x) * S.s + vw() / 2;
       if (!e.id && over && phone()) { const w = (e.w = e.w || e.el.firstChild.offsetWidth) / 2 + 5; x = Math.min(vw() - w, Math.max(w, x)) }   // 휴대폰: 긴 구역 이름이 잘리지 않게 안쪽으로
       e.el.style.transform = `translate(${x}px,${(e.y - S.y) * S.s + vh() / 2 + (e.id ? 12 * S.s : 0)}px)`;
-      if (e.id) { e.el.firstChild.style.maxWidth = Math.min(180, e.cw * S.s - 4) + 'px'; e.el.classList.toggle('off', e.cw * S.s < 92) }
+      if (e.id) { e.el.firstChild.style.maxWidth = Math.min(180, e.cw * S.s - 4) + 'px'; e.el.classList.toggle('off', e.cw * S.s < (L.p ? 62 : 92) || !!(L.p && act && e.reg !== act)) }
+      else e.el.classList.toggle('off', !!(L.p && act && e.k !== act));   // 좁은 화면에서 구역을 열면 그 구역 이름만
     }
   }
   function go(t, snap) {
@@ -148,7 +148,7 @@
   }
   /* 목록 칸이 가리는 만큼 비켜서 맞춤 */
   function fit(r, open) {
-    const pr = open && !phone() ? 340 : 0, pb = phone() ? (open ? vh() * .47 : 50) : 0, s = Math.min((vw() - pr - 24) / r[2], (vh() - pb - 24) / r[3], 1.5);
+    const pr = open && !phone() ? 340 : 0, pb = phone() ? (open ? vh() * .41 : 50) : 0, s = Math.min((vw() - pr - 24) / r[2], (vh() - pb - 24) / r[3], 1.5);
     return { x: r[0] + r[2] / 2 + pr / 2 / s, y: r[1] + r[3] / 2 + pb / 2 / s, s };
   }
   const all = () => fit([0, 0, L.w, L.h]), reg = k => L.regs.find(r => r.k === k), DN = k => X[' NESW'.indexOf(k)];
@@ -160,13 +160,17 @@
     pan.innerHTML = `<header><h3>${esc(DN(a.k))} · ${esc(a.name)}</h3><button type="button" class="xx" aria-label="${esc(X[11])}">×</button></header>`
       + (q ? `<div class="xi"><img src="${q.img}" alt=""><div><b>${esc(q.name)}</b><p>${esc(q.desc)}</p><a href="${q.href}">${esc(X[10])}</a></div></div>` : '')
       + a.g.map(s => (a.g.length > 1 ? `<div class="xg">${esc(s.name)}</div>` : '') + s.ids.map(id => `<button type="button" class="xr${id === sel ? ' on' : ''}" data-id="${id}">${esc(P[id].name)}</button>`).join('')).join('');
-    pan.scrollTop = 0;
+    pan.scrollTop = 0; more();
   }
-  function region(k) { if (!reg(k)) return; act = k; sel = null; over = false; mark(); go(fit(reg(k).r, true)) }
-  function node(id) { const k = L.nodes.find(n => n.id === id).reg, was = act; act = k; sel = id; over = false; mark(); if (was !== k) go(fit(reg(k).r, true)) }
+  /* 목록이 더 있으면 아래쪽을 흐리게 */
+  const more = () => pan.classList.toggle('more', pan.scrollTop + pan.clientHeight < pan.scrollHeight - 6);
+  pan.addEventListener('scroll', more, { passive: true });
+  const zone = k => { const r = reg(k).r; return fit(L.p ? [r[0], r[1] - 45, r[2], r[3] + 60] : r, true) };   // 위쪽 구역 이름표 자리까지
+  function region(k) { if (!reg(k)) return; act = k; sel = null; over = false; mark(); go(zone(k)) }
+  function node(id) { const k = L.nodes.find(n => n.id === id).reg, was = act; act = k; sel = id; over = false; mark(); if (was !== k) go(zone(k)) }
   function home() { act = sel = null; over = true; mark(); go(all()) }
   function build() {
-    X = TX[document.documentElement.lang] || TX.en; data(); L = layout(vw() / vh() < 1);
+    X = TX[document.documentElement.lang] || TX.en; data(); L = layout(vw() / vh() < 1); stage.classList.toggle('p', L.p);
     stage.setAttribute('aria-label', X[0]); zb.forEach((b, i) => { b.title = X[12 + i]; b.setAttribute('aria-label', X[12 + i]) });
     $$('button', pad).forEach(b => b.textContent = b.dataset.d === 'C' ? X[5] : DN(b.dataset.d));
     cam.innerHTML = picture(L); lab.textContent = ''; els = [];
@@ -203,7 +207,7 @@
     e.preventDefault(); act && { N: 'S', S: 'N', E: 'W', W: 'E' }[act] === d ? home() : region(d);
   });
   let pw = 0;
-  new ResizeObserver(() => { if (!vw()) return; if (!L || (vw() / vh() < 1) !== L.p) build(); else if (over) go(all(), true); else if (act && vw() !== pw) go(fit(reg(act).r, true), true); else view(); pw = vw() }).observe(stage);
+  new ResizeObserver(() => { if (!vw()) return; if (!L || (vw() / vh() < 1) !== L.p) build(); else if (over) go(all(), true); else if (act && vw() !== pw) go(zone(act), true); else view(); pw = vw() }).observe(stage);
   new MutationObserver(build).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   build();
 })();
