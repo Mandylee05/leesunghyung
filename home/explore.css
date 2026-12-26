@@ -1,0 +1,46 @@
+/* 홈 탐색 지도 (home/explore.js). 색은 theme.css 변수를 씀 */
+.xmap{position:relative;max-width:1192px;height:min(760px,92vh);min-height:560px;margin:32px auto 0;border:1px solid #c5d0c1;border-radius:18px;overflow:hidden;background:#d3ddcd;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;outline-offset:3px}
+@media(max-width:1240px){.xmap{margin-left:24px;margin-right:24px}}
+.xmap.drag{cursor:grabbing}.xmap :focus-visible,.xmap:focus-visible{outline:2px solid var(--pri)}
+.xmap>svg{position:absolute;inset:0;width:100%;height:100%;display:block}.xmap [data-n]{cursor:pointer}.xmap text{font-family:Inter,sans-serif}
+.xl{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.xl>*{position:absolute;left:0;top:0;white-space:nowrap}.xl>button{pointer-events:auto}.xl .off{visibility:hidden}
+.xl span{display:flex;align-items:center;justify-content:center;background:var(--surface);color:var(--ink);border:1px solid #c9d4c5}
+.xa span{transform:translate(-50%,-50%);gap:8px;min-height:38px;padding:0 14px;border-radius:11px;font-weight:700;font-size:15px;box-shadow:0 4px 12px -5px #2e3a3180}
+.xn span{width:max-content;transform:translateX(-50%);gap:6px;white-space:normal;text-align:center;line-height:1.25;font-size:13px;font-weight:600;padding:4px 7px;border-radius:8px;hyphens:auto;overflow-wrap:anywhere}
+.xl>button:hover span{background:#fff}.xl .on span{border-color:var(--pri)}
+.xl .on span::before,.xr.on::before,.xc .on::after{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--led);box-shadow:0 0 6px var(--led-glow)}
+.xz{position:absolute;left:14px;top:14px;display:flex;flex-direction:column;background:var(--glass2);border:1px solid #c9d4c5;border-radius:12px;overflow:hidden}
+.xz button{width:44px;height:44px;font-size:19px;color:var(--mute)}.xz button+button{border-top:1px solid var(--line)}.xz button:hover,.xc button:hover,.xx:hover,.xr:hover{background:var(--soft)}
+.xc{position:absolute;left:14px;bottom:14px;width:148px;height:148px;border-radius:50%;background:var(--glass2);border:1px solid #c9d4c5;box-shadow:0 8px 22px -12px #2e3a31a0}
+.xc button{position:absolute;width:46px;height:46px;border-radius:12px;font-weight:700;font-size:14px;line-height:1.1;color:var(--mute)}
+.xc .on{color:var(--ink)}.xc .on::after{position:absolute;left:50%;top:3px;margin-left:-4px}
+.xc [data-d=N]{left:50px;top:2px}.xc [data-d=S]{left:50px;bottom:2px}.xc [data-d=W]{left:2px;top:50px}.xc [data-d=E]{right:2px;top:50px}
+.xc [data-d=C]{left:47px;top:47px;width:52px;height:52px;border-radius:50%;background:var(--pri)!important;color:var(--pri-ink);font-size:12.5px;overflow:hidden}
+.xp{position:absolute;right:14px;top:14px;bottom:14px;width:320px;background:var(--surface);border:1px solid #c9d4c5;border-radius:16px;padding:14px;overflow:auto;box-shadow:0 14px 34px -18px #2e3a31b0;touch-action:pan-y;overscroll-behavior:contain;cursor:auto;font-size:15px}
+.xp[hidden]{display:none}
+.xp header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}.xp h3{font-size:17px;line-height:1.3;margin:0}
+.xx{flex:none;width:44px;height:44px;border-radius:10px;font-size:20px;color:var(--mute)}
+.xg{margin:12px 0 2px;font-size:13px;font-weight:700;color:var(--mute)}
+.xr{display:flex;align-items:center;width:100%;min-height:44px;gap:9px;padding:6px 8px;border-top:1px solid var(--line);text-align:start;line-height:1.3}
+.xr::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:#c3cbc0}.xr.on{font-weight:700}
+.xi{margin-bottom:10px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--frame)}
+.xi img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}.xi>div{padding:12px}.xi b{display:block;font-size:16px;line-height:1.35}
+.xi p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;margin:6px 0 12px;font-size:14px;color:var(--body)}
+.xi a{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;background:var(--pri);color:var(--pri-ink);font-weight:700}
+@keyframes xshk{0%,100%{transform:translateX(-1.6px)}50%{transform:translateX(1.6px)}}
+.xmap .shk{animation:xshk .5s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.xmap .shk{animation:none}}
+@media(max-width:760px){
+ .xmap{height:640px;max-height:86svh;min-height:500px;margin:16px 10px 0}
+ .xc,.xmap.open .xz{display:none}
+ .xz{left:8px;top:auto;bottom:8px;flex-direction:row}.xz button+button{border-top:0;border-inline-start:1px solid var(--line)}
+ .xp{left:8px;right:8px;top:auto;bottom:8px;width:auto;height:46%;padding:10px 12px}
+ .xi{display:grid;grid-template-columns:104px 1fr}.xi img{height:100%;aspect-ratio:auto}.xi p{display:none}.xi>div{padding:10px;display:grid;gap:8px}
+ .xa span{font-size:14px;padding:0 10px;min-height:36px}.xn span{font-size:12px;padding:3px 5px}
+}
+/* 내진해석 화면 안내 문구 (예전 오른쪽 요약 칸에 있던 글) */
+.vana .anote{font-size:12px;color:var(--mute);line-height:1.45;margin:0 4px}
+@media(min-width:1025px){.vana .anote{position:absolute;right:16px;bottom:16px;z-index:2;max-width:350px;margin:0;padding:8px 12px;border-radius:12px;background:var(--glass2)}}
+/* 예전 오른쪽 두 칸이 없어져 확대·크게 보기 버튼을 화면 오른쪽 끝으로 */
+@media(min-width:1025px){.zoom,body.ana .vfs{right:16px}}

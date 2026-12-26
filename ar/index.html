@@ -32,6 +32,7 @@
 <!-- 홈 전용 모양: home/home.css. 영어·한국어 글이 한 파일에 같이 있고 class l-en / l-ko 로 하나만 보입니다 -->
 <link rel="stylesheet" href="home/home.css?v=d3a92e16">
 <link rel="stylesheet" href="home/theme.css?v=4a5c96fa">
+<link rel="stylesheet" href="home/explore.css?v=625d79f6">
 </head>
 <body>
 <div class="app">
@@ -62,52 +63,20 @@
   <div id="v3d" role="img" aria-label="Relay cabinet shake-table simulation"><div class="sov"><div class="sov-top"><div class="leds"><span data-k="pwr"><i></i>PWR</span><span data-k="hyd"><i></i>HYD</span><span data-k="daq"><i></i>DAQ</span><span data-k="run"><i></i>RUN</span></div><span class="pill" id="pill2">●</span></div>
     <div class="sov-bot"><div class="r1"><b id="mStep">1/7</b><span id="mName"></span><em id="mNow"></em></div><div class="seg" id="mSeg"></div></div></div></div>
   <div class="card zoom"><button aria-label="Zoom in" title="Zoom in">＋</button><button aria-label="Zoom out" title="Zoom out">－</button><button aria-label="Replay" title="Replay">⟲</button><button aria-label="Reset view" title="Reset view">⌂</button></div>
-  <aside class="card side">
-    <div class="hd"><i>🗄</i><div><small class="k"><span class="l-ar">محاكاة · عيّنة نموذجية</span></small><h3><span class="l-ar">خزانة المرحّلات</span></h3><div class="sub"><span class="l-ar">2.2 m · النمط <bdi>1: 11.8 Hz X</bdi> · النمط <bdi>2: 14.6 Hz Y</bdi> · <span title="deformation scale">×20</span></span></div></div></div>
-    <div class="stat"><div class="leds" id="leds"><span data-k="pwr"><i></i>PWR</span><span data-k="hyd"><i></i>HYD</span><span data-k="daq"><i></i>DAQ</span><span data-k="run"><i></i>RUN</span></div><span class="pill" id="pill">●</span></div>
-    <div class="grid2">
-      <div><small><span class="l-ar">إزاحة القمة</span></small><b id="sD">0.00 mm</b></div>
-      <div><small><span class="l-ar">التضخيم</span></small><b id="sA">0.00×</b></div>
-    </div>
-    <div class="lbl2 thl"><span><span class="l-ar">السجل الزمني</span></span><em id="thL"></em></div><div class="fig th"><canvas id="cT"></canvas></div>
-    <div class="lbl2"><span><span class="l-ar">طيف الاستجابة</span></span><em><span class="l-ar">الهدف: <a href="ar/Floor-Response-Spectrum.html">FRS السطح، مثال مبنى من 3 طوابق</a></span></em></div><div class="fig"><canvas id="cR"></canvas></div>
-    <div class="leg"><span><i style="background:#9aa3ab"></i><span class="l-ar">الطاولة</span></span><span><i style="background:var(--x)"></i><span class="l-ar">القمة / TRS X</span></span><span><i style="background:var(--y)"></i>TRS Y</span><span><i style="border-top:2px dashed #16181b"></i><span class="l-ar">FRS المستهدف</span></span></div>
-    <div class="verdict vlist">
-      <div class="vr"><i></i><span>TRS ≥ FRS<small><span class="l-ar">متطلب الدخل، <bdi>0.5–50 Hz</bdi></span></small></span><b id="v1">—</b></div>
-      <div class="vr"><i></i><span><span class="l-ar">الوظيفة</span><small><span class="l-ar">الإشارات، الارتجاج (chatter) · قبل وأثناء وبعد</span></small></span><b id="v2">—</b></div>
-      <div class="vr"><i></i><span><span class="l-ar">السلامة الإنشائية</span><small><span class="l-ar">فحص بصري بعد الاختبار · براغٍ مرتخية، أضرار</span></small></span><b id="v3">—</b></div>
-      <div class="vr vt"><span><span class="l-ar">الحكم</span></span><b id="vd">—</b></div>
-    </div>
-  </aside>
   <div class="card track">
     <div class="hd"><h3>🚚 <span class="l-ar">تسلسل الاختبار</span></h3><span id="tNow"></span></div>
     <div class="steps" id="steps"><div class="prog" id="prog"></div></div>
   </div>
   <!-- [내진해석 시작] 내진해석 화면: tools/seismic-analysis-sim/ (해석 프로그램 모양 학습용 모사). 동작은 home/ana.js -->
-  <div class="card vana" id="vana"><div class="vhd"><div class="r1"><b id="aStep">1/9</b><span id="aName"></span></div><div class="seg s9" id="aSeg"></div><em id="aNow2"></em></div><div class="vfr" id="vfr"><iframe id="aif" title="Seismic analysis simulation" allow="fullscreen"></iframe></div></div>
-  <aside class="card side aside" id="aside">
-    <div class="hd"><i>▦</i><div><small class="k"><span class="l-ar">محاكاة · خزانة افتراضية</span></small><h3><span class="l-ar">نموذج FE للخزانة</span></h3><div class="sub"><span class="l-ar">الارتفاع <bdi>2.3 m · 338 kg · shell 50 mm</bdi></span></div></div></div>
-    <div class="grid2"><div><small><span class="l-ar">النمط الأول</span></small><b id="aF1">—</b></div><div><small><span class="l-ar">أقصى إجهاد</span></small><b id="aSm">—</b></div></div>
-    <div class="lbl2"><span><span class="l-ar">RRS المُدخل (OBE، SSE) والترددات الطبيعية</span></span><em><a href="ar/Floor-Response-Spectrum.html"><span class="l-ar">FRS السقف ±15 %، 3 %</span></a></em></div><div class="fig"><canvas id="aR"></canvas></div>
-    <div class="verdict vlist">
-      <div class="vr"><i></i><span>Modal<small><span class="l-ar">الترددات الطبيعية · <bdi>0–50 Hz</bdi></span></small></span><b id="aV1">—</b></div>
-      <div class="vr"><i></i><span><span class="l-ar">طيف الاستجابة</span><small>CQC · Gupta · missing mass</small></span><b id="aV2">—</b></div>
-      <div class="vr"><i></i><span><span class="l-ar">معامل الأمان ≥ 1.0</span><small><span class="l-ar"><bdi>0.6 Sy ÷ σ_eqv</bdi> (مثال)</span></small></span><b id="aV3">—</b></div>
-      <div class="vr"><i></i><span><span class="l-ar">المسامير</span><small><span class="l-ar"><bdi>M16 × 4</bdi> · شد، قص</span></small></span><b id="aV4">—</b></div>
-      <div class="vr vt"><span><span class="l-ar">الحكم</span></span><b id="aVd">—</b></div>
-    </div>
-    <p class="anote"><span class="l-ar">محاكاة شخصية للتعلّم، لا علاقة لها بـ ANSYS. جميع القيم أمثلة تعليمية لخزانة افتراضية.</span></p>
-  </aside>
+  <div class="card vana" id="vana"><div class="vhd"><div class="r1"><b id="aStep">1/9</b><span id="aName"></span></div><div class="seg s9" id="aSeg"></div><em id="aNow2"></em></div><div class="vfr" id="vfr"><iframe id="aif" title="Seismic analysis simulation" allow="fullscreen"></iframe></div><p class="anote"><span class="l-ar">محاكاة شخصية للتعلّم، لا علاقة لها بـ ANSYS. جميع القيم أمثلة تعليمية لخزانة افتراضية.</span></p></div>
   <div class="card track atrack" id="atrack">
     <div class="hd"><h3>▦ <span class="l-ar">تسلسل التحليل</span></h3><span id="aNow"></span></div>
     <div class="steps s9" id="asteps"><div class="prog" id="aprog"></div></div>
   </div>
 <!-- [내진해석 끝] -->
-  <div class="card tools">
-    <div class="tabs"><button data-k="training"><span class="l-ar">التدريب</span></button><button data-k="projects"><span class="l-ar">المشاريع</span></button><button data-k="background"><span class="l-ar">الخلفية النظرية</span></button><button data-k="download"><span class="l-ar">تنزيل</span></button></div>
-    <div id="tl" class="list"></div>
-  </div>
 </div>
+<!-- 탐색 지도: 내용은 home/explore.js 가 아래 홈 목록을 읽어 그립니다 -->
+<section class="xmap" id="xmap" tabindex="0"></section>
 <!-- [홈 목록 시작] 이 사이는 메뉴와 각 페이지 소개글로 build.py 가 자동으로 채웁니다. 직접 고치지 마세요 -->
 <main class="hlist">
 <section><h2><span class="l-ar">الخلفية النظرية</span></h2><div>
@@ -150,7 +119,8 @@
 <script src="home/three.min.js?v=7a7802bf"></script>
 <script src="home/cabinet.js?v=bcbb72a0"></script><script src="home/frs_record.js?v=9f1eaf6c"></script><script src="home/lab.js?v=299c6557"></script>
 <script src="home/l10n.js?v=a21534ec"></script><script src="home/i18n.js?v=b3487a61"></script>
-<script src="home/home.js?v=482493a5"></script>
-<script src="home/ana.js?v=fa32640b"></script>
+<script src="home/home.js?v=fa87a3b4"></script>
+<script src="home/ana.js?v=9de13e67"></script>
+<script src="home/explore.js?v=71133ef9"></script>
 </body>
 </html>
