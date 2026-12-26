@@ -15,10 +15,10 @@ Spectrum 도구
   - FFT 분석기 | FFT-Analyzer.html
   - RRS 검증 | RRS-Verification.html
 ANSYS 도구
-  - Ansys Scripts | Ansys-Scripts.html
   - APDL 내진해석 | APDL-Seismic-Analysis.html
   - Nodal Load 추출 | Extract-Nodal-Load.html
   - Modal 결과 Word 변환 | Modal-to-Word.html
+ANSYS 스크립트 | Ansys-Scripts.html
 ANSYS 교육
   - 1주차 APDL 기초 | ANSYS-Training-Week1.html
   - 2주차 APDL 연성·비선형 | ANSYS-Training-Week2.html

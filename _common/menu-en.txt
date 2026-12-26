@@ -15,10 +15,10 @@ Spectrum Tools
   - FFT Analyzer | FFT-Analyzer.html
   - RRS Verification | RRS-Verification.html
 ANSYS Tools
-  - Ansys Scripts | Ansys-Scripts.html
   - APDL Seismic Analysis | APDL-Seismic-Analysis.html
   - Extract Nodal Load | Extract-Nodal-Load.html
   - Modal to Word | Modal-to-Word.html
+ANSYS Scripts | Ansys-Scripts.html
 ANSYS Training
   - Week 1: APDL Basics | ANSYS-Training-Week1.html
   - Week 2: Coupled and Nonlinear APDL | ANSYS-Training-Week2.html

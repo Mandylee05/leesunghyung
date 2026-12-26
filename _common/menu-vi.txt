@@ -10,10 +10,10 @@ Công cụ Spectrum
   - FFT Analyzer | FFT-Analyzer.html
   - RRS Verification | RRS-Verification.html
 Công cụ ANSYS
-  - Ansys Scripts | Ansys-Scripts.html
   - APDL Seismic Analysis | APDL-Seismic-Analysis.html
   - Extract Nodal Load | Extract-Nodal-Load.html
   - Modal to Word | Modal-to-Word.html
+Script ANSYS | Ansys-Scripts.html
 Đào tạo ANSYS
   - Tuần 1: Cơ bản về APDL | ANSYS-Training-Week1.html
   - Tuần 2: APDL ghép nối, phi tuyến | ANSYS-Training-Week2.html

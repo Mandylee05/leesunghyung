@@ -41,7 +41,7 @@
    "desc": "خطوات الحساب في RRS Verification: التعرف على الاتجاه بتقنية OCR، والتعرف على الشبكة، والتحويل اللوغاريتمي، وفحص التطابق، مع مثال لإعادة اختبار حامل أجهزة القياس."
   },
   "Ansys-Scripts.html": {
-   "desc": "Smart Imprint هو سكربت ANSYS يؤتمت Imprint لشبكات Hexa/Rectangle Mesh بنقرة واحدة لتقليل حجم الحسابات في نماذج العناصر المحدودة."
+   "desc": "رسوم متحركة قصيرة تبيّن كيف سهّلت السكربتات العمل المتكرر في ANSYS: ربط البراغي وتسمية الثقوب وترتيب النتائج وغيرها، 39 مهمة في المجموع."
   },
   "APDL-Seismic-Analysis.html": {
    "desc": "أداة تنشئ ملف إدخال ANSYS APDL للتحليل الزلزالي للمعدات من ملف .dat في Workbench، وتشغّل تحليلي Modal وResponse Spectrum دفعة واحدة، وتجمع نتائج X وY وZ بطريقة SRSS."
@@ -148,7 +148,7 @@
    "desc": "RRS Verification-এর গণনা: OCR দিয়ে দিক শনাক্তকরণ, গ্রিড শনাক্তকরণ, log ম্যাপিং ও ওভারলে যাচাই, ইনস্ট্রুমেন্ট র‍্যাকের পুনঃপরীক্ষার উদাহরণসহ।"
   },
   "Ansys-Scripts.html": {
-   "desc": "Smart Imprint, একটি ANSYS স্ক্রিপ্ট যা Hexa ও Rectangle Mesh-এর জন্য ইম্প্রিন্টিং এক ক্লিকে স্বয়ংক্রিয় করে, যাতে FE মডেলের গণনার ভার কমে।"
+   "desc": "ANSYS-এ একে একে করা কাজ স্ক্রিপ্টে কতটা সহজ হয়েছে, ছোট অ্যানিমেশনে দেখুন। বোল্ট সংযোগ, নাম দেওয়া, ফলাফল গোছানোসহ মোট 39টি কাজ।"
   },
   "APDL-Seismic-Analysis.html": {
    "desc": "একটি টুল যা Workbench .dat ফাইল থেকে যন্ত্রপাতির সিসমিক বিশ্লেষণের ANSYS APDL ইনপুট লেখে, Modal ও Response Spectrum বিশ্লেষণ ব্যাচে চালায় এবং X, Y, Z-কে SRSS দিয়ে যুক্ত করে।"
@@ -263,7 +263,7 @@
    "desc": "Die Berechnung hinter RRS Verification: Richtungserkennung per OCR, Gittererkennung, logarithmische Abbildung und Überlagerungsprüfung, mit einem Beispiel für den Wiederholungsversuch eines Instrumentenracks."
   },
   "Ansys-Scripts.html": {
-   "desc": "Smart Imprint, ein ANSYS-Skript, das das Imprinting für Hexa/Rectangle Mesh mit einem Klick automatisiert und so den Rechenaufwand von FE-Modellen senkt."
+   "desc": "Kurze Animationen zeigen, wie Skripte wiederkehrende Arbeit in ANSYS erleichtern: Schrauben verbinden, Löcher benennen, Ergebnisse ordnen und mehr, insgesamt 39 Aufgaben."
   },
   "APDL-Seismic-Analysis.html": {
    "desc": "Ein Werkzeug, das aus einer Workbench-.dat-Datei die ANSYS-APDL-Eingabe für die Erdbebenanalyse von Ausrüstung erzeugt, Modal- und Response-Spectrum-Analysen im Batch ausführt und X, Y, Z per SRSS kombiniert."
@@ -374,7 +374,7 @@
    "desc": "El cálculo de RRS Verification: reconocimiento de la dirección por OCR, detección de la cuadrícula, mapeo logarítmico y comprobación de la superposición, con un ejemplo de reensayo de un bastidor de instrumentos."
   },
   "Ansys-Scripts.html": {
-   "desc": "Smart Imprint, un script de ANSYS que automatiza el imprint para mallas Hexa/Rectangle Mesh con un clic y reduce la carga de cálculo de los modelos FE."
+   "desc": "Animaciones breves muestran cómo los scripts facilitaron el trabajo repetitivo en ANSYS: conectar pernos, nombrar agujeros, organizar resultados y más, 39 tareas en total."
   },
   "APDL-Seismic-Analysis.html": {
    "desc": "Herramienta que genera el archivo de entrada ANSYS APDL para el análisis sísmico de equipos a partir de un archivo .dat de Workbench, ejecuta análisis Modal y Response Spectrum por lotes y combina X, Y, Z por SRSS."
@@ -485,7 +485,7 @@
    "desc": "Le calcul de RRS Verification : reconnaissance de la direction par OCR, détection de la grille, conversion logarithmique et contrôle de la superposition, avec un exemple de nouvel essai d'un rack d'instrumentation."
   },
   "Ansys-Scripts.html": {
-   "desc": "Smart Imprint, un script ANSYS qui automatise l'imprint pour les maillages Hexa/Rectangle Mesh en un clic afin de réduire le temps de calcul des modèles FE."
+   "desc": "De courtes animations montrent comment les scripts ont simplifié le travail répétitif dans ANSYS : relier des boulons, nommer des trous, organiser des résultats et plus encore, 39 tâches en tout."
   },
   "APDL-Seismic-Analysis.html": {
    "desc": "Outil qui génère le fichier d'entrée ANSYS APDL pour l'analyse sismique d'équipements à partir d'un fichier .dat de Workbench, lance les analyses Modal et Response Spectrum en lot et combine X, Y, Z par SRSS."
@@ -592,7 +592,7 @@
    "desc": "RRS Verification के पीछे की गणना: OCR से दिशा की पहचान, ग्रिड की पहचान, log मैपिंग और ओवरले जाँच, इंस्ट्रूमेंट रैक के पुनः परीक्षण के उदाहरण सहित।"
   },
   "Ansys-Scripts.html": {
-   "desc": "Smart Imprint, एक ANSYS स्क्रिप्ट जो Hexa और Rectangle Mesh के लिए इम्प्रिंटिंग को एक क्लिक में स्वचालित करती है, ताकि FE मॉडल का गणना-भार घटे।"
+   "desc": "छोटे एनिमेशन दिखाते हैं कि स्क्रिप्ट ने ANSYS के दोहराव वाले काम कितने आसान बना दिए: बोल्ट जोड़ना, छेदों को नाम देना, परिणाम व्यवस्थित करना आदि, कुल 39 काम।"
   },
   "APDL-Seismic-Analysis.html": {
    "desc": "एक टूल जो Workbench .dat फ़ाइल से उपकरण के भूकंपीय विश्लेषण के लिए ANSYS APDL इनपुट बनाता है, Modal व Response Spectrum विश्लेषण बैच में चलाता है और X, Y, Z को SRSS से जोड़ता है।"
@@ -703,7 +703,7 @@
    "desc": "Perhitungan di balik RRS Verification: pengenalan arah dengan OCR, deteksi grid, pemetaan log dan pemeriksaan tumpang tindih, dengan contoh uji ulang rak instrumen."
   },
   "Ansys-Scripts.html": {
-   "desc": "Smart Imprint, skrip ANSYS yang mengotomatiskan imprinting untuk Hexa dan Rectangle Mesh dalam satu klik agar beban komputasi model FE berkurang."
+   "desc": "Animasi singkat ini menunjukkan bagaimana skrip mempermudah pekerjaan berulang di ANSYS: menyambung baut, menamai lubang, merapikan hasil, dan lainnya, total 39 pekerjaan."
   },
   "APDL-Seismic-Analysis.html": {
    "desc": "Alat yang menulis input ANSYS APDL untuk analisis seismik peralatan dari file Workbench .dat, menjalankan analisis Modal dan Response Spectrum secara batch, dan menggabungkan X, Y, Z dengan SRSS."
@@ -818,7 +818,7 @@
    "desc": "RRS Verification の計算過程です。OCR による方向認識、格子検出、対数変換、重ね合わせの確認を、計装ラック再試験の例で説明します。"
   },
   "Ansys-Scripts.html": {
-   "desc": "Hexa/Rectangle Mesh 用の Imprint をワンクリックで自動化する ANSYS スクリプト(Smart Imprint)です。FE モデルの計算量を減らすために使います。"
+   "desc": "ANSYSで一つずつ行っていた作業が、スクリプトでどれだけ楽になったかを短いアニメーションで紹介します。ボルトの接続、名前付け、結果の整理など39の作業です。"
   },
   "APDL-Seismic-Analysis.html": {
    "desc": "Workbench の .dat ファイルから機器耐震解析用の ANSYS APDL 入力ファイルを作成し、Modal 解析と Response Spectrum 解析をバッチ実行して、X、Y、Z 方向を SRSS で組み合わせるツールです。"
@@ -925,7 +925,7 @@
    "desc": "Pengiraan di sebalik RRS Verification: pengecaman arah dengan OCR, pengesanan grid, pemetaan log dan semakan tindihan, dengan contoh ujian semula rak instrumen."
   },
   "Ansys-Scripts.html": {
-   "desc": "Smart Imprint, skrip ANSYS yang mengautomasikan imprinting untuk Hexa dan Rectangle Mesh dengan satu klik bagi mengurangkan beban pengiraan model FE."
+   "desc": "Animasi pendek menunjukkan bagaimana skrip memudahkan kerja ANSYS yang berulang: menyambung bolt, menamakan lubang, menyusun keputusan dan lain-lain, 39 kerja semuanya."
   },
   "APDL-Seismic-Analysis.html": {
    "desc": "Alat yang menulis input ANSYS APDL untuk analisis seismik peralatan daripada fail Workbench .dat, menjalankan analisis Modal dan Response Spectrum secara kelompok, dan menggabungkan X, Y, Z dengan SRSS."
@@ -1040,7 +1040,7 @@
    "desc": "Các bước tính toán của RRS Verification: nhận dạng hướng bằng OCR, nhận dạng lưới, ánh xạ log và kiểm tra chồng khớp, kèm ví dụ thử nghiệm lại giá đỡ thiết bị đo."
   },
   "Ansys-Scripts.html": {
-   "desc": "Smart Imprint là script ANSYS tự động hóa Imprint cho Hexa/Rectangle Mesh chỉ bằng một cú nhấp chuột, giúp giảm khối lượng tính toán của mô hình phần tử hữu hạn."
+   "desc": "Các hoạt hình ngắn cho thấy script giúp việc lặp lại trong ANSYS dễ dàng hơn: nối bu lông, đặt tên, sắp xếp kết quả và nhiều việc khác, tổng cộng 39 việc."
   },
   "APDL-Seismic-Analysis.html": {
    "desc": "Công cụ tạo tệp đầu vào ANSYS APDL cho phân tích kháng chấn thiết bị từ tệp .dat của Workbench, chạy hàng loạt phân tích Modal và Response Spectrum, rồi tổ hợp kết quả X, Y, Z bằng SRSS."
@@ -1151,7 +1151,7 @@
    "desc": "RRS Verification 的计算过程:OCR 方向识别、网格识别、对数映射和叠加检查,并用仪表机架重新试验的示例进行验证。"
   },
   "Ansys-Scripts.html": {
-   "desc": "Smart Imprint 是一个 ANSYS 脚本,可一键自动完成 Hexa/Rectangle Mesh 所需的 Imprint,以减少有限元模型的计算量。"
+   "desc": "用简短动画展示脚本让 ANSYS 中逐个进行的操作变得多么轻松，包括连接螺栓、命名、整理结果等，共 39 项。"
   },
   "APDL-Seismic-Analysis.html": {
    "desc": "一款程序,根据 Workbench 的 .dat 文件生成设备抗震分析用的 ANSYS APDL 输入文件,批量运行 Modal 和 Response Spectrum 分析,并用 SRSS 组合 X、Y、Z 方向结果。"
@@ -1262,7 +1262,7 @@
    "desc": "RRS Verification 的計算過程:OCR 方向辨識、格線辨識、對數對應與疊圖檢查,並以儀控機櫃重新試驗的範例進行驗證。"
   },
   "Ansys-Scripts.html": {
-   "desc": "Smart Imprint 是一支 ANSYS 腳本,可一鍵自動完成 Hexa/Rectangle Mesh 所需的 Imprint,以減少有限元素模型的計算量。"
+   "desc": "用短動畫呈現腳本如何讓重複的 ANSYS 作業變輕鬆：連接螺栓、命名、整理結果等，共 39 項。"
   },
   "APDL-Seismic-Analysis.html": {
    "desc": "一套程式,依據 Workbench 的 .dat 檔產生設備耐震分析用的 ANSYS APDL 輸入檔,批次執行 Modal 與 Response Spectrum 分析,並以 SRSS 組合 X、Y、Z 方向結果。"

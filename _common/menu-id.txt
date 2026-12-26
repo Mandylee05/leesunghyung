@@ -10,10 +10,10 @@ Alat Spectrum
   - FFT Analyzer | FFT-Analyzer.html
   - RRS Verification | RRS-Verification.html
 Alat ANSYS
-  - Ansys Scripts | Ansys-Scripts.html
   - APDL Seismic Analysis | APDL-Seismic-Analysis.html
   - Extract Nodal Load | Extract-Nodal-Load.html
   - Modal to Word | Modal-to-Word.html
+Skrip ANSYS | Ansys-Scripts.html
 Pelatihan ANSYS
   - Minggu 1: Dasar APDL | ANSYS-Training-Week1.html
   - Minggu 2: APDL Terkopel dan Nonlinier | ANSYS-Training-Week2.html

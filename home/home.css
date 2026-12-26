@@ -323,3 +323,10 @@ body.vmaxon{overflow:hidden}
 .hlist section>div,.hlist section:first-child>div{grid-template-columns:1fr;gap:10px;margin-top:12px}
 .hlist a{flex-direction:row}.hlist img,.hlist section:first-child img{width:122px;flex:none;aspect-ratio:auto;border-bottom:0;border-inline-end:1px solid var(--line)}
 .hlist .tx{padding:10px 12px;flex:1}.hlist b{font-size:15px}.hlist .ds,.hlist section:first-child .ds{font-size:13.5px;-webkit-line-clamp:2}}
+/* 상단 메뉴가 창보다 길면(언어마다 다름) 겹치지 않게 단계로 줄임: nav1·nav2·nav3 = 검색은 아이콘만·글자 작게, nav4 = ☰ 단추. 단계는 home/i18n.js 의 fitNav 가 정함 */
+.hnav>*{flex:none}
+@media(min-width:1025px){
+html:is(.nav1,.nav2,.nav3) .top .hnav{gap:0}html.nav1 .top .hnav>a,html.nav1 .top .hnav .dd>button{padding:7px 5px;font-size:13px}html.nav2 .top .hnav>a,html.nav2 .top .hnav .dd>button{padding:7px 3px;font-size:12.5px}html.nav3 .top .hnav>a,html.nav3 .top .hnav .dd>button{padding:7px 2px;font-size:12px}
+html:is(.nav1,.nav2,.nav3,.nav4) .top .search{flex:0 0 36px;justify-content:center;padding:7px 0}html:is(.nav1,.nav2,.nav3,.nav4) .top .search input{width:0;opacity:0}html:is(.nav1,.nav2,.nav3,.nav4) .top .search:focus-within{flex:0 0 220px;justify-content:flex-start;padding:7px 12px}html:is(.nav1,.nav2,.nav3,.nav4) .top .search:focus-within input{width:100%;opacity:1}
+html.nav4 .top .hnav{display:none}html.nav4 .top .mbtn{display:grid}html.nav4 .top .sheet{left:auto;inset-inline-end:0;width:380px}
+}
