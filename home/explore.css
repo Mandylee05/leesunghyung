@@ -42,7 +42,7 @@
 /* 좁은 화면: 건물 이름을 작게, 전체 보기에서는 세 줄까지 (구역을 열면 다섯 줄까지) */
 .xmap.p .xn span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font-size:clamp(9.5px,2.75vw,12px);line-height:1.25;letter-spacing:-.02em;padding:0 2px}
 .xmap.p.open .xn span{-webkit-line-clamp:5;font-size:clamp(10px,2.9vw,12.5px)}
-.xmap.p .xn span:lang(ar){line-height:1.55}
+.xmap.p .xn span:lang(ar){line-height:1.4}
 .xmap.p .xn.on span::before{display:inline-block;margin-inline-end:4px}
 .xp.more{-webkit-mask-image:linear-gradient(#000 calc(100% - 46px),#0003);mask-image:linear-gradient(#000 calc(100% - 46px),#0003)}
 /* 내진해석 화면 안내 문구 (예전 오른쪽 요약 칸에 있던 글) */
