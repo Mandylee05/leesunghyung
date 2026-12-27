@@ -4,6 +4,7 @@ Accueil | ./
 Contexte
   - Analyse sismique | Seismic-Analysis.html
   - Spectre de réponse de plancher | Floor-Response-Spectrum.html
+  - Ingénierie de la qualité | Quality-Engineering.html
 Outils Spectrum
   - Coherence | Coherence.html
   - SRS Analysis Transfer | SRS-Analysis-Transfer.html

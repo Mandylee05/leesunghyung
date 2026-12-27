@@ -20,6 +20,8 @@
 | 교육 페이지의 예제 표시줄, 페이지 끝 주차 카드 그림 (카드 글자는 메뉴 파일에서 옴) | `home/edu-guide.js` | `python build.py` |
 | 언어 드롭다운, 번역 빠진 글 영어로 보이기 | `home/i18n.js` | 바로 반영 |
 | 사이트 공통 모양 (상단 바, 색, 글꼴) | `home/home.css` | 바로 반영 |
+| 품질공학 페이지 동작·모양 | `home/qe.js`, `home/qe.css` | `python build.py` |
+| 품질공학 애니메이션 (그림 도구·재생기, 편마다 이야기와 소리) | `home/qe/` (`story.js`, `ko/01.js`·`ko/01.mp3`, `en/…`) | 바로 반영 |
 | FRS 페이지의 3층 건물 예제 그래프 | `home/frs-chart.js` | 바로 반영 |
 | 그림 파일 | `images/` 폴더에 넣고 `_src/` 의 `.html`에서 `images/파일이름` 으로 연결 | `python build.py` |
 | 용접 계산기 웹앱 | `tools/weld-moi-calculator.html` | 바로 반영 |

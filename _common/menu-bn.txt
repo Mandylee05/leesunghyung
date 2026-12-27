@@ -4,6 +4,7 @@
 পটভূমি
   - সিসমিক বিশ্লেষণ | Seismic-Analysis.html
   - ফ্লোর রেসপন্স স্পেকট্রাম | Floor-Response-Spectrum.html
+  - কোয়ালিটি ইঞ্জিনিয়ারিং | Quality-Engineering.html
 Spectrum টুলস
   - Coherence | Coherence.html
   - SRS Analysis Transfer | SRS-Analysis-Transfer.html

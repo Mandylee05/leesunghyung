@@ -40,7 +40,8 @@
    'FFT-Analyzer':'M8 32V22M18 32V6M28 32V18M38 32V26M48 32V14', 'RRS-Verification':'M4 30L16 10h22l18 14M4 34l14-14 8 5 8-8 22 14',
    'APDL-Seismic-Analysis':'M8 10l8 8-8 8M24 28h26', 'Extract-Nodal-Load':'M18 4v24M10 20l8 9 8-9M34 32h20M34 24h20M34 16h20', 'Modal-to-Word':'M4 18c8-20 16-20 24 0s16 20 28 0',
    'Ansys-Scripts':'M20 8L8 18l12 10M40 8l12 10-12 10M34 4l-8 28', 'Weld-Moment-of-Inertia':'M12 6h36M12 30h36M30 6v24', 'AutoPlot-Excel-to-Word':'M4 32V8M4 32h22M8 26l6-8 6 4 6-12M36 18h16M46 11l7 7-7 7',
-   'PyMathcad-Worksheet':'M8 10h18M17 4v12M36 6l12 12M48 6L36 18M8 28h40', 'Modern-Portfolio-Theory':'M6 6v26h48M12 28c2-14 14-20 38-20'
+   'PyMathcad-Worksheet':'M8 10h18M17 4v12M36 6l12 12M48 6L36 18M8 28h40', 'Modern-Portfolio-Theory':'M6 6v26h48M12 28c2-14 14-20 38-20',
+   'Quality-Engineering':'M4 32h52M6 30c14 0 14-24 24-24s10 24 24 24M30 12v20'
   };
   function bld(id, x, y, kind) {           // x = 가운데, y = 앞면 바닥
     if (id === 'Floor-Response-Spectrum') {
@@ -85,10 +86,10 @@
   }
 
   /* ---------- 배치 ---------- */
-  const COLS = { l: { N: 2, W: 2, E: 4, S: 4 }, p: { N: 2, W: 1, E: 2, S: 4 } };
+  const COLS = { l: { N: 3, W: 2, E: 4, S: 4 }, p: { N: 3, W: 1, E: 2, S: 4 } };
   function layout(p) {
     const regs = ['N', 'E', 'S', 'W'].map(k => { const g = SEC.filter(s => s.at === k); return { k, g, name: k === 'E' ? X[7] : k === 'W' ? X[8] : g.map(s => s.name).join(' · ') } }).filter(r => r.g.length);
-    const R = p ? { N: [230, 60, 540, 280], W: [20, 440, 230, 0], E: [540, 440, 440, 0], S: [100, 0, 800, 0] } : { N: [560, 30, 480, 250], W: [40, 300, 450, 0], E: [1080, 300, 650, 0], S: [470, 0, 660, 0] };
+    const R = p ? { N: [95, 60, 810, 280], W: [20, 440, 230, 0], E: [540, 440, 440, 0], S: [100, 0, 800, 0] } : { N: [500, 30, 600, 250], W: [40, 300, 450, 0], E: [1080, 300, 650, 0], S: [470, 0, 660, 0] };
     const pitch = p ? 240 : 195, nodes = [], c = COLS[p ? 'p' : 'l'];
     const put = (r, y0, step) => { const b = R[r.k], cw = b[2] / c[r.k]; let row = 0;
       if (p && r.k === 'E') r.g.forEach((s, j) => s.ids.forEach((id, i) => { nodes.push({ id, kind: s.kind, reg: r.k, x: b[0] + cw * (j + .5), y: b[1] + y0 + step * i, cw }); row = Math.max(row, i + 1) }));
@@ -118,7 +119,7 @@
     const wk = nodes.filter(n => n.reg === 'S'); let d = '';
     wk.forEach((n, i) => { const y = n.y + 8, q = wk[i - 1]; if (!q) d = `M${n.x} ${y}`; else if (q.y === n.y) d += `H${n.x}`; else { const m = n.y - 108; d += `C${q.x + 100} ${q.y + 8} ${q.x + 100} ${m} ${q.x} ${m}H${n.x}C${n.x - 100} ${m} ${n.x - 100} ${y} ${n.x} ${y}` } });
     if (d) s += ln(d, '#f8f6ea', 12);
-    const b = R.S[1], T = p ? [[90, 120], [150, 190], [70, 260], [880, 110], [930, 210], [840, 290], [330, 430], [470, 400], [50, b + 80], [45, b + 260], [955, b + 120], [950, b + 300], [320, b - 90], [480, b - 190], [310, 600]]
+    const b = R.S[1], T = p ? [[45, 130], [58, 225], [42, 325], [950, 120], [962, 215], [945, 320], [330, 430], [470, 400], [50, b + 80], [45, b + 260], [955, b + 120], [950, b + 300], [320, b - 90], [480, b - 190], [310, 600]]
       : [[430, 100], [380, 190], [480, 235], [1140, 100], [1230, 180], [1330, 110], [1480, 200], [200, 170], [110, 240], [1620, 150], [260, b + 120], [380, b + 70], [150, b + 270], [330, b + 250], [90, b + 110], [1260, b + 100], [1400, b + 190], [1220, b + 300], [1560, b + 120], [1660, b + 270], [600, 375], [985, 370], [600, cy + 160], [990, cy + 165]];
     s += T.map((t, i) => tree(t[0], t[1], 1 + i % 3 * .18)).join('');
     s += nodes.slice().sort((a, b) => a.y - b.y).map(n => `<g data-n="${n.id}">${rc(n.x - 56, n.y - 122, 112, 142, 'transparent')}${bld(n.id, n.x, n.y, n.kind)}</g>`).join('');

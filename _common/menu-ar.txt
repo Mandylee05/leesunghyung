@@ -4,6 +4,7 @@
 الخلفية النظرية
   - التحليل الزلزالي | Seismic-Analysis.html
   - طيف استجابة الطابق (FRS) | Floor-Response-Spectrum.html
+  - هندسة الجودة | Quality-Engineering.html
 أدوات Spectrum
   - Coherence | Coherence.html
   - SRS Analysis Transfer | SRS-Analysis-Transfer.html

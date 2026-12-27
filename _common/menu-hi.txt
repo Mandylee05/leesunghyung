@@ -4,6 +4,7 @@
 पृष्ठभूमि
   - भूकंपीय विश्लेषण | Seismic-Analysis.html
   - फ़्लोर रिस्पॉन्स स्पेक्ट्रम | Floor-Response-Spectrum.html
+  - क्वालिटी इंजीनियरिंग | Quality-Engineering.html
 Spectrum टूल्स
   - Coherence | Coherence.html
   - SRS Analysis Transfer | SRS-Analysis-Transfer.html

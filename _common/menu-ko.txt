@@ -9,6 +9,7 @@
 배경 이론
   - 내진해석 | Seismic-Analysis.html
   - 층응답스펙트럼(FRS) | Floor-Response-Spectrum.html
+  - 품질공학 | Quality-Engineering.html
 Spectrum 도구
   - Coherence | Coherence.html
   - SRS 분석 | SRS-Analysis-Transfer.html

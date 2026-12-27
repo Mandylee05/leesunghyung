@@ -4,6 +4,7 @@ Acerca de | About.html
 Fundamentos
   - Análisis sísmico | Seismic-Analysis.html
   - Espectro de respuesta de piso | Floor-Response-Spectrum.html
+  - Ingeniería de la calidad | Quality-Engineering.html
 Herramientas de Spectrum
   - Coherence | Coherence.html
   - SRS Analysis Transfer | SRS-Analysis-Transfer.html
