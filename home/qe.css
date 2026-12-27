@@ -1,0 +1,33 @@
+/* 품질공학 페이지 모양. 색은 사이트(theme.css) 변수를 그대로 쓴다 */
+[hidden]{display:none!important}
+.qe article{margin-top:24px}
+/* 테두리는 목록 바깥 하나뿐 */
+.qacc{max-width:760px;margin-inline:auto;background:var(--surface);border:1px solid var(--line);border-radius:16px}
+.qi+.qi{border-top:1px solid var(--line)}.qi h2{margin:0;font-size:18px;line-height:1.5}
+.qi h2>button{font:inherit;font-weight:500;color:var(--ink);width:100%;display:flex;align-items:baseline;gap:10px;min-height:58px;padding:15px 22px;text-align:start;border:0;border-radius:15px;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.qi b{flex:none;min-width:1.7em;text-align:end;font-weight:600;color:var(--pri);font-variant-numeric:tabular-nums}.qi h2 span{flex:1;min-width:0;word-break:keep-all}
+.qi h2>button::after{content:"";flex:none;align-self:center;width:8px;height:8px;margin-block:-4px 0;margin-inline:6px 3px;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .15s}
+.qi.open h2>button{font-weight:700}.qi.open h2>button::after{transform:rotate(225deg);margin-top:4px}
+.qi button:focus-visible,.story input:focus-visible{outline:3px solid var(--pri);outline-offset:-3px}
+@media(hover:hover){.qi h2>button:hover span{color:var(--pri)}}
+/* 애니메이션과 조작 한 줄이 메뉴 막대와 제목 아래 한 화면에 모두 들어오는 크기. --used 는 메뉴 막대와 제목의 높이 */
+.story{direction:ltr;--w:min(100%,430px,max(200px,calc((100vh - var(--used,140px) - 64px)*.5625)));--w:min(100%,430px,max(200px,calc((100dvh - var(--used,140px) - 64px)*.5625)));padding:0 12px 8px}
+.story .qst{position:relative;width:var(--w);margin:0 auto;aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:#5f7567}
+.story canvas{display:block;width:100%;height:100%;cursor:pointer}
+.story .big{position:absolute;inset:0;margin:auto;width:76px;height:76px;border-radius:50%;border:4px solid #4a3428;background:#fffaf0;cursor:pointer;padding:0;display:grid;place-items:center}
+.story .big svg{width:56px;height:56px}.story .big path{fill:#c9694b;stroke:#4a3428;stroke-width:6;stroke-linejoin:round}
+.story.on .big{visibility:hidden}
+.story.wait .qst::after{content:attr(data-w);position:absolute;inset:0;margin:auto;width:max-content;padding:0 1em;height:2.6em;line-height:2.6em;text-align:center;border-radius:12px;background:#fffaf0;color:#4a3428;font-weight:700}
+.story .qbar{width:var(--w);margin:4px auto 0;display:flex;align-items:center;gap:4px;height:44px}
+.story .ic{flex:none;width:40px;height:44px;border:0;background:none;padding:0;color:var(--ink);cursor:pointer;display:grid;place-items:center;border-radius:10px}
+.story .ic svg{width:22px;height:22px;fill:currentColor}.story .ic .ln{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.story .pp{margin-left:-9px}.story .sd{margin-right:-9px}
+.story .pp .b2,.story.on .pp .b1,.story .sd .off,.story .sd[aria-pressed=false] .onn{display:none}.story.on .pp .b2,.story .sd[aria-pressed=false] .off{display:inline}
+.story input{flex:1;min-width:0;height:44px;margin:0;background:none;-webkit-appearance:none;appearance:none;cursor:pointer}
+.story input::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--pri) var(--p,0%),var(--line) var(--p,0%))}
+.story input::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;margin-top:-5px;border-radius:50%;background:var(--pri)}
+.story input::-moz-range-track{height:4px;border-radius:2px;background:var(--line)}.story input::-moz-range-progress{height:4px;border-radius:2px;background:var(--pri)}.story input::-moz-range-thumb{width:14px;height:14px;border:0;border-radius:50%;background:var(--pri)}
+.story .tm{flex:none;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap;margin-left:6px}
+.story .cc{direction:inherit;unicode-bidi:plaintext;font-size:14px;color:var(--mute);margin:4px auto;text-align:center;line-height:1.6;word-break:keep-all}
+.qthanks{max-width:760px;margin:22px auto 8px;text-align:center;font-size:14px;line-height:1.7;color:var(--mute);word-break:keep-all}.qthanks a{text-decoration:underline;text-underline-offset:2px}
+@media(max-width:700px){.qe article{margin-top:16px}.qe .hero3 .lead,html[lang] .qe .hero3 .lead{text-align:center}.qi h2{font-size:16px}.qi h2>button{padding-block:13px;padding-inline:8px 14px;min-height:52px;gap:8px}}

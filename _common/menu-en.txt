@@ -9,6 +9,7 @@ About | About.html
 Background
   - Seismic Analysis | Seismic-Analysis.html
   - Floor Response Spectrum | Floor-Response-Spectrum.html
+  - Quality Engineering | Quality-Engineering.html
 Spectrum Tools
   - Coherence | Coherence.html
   - SRS Analysis Transfer | SRS-Analysis-Transfer.html

@@ -16,6 +16,9 @@
   "Floor-Response-Spectrum.html": {
    "desc": "كيفية إنشاء طيف استجابة الطابق (FRS) من تحليل Newmark-β للتاريخ الزمني للمبنى، وتوسيع القمم بنسبة ±15% وفق RG 1.122، مع مثال لمبنى من 3 طوابق."
   },
+  "Quality-Engineering.html": {
+   "desc": "هندسة الجودة (طرق تاغوتشي) في 13 قصة متحركة: دالة الخسارة، وتحليل التباين، ونسبة SN، والمصفوفات المتعامدة، وتصميم المعاملات، والمحاكاة."
+  },
   "Coherence.html": {
    "desc": "برنامج Python يحسب Coherence بين إشارتين عبر FFT وPSD وCSD، مع النظرية وخطوات الحساب وطريقة الاستخدام."
   },
@@ -122,6 +125,9 @@
   },
   "Floor-Response-Spectrum.html": {
    "desc": "ভবনের Newmark-β টাইম হিস্ট্রি বিশ্লেষণ থেকে ফ্লোর রেসপন্স স্পেকট্রাম (FRS) কীভাবে তৈরি হয় এবং RG 1.122 অনুযায়ী ±15% প্রশস্ত করা হয়, ৩ তলা ভবনের উদাহরণসহ।"
+  },
+  "Quality-Engineering.html": {
+   "desc": "১৩টি অ্যানিমেটেড গল্পে কোয়ালিটি ইঞ্জিনিয়ারিং (তাগুচি পদ্ধতি): লস ফাংশন, ANOVA, SN অনুপাত, অর্থোগোনাল অ্যারে, প্যারামিটার ডিজাইন ও সিমুলেশন।"
   },
   "Coherence.html": {
    "desc": "FFT, PSD ও CSD দিয়ে দুটি সিগন্যালের মধ্যে Coherence হিসাব করার একটি Python অ্যাপ, তত্ত্ব, গণনার ধাপ ও ব্যবহারের নিয়মসহ।"
@@ -238,6 +244,9 @@
   "Floor-Response-Spectrum.html": {
    "desc": "Wie ein Etagenantwortspektrum (FRS) aus einer Newmark-β-Zeitverlaufsanalyse des Gebäudes entsteht und nach RG 1.122 um ±15 % verbreitert wird, mit einem Beispiel eines dreigeschossigen Gebäudes."
   },
+  "Quality-Engineering.html": {
+   "desc": "Quality Engineering (Taguchi-Methoden) in 13 animierten Geschichten: Verlustfunktion, Varianzanalyse, SN-Verhältnis, orthogonale Felder, Parameterdesign und Simulation."
+  },
   "Coherence.html": {
    "desc": "Eine Python-Anwendung, die die Coherence zweier Signale über FFT, PSD und CSD berechnet, mit Theorie, Berechnungsschritten und Bedienung."
   },
@@ -348,6 +357,9 @@
   },
   "Floor-Response-Spectrum.html": {
    "desc": "Cómo se obtiene un espectro de respuesta de piso (FRS) a partir de un análisis temporal Newmark-β del edificio y se ensancha ±15 % según RG 1.122, con un ejemplo de edificio de 3 plantas."
+  },
+  "Quality-Engineering.html": {
+   "desc": "La ingeniería de la calidad (métodos Taguchi) en 13 historias animadas: función de pérdida, ANOVA, relación SN, arreglos ortogonales, diseño de parámetros y simulación."
   },
   "Coherence.html": {
    "desc": "Aplicación en Python que calcula la Coherence entre dos señales mediante FFT, PSD y CSD, con la teoría, los pasos de cálculo y el modo de uso."
@@ -460,6 +472,9 @@
   "Floor-Response-Spectrum.html": {
    "desc": "Comment un spectre de réponse de plancher (FRS) est établi à partir d'une analyse temporelle Newmark-β du bâtiment, puis élargi de ±15 % selon RG 1.122, avec un exemple de bâtiment à 3 niveaux."
   },
+  "Quality-Engineering.html": {
+   "desc": "L’ingénierie de la qualité (méthodes Taguchi) en 13 histoires animées : fonction de perte, ANOVA, rapport SN, tables orthogonales, conception des paramètres et simulation."
+  },
   "Coherence.html": {
    "desc": "Application Python qui calcule la Coherence entre deux signaux par FFT, PSD et CSD, avec la théorie, les étapes de calcul et le mode d'emploi."
   },
@@ -566,6 +581,9 @@
   },
   "Floor-Response-Spectrum.html": {
    "desc": "इमारत के Newmark-β टाइम हिस्ट्री विश्लेषण से फ़्लोर रिस्पॉन्स स्पेक्ट्रम (FRS) कैसे बनता है और RG 1.122 के अनुसार ±15% कैसे चौड़ा किया जाता है, 3 मंज़िला इमारत के उदाहरण के साथ।"
+  },
+  "Quality-Engineering.html": {
+   "desc": "क्वालिटी इंजीनियरिंग (टागुची विधि) 13 एनिमेटेड कहानियों में: लॉस फ़ंक्शन, ANOVA, SN अनुपात, ऑर्थोगोनल ऐरे, पैरामीटर डिज़ाइन और सिमुलेशन।"
   },
   "Coherence.html": {
    "desc": "FFT, PSD और CSD के माध्यम से दो सिग्नल के बीच Coherence की गणना करने वाला Python ऐप, सिद्धांत, गणना के चरण और उपयोग की विधि के साथ।"
@@ -677,6 +695,9 @@
   },
   "Floor-Response-Spectrum.html": {
    "desc": "Cara spektrum respons lantai (FRS) dibuat dari analisis riwayat waktu Newmark-β pada bangunan dan diperlebar ±15% menurut RG 1.122, dengan contoh bangunan 3 lantai."
+  },
+  "Quality-Engineering.html": {
+   "desc": "Rekayasa kualitas (metode Taguchi) dalam 13 cerita animasi: fungsi kerugian, ANOVA, rasio SN, orthogonal array, desain parameter, dan simulasi."
   },
   "Coherence.html": {
    "desc": "Aplikasi Python yang menghitung Coherence antara dua sinyal melalui FFT, PSD dan CSD, lengkap dengan teori, langkah perhitungan, dan cara penggunaan."
@@ -793,6 +814,9 @@
   "Floor-Response-Spectrum.html": {
    "desc": "建物の Newmark-β 時刻歴解析から床応答スペクトル(FRS)を作成し、RG 1.122 に従ってピークを ±15% 拡幅する方法を、3 階建ての例で説明します。"
   },
+  "Quality-Engineering.html": {
+   "desc": "品質工学（タグチメソッド）をたい焼き屋の物語アニメーション13本で学びます。損失関数、分散分析、SN比、直交表、パラメータ設計、シミュレーションを扱います。"
+  },
   "Coherence.html": {
    "desc": "FFT、PSD、CSD により 2 つの信号の Coherence を計算する Python アプリです。理論、計算手順、使い方を説明します。"
   },
@@ -899,6 +923,9 @@
   },
   "Floor-Response-Spectrum.html": {
    "desc": "Cara spektrum tindak balas lantai (FRS) dibuat daripada analisis sejarah masa Newmark-β bagi bangunan dan dilebarkan ±15% mengikut RG 1.122, dengan contoh bangunan 3 tingkat."
+  },
+  "Quality-Engineering.html": {
+   "desc": "Kejuruteraan kualiti (kaedah Taguchi) dalam 13 cerita animasi: fungsi kerugian, ANOVA, nisbah SN, tatasusunan ortogon, reka bentuk parameter dan simulasi."
   },
   "Coherence.html": {
    "desc": "Aplikasi Python yang mengira Coherence antara dua isyarat melalui FFT, PSD dan CSD, lengkap dengan teori, langkah pengiraan dan cara penggunaan."
@@ -1015,6 +1042,9 @@
   "Floor-Response-Spectrum.html": {
    "desc": "Cách tạo phổ phản ứng sàn (FRS) từ phân tích lịch sử thời gian Newmark-β của tòa nhà và mở rộng ±15% theo RG 1.122, kèm ví dụ tòa nhà 3 tầng."
   },
+  "Quality-Engineering.html": {
+   "desc": "Kỹ thuật chất lượng (phương pháp Taguchi) qua 13 câu chuyện hoạt hình: hàm tổn thất, ANOVA, tỷ số SN, mảng trực giao, thiết kế tham số và mô phỏng."
+  },
   "Coherence.html": {
    "desc": "Chương trình Python tính Coherence giữa hai tín hiệu bằng FFT, PSD và CSD, kèm lý thuyết, các bước tính toán và cách sử dụng."
   },
@@ -1126,6 +1156,9 @@
   "Floor-Response-Spectrum.html": {
    "desc": "介绍如何通过建筑物的 Newmark-β 时程分析生成楼层反应谱(FRS),并按 RG 1.122 将谱峰加宽 ±15%,附 3 层建筑示例。"
   },
+  "Quality-Engineering.html": {
+   "desc": "用鲷鱼烧小店的13段动画故事学习质量工程学（田口方法）：损失函数、方差分析、SN比、正交表、参数设计和仿真。"
+  },
   "Coherence.html": {
    "desc": "一款用 Python 编写的程序,通过 FFT、PSD 和 CSD 计算两个信号之间的 Coherence,并介绍相关理论、计算步骤和使用方法。"
   },
@@ -1236,6 +1269,9 @@
   },
   "Floor-Response-Spectrum.html": {
    "desc": "介紹如何透過建築物的 Newmark-β 時間歷時分析產生樓層反應譜(FRS),並依 RG 1.122 將譜峰加寬 ±15%,附 3 層建築範例。"
+  },
+  "Quality-Engineering.html": {
+   "desc": "用鯛魚燒小店的13段動畫故事學習品質工程學（田口方法）：損失函數、變異數分析、SN比、直交表、參數設計和模擬。"
   },
   "Coherence.html": {
    "desc": "一套以 Python 撰寫的程式,透過 FFT、PSD 與 CSD 計算兩個訊號之間的 Coherence,並介紹相關理論、計算步驟與使用方法。"

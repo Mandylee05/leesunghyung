@@ -4,6 +4,7 @@ Perihal | About.html
 Latar Belakang
   - Analisis Seismik | Seismic-Analysis.html
   - Spektrum Tindak Balas Lantai | Floor-Response-Spectrum.html
+  - Kejuruteraan Kualiti | Quality-Engineering.html
 Alat Spektrum
   - Coherence | Coherence.html
   - SRS Analysis Transfer | SRS-Analysis-Transfer.html

@@ -4,6 +4,7 @@ Giới thiệu | About.html
 Kiến thức nền
   - Phân tích kháng chấn | Seismic-Analysis.html
   - Phổ phản ứng sàn | Floor-Response-Spectrum.html
+  - Kỹ thuật chất lượng | Quality-Engineering.html
 Công cụ Spectrum
   - Coherence | Coherence.html
   - SRS Analysis Transfer | SRS-Analysis-Transfer.html

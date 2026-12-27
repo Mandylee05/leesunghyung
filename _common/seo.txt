@@ -48,6 +48,10 @@ ko = IEEE 344에 따른 원자력 안전성 관련 기기의 내진검증과, AN
 en = How a floor response spectrum (FRS) is made from a Newmark-β time history analysis of the building and broadened ±15% per RG 1.122, with a 3-story building example.
 ko = 건물의 Newmark-β 시간이력해석으로 층응답스펙트럼(FRS)을 만들고, RG 1.122에 따라 피크를 ±15 % 확장하는 과정을 3층 건물 예제로 정리했습니다.
 
+[Quality-Engineering.html]
+en = Quality engineering (Taguchi methods) as 13 short animated stories set in a pastry stall: loss function, ANOVA, SN ratio, orthogonal array, parameter design and simulation.
+ko = 품질공학(다구치법)을 붕어빵 가게 이야기 애니메이션 13편으로 배웁니다. 손실함수, 분산분석, SN비, 직교배열표, 파라미터 설계, 시뮬레이션을 다룹니다.
+
 [Coherence.html]
 en = A Python app that calculates the coherence between two signals through FFT, PSD and CSD, with the theory, calculation steps and how to use it.
 ko = 두 신호의 Coherence를 FFT, PSD, CSD로 계산하는 Python 프로그램입니다. 배경 이론과 계산과정, 사용 방법을 정리했습니다.

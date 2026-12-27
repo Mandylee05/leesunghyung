@@ -4,6 +4,7 @@ Tentang | About.html
 Latar Belakang
   - Analisis Seismik | Seismic-Analysis.html
   - Spektrum Respons Lantai | Floor-Response-Spectrum.html
+  - Rekayasa Kualitas | Quality-Engineering.html
 Alat Spectrum
   - Coherence | Coherence.html
   - SRS Analysis Transfer | SRS-Analysis-Transfer.html

@@ -313,12 +313,12 @@ body.vmaxon{overflow:hidden}
 .hlist .tx{display:block;min-width:0;padding:12px 14px 15px}
 .hlist b{display:block;color:var(--ink);font-size:16px;font-weight:600;line-height:1.4;margin-bottom:5px;overflow-wrap:break-word}
 .hlist .ds{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font-size:14.5px;line-height:1.6}
-.hlist section:first-child>div{grid-template-columns:1fr 1fr}
+.hlist section:first-child>div{grid-template-columns:repeat(3,1fr)}
 .hlist section:first-child a{flex-direction:row}
-.hlist section:first-child img{width:46%;flex:none;border-bottom:0;border-inline-end:1px solid var(--line);aspect-ratio:auto}
+.hlist section:first-child img{width:42%;flex:none;border-bottom:0;border-inline-end:1px solid var(--line);aspect-ratio:auto}
 .hlist section:first-child .tx{flex:1}
 .hlist section:first-child .ds{-webkit-line-clamp:5}
-@media(max-width:1024px){.hlist section>div{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:1024px){.hlist section>div,.hlist section:first-child>div{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:700px){.hlist{padding:26px 14px 16px}.hlist section{margin-bottom:28px}
 .hlist section>div,.hlist section:first-child>div{grid-template-columns:1fr;gap:10px;margin-top:12px}
 .hlist a{flex-direction:row}.hlist img,.hlist section:first-child img{width:122px;flex:none;aspect-ratio:auto;border-bottom:0;border-inline-end:1px solid var(--line)}

@@ -4,6 +4,7 @@
 背景知识
   - 抗震分析 | Seismic-Analysis.html
   - 楼层反应谱 | Floor-Response-Spectrum.html
+  - 质量工程学 | Quality-Engineering.html
 Spectrum 工具
   - Coherence | Coherence.html
   - SRS Analysis Transfer | SRS-Analysis-Transfer.html
