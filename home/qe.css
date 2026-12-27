@@ -5,7 +5,7 @@
 .qacc{max-width:760px;margin-inline:auto;background:var(--surface);border:1px solid var(--line);border-radius:16px}
 .qi+.qi{border-top:1px solid var(--line)}.qi h2{margin:0;font-size:18px;line-height:1.5}
 .qi h2>button{font:inherit;font-weight:500;color:var(--ink);width:100%;display:flex;align-items:baseline;gap:10px;min-height:58px;padding:15px 22px;text-align:start;border:0;border-radius:15px;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.qi b{flex:none;min-width:1.7em;text-align:end;font-weight:600;color:var(--pri);font-variant-numeric:tabular-nums}.qi h2 span{flex:1;min-width:0;word-break:keep-all}
+.qi b{flex:none;min-width:1.7em;text-align:end;font-weight:600;color:var(--pri);font-variant-numeric:tabular-nums}.qi h2 span{flex:1;min-width:0}
 .qi h2>button::after{content:"";flex:none;align-self:center;width:8px;height:8px;margin-block:-4px 0;margin-inline:6px 3px;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .15s}
 .qi.open h2>button{font-weight:700}.qi.open h2>button::after{transform:rotate(225deg);margin-top:4px}
 .qi button:focus-visible,.story input:focus-visible{outline:3px solid var(--pri);outline-offset:-3px}
@@ -28,6 +28,8 @@
 .story input::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;margin-top:-5px;border-radius:50%;background:var(--pri)}
 .story input::-moz-range-track{height:4px;border-radius:2px;background:var(--line)}.story input::-moz-range-progress{height:4px;border-radius:2px;background:var(--pri)}.story input::-moz-range-thumb{width:14px;height:14px;border:0;border-radius:50%;background:var(--pri)}
 .story .tm{flex:none;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap;margin-left:6px}
-.story .cc{direction:inherit;unicode-bidi:plaintext;font-size:14px;color:var(--mute);margin:4px auto;text-align:center;line-height:1.6;word-break:keep-all}
-.qthanks{max-width:760px;margin:22px auto 8px;text-align:center;font-size:14px;line-height:1.7;color:var(--mute);word-break:keep-all}.qthanks a{text-decoration:underline;text-underline-offset:2px}
+.story .cc{direction:inherit;unicode-bidi:plaintext;font-size:14px;color:var(--mute);margin:4px auto;text-align:center;line-height:1.6}
+.qthanks{max-width:760px;margin:22px auto 8px;text-align:center;font-size:14px;line-height:1.7;color:var(--mute)}.qthanks a{text-decoration:underline;text-underline-offset:2px}
 @media(max-width:700px){.qe article{margin-top:16px}.qe .hero3 .lead,html[lang] .qe .hero3 .lead{text-align:center}.qi h2{font-size:16px}.qi h2>button{padding-block:13px;padding-inline:8px 14px;min-height:52px;gap:8px}}
+/* 한국어만 낱말 단위로 줄을 바꾼다. 일본어·중국어는 띄어쓰기가 없어 keep-all 이면 좁은 화면에서 제목이 넘친다 */
+:lang(ko) :is(.qi h2 span,.story .cc,.qthanks){word-break:keep-all}
