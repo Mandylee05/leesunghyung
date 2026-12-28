@@ -108,6 +108,7 @@ html[lang=ko] .sec p,html[lang=ko] .lead,html[lang=ko] ol.howto li{word-break:ke
 .hero3 .ht{max-width:820px;margin:0 auto}
 .hero3 small{color:var(--acc);font-weight:600;letter-spacing:.06em;font-size:12px}
 .hero3 h1{font-size:42px;line-height:1.1;margin:8px 0 14px}
+.hero3 .upd{margin:-6px 0 12px;font-size:13px;line-height:1.5;color:#6d7a70}
 .hero3 .lead{margin:0 auto;max-width:760px}
 .hero3 .shot{max-width:620px;margin:22px auto 0;padding:10px}
 .hero3 .hbtn{justify-content:center;margin-top:18px}

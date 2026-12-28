@@ -32,7 +32,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+Arabic:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap">
 <!-- 모양: home/home.css(공통) + home/page.css(내부 페이지). 영어·한국어 글이 한 파일에 같이 있고 class l-en / l-ko 로 하나만 보입니다 -->
 <link rel="stylesheet" href="home/home.css?v=d343e31f">
-<link rel="stylesheet" href="home/page.css?v=e2d16a4c">
+<link rel="stylesheet" href="home/page.css?v=1b014d5d">
 <link rel="stylesheet" href="home/pdemo.css?v=a67b6542">
 <link rel="stylesheet" href="home/theme.css?v=4a5c96fa">
 <style>
@@ -119,7 +119,7 @@ html[dir=rtl] .sk figcaption{direction:rtl}
 <main class="wrap">
 <!-- 본문 시작 -->
 <div class="crumb"><a href="ko/"><span class="l-ko">홈</span></a> › <span class="l-ko">ANSYS 교육</span> › <b><span class="l-ko">2주차</span></b></div>
-<section class="hero3"><div class="ht"><small><span class="l-ko">ANSYS 교육</span> · <span class="l-ko">2주차</span></small><h1><span class="l-ko">APDL 연성·비선형 해석: 연결, 열응력, 소성, 접촉</span></h1>
+<section class="hero3"><div class="ht"><small><span class="l-ko">ANSYS 교육</span> · <span class="l-ko">2주차</span></small><h1><span class="l-ko">APDL 연성·비선형 해석: 연결, 열응력, 소성, 접촉</span></h1><!-- [수정일 시작] 이 사이는 build.py 가 자동으로 채웁니다. 날짜는 _common/dates.json 에 있습니다 --><p class="upd"><span class="l-ko"><time datetime="2026-12-12" dir="ltr">2026-12-12</time> 수정</span></p><!-- [수정일 끝] -->
 <p class="lead"><span class="l-ko">2주차에는 따로 만든 모델을 잇는 방법과 열응력, 소성, 접촉, 마찰을 APDL로 풀어 봅니다.<br>예제는 9개이고, 예제마다 개념도와 재생 화면을 먼저 본 뒤 코드를 작업 단계별로 묶어 설명합니다.<br>실행 결과는 손계산과 비교했습니다.</span></p></div>
 <nav class="extoc" aria-label="Examples"><b><span class="l-ko">이번 주 예제</span></b><ol><li><a href="ko/ANSYS-Training-Week2.html#g1"><i>1</i><span><span class="l-ko">Coupling으로 두 Mesh 잇기</span></span></a></li><li><a href="ko/ANSYS-Training-Week2.html#g2"><i>2</i><span><span class="l-ko">구속 방정식으로 Solid와 보 잇기</span></span></a></li><li><a href="ko/ANSYS-Training-Week2.html#g3"><i>3</i><span><span class="l-ko">양 끝이 막힌 봉의 열응력</span></span></a></li><li><a href="ko/ANSYS-Training-Week2.html#g4"><i>4</i><span><span class="l-ko">열해석 결과를 구조해석에 넘기기</span></span></a></li><li><a href="ko/ANSYS-Training-Week2.html#g5"><i>5</i><span><span class="l-ko">배열과 반복문으로 하중 이력 주기</span></span></a></li><li><a href="ko/ANSYS-Training-Week2.html#g6"><i>6</i><span><span class="l-ko">항복을 넘긴 봉 당겼다 놓기</span></span></a></li><li><a href="ko/ANSYS-Training-Week2.html#g7"><i>7</i><span><span class="l-ko">원통과 바닥의 접촉</span></span></a></li><li><a href="ko/ANSYS-Training-Week2.html#g8"><i>8</i><span><span class="l-ko">마찰이 있는 Block 끌기</span></span></a></li><li><a href="ko/ANSYS-Training-Week2.html#g9"><i>9</i><span><span class="l-ko">원기둥 눌러 성형하기</span></span></a></li></ol></nav><p class="pd-note extn"><span class="l-ko">왼쪽은 그래픽 화면, 오른쪽 위는 명령어 창, 오른쪽 아래는 실행 과정 창입니다. 직접 그린 재생 화면이며 ANSYS와 무관한 개인 학습용 모사입니다. 출력 문구와 결과 값은 2024 R2에서 같은 명령을 실행해 옮겼습니다.</span></p></section>
 <div class="grid one">

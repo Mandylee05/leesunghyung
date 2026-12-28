@@ -68,6 +68,12 @@ python build.py
 - 소유권 확인 코드는 `_common/seo.txt` 맨 위 `[사이트]` 의 `google =`, `naver =` 뒤에 넣고 `python build.py` 를 실행하면 홈(index.html)에 들어갑니다.
 - 페이지 제목은 검색 로봇용으로 영어·한국어를 같이 적어 두고(예: `Seismic Analysis · 내진해석 | Lee Sunghyung 이성형`), 화면에서는 고른 언어로 바뀝니다.
 
+## 제목 아래 수정일
+
+- 글이 있는 페이지는 제목 바로 아래에 마지막으로 글을 고친 날이 나옵니다. 날짜는 `_common/dates.json` 에 있습니다.
+- 본문의 영어·한국어 글이 바뀐 상태로 `python build.py` 를 실행하면 그 페이지 날짜가 그날로 바뀝니다. 메뉴·광고·모양만 바뀌면 날짜는 그대로입니다.
+- 날짜를 넣지 않을 페이지는 `_common/seo.txt` 의 `date-skip =` 에 적습니다. 홈은 늘 빠집니다.
+
 ## 방문자 수 (GoatCounter)
 
 - 무료 집계 서비스 GoatCounter 를 씁니다. 쿠키를 쓰지 않아 동의 창이 필요 없습니다.

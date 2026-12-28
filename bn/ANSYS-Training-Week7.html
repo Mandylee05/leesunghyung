@@ -31,7 +31,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+Arabic:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap">
 <!-- 모양: home/home.css(공통) + home/page.css(내부 페이지). 영어·한국어 글이 한 파일에 같이 있고 class l-en / l-ko 로 하나만 보입니다 -->
 <link rel="stylesheet" href="home/home.css?v=d343e31f">
-<link rel="stylesheet" href="home/page.css?v=e2d16a4c">
+<link rel="stylesheet" href="home/page.css?v=1b014d5d">
 <link rel="stylesheet" href="home/pdemo.css?v=a67b6542">
 <link rel="stylesheet" href="home/theme.css?v=4a5c96fa">
 <style>
@@ -123,7 +123,7 @@ pre.outp{max-height:560px}
 <main class="wrap">
 <!-- 본문 시작 -->
 <div class="crumb"><a href="bn/"><span class="l-bn">হোম</span></a> › <span class="l-bn">ANSYS প্রশিক্ষণ</span> › <b><span class="l-bn">সপ্তাহ 7</span></b></div>
-<section class="hero3"><div class="ht"><small><span class="l-bn">ANSYS প্রশিক্ষণ</span> · <span class="l-bn">সপ্তাহ 7</span></small><h1><span class="l-bn">Workbench-এ সংযোগ ও লোড: রিমোট পয়েন্ট থেকে হারমোনিক সাড়া</span></h1>
+<section class="hero3"><div class="ht"><small><span class="l-bn">ANSYS প্রশিক্ষণ</span> · <span class="l-bn">সপ্তাহ 7</span></small><h1><span class="l-bn">Workbench-এ সংযোগ ও লোড: রিমোট পয়েন্ট থেকে হারমোনিক সাড়া</span></h1><!-- [수정일 시작] 이 사이는 build.py 가 자동으로 채웁니다. 날짜는 _common/dates.json 에 있습니다 --><p class="upd"><span class="l-bn">হালনাগাদ: <time datetime="2026-12-13" dir="ltr">2026-12-13</time></span></p><!-- [수정일 끝] -->
 <p class="lead"><span class="l-bn">সপ্তাহ 7-এ অংশ জোড়া দেওয়ার ও লোড দেওয়ার উপায় আছে।<br>উদাহরণে ছিদ্রের বদলে রিমোট পয়েন্ট, বোল্টের বদলে বিম, নড়তে পারা জয়েন্ট এবং শ্যাফটের বিয়ারিং লোড ব্যবহার করা হয়।<br>শেষ উদাহরণগুলো দেখায় ঠেকনা কীভাবে স্বাভাবিক কম্পাঙ্ক বদলায় এবং নানা কম্পাঙ্কে কাঁপালে অংশটি কেমন সাড়া দেয়।</span></p></div>
 <nav class="extoc" aria-label="Examples"><b><span class="l-bn">এই সপ্তাহের উদাহরণ</span></b><ol><li><a href="bn/ANSYS-Training-Week7.html#g1"><i>1</i><span><span class="l-bn">রিমোট পয়েন্টে ধরা লিভার</span></span></a></li><li><a href="bn/ANSYS-Training-Week7.html#g2"><i>2</i><span><span class="l-bn">6টি বোল্টের বদলে বিম</span></span></a></li><li><a href="bn/ANSYS-Training-Week7.html#g3"><i>3</i><span><span class="l-bn">লোডের ধাপ ও লোড সমন্বয়</span></span></a></li><li><a href="bn/ANSYS-Training-Week7.html#g4"><i>4</i><span><span class="l-bn">ফাঁকে থাকা দুই প্লেট জোড়া: Pinball</span></span></a></li><li><a href="bn/ANSYS-Training-Week7.html#g5"><i>5</i><span><span class="l-bn">ক্র্যাঙ্ক ও স্লাইডার: জয়েন্ট</span></span></a></li><li><a href="bn/ANSYS-Training-Week7.html#g6"><i>6</i><span><span class="l-bn">শ্যাফট ছিদ্রকে চাপ দেয়: বিয়ারিং লোড</span></span></a></li><li><a href="bn/ANSYS-Training-Week7.html#g7"><i>7</i><span><span class="l-bn">পিন ঠেকনার মোডাল বিশ্লেষণ: আটকানো বা ঘুরতে পারা</span></span></a></li><li><a href="bn/ANSYS-Training-Week7.html#g8"><i>8</i><span><span class="l-bn">নানা কম্পাঙ্কে কাঁপানো: হারমোনিক সাড়া</span></span></a></li></ol></nav><p class="pd-note extn"><span class="l-bn">প্রথমে প্রকল্পের স্ক্রিন আসে, যেখানে Toolbox থেকে বিশ্লেষণ Project Schematic-এ রাখা হয়, তারপর বিশ্লেষণের উইন্ডো খোলে।<br>বিশ্লেষণের উইন্ডোতে বাঁ থেকে ডানে কাজের তালিকা (Outline), মান লেখার উইন্ডো (Details) ও গ্রাফিক্স উইন্ডো আছে, আর নিচে Graph ও Tabular Data।<br>নিচের ফিতায় বর্তমান ধাপের ক্লিকের ক্রম দেখা যায়।<br>স্ক্রিনটি ব্যক্তিগত শেখার জন্য হাতে আঁকা এবং ANSYS-এর সঙ্গে সম্পর্কিত নয়।</span></p></section>
 <div class="grid one">
