@@ -87,8 +87,31 @@
 <section class="card sec" id="block-4"><small class="ey"><span class="l-bn">উদাহরণ 2</span></small>
 <h2><span class="l-bn">টেস্ট পূর্বাভাসের উদাহরণ</span></h2>
 <p><span class="l-bn">এই উদাহরণে ধাপ 4-এর New RRS দিয়ে যে কোয়ালিফিকেশন টেস্ট চালানো হবে তার পূর্বাভাস দেওয়া হয়েছে। একটি সমন্বিত কম্পাঙ্ক অক্ষে পরিমাপকৃত টেস্ট IERS-কে NewRRS(f) / RRS(f) দিয়ে গুণ করা হয়, আর বিশ্লেষণ IERS-এর ক্ষেত্রে Target_RRS = RRS রাখা হয়। পূর্বাভাসকৃত টেস্ট IERS প্রতিটি গ্রুপ ও দিকে বিশ্লেষণ IERS-কে আবৃত করে, X দিকে সর্বনিম্ন মার্জিন 1.10, তাই কোনো অনুপাত লেবেল অবশিষ্ট থাকে না।</span></p><div class="figs">
-<figure><img src="images/p_ex2_input.png" alt="" loading="lazy" width="1512" height="655"></figure>
-<figure><img src="images/p_ex2_result.png" alt="" loading="lazy" width="1512" height="667"></figure></div></section></article></div>
+<figure><img src="images/p_ex2_input.png" alt="Example 2 of the AutoPlot: input" loading="lazy" width="1512" height="655"></figure>
+<figure><img src="images/p_ex2_result.png" alt="Example 2 of the AutoPlot: result" loading="lazy" width="1512" height="667"></figure></div></section>
+<!-- [추가 설명 시작] -->
+<section class="card sec" id="steps">
+<h2><span class="l-bn">উদাহরণ 2: ধাপে ধাপে গণনা</span></h2>
+<p><span class="l-bn">পূর্বাভাসের পদ্ধতিটি একটি শীর্ষ দিয়ে গণনা করে দেখানো হয়।<br>সংখ্যাগুলো <a href="bn/AutoPlot-Excel-to-Word.html#example">প্রোগ্রাম পেজের</a> গাণিতিক উদাহরণ থেকে নেওয়া।</span></p>
+<h3 class="exh"><span class="l-bn">1. প্রদত্ত মান</span></h3>
+<div class="exw"><table class="ext"><tr><th><span class="l-bn">বিষয় (12 Hz)</span></th><th><span class="l-bn">মান (g)</span></th></tr><tr><td><span class="l-bn">বিশ্লেষণ IERS</span></td><td>4.2</td></tr><tr><td><span class="l-bn">টেস্ট IERS, পুরোনো RRS দিয়ে মাপা</span></td><td>3.5</td></tr><tr><td><span class="l-bn">পুরোনো RRS</span></td><td>1.84</td></tr><tr><td>New RRS</td><td>2.43</td></tr></table></div>
+<h3 class="exh"><span class="l-bn">2. পূর্বাভাসকৃত টেস্ট IERS</span></h3>
+<p><span class="l-bn">যন্ত্রের আচরণ রৈখিক হলে রেসপন্স ইনপুটের সমানুপাতিক হয়।<br>তাই মাপা IERS-কে নতুন ও পুরোনো ইনপুটের অনুপাত দিয়ে গুণ করা হয়।</span></p>
+<div class="eqb"><div><i>IERS<sub>pred</sub> = IERS<sub>T</sub> × NewRRS / RRS</i></div><div><i>= 3.5 × 2.43 / 1.84 = 4.62 g</i></div><div><i>IERS<sub>pred</sub> / IERS<sub>A</sub> = 4.62 / 4.2 = 1.10</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">IERS<sub>pred</sub></i> : <span class="l-bn">পূর্বাভাসকৃত টেস্ট IERS</span></div><div class="wv"><i class="ws">IERS<sub>T</sub></i> : <span class="l-bn">মাপা টেস্ট IERS</span></div><div class="wv"><i class="ws">IERS<sub>A</sub></i> : <span class="l-bn">বিশ্লেষণ IERS</span></div></div></div>
+<p><span class="l-bn">পূর্বাভাসকৃত টেস্ট IERS বিশ্লেষণ IERS-এর চেয়ে 10 % বেশি।</span></p>
+<h3 class="exh"><span class="l-bn">3. মার্জিন 1.10 হওয়ার কারণ</span></h3>
+<p><span class="l-bn">শীর্ষে New RRS-এর মান 1.10 × r<sub>p</sub> × RRS, আর r<sub>p</sub>-এর মান IERS<sub>A</sub> / IERS<sub>T</sub>। এটি ওপরের সমীকরণে বসালে 1.10 ছাড়া বাকি সব পদ কাটাকাটি হয়ে যায়।</span></p>
+<div class="eqb"><div><i>IERS<sub>pred</sub> / IERS<sub>A</sub></i></div><div><i>= (IERS<sub>T</sub> / IERS<sub>A</sub>) × 1.10 × (IERS<sub>A</sub> / IERS<sub>T</sub>) = 1.10</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">r<sub>p</sub></i> : <span class="l-bn">শীর্ষে অতিক্রম অনুপাত, 4.2 / 3.5 = 1.2</span></div><div class="wv"><i class="ws">1.10</i> : <span class="l-bn">10 % মার্জিন ফ্যাক্টর</span></div></div></div>
+<p><span class="l-bn">অর্থাৎ যে গ্রুপ থেকে শীর্ষ নির্ধারিত হয়েছে, তার মার্জিন সব সময় মার্জিন ফ্যাক্টরের সমান।<br>ওপরের ফলাফল টেবিলে সবচেয়ে ছোট মান, 1.10, X দিকে Group 1-এর।<br>অন্য গ্রুপ ও দিকগুলোর মান এর চেয়ে বেশি, 1.18 থেকে 1.19।</span></p>
+<h3 class="exh"><span class="l-bn">4. শীর্ষ সরে গেলে</span></h3>
+<p><span class="l-bn">কম্পন বাড়লে বোল্ট দিয়ে জোড়া ক্যাবিনেটের দৃঢ়তা কমে, তাই বাস্তব টেস্টে শীর্ষ নিচের কম্পাঙ্কের দিকে সরে যেতে পারে।<br>এখানে ধরা হয় যে শীর্ষের বিবর্ধন, 3.5 / 1.84 = 1.90, বদলায় না, শুধু শীর্ষের কম্পাঙ্ক বদলায়।</span></p>
+<div class="exw"><table class="ext"><tr><th><span class="l-bn">টেস্টের শীর্ষ (Hz)</span></th><th>RRS (g)</th><th>New RRS (g)</th><th><span class="l-bn">পূর্বাভাসকৃত IERS (g)</span></th><th><span class="l-bn">/ বিশ্লেষণ 4.2 g</span></th><th><span class="l-bn">গ্রহণযোগ্যতার শর্ত</span></th></tr><tr><td>9.6 (−20.0 %)</td><td>2.00</td><td>2.20</td><td>4.18</td><td>0.996</td><td>N.G</td></tr><tr><td>10.5 (−12.5 %)</td><td>1.96</td><td>2.43</td><td>4.62</td><td>1.100</td><td>O.K</td></tr><tr><td>12 (0 %)</td><td>1.84</td><td>2.43</td><td>4.62</td><td>1.100</td><td>O.K</td></tr><tr><td>13.5 (+12.5 %)</td><td>1.72</td><td>2.43</td><td>4.62</td><td>1.100</td><td>O.K</td></tr><tr><td>14.4 (+20.0 %)</td><td>1.65</td><td>1.81</td><td>3.45</td><td>0.821</td><td>N.G</td></tr></table></div>
+<div class="figs"><figure><picture><source media="(max-width:700px)" srcset="images/ex2_auto_m.svg" width="430" height="380"><img src="images/ex2_auto.svg" alt="Predicted margin when the peak moves. The shaded range is the peak broadened by ±15 % (10.2 to 13.8 Hz)." loading="lazy" width="820" height="380"></picture><figcaption><span class="l-bn">শীর্ষ সরে গেলে পূর্বাভাসকৃত মার্জিন। ছায়া দেওয়া পরিসরটি ±15 % প্রসারিত শীর্ষ (10.2 থেকে 13.8 Hz)।</span></figcaption></figure></div>
+<h3 class="exh"><span class="l-bn">5. ফলাফল পর্যালোচনা</span></h3>
+<p><span class="l-bn">±15 % পরিসরের ভেতরে New RRS স্থির, তাই শীর্ষ সরে গেলেও মার্জিন 1.10 থাকে।<br>এই পরিসরের বাইরে, 9.6 Hz ও 14.4 Hz-এ, মার্জিন 1-এর কম হয়।<br>তাই মূল টেস্টের আগে resonance search টেস্ট থেকে পাওয়া স্বাভাবিক কম্পাঙ্ককে New RRS-এ ব্যবহৃত কম্পাঙ্কের সঙ্গে তুলনা করা হয়।<br>পার্থক্য 15 %-এর বেশি হলে New RRS আবার গণনা করতে হয়।</span></p>
+</section>
+<!-- [추가 설명 끝] -->
+</article></div>
 <!-- 본문 끝 -->
 </main>
 <footer class="foot"><span><span class="l-bn">© 2025 Lee Sunghyung</span> · <a class="pp" href="bn/Privacy.html"><span class="l-bn">গোপনীয়তা নীতি</span></a></span><a href="mailto:mguklee0505@naver.com">mguklee0505@naver.com</a></footer>

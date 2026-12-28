@@ -87,8 +87,31 @@
 <section class="card sec" id="block-4"><small class="ey"><span class="l-id">CONTOH 2</span></small>
 <h2><span class="l-id">Contoh Prediksi Uji</span></h2>
 <p><span class="l-id">Contoh ini memprediksi uji kualifikasi yang akan dilakukan dengan New RRS dari langkah 4. IERS uji yang terukur dikalikan dengan NewRRS(f) / RRS(f) pada sumbu frekuensi gabungan, sedangkan IERS analisis tetap menggunakan Target_RRS = RRS. IERS uji hasil prediksi menyelubungi IERS analisis pada setiap grup dan arah, dengan margin minimum 1.10 pada arah X, sehingga tidak ada label rasio yang tersisa.</span></p><div class="figs">
-<figure><img src="images/p_ex2_input.png" alt="" loading="lazy" width="1512" height="655"></figure>
-<figure><img src="images/p_ex2_result.png" alt="" loading="lazy" width="1512" height="667"></figure></div></section></article></div>
+<figure><img src="images/p_ex2_input.png" alt="Example 2 of the AutoPlot: input" loading="lazy" width="1512" height="655"></figure>
+<figure><img src="images/p_ex2_result.png" alt="Example 2 of the AutoPlot: result" loading="lazy" width="1512" height="667"></figure></div></section>
+<!-- [추가 설명 시작] -->
+<section class="card sec" id="steps">
+<h2><span class="l-id">Contoh 2, Langkah demi Langkah</span></h2>
+<p><span class="l-id">Metode prediksi dihitung dengan satu puncak.<br>Angka-angkanya diambil dari contoh perhitungan di <a href="id/AutoPlot-Excel-to-Word.html#example">halaman program</a>.</span></p>
+<h3 class="exh"><span class="l-id">1. Data yang diketahui</span></h3>
+<div class="exw"><table class="ext"><tr><th><span class="l-id">Item (12 Hz)</span></th><th><span class="l-id">Nilai (g)</span></th></tr><tr><td><span class="l-id">IERS analisis</span></td><td>4.2</td></tr><tr><td><span class="l-id">IERS uji, diukur dengan RRS lama</span></td><td>3.5</td></tr><tr><td><span class="l-id">RRS lama</span></td><td>1.84</td></tr><tr><td>New RRS</td><td>2.43</td></tr></table></div>
+<h3 class="exh"><span class="l-id">2. Prediksi IERS uji</span></h3>
+<p><span class="l-id">Jika perilaku peralatan linear, respons sebanding dengan input.<br>Oleh karena itu, IERS yang terukur dikalikan dengan rasio input baru terhadap input lama.</span></p>
+<div class="eqb"><div><i>IERS<sub>pred</sub> = IERS<sub>T</sub> × NewRRS / RRS</i></div><div><i>= 3.5 × 2.43 / 1.84 = 4.62 g</i></div><div><i>IERS<sub>pred</sub> / IERS<sub>A</sub> = 4.62 / 4.2 = 1.10</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">IERS<sub>pred</sub></i> : <span class="l-id">IERS uji hasil prediksi</span></div><div class="wv"><i class="ws">IERS<sub>T</sub></i> : <span class="l-id">IERS uji yang terukur</span></div><div class="wv"><i class="ws">IERS<sub>A</sub></i> : <span class="l-id">IERS analisis</span></div></div></div>
+<p><span class="l-id">IERS uji hasil prediksi 10 % lebih tinggi daripada IERS analisis.</span></p>
+<h3 class="exh"><span class="l-id">3. Mengapa marginnya 1.10</span></h3>
+<p><span class="l-id">New RRS di puncak adalah 1.10 × r<sub>p</sub> × RRS, dan r<sub>p</sub> adalah IERS<sub>A</sub> / IERS<sub>T</sub>. Jika ini dimasukkan ke persamaan di atas, semua suku saling meniadakan kecuali 1.10.</span></p>
+<div class="eqb"><div><i>IERS<sub>pred</sub> / IERS<sub>A</sub></i></div><div><i>= (IERS<sub>T</sub> / IERS<sub>A</sub>) × 1.10 × (IERS<sub>A</sub> / IERS<sub>T</sub>) = 1.10</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">r<sub>p</sub></i> : <span class="l-id">rasio pelampauan di puncak, 4.2 / 3.5 = 1.2</span></div><div class="wv"><i class="ws">1.10</i> : <span class="l-id">faktor margin 10 %</span></div></div></div>
+<p><span class="l-id">Artinya, margin grup yang menentukan puncak selalu sama dengan faktor margin.<br>Pada tabel hasil di atas, Group 1 arah X memiliki nilai terkecil, yaitu 1.10.<br>Grup dan arah lainnya lebih besar, yaitu 1.18 sampai 1.19.</span></p>
+<h3 class="exh"><span class="l-id">4. Jika puncak bergeser</span></h3>
+<p><span class="l-id">Kekakuan kabinet yang dirakit dengan baut berkurang ketika getaran membesar, sehingga puncak pada uji sebenarnya dapat bergeser ke frekuensi yang lebih rendah.<br>Diasumsikan bahwa amplifikasi di puncak, 3.5 / 1.84 = 1.90, tidak berubah dan hanya frekuensi puncak yang berubah.</span></p>
+<div class="exw"><table class="ext"><tr><th><span class="l-id">Puncak dalam uji (Hz)</span></th><th>RRS (g)</th><th>New RRS (g)</th><th><span class="l-id">IERS prediksi (g)</span></th><th><span class="l-id">/ Analisis 4.2 g</span></th><th><span class="l-id">Kriteria penerimaan</span></th></tr><tr><td>9.6 (−20.0 %)</td><td>2.00</td><td>2.20</td><td>4.18</td><td>0.996</td><td>N.G</td></tr><tr><td>10.5 (−12.5 %)</td><td>1.96</td><td>2.43</td><td>4.62</td><td>1.100</td><td>O.K</td></tr><tr><td>12 (0 %)</td><td>1.84</td><td>2.43</td><td>4.62</td><td>1.100</td><td>O.K</td></tr><tr><td>13.5 (+12.5 %)</td><td>1.72</td><td>2.43</td><td>4.62</td><td>1.100</td><td>O.K</td></tr><tr><td>14.4 (+20.0 %)</td><td>1.65</td><td>1.81</td><td>3.45</td><td>0.821</td><td>N.G</td></tr></table></div>
+<div class="figs"><figure><picture><source media="(max-width:700px)" srcset="images/ex2_auto_m.svg" width="430" height="380"><img src="images/ex2_auto.svg" alt="Predicted margin when the peak moves. The shaded range is the peak broadened by ±15 % (10.2 to 13.8 Hz)." loading="lazy" width="820" height="380"></picture><figcaption><span class="l-id">Margin prediksi saat puncak bergeser. Bagian yang diarsir adalah puncak yang dilebarkan ±15 % (10.2 sampai 13.8 Hz).</span></figcaption></figure></div>
+<h3 class="exh"><span class="l-id">5. Tinjauan hasil</span></h3>
+<p><span class="l-id">Di dalam rentang ±15 %, New RRS konstan, sehingga margin tetap 1.10 meskipun puncak bergeser.<br>Di luar rentang tersebut, margin menjadi lebih kecil dari 1 pada 9.6 Hz dan 14.4 Hz.<br>Oleh karena itu, sebelum uji utama, frekuensi alami dari uji pencarian resonansi dibandingkan dengan frekuensi yang digunakan untuk New RRS.<br>Jika selisihnya lebih besar dari 15 %, New RRS harus dihitung ulang.</span></p>
+</section>
+<!-- [추가 설명 끝] -->
+</article></div>
 <!-- 본문 끝 -->
 </main>
 <footer class="foot"><span><span class="l-id">© 2025 Lee Sunghyung</span> · <a class="pp" href="id/Privacy.html"><span class="l-id">Kebijakan Privasi</span></a></span><a href="mailto:mguklee0505@naver.com">mguklee0505@naver.com</a></footer>

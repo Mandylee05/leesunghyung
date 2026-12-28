@@ -87,8 +87,33 @@
 <section class="card sec" id="block-4"><small class="ey"><span class="l-id">CONTOH 2</span></small>
 <h2><span class="l-id">Contoh Pemeriksaan Baut Angkur</span></h2>
 <p><span class="l-id">Contoh ini memeriksa baut angkur M12 dari kabinet 412 kg terhadap SSE (redaman 3 %) menggunakan gaya reaksi dari Extract Nodal Load. SRSS menghasilkan V = 5.443 kN dan T = 11.915 kN, sehingga f_t = 141.3 MPa dan f_v = 64.6 MPa terhadap nilai izin 300 MPa dan 160 MPa. Rasio interaksi adalah 0.385, if() menampilkan O.K, dan lembar perhitungan diekspor ke PDF A4.</span></p><div class="figs">
-<figure><img src="images/c_ex2_input.png" alt="" loading="lazy" width="1713" height="604"></figure>
-<figure><img src="images/c_ex2_result.png" alt="" loading="lazy" width="1486" height="844"></figure></div></section></article></div>
+<figure><img src="images/c_ex2_input.png" alt="Example 2 of the anchor bolt worksheet: input" loading="lazy" width="1713" height="604"></figure>
+<figure><img src="images/c_ex2_result.png" alt="Example 2 of the anchor bolt worksheet: result" loading="lazy" width="1486" height="844"></figure></div></section>
+<!-- [추가 설명 시작] -->
+<section class="card sec" id="steps">
+<h2><span class="l-id">Contoh 2, Langkah demi Langkah</span></h2>
+<p><span class="l-id">Lembar perhitungan contoh ini diuraikan secara berurutan, mulai dari satuan sampai penilaian.</span></p>
+<h3 class="exh"><span class="l-id">1. Data yang diketahui</span></h3>
+<div class="exw"><table class="ext"><tr><th><span class="l-id">Item</span></th><th><span class="l-id">Nilai</span></th></tr><tr><td><span class="l-id">Gaya geser V (node 64)</span></td><td>5.443 kN</td></tr><tr><td><span class="l-id">Gaya tarik T (node 43)</span></td><td>11.915 kN</td></tr><tr><td><span class="l-id">Luas tegangan tarik M12, A<sub>s</sub></span></td><td>84.3 mm²</td></tr><tr><td><span class="l-id">Tegangan tarik izin F<sub>t</sub></span></td><td>300 MPa</td></tr><tr><td><span class="l-id">Tegangan geser izin F<sub>v</sub></span></td><td>160 MPa</td></tr></table></div>
+<p><span class="l-id">A<sub>s</sub> adalah luas bagian berulir.<br>Luas ini lebih kecil daripada luas batang baut berdiameter 12 mm (113.1 mm²), sehingga tegangan dihitung dengan A<sub>s</sub>.</span></p>
+<h3 class="exh"><span class="l-id">2. Tegangan</span></h3>
+<div class="eqb"><div><i>f<sub>t</sub> := T / A<sub>s</sub> = 11,915 N / 84.3 mm² = 141.3 MPa</i></div><div><i>f<sub>v</sub> := V / A<sub>s</sub> = 5,443 N / 84.3 mm² = 64.6 MPa</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">f<sub>t</sub></i> : <span class="l-id">tegangan tarik baut</span></div><div class="wv"><i class="ws">f<sub>v</sub></i> : <span class="l-id">tegangan geser baut</span></div></div></div>
+<p><span class="l-id">1 kN adalah 1,000 N dan 1 N/mm² adalah 1 MPa.<br>Lembar perhitungan melakukan konversi ini secara otomatis.<br>Setiap tegangan lebih kecil daripada nilai izinnya, tetapi baut menerima tarik dan geser pada saat yang sama.<br>Oleh karena itu, keduanya diperiksa bersama.</span></p>
+<h3 class="exh"><span class="l-id">3. Interaksi</span></h3>
+<div class="eqb"><div><i>IR := (f<sub>t</sub> / F<sub>t</sub>)² + (f<sub>v</sub> / F<sub>v</sub>)²</i></div><div><i>= (141.3 / 300)² + (64.6 / 160)² = 0.222 + 0.163 = 0.385</i></div><div><i>if(IR ≤ 1, "O.K", "N.G") = "O.K"</i></div><div><i>SF = 1 / √IR = 1.61</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">IR</i> : <span class="l-id">rasio interaksi</span></div><div class="wv"><i class="ws">SF</i> : <span class="l-id">faktor keamanan. Beban dapat dinaikkan sebesar faktor ini sampai IR menjadi 1.</span></div></div></div>
+<p><span class="l-id">IR sebanding dengan kuadrat beban.<br>Oleh karena itu, faktor keamanannya bukan 1 / 0.385 = 2.60, melainkan 1 / √0.385 = 1.61.</span></p>
+<h3 class="exh"><span class="l-id">4. Pemeriksaan setiap baut</span></h3>
+<p><span class="l-id">Gaya geser terbesar dan gaya tarik terbesar terjadi di node yang berbeda.<br>Pada perhitungan di atas, keduanya dianggap bekerja pada satu baut (selubung, envelope).<br>Hasilnya dibandingkan dengan nilai sebenarnya pada setiap node.</span></p>
+<div class="exw"><table class="ext"><tr><th>Node</th><th>1</th><th>22</th><th>43</th><th>64</th><th>Envelope</th></tr><tr><td>V (N)</td><td>3,107</td><td>3,132</td><td>622</td><td>5,443</td><td>5,443</td></tr><tr><td>T (N)</td><td>4,450</td><td>4,192</td><td>11,915</td><td>11,643</td><td>11,915</td></tr><tr><td>f<sub>v</sub> (MPa)</td><td>36.9</td><td>37.2</td><td>7.4</td><td>64.6</td><td>64.6</td></tr><tr><td>f<sub>t</sub> (MPa)</td><td>52.8</td><td>49.7</td><td>141.3</td><td>138.1</td><td>141.3</td></tr><tr><td>IR</td><td>0.084</td><td>0.081</td><td>0.224</td><td>0.375</td><td>0.385</td></tr><tr><td><span class="l-id">Faktor keamanan</span></td><td>3.45</td><td>3.51</td><td>2.11</td><td>1.63</td><td>1.61</td></tr></table></div>
+<div class="figs"><figure><picture><source media="(max-width:700px)" srcset="images/ex2_bolt_m.svg" width="430" height="400"><img src="images/ex2_bolt.svg" alt="Stresses of the four bolts and the limit of the interaction (dashed line)" loading="lazy" width="820" height="400"></picture><figcaption><span class="l-id">Tegangan keempat baut dan batas interaksi (garis putus-putus)</span></figcaption></figure></div>
+<h3 class="exh"><span class="l-id">5. Tinjauan hasil</span></h3>
+<p><span class="l-id">Baut yang sebenarnya paling menentukan adalah baut di node 64 dengan IR = 0.375.<br>Nilai selubung 0.385 sedikit lebih besar, sehingga konservatif.<br>Jika nilai ini memenuhi kriteria, keempat baut juga memenuhinya, sehingga satu perhitungan saja sudah cukup dalam laporan.</span></p>
+<p><span class="l-id">Efek prying belum diperhitungkan.<br>Sampai seberapa besar gaya tarik boleh naik?<br>Dengan gaya geser yang sama, IR menjadi 1 jika gaya tariknya sebagai berikut.</span></p>
+<div class="eqb"><div><i>T<sub>max</sub> = F<sub>t</sub> · A<sub>s</sub> · √( 1 − (f<sub>v</sub> / F<sub>v</sub>)² )</i></div><div><i>= 300 × 84.3 × √( 1 − 0.163 ) = 23,140 N</i></div><div><i>T<sub>max</sub> / T = 23,140 / 11,915 = 1.94</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">T<sub>max</sub></i> : <span class="l-id">gaya tarik terbesar yang memenuhi interaksi</span></div></div></div>
+<p><span class="l-id">Oleh karena itu, baut ini memenuhi kriteria jika gaya tarik termasuk prying tidak melebihi 1.94 kali nilai hitung.</span></p>
+</section>
+<!-- [추가 설명 끝] -->
+</article></div>
 <!-- 본문 끝 -->
 </main>
 <footer class="foot"><span><span class="l-id">© 2025 Lee Sunghyung</span> · <a class="pp" href="id/Privacy.html"><span class="l-id">Kebijakan Privasi</span></a></span><a href="mailto:mguklee0505@naver.com">mguklee0505@naver.com</a></footer>

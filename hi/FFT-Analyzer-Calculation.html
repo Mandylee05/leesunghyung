@@ -87,8 +87,30 @@
 <section class="card sec" id="block-4"><small class="ey"><span class="l-hi">उदाहरण 2</span></small>
 <h2><span class="l-hi">फ़्लोर त्वरण Spectrum का उदाहरण</span></h2>
 <p><span class="l-hi">यह उदाहरण एक परमाणु भवन (nuclear building) की synthetic फ़्लोर त्वरण time history (N = 4000, dt = 0.005 s, Fs = 200 Hz, PGA 1.20 G) का विश्लेषण करता है। रिकॉर्ड को 0.5-50 Hz तक band-limited किया गया और 3 % damping वाले तीन structural modes से गुज़ारा गया। FFT Analyzer 0.05 Hz का आवृत्ति रिज़ॉल्यूशन देता है और 0.05 G के न्यूनतम आयाम से ऊपर 3.20 Hz (0.123 G), 8.35 Hz (0.104 G) और 14.20 Hz (0.099 G) पर प्रमुख peaks खोजता है।</span></p><div class="figs">
-<figure><img src="images/fft_ex2_input.png" alt="" loading="lazy" width="2100" height="630"></figure>
-<figure><img src="images/fft_ex2_result.png" alt="" loading="lazy" width="1638" height="756"></figure></div></section></article></div>
+<figure><img src="images/fft_ex2_input.png" alt="Example 2 of the FFT: input" loading="lazy" width="2100" height="630"></figure>
+<figure><img src="images/fft_ex2_result.png" alt="Example 2 of the FFT: result" loading="lazy" width="1638" height="756"></figure></div></section>
+<!-- [추가 설명 시작] -->
+<section class="card sec" id="steps">
+<h2><span class="l-hi">उदाहरण 2: चरण-दर-चरण गणना</span></h2>
+<p><span class="l-hi">इस उदाहरण की परिणाम तालिका की गणना data points की संख्या और time step से फिर से की जाती है।</span></p>
+<h3 class="exh"><span class="l-hi">1. Sampling</span></h3>
+<div class="eqb"><div><i>T = N · dt = 4,000 × 0.005 = 20 s</i></div><div><i>F<sub>s</sub> = 1 / dt = 200 Hz ,  f<sub>Nyq</sub> = F<sub>s</sub> / 2 = 100 Hz</i></div><div><i>Δf = F<sub>s</sub> / N = 1 / T = 0.05 Hz</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">T</i> : <span class="l-hi">रिकॉर्ड की लंबाई</span></div><div class="wv"><i class="ws">N</i> : <span class="l-hi">data points की संख्या, 4,000</span></div><div class="wv"><i class="ws">dt</i> : <span class="l-hi">time step, 0.005 s</span></div><div class="wv"><i class="ws">F<sub>s</sub></i> : <span class="l-hi">sampling आवृत्ति</span></div><div class="wv"><i class="ws">f<sub>Nyq</sub></i> : <span class="l-hi">Nyquist आवृत्ति, यानी अधिकतम आवृत्ति जिसका विश्लेषण हो सकता है</span></div><div class="wv"><i class="ws">Δf</i> : <span class="l-hi">आवृत्ति रिज़ॉल्यूशन</span></div></div></div>
+<p><span class="l-hi">Nyquist आवृत्ति 100 Hz है, इसलिए रुचि की सीमा, 0.5 से 50 Hz, का विश्लेषण किया जा सकता है।</span></p>
+<h3 class="exh"><span class="l-hi">2. हर peak का आवृत्ति क्रमांक</span></h3>
+<div class="eqb"><div><i>k = f / Δf ,  |X[k]| = P<sub>1</sub> · N / 2 ,  period = 1 / f</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">k</i> : <span class="l-hi">FFT परिणाम में आवृत्ति का क्रमांक</span></div><div class="wv"><i class="ws">f</i> : <span class="l-hi">peak की आवृत्ति</span></div><div class="wv"><i class="ws">|X[k]|</i> : <span class="l-hi">FFT परिणाम का magnitude</span></div><div class="wv"><i class="ws">P<sub>1</sub></i> : <span class="l-hi">single-sided आयाम</span></div></div></div>
+<div class="exw"><table class="ext"><tr><th>Peak</th><th>f (Hz)</th><th>k</th><th>|X[k]|</th><th>P<sub>1</sub> (G)</th><th><span class="l-hi">आवर्तकाल (s)</span></th></tr><tr><td>1</td><td>3.20</td><td>64</td><td>245.8</td><td>0.1229</td><td>0.3125</td></tr><tr><td>2</td><td>8.35</td><td>167</td><td>208.6</td><td>0.1043</td><td>0.1198</td></tr><tr><td>3</td><td>14.20</td><td>284</td><td>198.8</td><td>0.0994</td><td>0.0704</td></tr></table></div>
+<p><span class="l-hi">उदाहरण के लिए, 3.20 Hz 64वीं आवृत्ति है (3.20 / 0.05 = 64)।<br>FFT परिणाम के magnitude 245.8 को N = 4,000 से भाग देकर दोगुना करने पर आयाम 0.1229 G मिलता है।</span></p>
+<h3 class="exh"><span class="l-hi">3. रिकॉर्ड की लंबाई और peak</span></h3>
+<p><span class="l-hi">यदि यही कंपन कम समय तक रिकॉर्ड किया जाए, तो क्या होगा?<br>उदाहरण के लिए, 8.35 Hz और 0.104 G के sine को 5, 10 और 20 s तक रिकॉर्ड किया जाता है।<br>FFT केवल Δf के गुणजों पर परिणाम देता है, इसलिए peak सबसे पास की आवृत्ति पर दिखता है।</span></p>
+<div class="eqb"><div><i>δ = | f / Δf − k | ,  P<sub>1</sub> = A · sin(πδ) / (πδ)</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">δ</i> : <span class="l-hi">सिग्नल की आवृत्ति और सबसे पास के आवृत्ति क्रमांक के बीच का अंतर</span></div><div class="wv"><i class="ws">A</i> : <span class="l-hi">sine का वास्तविक आयाम, 0.104 G</span></div></div></div>
+<div class="exw"><table class="ext"><tr><th><span class="l-hi">रिकॉर्ड</span></th><th>Δf (Hz)</th><th>f / Δf</th><th>δ</th><th><span class="l-hi">Peak की स्थिति (Hz)</span></th><th><span class="l-hi">आयाम (G)</span></th></tr><tr><td>5 s</td><td>0.20</td><td>41.75</td><td>0.25</td><td>8.40</td><td>0.094</td></tr><tr><td>10 s</td><td>0.10</td><td>83.5</td><td>0.50</td><td>8.30, 8.40</td><td>0.066</td></tr><tr><td>20 s</td><td>0.05</td><td>167</td><td>0</td><td>8.35</td><td>0.104</td></tr></table></div>
+<div class="figs"><figure><picture><source media="(max-width:700px)" srcset="images/ex2_fft_m.svg" width="430" height="560"><img src="images/ex2_fft.svg" alt="Amplitude spectrum of the same 8.35 Hz sine with three record lengths. The dashed line is the actual amplitude." loading="lazy" width="820" height="330"></picture><figcaption><span class="l-hi">उसी 8.35 Hz sine का आयाम spectrum, तीन अलग-अलग रिकॉर्ड लंबाइयों के लिए। डैश रेखा वास्तविक आयाम है।</span></figcaption></figure></div>
+<h3 class="exh"><span class="l-hi">4. परिणाम की समीक्षा</span></h3>
+<p><span class="l-hi">10 s के रिकॉर्ड में आयाम 0.066 G आता है, जो वास्तविक 0.104 G से 36 % कम है।<br>न्यूनतम आयाम 0.05 G रखने पर यह peak फिर भी मिल जाता है, लेकिन 0.078 G का peak 0.050 G रह जाएगा और छूट जाएगा।<br>इसलिए कोई peak न्यूनतम आयाम के पास हो, तो पहले रिकॉर्ड की लंबाई और Δf जाँचे जाते हैं।</span></p>
+<p><span class="l-hi">तीनों peaks का योग 0.327 G है, जो 1.20 G के PGA से बहुत कम है।<br>फर्श का त्वरण केवल तीन sine से नहीं बनता।<br>बाकी कंपन peaks के आसपास की कई आवृत्तियों में फैला होता है।<br>इसलिए आयाम spectrum का उपयोग प्रमुख आवृत्तियाँ खोजने के लिए किया जाता है, और उपकरण की qualification में उपयोग होने वाला परिमाण response spectrum से लिया जाता है।</span></p>
+</section>
+<!-- [추가 설명 끝] -->
+</article></div>
 <!-- 본문 끝 -->
 </main>
 <footer class="foot"><span><span class="l-hi">© 2025 Lee Sunghyung</span> · <a class="pp" href="hi/Privacy.html"><span class="l-hi">गोपनीयता नीति</span></a></span><a href="mailto:mguklee0505@naver.com">mguklee0505@naver.com</a></footer>

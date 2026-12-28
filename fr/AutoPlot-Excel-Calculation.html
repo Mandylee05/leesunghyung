@@ -87,8 +87,31 @@
 <section class="card sec" id="block-4"><small class="ey"><span class="l-fr">EXEMPLE 2</span></small>
 <h2><span class="l-fr">Exemple de prédiction d'essai</span></h2>
 <p><span class="l-fr">Cet exemple prédit l'essai de qualification qui sera réalisé avec le New RRS de l'étape 4. L'IERS d'essai mesuré est multiplié par NewRRS(f) / RRS(f) sur un axe de fréquences fusionné, tandis que l'IERS d'analyse conserve Target_RRS = RRS. L'IERS d'essai prédit enveloppe l'IERS d'analyse dans tous les groupes et toutes les directions, avec une marge minimale de 1.10 en X ; aucune étiquette de rapport ne subsiste donc.</span></p><div class="figs">
-<figure><img src="images/p_ex2_input.png" alt="" loading="lazy" width="1512" height="655"></figure>
-<figure><img src="images/p_ex2_result.png" alt="" loading="lazy" width="1512" height="667"></figure></div></section></article></div>
+<figure><img src="images/p_ex2_input.png" alt="Example 2 of the AutoPlot: input" loading="lazy" width="1512" height="655"></figure>
+<figure><img src="images/p_ex2_result.png" alt="Example 2 of the AutoPlot: result" loading="lazy" width="1512" height="667"></figure></div></section>
+<!-- [추가 설명 시작] -->
+<section class="card sec" id="steps">
+<h2><span class="l-fr">Exemple 2, pas à pas</span></h2>
+<p><span class="l-fr">La méthode de prédiction est appliquée ici à un seul pic.<br>Les valeurs proviennent de l’exemple de calcul de la <a href="fr/AutoPlot-Excel-to-Word.html#example">page du programme</a>.</span></p>
+<h3 class="exh"><span class="l-fr">1. Données</span></h3>
+<div class="exw"><table class="ext"><tr><th><span class="l-fr">Paramètre (12 Hz)</span></th><th><span class="l-fr">Valeur (g)</span></th></tr><tr><td><span class="l-fr">IERS d’analyse</span></td><td>4.2</td></tr><tr><td><span class="l-fr">IERS d’essai, mesuré avec le RRS existant</span></td><td>3.5</td></tr><tr><td><span class="l-fr">RRS existant</span></td><td>1.84</td></tr><tr><td>New RRS</td><td>2.43</td></tr></table></div>
+<h3 class="exh"><span class="l-fr">2. IERS d’essai prédit</span></h3>
+<p><span class="l-fr">Si le comportement de l’équipement est linéaire, la réponse est proportionnelle à l’excitation.<br>L’IERS mesuré est donc multiplié par le rapport de la nouvelle excitation à l’excitation existante.</span></p>
+<div class="eqb"><div><i>IERS<sub>pred</sub> = IERS<sub>T</sub> × NewRRS / RRS</i></div><div><i>= 3.5 × 2.43 / 1.84 = 4.62 g</i></div><div><i>IERS<sub>pred</sub> / IERS<sub>A</sub> = 4.62 / 4.2 = 1.10</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">IERS<sub>pred</sub></i> : <span class="l-fr">IERS d’essai prédit</span></div><div class="wv"><i class="ws">IERS<sub>T</sub></i> : <span class="l-fr">IERS d’essai mesuré</span></div><div class="wv"><i class="ws">IERS<sub>A</sub></i> : <span class="l-fr">IERS d’analyse</span></div></div></div>
+<p><span class="l-fr">L’IERS d’essai prédit est supérieur de 10 % à l’IERS d’analyse.</span></p>
+<h3 class="exh"><span class="l-fr">3. Pourquoi la marge est de 1.10</span></h3>
+<p><span class="l-fr">Au pic, le New RRS vaut 1.10 × r<sub>p</sub> × RRS, et r<sub>p</sub> vaut IERS<sub>A</sub> / IERS<sub>T</sub>. En reportant ces expressions dans l’équation ci-dessus, tous les termes se simplifient sauf 1.10.</span></p>
+<div class="eqb"><div><i>IERS<sub>pred</sub> / IERS<sub>A</sub></i></div><div><i>= (IERS<sub>T</sub> / IERS<sub>A</sub>) × 1.10 × (IERS<sub>A</sub> / IERS<sub>T</sub>) = 1.10</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">r<sub>p</sub></i> : <span class="l-fr">rapport de dépassement au pic, 4.2 / 3.5 = 1.2</span></div><div class="wv"><i class="ws">1.10</i> : <span class="l-fr">facteur de marge de 10 %</span></div></div></div>
+<p><span class="l-fr">Autrement dit, la marge du groupe qui a déterminé le pic est toujours égale au facteur de marge.<br>Dans le tableau de résultats ci-dessus, le Group 1 dans la direction X a la plus petite valeur, 1.10.<br>Les autres groupes et directions ont des valeurs plus grandes, de 1.18 à 1.19.</span></p>
+<h3 class="exh"><span class="l-fr">4. Si le pic se déplace</span></h3>
+<p><span class="l-fr">La rigidité d’une armoire boulonnée diminue lorsque la vibration augmente ; lors de l’essai réel, le pic peut donc se déplacer vers une fréquence plus basse.<br>On suppose que l’amplification au pic, 3.5 / 1.84 = 1.90, ne change pas et que seule la fréquence du pic change.</span></p>
+<div class="exw"><table class="ext"><tr><th><span class="l-fr">Pic lors de l’essai (Hz)</span></th><th>RRS (g)</th><th>New RRS (g)</th><th><span class="l-fr">IERS prédit (g)</span></th><th><span class="l-fr">/ Analyse 4.2 g</span></th><th><span class="l-fr">Critère d’acceptation</span></th></tr><tr><td>9.6 (−20.0 %)</td><td>2.00</td><td>2.20</td><td>4.18</td><td>0.996</td><td>N.G</td></tr><tr><td>10.5 (−12.5 %)</td><td>1.96</td><td>2.43</td><td>4.62</td><td>1.100</td><td>O.K</td></tr><tr><td>12 (0 %)</td><td>1.84</td><td>2.43</td><td>4.62</td><td>1.100</td><td>O.K</td></tr><tr><td>13.5 (+12.5 %)</td><td>1.72</td><td>2.43</td><td>4.62</td><td>1.100</td><td>O.K</td></tr><tr><td>14.4 (+20.0 %)</td><td>1.65</td><td>1.81</td><td>3.45</td><td>0.821</td><td>N.G</td></tr></table></div>
+<div class="figs"><figure><picture><source media="(max-width:700px)" srcset="images/ex2_auto_m.svg" width="430" height="380"><img src="images/ex2_auto.svg" alt="Predicted margin when the peak moves. The shaded range is the peak broadened by ±15 % (10.2 to 13.8 Hz)." loading="lazy" width="820" height="380"></picture><figcaption><span class="l-fr">Marge prédite lorsque le pic se déplace. La plage colorée est le pic élargi de ±15 % (de 10.2 à 13.8 Hz).</span></figcaption></figure></div>
+<h3 class="exh"><span class="l-fr">5. Examen du résultat</span></h3>
+<p><span class="l-fr">Dans la plage de ±15 %, le New RRS est constant ; la marge reste donc à 1.10 même si le pic se déplace.<br>En dehors de cette plage, la marge devient inférieure à 1 à 9.6 Hz et à 14.4 Hz.<br>Avant l’essai principal, on compare donc la fréquence propre issue de l’essai de recherche de résonance à la fréquence utilisée pour le New RRS.<br>Si l’écart dépasse 15 %, le New RRS doit être recalculé.</span></p>
+</section>
+<!-- [추가 설명 끝] -->
+</article></div>
 <!-- 본문 끝 -->
 </main>
 <footer class="foot"><span><span class="l-fr">© 2025 Lee Sunghyung</span> · <a class="pp" href="fr/Privacy.html"><span class="l-fr">Politique de confidentialité</span></a></span><a href="mailto:mguklee0505@naver.com">mguklee0505@naver.com</a></footer>

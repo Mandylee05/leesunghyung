@@ -87,8 +87,35 @@
 <section class="card sec" id="block-4"><small class="ey"><span class="l-zt">範例 2</span></small>
 <h2><span class="l-zt">泵支撐框架範例</span></h2>
 <p><span class="l-zt">本範例檢核安全相關泵支撐框架（w = 1,500 mm、d = 1,200 mm）以三邊 C 形銲接的銲道群。填角銲為 8 mm，銲珠長 75 mm、節距 200 mm，因此喉厚為 5.656 mm，共配置 22 段銲珠（1,650 mm）。形心移至距左側銲道 x̄ = 545.5 mm 處。銲珠精確積分得到 Ix = 2.80 × 10⁹ mm⁴、Iz = 2.50 × 10⁹ mm⁴、Jy = 5.30 × 10⁹ mm⁴，比單純節距比（η = 0.375）的結果大 8 至 13 %。</span></p><div class="figs">
-<figure><img src="images/w_ex2_input.png" alt="" loading="lazy" width="1449" height="541"></figure>
-<figure><img src="images/w_ex2_result.png" alt="" loading="lazy" width="1512" height="661"></figure></div></section></article></div>
+<figure><img src="images/w_ex2_input.png" alt="Example 2 of the weld group: input" loading="lazy" width="1449" height="541"></figure>
+<figure><img src="images/w_ex2_result.png" alt="Example 2 of the weld group: result" loading="lazy" width="1512" height="661"></figure></div></section>
+<!-- [추가 설명 시작] -->
+<section class="card sec" id="steps">
+<h2><span class="l-zt">範例 2 逐步計算</span></h2>
+<p><span class="l-zt">由每段銲珠的位置，以手算求出 C 形銲道的斷面性質。</span></p>
+<h3 class="exh"><span class="l-zt">1. 已知條件</span></h3>
+<div class="exw"><table class="ext"><tr><th><span class="l-zt">項目</span></th><th><span class="l-zt">數值</span></th></tr><tr><td><span class="l-zt">寬度 w × 深度 d</span></td><td>1,500 × 1,200 mm</td></tr><tr><td><span class="l-zt">銲道配置</span></td><td><span class="l-zt">3 邊（上、下、左）</span></td></tr><tr><td><span class="l-zt">填角銲的銲腳長 s</span></td><td>8 mm</td></tr><tr><td><span class="l-zt">銲珠長度 l、節距 p</span></td><td>75 mm, 200 mm</td></tr></table></div>
+<div class="figs"><figure><picture><source media="(max-width:700px)" srcset="images/ex2_weld_m.svg" width="430" height="370"><img src="images/ex2_weld.svg" alt="Positions of the 22 beads and the centroid G. z is the distance from the center line to the center of a bead." loading="lazy" width="820" height="410"></picture><figcaption><span class="l-zt">22 段銲珠的位置與形心 G。z 是中心線到銲珠中心的距離。</span></figcaption></figure></div>
+<h3 class="exh"><span class="l-zt">2. 銲珠的位置</span></h3>
+<p><span class="l-zt">先在每一邊的兩端配置銲珠，其餘銲珠以該邊的中心為準，依 200 mm 的節距對稱配置。<br>因此，從邊的中心到各銲珠中心的距離如下。<br>中心的另一側也有相同的銲珠。</span></p>
+<div class="exw"><table class="ext"><tr><th><span class="l-zt">邊</span></th><th><span class="l-zt">到銲珠中心的距離 (mm)</span></th><th><span class="l-zt">銲珠數</span></th><th><span class="l-zt">銲道長度 (mm)</span></th></tr><tr><td><span class="l-zt">上、下 (1,500 mm)</span></td><td>100, 300, 500, 712.5</td><td><span class="l-zt">各 8</span></td><td>600 × 2</td></tr><tr><td><span class="l-zt">左 (1,200 mm)</span></td><td>100, 300, 562.5</td><td><span class="l-zt">6</span></td><td>450</td></tr><tr><td><b><span class="l-zt">合計</span></b></td><td><b></b></td><td><b><span class="l-zt">22</span></b></td><td><b>1,650</b></td></tr></table></div>
+<h3 class="exh"><span class="l-zt">3. 形心</span></h3>
+<p><span class="l-zt">右側沒有銲道，因此形心會往左偏。<br>距離從左側銲道量起。</span></p>
+<div class="eqb"><div><i>x̄ = Σ L<sub>i</sub> x<sub>i</sub> / Σ L<sub>i</sub></i></div><div><i>= (600 × 750 + 600 × 750 + 450 × 0) / 1,650 = 545.5 mm</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">x̄</i> : <span class="l-zt">左側銲道到形心的距離</span></div><div class="wv"><i class="ws">L<sub>i</sub></i> : <span class="l-zt">第 i 邊的銲道長度</span></div><div class="wv"><i class="ws">x<sub>i</sub></i> : <span class="l-zt">左側銲道到第 i 邊中心的距離</span></div></div></div>
+<h3 class="exh"><span class="l-zt">4. 慣性矩</span></h3>
+<p><span class="l-zt">首先，計算對水平軸的 I<sub>ux</sub>。<br>上、下銲道到軸的距離都是 600 mm，左側銲道的各段銲珠則距離各不相同。</span></p>
+<div class="eqb"><div><i>I<sub>left</sub> = 2 · Σ ( l · z² + l³ / 12 )</i></div><div><i>= 2 × { 75 × (100² + 300² + 562.5²) + 3 × 75³ / 12 }</i></div><div><i>= 62,671,875 mm³</i></div><div><i>I<sub>ux</sub> = 2 × 600 × 600² + 62,671,875 = 494,671,875 mm³</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">l</i> : <span class="l-zt">銲珠長度，75 mm</span></div><div class="wv"><i class="ws">z</i> : <span class="l-zt">軸到銲珠中心的距離</span></div><div class="wv"><i class="ws">l³ / 12</i> : <span class="l-zt">銲珠對自身中心的慣性矩</span></div><div class="wv"><i class="ws">2</i> : <span class="l-zt">中心線的兩側（上側與下側）</span></div></div></div>
+<p><span class="l-zt">接著，計算對垂直軸的 I<sub>uz</sub>。<br>先以左側銲道為基準求出，再用平行軸定理移到形心。</span></p>
+<div class="eqb"><div><i>I<sub>top</sub> = 2 × { 75 × (100² + 300² + 500² + 712.5²) + 4 × 75³ / 12 }</i></div><div><i>= 128,929,688 mm³</i></div><div><i>I<sub>uz</sub> = 2 × (128,929,688 + 600 × 750²) − 1,650 × 545.45²</i></div><div><i>= 441,950,284 mm³</i></div></div>
+<h3 class="exh"><span class="l-zt">5. 實際斷面性質</span></h3>
+<div class="eqb"><div><i>t = 0.707 × 8 = 5.656 mm</i></div><div><i>I<sub>x</sub> = I<sub>ux</sub> · t = 2.80 × 10⁹ mm⁴</i></div><div><i>I<sub>z</sub> = I<sub>uz</sub> · t = 2.50 × 10⁹ mm⁴</i></div><div><i>J<sub>y</sub> = I<sub>x</sub> + I<sub>z</sub> = 5.30 × 10⁹ mm⁴</i></div><div><i>Z<sub>x</sub> = I<sub>x</sub> / 600 = 4.66 × 10⁶ mm³</i></div><div><i>Z<sub>z</sub> = I<sub>z</sub> / (1,500 − 545.5) = 2.62 × 10⁶ mm³</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">t</i> : <span class="l-zt">喉厚</span></div><div class="wv"><i class="ws">I<sub>x</sub>, I<sub>z</sub></i> : <span class="l-zt">對水平軸與垂直軸的慣性矩</span></div><div class="wv"><i class="ws">J<sub>y</sub></i> : <span class="l-zt">極慣性矩，用於扭轉計算</span></div><div class="wv"><i class="ws">Z<sub>x</sub>, Z<sub>z</sub></i> : <span class="l-zt">斷面模數。採用形心到最遠銲道的距離。</span></div></div></div>
+<h3 class="exh"><span class="l-zt">6. 結果檢討</span></h3>
+<div class="exw"><table class="ext"><tr><th><span class="l-zt">項目</span></th><th><span class="l-zt">依銲珠位置積分</span></th><th><span class="l-zt">節距比 η = 0.375</span></th><th><span class="l-zt">差異</span></th></tr><tr><td>x̄ (mm)</td><td>545.5</td><td>535.7</td><td>+1.8 %</td></tr><tr><td>I<sub>x</sub> (mm⁴)</td><td>2.80 × 10⁹</td><td>2.60 × 10⁹</td><td>+7.8 %</td></tr><tr><td>I<sub>z</sub> (mm⁴)</td><td>2.50 × 10⁹</td><td>2.22 × 10⁹</td><td>+12.8 %</td></tr><tr><td>J<sub>y</sub> (mm⁴)</td><td>5.30 × 10⁹</td><td>4.81 × 10⁹</td><td>+10.1 %</td></tr></table></div>
+<p><span class="l-zt">節距比是假設銲道均勻分布在整個邊上。<br>實際上兩端都有銲珠，而兩端離形心較遠。<br>因此，實際值較大。<br>慣性矩越小，算出的應力越大，所以在本範例中，採用節距比偏保守。</span></p>
+<p><span class="l-zt">若現場省略兩端的銲珠，實際值就會小於計算值。<br>因此，依銲珠位置計算時，圖面上必須標明兩端都要銲接。</span></p>
+</section>
+<!-- [추가 설명 끝] -->
+</article></div>
 <!-- 본문 끝 -->
 </main>
 <footer class="foot"><span><span class="l-zt">© 2025 Lee Sunghyung</span> · <a class="pp" href="zh-tw/Privacy.html"><span class="l-zt">隱私權政策</span></a></span><a href="mailto:mguklee0505@naver.com">mguklee0505@naver.com</a></footer>

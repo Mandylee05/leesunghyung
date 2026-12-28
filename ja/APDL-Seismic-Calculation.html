@@ -86,9 +86,42 @@
 <p class="where"><span class="l-ja"><i>ここで</i><br><i>R</i><sub><i>X</i></sub>, <i>R</i><sub><i>Y</i></sub>, <i>R</i><sub><i>Z</i></sub> : X、Y、Z方向の加振に対する応答<br><i>R</i><sub><i>XYZ</i></sub> : 3方向の組合せ応答<br>Set<sub><i>X, Y, Z</i></sub> : 各方向の結果セット番号<br>Set<sub><i>SRSS</i></sub> : SRSS組合せの結果セット番号<br><i>n</i><sub><i>Mode</i></sub> : 抽出したモード数<br><br>地震はX、Y、Zの3方向に同時に作用するため、各方向の結果を1つに組み合わせる必要があります。<br>プログラムは3方向をSRSSで組み合わせるコマンドを作成し、応力と反力をすぐに確認できるよう結果セット番号を割り当てます。<br>組み合わせた結果が、設計評価に用いる最終的な応答です。</span></p></section>
 <section class="card sec" id="block-4"><small class="ey"><span class="l-ja">例題 2</span></small>
 <h2><span class="l-ja">上部搭載物変更の例題</span></h2>
-<p><span class="l-ja">この例題では、同じ鋼製キャビネットの上部フレーム（2000 mm）に60 kgの計器を4台追加し、水平・鉛直RRS（減衰3 %、0.5～50 Hz）で解析を繰り返します。プログラムは要素数244の新しいモデルを読み込み、同じModalコードとSpectrumコードを作成します。1次モードは17.77 Hzから10.57 Hzに低下して水平RRSの8～10 Hzのピークに近づくため、スペクトル加速度は2.67 gから4.29 gに増加します。700 mmの棚梁のSRSS組合せ応力は241.5 MPaとなり、許容値211.5 MPaを超える（比1.14）ため、フレームを補強するか上部の計器を移設する必要があります。これらの例題の振動数と応力は、生成されたAPDL手順に従う同じキャビネットのPythonはりモデルから求めたものです。</span></p><div class="figs">
-<figure><img src="images/a_ex2_input.png" alt="" loading="lazy" width="1512" height="655"></figure>
-<figure><img src="images/a_ex2_result.png" alt="" loading="lazy" width="1512" height="642"></figure></div></section></article></div>
+<p><span class="l-ja">この例題では、同じ鋼製キャビネットの上部フレーム（2000 mm）に60 kgの計器を4台追加し、水平・鉛直RRS（減衰3 %、0.5～50 Hz）で解析を繰り返します。プログラムは要素数244の新しいモデルを読み込み、同じModalコードとSpectrumコードを作成します。1次モードは17.77 Hzから10.57 Hzに低下して水平RRSの8～10 Hzのピークに近づくため、スペクトル加速度は2.67 gから4.29 gに増加します。700 mmの棚梁のSRSS組合せ応力は268.4 MPaとなり、許容値211.5 MPaを超える（比1.27）ため、フレームを補強するか上部の計器を移設する必要があります。これらの例題の振動数と応力は、生成されたAPDL手順に従う同じキャビネットのPythonはりモデルから求めたものです。</span></p><div class="figs">
+<figure><img src="images/a_ex2_input.png" alt="Example 2 of the APDL seismic analysis: input" loading="lazy" width="1512" height="655"></figure>
+<figure><img src="images/a_ex2_result.png" alt="Example 2 of the APDL seismic analysis: result" loading="lazy" width="1512" height="642"></figure></div></section>
+<!-- [추가 설명 시작] -->
+<section class="card sec" id="steps">
+<h2><span class="l-ja">例題 2：計算過程</span></h2>
+<p><span class="l-ja">固有振動数から安全率まで、結果の変化を順を追って計算します。<br>続いて、計器の位置と梁の寸法を変え、結果を比較します。</span></p>
+<h3 class="exh"><span class="l-ja">1. 計算条件</span></h3>
+<div class="exw"><table class="ext"><tr><th><span class="l-ja">項目</span></th><th><span class="l-ja">値</span></th></tr><tr><td><span class="l-ja">全質量</span></td><td><span class="l-ja">412 kg → 652 kg（4 × 60 kgを追加）</span></td></tr><tr><td><span class="l-ja">横梁</span></td><td><span class="l-ja">角形鋼管 50 × 50 × 3 mm</span></td></tr><tr><td><span class="l-ja">入力</span></td><td><span class="l-ja">水平RRS、SSE、減衰3 %</span></td></tr><tr><td><span class="l-ja">許容応力</span></td><td>1.5 × 0.6 S<sub>y</sub> = 1.5 × 0.6 × 235 = 211.5 MPa</td></tr></table></div>
+<p><span class="l-ja">S<sub>y</sub>はフレームの降伏強さです。</span></p>
+<h3 class="exh"><span class="l-ja">2. 固有振動数</span></h3>
+<p><span class="l-ja">減衰と外力がない場合の運動方程式は次のとおりです。<br>剛性が同じで質量だけが増えると、固有振動数は低くなります。</span></p>
+<div class="eqb"><div><i>m ü + k u = 0</i></div><div><i>f = (1 / 2π) · √(k / m)</i></div><div><i>m<sub>2</sub> / m<sub>1</sub> = (f<sub>1</sub> / f<sub>2</sub>)² = (17.77 / 10.57)² = 2.83</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">m, k</i> : <span class="l-ja">1次モードで動く質量と剛性</span></div><div class="wv"><i class="ws">u</i> : <span class="l-ja">相対変位</span></div><div class="wv"><i class="ws">f<sub>1</sub>, f<sub>2</sub></i> : <span class="l-ja">変更前と変更後の1次固有振動数</span></div></div></div>
+<p><span class="l-ja">全質量は1.58倍（652 / 412）になりましたが、1次モードで動く質量は2.83倍になりました。<br>1次モードでは、キャビネットの上部が最も大きく動きます。<br>そのため、上部に置いた質量は、その重量以上に大きな影響を与えます。</span></p>
+<h3 class="exh"><span class="l-ja">3. スペクトル加速度</span></h3>
+<p><span class="l-ja">RRSは10 Hzで4.63 g、12.5 Hzで3.42 gです。<br>10.57 Hzの値は、両対数グラフ上で補間します。</span></p>
+<div class="eqb"><div><i>n = ln(3.42 / 4.63) / ln(12.5 / 10) = −1.357</i></div><div><i>S<sub>a</sub> = 4.63 × (10.57 / 10)<sup>−1.357</sup> = 4.29 g</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">n</i> : <span class="l-ja">両対数グラフ上のRRSの傾き</span></div><div class="wv"><i class="ws">S<sub>a</sub></i> : <span class="l-ja">1次モードのスペクトル加速度</span></div></div></div>
+<h3 class="exh"><span class="l-ja">4. ベースせん断力</span></h3>
+<div class="eqb"><div><i><span class="l-ja">V<sub>1</sub> = M<sub>eff,1</sub> · S<sub>a</sub> · g</span></i></div><div><i><span class="l-ja">変更前：272.3 × 2.67 × 9.81 = 7,132 N</span></i></div><div><i><span class="l-ja">変更後：474.4 × 4.29 × 9.81 = 19,965 N</span></i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">V<sub>1</sub></i> : <span class="l-ja">1次モードのベースせん断力</span></div><div class="wv"><i class="ws">M<sub>eff,1</sub></i> : <span class="l-ja">X方向における1次モードの有効質量 (kg)</span></div><div class="wv"><i class="ws">g</i> : <span class="l-ja">重力加速度、9.81 m/s²</span></div></div></div>
+<p><span class="l-ja">すべてのモードを含む解析結果は7,161 Nと19,994 Nなので、1次モードが応答の大部分を占めています。<br>ベースせん断力は2.8倍になりました。<br>有効質量が1.74倍、加速度が1.61倍になり、この2つが掛け合わされるためです。</span></p>
+<h3 class="exh"><span class="l-ja">5. 応力と安全率</span></h3>
+<p><span class="l-ja">最大応力は、700 mmの棚梁の端部で生じます。<br>この梁は、同時に2方向の曲げを受けます。<br>角形鋼管の角部では、2方向の曲げ応力が同じ点に生じるため、そのまま足し合わせます。</span></p>
+<div class="eqb"><div><i>σ = |N| / A + |M<sub>y</sub>| / Z + |M<sub>z</sub>| / Z</i></div><div><i>= 0.2 + 1,713,000 / 8,340 + 522,000 / 8,340</i></div><div><i>= 0.2 + 205.4 + 62.6 = 268.2 MPa</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">N, A</i> : <span class="l-ja">軸力と断面積</span></div><div class="wv"><i class="ws">M<sub>y</sub>, M<sub>z</sub></i> : <span class="l-ja">2方向の曲げモーメント (N·mm)</span></div><div class="wv"><i class="ws">Z</i> : <span class="l-ja">50 × 50 × 3 mmの角形鋼管の断面係数、8,340 mm³</span></div></div></div>
+<p><span class="l-ja">Y方向とZ方向の結果もSRSSで組み合わせると、応力は268.4 MPaになります。<br>和の代わりに√(σ<sub>y</sub>² + σ<sub>z</sub>²)を用いると、結果は214.9 MPaとなり、20 %低くなります。<br>この式は円形鋼管に用いるものなので、角形鋼管には使用しません。</span></p>
+<div class="eqb"><div><i>SF = 211.5 / 268.4 = 0.79 &lt; 1.0</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">SF</i> : <span class="l-ja">安全率、許容応力 / 計算応力</span></div></div></div>
+<p><span class="l-ja">安全率が1を下回るため、設計を変更する必要があります。</span></p>
+<h3 class="exh"><span class="l-ja">6. 代替案の比較</span></h3>
+<p><span class="l-ja">同じ240 kgを下の棚に移したケースに加え、最後のケースでは、計器を上部に置いたまま横梁を75 × 75 × 4.5 mmに変更しました。<br>すべて同じモデルと同じRRSで計算しました。</span></p>
+<div class="exw"><table class="ext"><tr><th><span class="l-ja">計器の位置</span></th><th>f<sub>1</sub> (Hz)</th><th>S<sub>a</sub> (g)</th><th><span class="l-ja">ベースせん断力 X (N)</span></th><th><span class="l-ja">応力 (MPa)</span></th><th><span class="l-ja">安全率</span></th><th><span class="l-ja">判定</span></th></tr><tr><td><span class="l-ja">変更前</span></td><td>17.77</td><td>2.67</td><td>7,161</td><td>89.8</td><td>2.35</td><td>O.K</td></tr><tr><td><span class="l-ja">上部、2,000 mm</span></td><td>10.57</td><td>4.29</td><td>19,994</td><td>268.4</td><td>0.79</td><td>N.G</td></tr><tr><td><span class="l-ja">棚、1,400 mm</span></td><td>12.80</td><td>3.42</td><td>16,321</td><td>211.7</td><td>0.999</td><td>N.G</td></tr><tr><td><span class="l-ja">棚、700 mm</span></td><td>16.84</td><td>3.03</td><td>11,674</td><td>134.6</td><td>1.57</td><td>O.K</td></tr><tr><td><span class="l-ja">上部、横梁を大型化</span></td><td>15.02</td><td>3.42</td><td>17,232</td><td>168.1</td><td>1.26</td><td>O.K</td></tr></table></div>
+<div class="figs"><figure><picture><source media="(max-width:700px)" srcset="images/ex2_apdl_m.svg" width="430" height="400"><img src="images/ex2_apdl.svg" alt="Horizontal RRS and the first mode for each position. The lower the position, the farther the mode moves from the peak." loading="lazy" width="820" height="400"></picture><figcaption><span class="l-ja">水平RRSと、計器の位置ごとの1次モードです。位置が低いほど、1次モードはピークから離れます。</span></figcaption></figure></div>
+<h3 class="exh"><span class="l-ja">7. 結果の検討</span></h3>
+<p><span class="l-ja">1,400 mmの棚に置くと、応力は211.7 MPa、安全率は0.999です。<br>1.00に丸めると合格のように見えますが、許容応力を超えているためN.Gです。<br>700 mmの棚に置くと、1次モードは変更前の値に近い16.84 Hz、安全率は1.57です。</span></p>
+<p><span class="l-ja">計器を上部に置かなければならない場合は、横梁を大きくします。<br>全質量は712 kgになりますが、剛性が質量以上に増加するため、1次モードは15.02 Hzに上がります。<br>この場合、最大応力の発生位置は棚梁から柱に移ります。<br>したがって、補強後は、補強した部分だけでなくモデル全体を再確認する必要があります。</span></p>
+</section>
+<!-- [추가 설명 끝] -->
+</article></div>
 <!-- 본문 끝 -->
 </main>
 <footer class="foot"><span><span class="l-ja">© 2025 Lee Sunghyung</span> · <a class="pp" href="ja/Privacy.html"><span class="l-ja">プライバシーポリシー</span></a></span><a href="mailto:mguklee0505@naver.com">mguklee0505@naver.com</a></footer>

@@ -87,8 +87,31 @@
 <section class="card sec" id="block-4"><small class="ey"><span class="l-zh">示例 2</span></small>
 <h2><span class="l-zh">试验预测示例</span></h2>
 <p><span class="l-zh">本示例预测将使用第 4 步 New RRS 进行的鉴定试验。在合并后的频率轴上，将实测试验 IERS 乘以 NewRRS(f) / RRS(f)，而分析 IERS 保持 Target_RRS = RRS。预测的试验 IERS 在所有组和方向上均包络分析 IERS，X 方向的最小裕度为 1.10，因此不再有比值标注。</span></p><div class="figs">
-<figure><img src="images/p_ex2_input.png" alt="" loading="lazy" width="1512" height="655"></figure>
-<figure><img src="images/p_ex2_result.png" alt="" loading="lazy" width="1512" height="667"></figure></div></section></article></div>
+<figure><img src="images/p_ex2_input.png" alt="Example 2 of the AutoPlot: input" loading="lazy" width="1512" height="655"></figure>
+<figure><img src="images/p_ex2_result.png" alt="Example 2 of the AutoPlot: result" loading="lazy" width="1512" height="667"></figure></div></section>
+<!-- [추가 설명 시작] -->
+<section class="card sec" id="steps">
+<h2><span class="l-zh">示例 2 分步计算</span></h2>
+<p><span class="l-zh">以一个峰值为例，按预测方法进行计算。<br>数值取自 <a href="zh/AutoPlot-Excel-to-Word.html#example">AutoPlot Excel to Word 页面</a>的计算例题。</span></p>
+<h3 class="exh"><span class="l-zh">1. 已知条件</span></h3>
+<div class="exw"><table class="ext"><tr><th><span class="l-zh">项目 (12 Hz)</span></th><th><span class="l-zh">值 (g)</span></th></tr><tr><td><span class="l-zh">分析 IERS</span></td><td>4.2</td></tr><tr><td><span class="l-zh">试验 IERS，用原 RRS 测得</span></td><td>3.5</td></tr><tr><td><span class="l-zh">原 RRS</span></td><td>1.84</td></tr><tr><td>New RRS</td><td>2.43</td></tr></table></div>
+<h3 class="exh"><span class="l-zh">2. 预测的试验 IERS</span></h3>
+<p><span class="l-zh">如果设备的行为是线性的，响应就与输入成正比。<br>因此，将测得的 IERS 乘以新输入与原输入之比。</span></p>
+<div class="eqb"><div><i>IERS<sub>pred</sub> = IERS<sub>T</sub> × NewRRS / RRS</i></div><div><i>= 3.5 × 2.43 / 1.84 = 4.62 g</i></div><div><i>IERS<sub>pred</sub> / IERS<sub>A</sub> = 4.62 / 4.2 = 1.10</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">IERS<sub>pred</sub></i> : <span class="l-zh">预测的试验 IERS</span></div><div class="wv"><i class="ws">IERS<sub>T</sub></i> : <span class="l-zh">测得的试验 IERS</span></div><div class="wv"><i class="ws">IERS<sub>A</sub></i> : <span class="l-zh">分析 IERS</span></div></div></div>
+<p><span class="l-zh">预测的试验 IERS 比分析 IERS 高 10 %。</span></p>
+<h3 class="exh"><span class="l-zh">3. 裕度为 1.10 的原因</span></h3>
+<p><span class="l-zh">峰值处的 New RRS 为 1.10 × r<sub>p</sub> × RRS，而 r<sub>p</sub> 为 IERS<sub>A</sub> / IERS<sub>T</sub>。将其代入上式后，除 1.10 外的各项全部约去。</span></p>
+<div class="eqb"><div><i>IERS<sub>pred</sub> / IERS<sub>A</sub></i></div><div><i>= (IERS<sub>T</sub> / IERS<sub>A</sub>) × 1.10 × (IERS<sub>A</sub> / IERS<sub>T</sub>) = 1.10</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">r<sub>p</sub></i> : <span class="l-zh">峰值处的超限比，4.2 / 3.5 = 1.2</span></div><div class="wv"><i class="ws">1.10</i> : <span class="l-zh">10 % 的裕度系数</span></div></div></div>
+<p><span class="l-zh">也就是说，决定峰值的那一组，其裕度始终等于裕度系数。<br>在上面的结果表中，Group 1 的 X 方向数值最小，为 1.10。<br>其他组和方向的数值较大，为 1.18~1.19。</span></p>
+<h3 class="exh"><span class="l-zh">4. 峰值移动的情况</span></h3>
+<p><span class="l-zh">振动增大时，螺栓连接的机柜刚度下降，因此实际试验中峰值可能向低频移动。<br>这里假定峰值处的放大倍数 3.5 / 1.84 = 1.90 不变，只有峰值的频率改变。</span></p>
+<div class="exw"><table class="ext"><tr><th><span class="l-zh">试验中的峰值 (Hz)</span></th><th>RRS (g)</th><th>New RRS (g)</th><th><span class="l-zh">预测 IERS (g)</span></th><th><span class="l-zh">/ 分析 4.2 g</span></th><th><span class="l-zh">判定</span></th></tr><tr><td>9.6 (−20.0 %)</td><td>2.00</td><td>2.20</td><td>4.18</td><td>0.996</td><td>N.G</td></tr><tr><td>10.5 (−12.5 %)</td><td>1.96</td><td>2.43</td><td>4.62</td><td>1.100</td><td>O.K</td></tr><tr><td>12 (0 %)</td><td>1.84</td><td>2.43</td><td>4.62</td><td>1.100</td><td>O.K</td></tr><tr><td>13.5 (+12.5 %)</td><td>1.72</td><td>2.43</td><td>4.62</td><td>1.100</td><td>O.K</td></tr><tr><td>14.4 (+20.0 %)</td><td>1.65</td><td>1.81</td><td>3.45</td><td>0.821</td><td>N.G</td></tr></table></div>
+<div class="figs"><figure><picture><source media="(max-width:700px)" srcset="images/ex2_auto_m.svg" width="430" height="380"><img src="images/ex2_auto.svg" alt="Predicted margin when the peak moves. The shaded range is the peak broadened by ±15 % (10.2 to 13.8 Hz)." loading="lazy" width="820" height="380"></picture><figcaption><span class="l-zh">峰值移动时的预测裕度。阴影部分是将峰值展宽 ±15 % 的范围（10.2~13.8 Hz）。</span></figcaption></figure></div>
+<h3 class="exh"><span class="l-zh">5. 结果分析</span></h3>
+<p><span class="l-zh">在 ±15 % 范围内，New RRS 为定值，因此即使峰值移动，裕度也保持为 1.10。<br>超出该范围时，在 9.6 Hz 和 14.4 Hz 处裕度小于 1。<br>因此，在正式试验之前，应将共振搜索试验得到的固有频率与 New RRS 所用的频率进行比较。<br>如果相差超过 15 %，就必须重新计算 New RRS。</span></p>
+</section>
+<!-- [추가 설명 끝] -->
+</article></div>
 <!-- 본문 끝 -->
 </main>
 <footer class="foot"><span><span class="l-zh">© 2025 Lee Sunghyung</span> · <a class="pp" href="zh/Privacy.html"><span class="l-zh">隐私政策</span></a></span><a href="mailto:mguklee0505@naver.com">mguklee0505@naver.com</a></footer>

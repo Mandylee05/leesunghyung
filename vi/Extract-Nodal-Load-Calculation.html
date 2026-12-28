@@ -87,8 +87,35 @@
 <section class="card sec" id="block-4"><small class="ey"><span class="l-vi">VÍ DỤ 2</span></small>
 <h2><span class="l-vi">Ví dụ tải trọng neo</span></h2>
 <p><span class="l-vi">Ví dụ này đọc ba bảng phản lực SSE (phổ X, Y và Z, damping 3 %) của tủ thép tổng hợp 412 kg với chế độ All, nên mỗi node trong bốn node neo có FX, FY và FZ trong ba sheet. Sau đó các phương được tổ hợp bằng SRSS theo từng node: node 64 chi phối lực cắt với 5 443 N và node 43 chi phối lực kéo với 11 915 N; đây là phần do động đất, sẽ được cộng thêm tải trọng bản thân và hiệu ứng prying của bu lông khi kiểm tra neo.</span></p><div class="figs">
-<figure><img src="images/e_ex2_input.png" alt="" loading="lazy" width="1474" height="667"></figure>
-<figure><img src="images/e_ex2_result.png" alt="" loading="lazy" width="1575" height="642"></figure></div></section></article></div>
+<figure><img src="images/e_ex2_input.png" alt="Example 2 of the nodal load: input" loading="lazy" width="1474" height="667"></figure>
+<figure><img src="images/e_ex2_result.png" alt="Example 2 of the nodal load: result" loading="lazy" width="1575" height="642"></figure></div></section>
+<!-- [추가 설명 시작] -->
+<section class="card sec" id="steps">
+<h2><span class="l-vi">Ví dụ 2: Tính toán từng bước</span></h2>
+<p><span class="l-vi">Tải trọng của hai neo chi phối kết quả, node 64 và node 43, được tính từ ba tệp kết quả.</span></p>
+<h3 class="exh"><span class="l-vi">1. Phản lực trong ba tệp</span></h3>
+<p><span class="l-vi">Mỗi tệp chứa phản lực do động đất theo một phương.</span></p>
+<div class="exw"><table class="ext"><tr><th>Node</th><th><span class="l-vi">Phản lực (N)</span></th><th><span class="l-vi">Động đất phương X</span></th><th><span class="l-vi">Động đất phương Y</span></th><th><span class="l-vi">Động đất phương Z</span></th><th>SRSS</th></tr><tr><td>64</td><td>FX</td><td>5,429.1</td><td>297.8</td><td>56.6</td><td>5,438</td></tr><tr><td>64</td><td>FY</td><td>32.8</td><td>243.3</td><td>11.2</td><td>246</td></tr><tr><td>64</td><td>FZ</td><td>10,732.0</td><td>4,501.8</td><td>343.4</td><td>11,643</td></tr><tr><td>43</td><td>FX</td><td>583.2</td><td>38.0</td><td>5.6</td><td>584</td></tr><tr><td>43</td><td>FY</td><td>26.9</td><td>212.1</td><td>6.6</td><td>214</td></tr><tr><td>43</td><td>FZ</td><td>11,212.0</td><td>4,026.1</td><td>216.3</td><td>11,915</td></tr></table></div>
+<h3 class="exh"><span class="l-vi">2. Tổ hợp các phương</span></h3>
+<p><span class="l-vi">Phản ứng lớn nhất theo ba phương không xảy ra cùng lúc, nên được tổ hợp bằng SRSS.</span></p>
+<div class="eqb"><div><i>F<sub>j</sub> = √( F<sub>j,X</sub>² + F<sub>j,Y</sub>² + F<sub>j,Z</sub>² )</i></div><div><i>FX (Node 64) = √( 5,429.1² + 297.8² + 56.6² ) = 5,438 N</i></div><div><i>FZ (Node 43) = √( 11,212² + 4,026.1² + 216.3² ) = 11,915 N</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">F<sub>j</sub></i> : <span class="l-vi">phản lực tổ hợp theo phương j (FX, FY, FZ)</span></div><div class="wv"><i class="ws">F<sub>j,X</sub>, F<sub>j,Y</sub>, F<sub>j,Z</sub></i> : <span class="l-vi">phản lực theo phương j do động đất phương X, Y, Z</span></div></div></div>
+<h3 class="exh"><span class="l-vi">3. Lực cắt và lực kéo</span></h3>
+<p><span class="l-vi">FX và FY song song với sàn, nên là lực cắt của neo.<br>FZ vuông góc với sàn, nên là lực kéo.</span></p>
+<div class="eqb"><div><i>V = √( FX² + FY² ) ,  T = FZ</i></div><div><i>V (Node 64) = √( 5,438² + 246² ) = 5,443 N</i></div><div><i>T (Node 43) = 11,915 N</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">V</i> : <span class="l-vi">lực cắt của neo</span></div><div class="wv"><i class="ws">T</i> : <span class="l-vi">lực kéo của neo</span></div></div></div>
+<div class="figs"><figure><picture><source media="(max-width:700px)" srcset="images/ex2_nodal_m.svg" width="430" height="335"><img src="images/ex2_nodal.svg" alt="Shear V and tension T of the four anchors (SSE, seismic load only)" loading="lazy" width="820" height="340"></picture><figcaption><span class="l-vi">Lực cắt V và lực kéo T của bốn neo (SSE, chỉ tải trọng động đất)</span></figcaption></figure></div>
+<h3 class="exh"><span class="l-vi">4. Kiểm tra các giá trị</span></h3>
+<p><span class="l-vi">Các giá trị này có hợp lý không?<br>Có thể kiểm tra bằng mô men lật do động đất phương X.<br>Hai neo ở mỗi phía, cách nhau 0.8 m, chống lại mô men này như một cặp lực (ngẫu lực).</span></p>
+<div class="eqb"><div><i>M = F<sub>Z</sub> · s = (10,972 + 661) × 0.8 = 9,306 N·m</i></div><div><i>h = M / V<sub>X</sub> = 9,306 / 7,156 = 1.3 m</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">F<sub>Z</sub></i> : <span class="l-vi">phản lực đứng trung bình của hai neo ở phía có thanh giằng (10,972 N) và ở phía còn lại (661 N)</span></div><div class="wv"><i class="ws">s</i> : <span class="l-vi">khoảng cách neo theo phương X, 0.8 m</span></div><div class="wv"><i class="ws">V<sub>X</sub></i> : <span class="l-vi">tổng lực cắt đáy do động đất phương X, 7,156 N</span></div><div class="wv"><i class="ws">h</i> : <span class="l-vi">độ cao tác dụng của lực động đất</span></div></div></div>
+<p><span class="l-vi">Khối lượng nằm trên kệ 700 mm và kệ 1,400 mm, nên 1.3 m là độ cao hợp lý.<br>Nếu h cao hơn tủ hoặc gần bằng 0, có thể thiếu tệp hoặc sai đơn vị.</span></p>
+<p><span class="l-vi">Node 64 chịu 76 % lực cắt theo phương X (5,429 / 7,156), vì thanh giằng bắt đầu từ điểm này.<br>Nghĩa là tải trọng không chia đều cho bốn neo, nên không được lấy tổng tải trọng chia cho 4 để kiểm tra.</span></p>
+<h3 class="exh"><span class="l-vi">5. Trọng lượng bản thân</span></h3>
+<p><span class="l-vi">Các giá trị trên chỉ gồm tải trọng động đất.<br>Nếu trọng tâm nằm ở giữa đáy tủ, trọng lượng bản thân được chia đều cho bốn neo.</span></p>
+<div class="eqb"><div><i>W / 4 = 412.4 × 9.81 / 4 = 1,011 N</i></div><div><i>T − W / 4 = 11,915 − 1,011 = 10,904 N</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">W</i> : <span class="l-vi">trọng lượng của tủ</span></div><div class="wv"><i class="ws">T</i> : <span class="l-vi">lực kéo do động đất tại node 43</span></div></div></div>
+<p><span class="l-vi">Trọng lượng bản thân chỉ làm giảm lực kéo 8 %.<br>Nếu không chắc chắn về vị trí trọng tâm, dùng lực kéo không xét phần giảm này, 11,915 N, làm giá trị thiên về an toàn.</span></p>
+<p><span class="l-vi">Phần kiểm tra bu lông neo với các giá trị này nằm ở trang <a href="vi/PyMathcad-Calculation.html">Tính toán PyMathcad Worksheet</a>.</span></p>
+</section>
+<!-- [추가 설명 끝] -->
+</article></div>
 <!-- 본문 끝 -->
 </main>
 <footer class="foot"><span><span class="l-vi">© 2025 Lee Sunghyung</span> · <a class="pp" href="vi/Privacy.html"><span class="l-vi">Chính sách quyền riêng tư</span></a></span><a href="mailto:mguklee0505@naver.com">mguklee0505@naver.com</a></footer>

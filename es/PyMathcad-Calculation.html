@@ -87,8 +87,33 @@
 <section class="card sec" id="block-4"><small class="ey"><span class="l-es">EJEMPLO 2</span></small>
 <h2><span class="l-es">Ejemplo de verificación de pernos de anclaje</span></h2>
 <p><span class="l-es">Este ejemplo verifica los pernos de anclaje M12 del gabinete de 412 kg bajo el SSE (amortiguamiento del 3 %) utilizando las reacciones obtenidas con Extract Nodal Load. La combinación SRSS da V = 5.443 kN y T = 11.915 kN, por lo que f_t = 141.3 MPa y f_v = 64.6 MPa frente a valores admisibles de 300 MPa y 160 MPa. La relación de interacción es 0.385, if() muestra O.K y la hoja se exporta a un PDF en A4.</span></p><div class="figs">
-<figure><img src="images/c_ex2_input.png" alt="" loading="lazy" width="1713" height="604"></figure>
-<figure><img src="images/c_ex2_result.png" alt="" loading="lazy" width="1486" height="844"></figure></div></section></article></div>
+<figure><img src="images/c_ex2_input.png" alt="Example 2 of the anchor bolt worksheet: input" loading="lazy" width="1713" height="604"></figure>
+<figure><img src="images/c_ex2_result.png" alt="Example 2 of the anchor bolt worksheet: result" loading="lazy" width="1486" height="844"></figure></div></section>
+<!-- [추가 설명 시작] -->
+<section class="card sec" id="steps">
+<h2><span class="l-es">Ejemplo 2, paso a paso</span></h2>
+<p><span class="l-es">Se sigue paso a paso la hoja de cálculo de este ejemplo, desde las unidades hasta la evaluación final.</span></p>
+<h3 class="exh"><span class="l-es">1. Valores dados</span></h3>
+<div class="exw"><table class="ext"><tr><th><span class="l-es">Parámetro</span></th><th><span class="l-es">Valor</span></th></tr><tr><td><span class="l-es">Cortante V (nodo 64)</span></td><td>5.443 kN</td></tr><tr><td><span class="l-es">Tracción T (nodo 43)</span></td><td>11.915 kN</td></tr><tr><td><span class="l-es">Área resistente a tracción del M12, A<sub>s</sub></span></td><td>84.3 mm²</td></tr><tr><td><span class="l-es">Esfuerzo de tracción admisible F<sub>t</sub></span></td><td>300 MPa</td></tr><tr><td><span class="l-es">Esfuerzo cortante admisible F<sub>v</sub></span></td><td>160 MPa</td></tr></table></div>
+<p><span class="l-es">A<sub>s</sub> es el área de la parte roscada.<br>Es menor que el área del vástago de 12 mm (113.1 mm²), por lo que el esfuerzo se calcula con A<sub>s</sub>.</span></p>
+<h3 class="exh"><span class="l-es">2. Esfuerzo</span></h3>
+<div class="eqb"><div><i>f<sub>t</sub> := T / A<sub>s</sub> = 11,915 N / 84.3 mm² = 141.3 MPa</i></div><div><i>f<sub>v</sub> := V / A<sub>s</sub> = 5,443 N / 84.3 mm² = 64.6 MPa</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">f<sub>t</sub></i> : <span class="l-es">esfuerzo de tracción del perno</span></div><div class="wv"><i class="ws">f<sub>v</sub></i> : <span class="l-es">esfuerzo cortante del perno</span></div></div></div>
+<p><span class="l-es">1 kN son 1,000 N y 1 N/mm² es 1 MPa.<br>La hoja de cálculo hace esta conversión automáticamente.<br>Cada esfuerzo es menor que su valor admisible, pero el perno trabaja a tracción y a cortante al mismo tiempo.<br>Por lo tanto, los dos se verifican juntos.</span></p>
+<h3 class="exh"><span class="l-es">3. Interacción</span></h3>
+<div class="eqb"><div><i>IR := (f<sub>t</sub> / F<sub>t</sub>)² + (f<sub>v</sub> / F<sub>v</sub>)²</i></div><div><i>= (141.3 / 300)² + (64.6 / 160)² = 0.222 + 0.163 = 0.385</i></div><div><i>if(IR ≤ 1, "O.K", "N.G") = "O.K"</i></div><div><i>SF = 1 / √IR = 1.61</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">IR</i> : <span class="l-es">relación de interacción</span></div><div class="wv"><i class="ws">SF</i> : <span class="l-es">factor de seguridad. La carga puede multiplicarse por este factor hasta que IR llegue a 1.</span></div></div></div>
+<p><span class="l-es">IR es proporcional al cuadrado de la carga.<br>Por lo tanto, el factor de seguridad no es 1 / 0.385 = 2.60, sino 1 / √0.385 = 1.61.</span></p>
+<h3 class="exh"><span class="l-es">4. Verificación de cada perno</span></h3>
+<p><span class="l-es">El cortante máximo y la tracción máxima se producen en nodos distintos.<br>En el cálculo anterior, ambos se aplicaron a un mismo perno (envolvente).<br>Este resultado se compara ahora con los valores reales de cada nodo.</span></p>
+<div class="exw"><table class="ext"><tr><th>Node</th><th>1</th><th>22</th><th>43</th><th>64</th><th>Envelope</th></tr><tr><td>V (N)</td><td>3,107</td><td>3,132</td><td>622</td><td>5,443</td><td>5,443</td></tr><tr><td>T (N)</td><td>4,450</td><td>4,192</td><td>11,915</td><td>11,643</td><td>11,915</td></tr><tr><td>f<sub>v</sub> (MPa)</td><td>36.9</td><td>37.2</td><td>7.4</td><td>64.6</td><td>64.6</td></tr><tr><td>f<sub>t</sub> (MPa)</td><td>52.8</td><td>49.7</td><td>141.3</td><td>138.1</td><td>141.3</td></tr><tr><td>IR</td><td>0.084</td><td>0.081</td><td>0.224</td><td>0.375</td><td>0.385</td></tr><tr><td><span class="l-es">Factor de seguridad</span></td><td>3.45</td><td>3.51</td><td>2.11</td><td>1.63</td><td>1.61</td></tr></table></div>
+<div class="figs"><figure><picture><source media="(max-width:700px)" srcset="images/ex2_bolt_m.svg" width="430" height="400"><img src="images/ex2_bolt.svg" alt="Stresses of the four bolts and the limit of the interaction (dashed line)" loading="lazy" width="820" height="400"></picture><figcaption><span class="l-es">Esfuerzos de los cuatro pernos y límite de la interacción (línea discontinua)</span></figcaption></figure></div>
+<h3 class="exh"><span class="l-es">5. Revisión del resultado</span></h3>
+<p><span class="l-es">El perno que realmente gobierna es el del nodo 64, con IR = 0.375.<br>El valor de la envolvente, 0.385, es algo mayor, por lo que es conservador.<br>Si este valor cumple el criterio, los cuatro pernos lo cumplen, por lo que basta con incluir un solo cálculo en el informe.</span></p>
+<p><span class="l-es">El efecto de palanca (prying) todavía no está incluido.<br>¿Hasta qué valor puede aumentar la tracción?<br>Con el mismo cortante, IR llega a 1 cuando la tracción es la siguiente.</span></p>
+<div class="eqb"><div><i>T<sub>max</sub> = F<sub>t</sub> · A<sub>s</sub> · √( 1 − (f<sub>v</sub> / F<sub>v</sub>)² )</i></div><div><i>= 300 × 84.3 × √( 1 − 0.163 ) = 23,140 N</i></div><div><i>T<sub>max</sub> / T = 23,140 / 11,915 = 1.94</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">T<sub>max</sub></i> : <span class="l-es">tracción máxima que cumple la interacción</span></div></div></div>
+<p><span class="l-es">Por lo tanto, este perno cumple el criterio si la tracción, incluido el efecto de palanca, no supera 1.94 veces el valor calculado.</span></p>
+</section>
+<!-- [추가 설명 끝] -->
+</article></div>
 <!-- 본문 끝 -->
 </main>
 <footer class="foot"><span><span class="l-es">© 2025 Lee Sunghyung</span> · <a class="pp" href="es/Privacy.html"><span class="l-es">Política de privacidad</span></a></span><a href="mailto:mguklee0505@naver.com">mguklee0505@naver.com</a></footer>

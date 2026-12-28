@@ -87,8 +87,33 @@
 <section class="card sec" id="block-4"><small class="ey"><span class="l-zt">範例 2</span></small>
 <h2><span class="l-zt">錨栓檢核範例</span></h2>
 <p><span class="l-zt">本範例使用 Extract Nodal Load 求得的反力，檢核 412 kg 機櫃在 SSE（3 % 阻尼）下的 M12 錨栓。以 SRSS 求得 V = 5.443 kN、T = 11.915 kN，因此 f_t = 141.3 MPa、f_v = 64.6 MPa，對應的容許值分別為 300 MPa 與 160 MPa。交互作用比為 0.385，if() 輸出 O.K，計算表再匯出為 A4 PDF。</span></p><div class="figs">
-<figure><img src="images/c_ex2_input.png" alt="" loading="lazy" width="1713" height="604"></figure>
-<figure><img src="images/c_ex2_result.png" alt="" loading="lazy" width="1486" height="844"></figure></div></section></article></div>
+<figure><img src="images/c_ex2_input.png" alt="Example 2 of the anchor bolt worksheet: input" loading="lazy" width="1713" height="604"></figure>
+<figure><img src="images/c_ex2_result.png" alt="Example 2 of the anchor bolt worksheet: result" loading="lazy" width="1486" height="844"></figure></div></section>
+<!-- [추가 설명 시작] -->
+<section class="card sec" id="steps">
+<h2><span class="l-zt">範例 2 逐步計算</span></h2>
+<p><span class="l-zt">從單位到判定，依序計算本範例的計算表。</span></p>
+<h3 class="exh"><span class="l-zt">1. 已知條件</span></h3>
+<div class="exw"><table class="ext"><tr><th><span class="l-zt">項目</span></th><th><span class="l-zt">數值</span></th></tr><tr><td><span class="l-zt">剪力 V（節點 64）</span></td><td>5.443 kN</td></tr><tr><td><span class="l-zt">拉力 T（節點 43）</span></td><td>11.915 kN</td></tr><tr><td><span class="l-zt">M12 的有效斷面積 A<sub>s</sub></span></td><td>84.3 mm²</td></tr><tr><td><span class="l-zt">容許拉應力 F<sub>t</sub></span></td><td>300 MPa</td></tr><tr><td><span class="l-zt">容許剪應力 F<sub>v</sub></span></td><td>160 MPa</td></tr></table></div>
+<p><span class="l-zt">A<sub>s</sub> 是螺紋部分的面積。<br>它小於直徑 12 mm 桿身的面積（113.1 mm²），因此以 A<sub>s</sub> 計算應力。</span></p>
+<h3 class="exh"><span class="l-zt">2. 應力</span></h3>
+<div class="eqb"><div><i>f<sub>t</sub> := T / A<sub>s</sub> = 11,915 N / 84.3 mm² = 141.3 MPa</i></div><div><i>f<sub>v</sub> := V / A<sub>s</sub> = 5,443 N / 84.3 mm² = 64.6 MPa</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">f<sub>t</sub></i> : <span class="l-zt">螺栓的拉應力</span></div><div class="wv"><i class="ws">f<sub>v</sub></i> : <span class="l-zt">螺栓的剪應力</span></div></div></div>
+<p><span class="l-zt">1 kN 等於 1,000 N，1 N/mm² 等於 1 MPa。<br>計算表會自動完成這項換算。<br>兩個應力都小於各自的容許值，但螺栓同時承受拉力與剪力。<br>因此，兩者必須合併檢核。</span></p>
+<h3 class="exh"><span class="l-zt">3. 交互作用檢核</span></h3>
+<div class="eqb"><div><i>IR := (f<sub>t</sub> / F<sub>t</sub>)² + (f<sub>v</sub> / F<sub>v</sub>)²</i></div><div><i>= (141.3 / 300)² + (64.6 / 160)² = 0.222 + 0.163 = 0.385</i></div><div><i>if(IR ≤ 1, "O.K", "N.G") = "O.K"</i></div><div><i>SF = 1 / √IR = 1.61</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">IR</i> : <span class="l-zt">交互作用比</span></div><div class="wv"><i class="ws">SF</i> : <span class="l-zt">安全係數。負載增加到這個倍數時，IR 等於 1。</span></div></div></div>
+<p><span class="l-zt">IR 與負載的平方成正比。<br>因此，安全係數不是 1 / 0.385 = 2.60，而是 1 / √0.385 = 1.61。</span></p>
+<h3 class="exh"><span class="l-zt">4. 各螺栓的檢核</span></h3>
+<p><span class="l-zt">最大剪力與最大拉力發生在不同的節點。<br>上面的計算假設兩者同時作用在一支螺栓上（包絡）。<br>以下與各節點的實際值比較。</span></p>
+<div class="exw"><table class="ext"><tr><th>Node</th><th>1</th><th>22</th><th>43</th><th>64</th><th>Envelope</th></tr><tr><td>V (N)</td><td>3,107</td><td>3,132</td><td>622</td><td>5,443</td><td>5,443</td></tr><tr><td>T (N)</td><td>4,450</td><td>4,192</td><td>11,915</td><td>11,643</td><td>11,915</td></tr><tr><td>f<sub>v</sub> (MPa)</td><td>36.9</td><td>37.2</td><td>7.4</td><td>64.6</td><td>64.6</td></tr><tr><td>f<sub>t</sub> (MPa)</td><td>52.8</td><td>49.7</td><td>141.3</td><td>138.1</td><td>141.3</td></tr><tr><td>IR</td><td>0.084</td><td>0.081</td><td>0.224</td><td>0.375</td><td>0.385</td></tr><tr><td><span class="l-zt">安全係數</span></td><td>3.45</td><td>3.51</td><td>2.11</td><td>1.63</td><td>1.61</td></tr></table></div>
+<div class="figs"><figure><picture><source media="(max-width:700px)" srcset="images/ex2_bolt_m.svg" width="430" height="400"><img src="images/ex2_bolt.svg" alt="Stresses of the four bolts and the limit of the interaction (dashed line)" loading="lazy" width="820" height="400"></picture><figcaption><span class="l-zt">四支螺栓的應力與交互作用的界限（虛線）</span></figcaption></figure></div>
+<h3 class="exh"><span class="l-zt">5. 結果檢討</span></h3>
+<p><span class="l-zt">實際主控的螺栓是節點 64，IR = 0.375。<br>包絡值 0.385 略大，因此偏保守。<br>若這個值符合準則，四支螺栓就都符合準則，因此報告中只需列出一次計算。</span></p>
+<p><span class="l-zt">以上計算尚未納入撬力（prying）。<br>拉力最大可以到多少？<br>剪力不變時，使 IR 等於 1 的拉力如下。</span></p>
+<div class="eqb"><div><i>T<sub>max</sub> = F<sub>t</sub> · A<sub>s</sub> · √( 1 − (f<sub>v</sub> / F<sub>v</sub>)² )</i></div><div><i>= 300 × 84.3 × √( 1 − 0.163 ) = 23,140 N</i></div><div><i>T<sub>max</sub> / T = 23,140 / 11,915 = 1.94</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">T<sub>max</sub></i> : <span class="l-zt">符合交互作用準則的最大拉力</span></div></div></div>
+<p><span class="l-zt">因此，只要納入撬力後的拉力不超過計算值的 1.94 倍，這支螺栓就符合準則。</span></p>
+</section>
+<!-- [추가 설명 끝] -->
+</article></div>
 <!-- 본문 끝 -->
 </main>
 <footer class="foot"><span><span class="l-zt">© 2025 Lee Sunghyung</span> · <a class="pp" href="zh-tw/Privacy.html"><span class="l-zt">隱私權政策</span></a></span><a href="mailto:mguklee0505@naver.com">mguklee0505@naver.com</a></footer>

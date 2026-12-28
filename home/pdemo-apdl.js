@@ -33,7 +33,7 @@ PDEMO.register('apdl', function (P) {
   const RV = [0.09, 0.15, 0.21, 0.21, 0.29, 0.41, 0.55, 0.80, 1.02, 1.25, 1.58, 1.80, 1.95, 1.86, 1.42, 0.88, 0.62, 0.58];
   const Sa = (R, f) => { if (f >= HZ[HZ.length - 1]) return R[R.length - 1]; let i = 0; while (HZ[i + 1] < f) i++; const u = Math.log(f / HZ[i]) / Math.log(HZ[i + 1] / HZ[i]); return R[i] + u * (R[i + 1] - R[i]) };
   const SA1 = Sa(RH, FQ[0]);   // 1차 모드(17.77 Hz) 수평 Spectrum 가속도 ≈ 2.67 G (계산과정 페이지와 같은 값)
-  const STRESS = [58.6, 36.4, 16.1];   // X, Y, Z 방향 최대 응력 [MPa] → SRSS √ΣR² = 70.8 MPa (계산과정 페이지 값)
+  const STRESS = [89.8, 29.6, 0.7];   // X, Y, Z 방향 최대 응력 [MPa]. 지배 위치에서 SRSS 조합 89.8 MPa (계산과정 페이지 값)
 
   /* ── 시간표(초) ── */
   const tm = { z: .95, load: 1.6, dlg: [1.7, 1.9], fsel: 2.3, open: 2.75, dlgOut: [2.8, 2.95], rd: [2.95, 3.45], model: [3.45, 4.3], ck: [4.45, 4.9],

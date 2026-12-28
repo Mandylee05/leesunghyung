@@ -87,8 +87,35 @@
 <section class="card sec" id="block-4"><small class="ey"><span class="l-de">BEISPIEL 2</span></small>
 <h2><span class="l-de">Beispiel: Wiederholungsprüfung eines Instrumentengestells</span></h2>
 <p><span class="l-de">Dieses Beispiel prüft das vertikale Prüfspektrum der Wiederholungsprüfung eines sicherheitsrelevanten Instrumentengestells gegen das Etagenantwortspektrum (SSE, 3 % Dämpfung, Richtung V-S, 0.5 bis 50 Hz). Der Rütteltisch begrenzte die vertikale Anregung oberhalb von 14 Hz, und die 19 RRS-Punkte wurden aus Excel eingefügt. Das Programm las die Direction-Beschriftung als V-S, fand den Diagrammbereich (x 102 bis 837 px, y 112 bis 568 px) und zeichnete die RRS-Linie. Die rote Linie fällt zwischen 13.9 und 24.0 Hz unter das FRS, mit einer minimalen Margin von 0.70 bei 19.8 Hz; das RRS hüllt das FRS daher nicht ein, und dieser Bereich muss erneut geprüft oder begründet werden.</span></p><div class="figs">
-<figure><img src="images/r_ex2_input.png" alt="" loading="lazy" width="1449" height="642"></figure>
-<figure><img src="images/r_ex2_result.png" alt="" loading="lazy" width="1512" height="693"></figure></div></section></article></div>
+<figure><img src="images/r_ex2_input.png" alt="Example 2 of the RRS verification: input" loading="lazy" width="1449" height="642"></figure>
+<figure><img src="images/r_ex2_result.png" alt="Example 2 of the RRS verification: result" loading="lazy" width="1512" height="693"></figure></div></section>
+<!-- [추가 설명 시작] -->
+<section class="card sec" id="steps">
+<h2><span class="l-de">Beispiel 2, Schritt für Schritt</span></h2>
+<p><span class="l-de">Die minimale Margin von 0.70 wird hier mit den Zahlenwerten dieses Beispiels berechnet.<br>Das FRS liegt nur als Diagramm vor; die folgenden Werte sind daher aus der Kurve abgelesen und auf zwei Dezimalstellen gerundet.</span></p>
+<h3 class="exh"><span class="l-de">1. Begriffe</span></h3>
+<div class="eqb"><div><i>Margin(f) = RRS(f) / FRS(f)</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">FRS</i> : <span class="l-de">Etagenantwortspektrum; Niveau, das auf der Etage auftritt, auf der die Komponente installiert ist</span></div><div class="wv"><i class="ws">RRS</i> : <span class="l-de">gefordertes Antwortspektrum; Niveau, das für die Prüfung gefordert wird</span></div><div class="wv"><i class="ws">Margin</i> : <span class="l-de">Verhältnis der beiden Werte. Ist es kleiner als 1, liegt das RRS unter dem FRS.</span></div></div></div>
+<h3 class="exh"><span class="l-de">2. Gegebene Werte</span></h3>
+<p><span class="l-de">Verwendet werden nur die RRS-Punkte in der Umgebung des nicht abgedeckten Bereichs.</span></p>
+<div class="exw"><table class="ext"><tr><th><span class="l-de">Frequenz (Hz)</span></th><th>12.5</th><th>16</th><th>20</th><th>25</th></tr><tr><td>RRS (g)</td><td>3.46</td><td>2.15</td><td>1.66</td><td>1.93</td></tr></table></div>
+<h3 class="exh"><span class="l-de">3. RRS zwischen zwei Punkten</span></h3>
+<p><span class="l-de">Bei 19.8 Hz gibt es keinen RRS-Punkt, daher muss zwischen 16 Hz und 20 Hz interpoliert werden.<br>Beide Achsen des Diagramms sind logarithmisch.<br>Eine Gerade im Diagramm entspricht daher der folgenden Gleichung.</span></p>
+<div class="eqb"><div><i>n = ln(a<sub>2</sub> / a<sub>1</sub>) / ln(f<sub>2</sub> / f<sub>1</sub>)</i></div><div><i>RRS(f) = a<sub>1</sub> · (f / f<sub>1</sub>)<sup>n</sup></i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">f<sub>1</sub>, a<sub>1</sub></i> : <span class="l-de">Frequenz und Beschleunigung des linken Punkts, 16 Hz und 2.15 g</span></div><div class="wv"><i class="ws">f<sub>2</sub>, a<sub>2</sub></i> : <span class="l-de">Frequenz und Beschleunigung des rechten Punkts, 20 Hz und 1.66 g</span></div><div class="wv"><i class="ws">n</i> : <span class="l-de">Steigung der Geraden im doppelt logarithmischen Diagramm</span></div><div class="wv"><i class="ws">f</i> : <span class="l-de">gesuchte Frequenz, 19.8 Hz</span></div></div></div>
+<div class="eqb"><div><i>n = ln(1.66 / 2.15) / ln(20 / 16) = −0.2587 / 0.2231 = −1.159</i></div><div><i>RRS(19.8) = 2.15 × (19.8 / 16)<sup>−1.159</sup> = 1.68 g</i></div></div>
+<h3 class="exh"><span class="l-de">4. Margin</span></h3>
+<p><span class="l-de">Das bei 19.8 Hz abgelesene FRS beträgt 2.40 g.</span></p>
+<div class="eqb"><div><i>Margin(19.8) = 1.68 / 2.40 = 0.70</i></div></div>
+<p><span class="l-de">Die übrigen Frequenzen werden auf dieselbe Weise berechnet.</span></p>
+<div class="exw"><table class="ext"><tr><th><span class="l-de">Frequenz (Hz)</span></th><th>RRS (g)</th><th>FRS (g)</th><th><span class="l-de">Margin</span></th><th><span class="l-de">Nachweis</span></th></tr><tr><td>12.5</td><td>3.46</td><td>2.99</td><td>1.16</td><td>O.K</td></tr><tr><td>14</td><td>2.78</td><td>2.97</td><td>0.94</td><td>N.G</td></tr><tr><td>16</td><td>2.15</td><td>1.50</td><td>1.43</td><td>O.K</td></tr><tr><td>18</td><td>1.88</td><td>2.40</td><td>0.78</td><td>N.G</td></tr><tr><td>19.8</td><td>1.68</td><td>2.40</td><td>0.70</td><td>N.G</td></tr><tr><td>20</td><td>1.66</td><td>2.40</td><td>0.69</td><td>N.G</td></tr><tr><td>22</td><td>1.77</td><td>2.40</td><td>0.74</td><td>N.G</td></tr><tr><td>24</td><td>1.88</td><td>2.30</td><td>0.82</td><td>N.G</td></tr><tr><td>25</td><td>1.93</td><td>1.81</td><td>1.07</td><td>O.K</td></tr></table></div>
+<p><span class="l-de">Der kleinste Wert in der Tabelle ist 0.69 bei 20 Hz.<br>Das Programm lieferte 0.70 bei 19.8 Hz.<br>Der Unterschied liegt in der Größenordnung des Fehlers, der beim Ablesen der Kurven aus einem Bild entsteht.</span></p>
+<div class="figs"><figure><picture><source media="(max-width:700px)" srcset="images/ex2_rrs_m.svg" width="430" height="400"><img src="images/ex2_rrs.svg" alt="RRS and FRS from 10 to 33 Hz. The shaded ranges are where the RRS is lower than the FRS." loading="lazy" width="820" height="400"></picture><figcaption><span class="l-de">RRS und FRS von 10 bis 33 Hz. In den schattierten Bereichen liegt das RRS unter dem FRS.</span></figcaption></figure></div>
+<h3 class="exh"><span class="l-de">5. Bewertung des Ergebnisses</span></h3>
+<p><span class="l-de">Wird die Margin nur an den RRS-Punkten geprüft, sind 16 Hz und 25 Hz O.K, und nur 20 Hz ist N.G.<br>Die interpolierten Werte zeigen jedoch, dass das RRS auch in der Nähe von 14 Hz und von etwa 17.5 bis 24 Hz zu niedrig ist.<br>Die Prüfung muss daher über den gesamten Frequenzbereich erfolgen, nicht nur an den eingegebenen Punkten.</span></p>
+<p><span class="l-de">Dazwischen, bei 15 bis 17 Hz, fällt das FRS ab, und die Margin ist größer als 1.<br>Das Programm gibt 13.9 bis 24.0 Hz als einen einzigen Bereich aus, weil es die erste und die letzte Frequenz mit einer Margin unter 1 angibt.</span></p>
+<p><span class="l-de">Wie stark muss das RRS angehoben werden?<br>Bei 20 Hz beträgt das FRS 2.40 g und das RRS 1.66 g, erforderlich ist also mindestens der Faktor 2.40 / 1.66 = 1.45.<br>Kann der Rütteltisch dieses Niveau nicht erreichen, muss der Bereich von 14 bis 24 Hz durch eine andere Prüfung oder durch eine Analyse nachgewiesen werden.</span></p>
+</section>
+<!-- [추가 설명 끝] -->
+</article></div>
 <!-- 본문 끝 -->
 </main>
 <footer class="foot"><span><span class="l-de">© 2025 Lee Sunghyung</span> · <a class="pp" href="de/Privacy.html"><span class="l-de">Datenschutzerklärung</span></a></span><a href="mailto:mguklee0505@naver.com">mguklee0505@naver.com</a></footer>

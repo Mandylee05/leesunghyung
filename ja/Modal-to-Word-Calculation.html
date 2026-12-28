@@ -86,9 +86,36 @@
 <p><span class="l-ja">計算書の表は、書式が統一されているほど確認しやすくなります。<br>プログラムは振動数、方向別 Ratio、有効質量の列を決まった順序で作成し、支配モードを太字で示し、数値の桁数をそろえます。<br>解析結果が変わっても、同じ書式の表をすぐに作り直せます。</span></p></section>
 <section class="card sec" id="block-4"><small class="ey"><span class="l-ja">例題 2</span></small>
 <h2><span class="l-ja">重量搭載物の例</span></h2>
-<p><span class="l-ja">この例では、同じ鋼製キャビネットの上部に 220 kg のリレーラックを追加し(合計 632 kg)、新しい刺激係数のテキストを 5 列と 10 次 + 主要モードのオプションで貼り付けます。最初の 2 つのモードは 17.77 Hz と 22.49 Hz から 10.57 Hz と 12.59 Hz に低下し、水平 RRS(減衰 3 %、0.5 から 50 Hz)のピークに近づきます。また、鉛直方向の支配モード 13 は 219.6 Hz から 152.7 Hz に低下します。表にはモード 1 から 10、モード 13、モード 20 と合計行が示され、支配質量 474.4 kg (X)、464.3 kg (Y)、360.7 kg (Z) が太字で表示されます。</span></p><div class="figs">
-<figure><img src="images/m_ex2_input.png" alt="" loading="lazy" width="1764" height="604"></figure>
-<figure><img src="images/m_ex2_result.png" alt="" loading="lazy" width="1675" height="655"></figure></div></section></article></div>
+<p><span class="l-ja">この例では、同じ鋼製キャビネットの上部に 240 kg のリレーラックを追加し(合計 652 kg)、新しい刺激係数のテキストを 5 列と 10 次 + 主要モードのオプションで貼り付けます。最初の 2 つのモードは 17.77 Hz と 22.49 Hz から 10.57 Hz と 12.59 Hz に低下し、水平 RRS(減衰 3 %、0.5 から 50 Hz)のピークに近づきます。また、鉛直方向の支配モード 13 は 219.6 Hz から 152.7 Hz に低下します。表にはモード 1 から 10、モード 13、モード 20 と合計行が示され、支配質量 474.4 kg (X)、464.3 kg (Y)、360.7 kg (Z) が太字で表示されます。</span></p><div class="figs">
+<figure><img src="images/m_ex2_input.png" alt="Example 2 of the modal result: input" loading="lazy" width="1764" height="604"></figure>
+<figure><img src="images/m_ex2_result.png" alt="Example 2 of the modal result: result" loading="lazy" width="1675" height="655"></figure></div></section>
+<!-- [추가 설명 시작] -->
+<section class="card sec" id="steps">
+<h2><span class="l-ja">例題 2：計算過程</span></h2>
+<p><span class="l-ja">表の数値を ANSYS の出力から計算し直し、20 モードで十分かどうかを確認します。</span></p>
+<h3 class="exh"><span class="l-ja">1. 出力の 1 行</span></h3>
+<p><span class="l-ja">X 方向の最初の行は次のとおりです。</span></p>
+<div class="exw"><table class="ext"><tr><th><span class="l-ja">列</span></th><th><span class="l-ja">値</span></th><th><span class="l-ja">意味</span></th></tr><tr><td>MODE</td><td>1</td><td><span class="l-ja">モード番号</span></td></tr><tr><td>FREQUENCY</td><td>10.5689</td><td><span class="l-ja">固有振動数 (Hz)</span></td></tr><tr><td>PARTIC.FACTOR</td><td>21.78095</td><td>Participation Factor</td></tr><tr><td>RATIO</td><td>1.000000</td><td><span class="l-ja">最大の刺激係数に対する比</span></td></tr><tr><td>EFFECTIVE MASS</td><td>474.4097</td><td><span class="l-ja">有効質量 (kg)</span></td></tr><tr><td>CUMULATIVE MASS FRACTION</td><td>0.751168</td><td><span class="l-ja">有効質量の累積比率</span></td></tr></table></div>
+<div class="eqb"><div><i>M<sub>eff,i</sub> = Γ<sub>i</sub>²  →  21.78095² = 474.41 kg</i></div><div><i>RATIO<sub>i</sub> = |Γ<sub>i</sub>| / |Γ|<sub>max</sub>  →  Mode 5: 7.48532 / 21.78095 = 0.344</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">Γ<sub>i</sub></i> : <span class="l-ja">i 次モードの刺激係数。ANSYS は Mode Shape を質量行列で正規化するため、その二乗が有効質量になります。</span></div><div class="wv"><i class="ws">M<sub>eff,i</sub></i> : <span class="l-ja">i 次モードの有効質量（Effective Mass）</span></div><div class="wv"><i class="ws">|Γ|<sub>max</sub></i> : <span class="l-ja">その方向で最大の刺激係数</span></div></div></div>
+<p><span class="l-ja">RATIO は質量の比ではありません。<br>刺激係数の比なので、どの方向でも支配モードで 1.0 になります。</span></p>
+<h3 class="exh"><span class="l-ja">2. 総質量に対する比</span></h3>
+<p><span class="l-ja">モデルの総質量は 412.4 + 240 = 652.4 kg です。<br>CUMULATIVE MASS FRACTION は、総質量ではなく、抽出した 20 モードの合計（X: 631.6 kg）に対する比です。</span></p>
+<div class="eqb"><div><i>474.41 / 631.563 = 0.751</i></div><div><i>474.41 / 652.4 = 0.727</i></div></div>
+<div class="exw"><table class="ext"><tr><th><span class="l-ja">方向</span></th><th><span class="l-ja">支配モード</span></th><th><span class="l-ja">20 モードの合計 (kg)</span></th><th><span class="l-ja">/ 652.4 kg</span></th><th><span class="l-ja">Missing Mass (kg)</span></th></tr><tr><td>X</td><td><span class="l-ja">1次モード、10.57 Hz</span></td><td>631.6</td><td>96.8 %</td><td>20.8</td></tr><tr><td>Y</td><td><span class="l-ja">2次モード、12.59 Hz</span></td><td>631.4</td><td>96.8 %</td><td>21.0</td></tr><tr><td>Z</td><td><span class="l-ja">13次モード、152.7 Hz</span></td><td>577.9</td><td>88.6 %</td><td>74.5</td></tr></table></div>
+<div class="figs"><figure><picture><source media="(max-width:700px)" srcset="images/ex2_modal_m.svg" width="430" height="380"><img src="images/ex2_modal.svg" alt="Cumulative effective mass. The Z direction stays near 0 until mode 9." loading="lazy" width="820" height="380"></picture><figcaption><span class="l-ja">累積有効質量です。Z 方向は、9次モードまでほぼ 0 のままです。</span></figcaption></figure></div>
+<h3 class="exh"><span class="l-ja">3. X 方向の支配モードと地震力</span></h3>
+<p><span class="l-ja">10.57 Hz におけるスペクトル加速度は 4.29 g です（SSE、減衰 3 %）。</span></p>
+<div class="eqb"><div><i>V<sub>1</sub> = 474.4 × 4.29 × 9.81 = 19,965 N</i></div><div><i>V<sub>miss</sub> = 20.8 × 0.86 × 9.81 = 175 N</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">V<sub>1</sub></i> : <span class="l-ja">1次モードのベースせん断力</span></div><div class="wv"><i class="ws">V<sub>miss</sub></i> : <span class="l-ja">Missing Mass による力。床と一体で動くため、ZPA の 0.86 g を使用します。</span></div></div></div>
+<p><span class="l-ja">X 方向では1つのモードが応答を決定し、Missing Mass はわずかです。</span></p>
+<h3 class="exh"><span class="l-ja">4. Z 方向の地震力</span></h3>
+<p><span class="l-ja">Z 方向では、有効質量は 50 Hz より高い10次モード（116 Hz）から現れます。<br>つまり、これらのモードはすべて剛であり、床と一体で動きます。<br>応答が同時に生じるため、SRSS を用いずにそのまま足し合わせます。</span></p>
+<div class="eqb"><div><i>V<sub>Z</sub> = 652.4 × 0.56 × 9.81 = 3,584 N</i></div><div><i>SRSS → 2,123 N</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">V<sub>Z</sub></i> : <span class="l-ja">総質量による鉛直地震力</span></div><div class="wv"><i class="ws">0.56 g</i> : <span class="l-ja">この例題の鉛直 ZPA（SSE）</span></div><div class="wv"><i class="ws">SRSS</i> : <span class="l-ja">20 モードを SRSS で組み合わせ、Missing Mass を無視した結果</span></div></div></div>
+<p><span class="l-ja">モードを SRSS だけで組み合わせると、鉛直方向の力は実際の値より 41 % 小さくなります。<br>そのため、Gupta 法や RG 1.92 のように、剛なモードと Missing Mass は ZPA を用いて別に考慮します。</span></p>
+<h3 class="exh"><span class="l-ja">5. 結果の検討</span></h3>
+<p><span class="l-ja">同じ 20 モードを抽出しても、合計は X 方向で 96.8 % になるのに対し、Z 方向では 88.6 % にとどまります。<br>したがって、この比率は方向ごとに確認する必要があります。<br>90 % を下回る場合は、抽出するモードを増やすか、Missing Mass を加えます。</span></p>
+</section>
+<!-- [추가 설명 끝] -->
+</article></div>
 <!-- 본문 끝 -->
 </main>
 <footer class="foot"><span><span class="l-ja">© 2025 Lee Sunghyung</span> · <a class="pp" href="ja/Privacy.html"><span class="l-ja">プライバシーポリシー</span></a></span><a href="mailto:mguklee0505@naver.com">mguklee0505@naver.com</a></footer>

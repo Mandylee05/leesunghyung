@@ -87,8 +87,30 @@
 <section class="card sec" id="block-4"><small class="ey"><span class="l-bn">উদাহরণ 2</span></small>
 <h2><span class="l-bn">Floor Acceleration Spectrum-এর উদাহরণ</span></h2>
 <p><span class="l-bn">এই উদাহরণে একটি পারমাণবিক ভবনের synthetic floor acceleration time history বিশ্লেষণ করা হয়েছে (N = 4000, dt = 0.005 s, Fs = 200 Hz, PGA 1.20 G)। রেকর্ডটিকে 0.5-50 Hz-এ band-limit করে 3 % damping সহ তিনটি structural mode-এর মধ্য দিয়ে পাঠানো হয়েছে। FFT Analyzer 0.05 Hz frequency resolution দেয় এবং 0.05 G ন্যূনতম amplitude-এর ওপরে 3.20 Hz (0.123 G), 8.35 Hz (0.104 G) ও 14.20 Hz (0.099 G)-এ প্রধান peak-গুলো খুঁজে পায়।</span></p><div class="figs">
-<figure><img src="images/fft_ex2_input.png" alt="" loading="lazy" width="2100" height="630"></figure>
-<figure><img src="images/fft_ex2_result.png" alt="" loading="lazy" width="1638" height="756"></figure></div></section></article></div>
+<figure><img src="images/fft_ex2_input.png" alt="Example 2 of the FFT: input" loading="lazy" width="2100" height="630"></figure>
+<figure><img src="images/fft_ex2_result.png" alt="Example 2 of the FFT: result" loading="lazy" width="1638" height="756"></figure></div></section>
+<!-- [추가 설명 시작] -->
+<section class="card sec" id="steps">
+<h2><span class="l-bn">উদাহরণ 2: ধাপে ধাপে গণনা</span></h2>
+<p><span class="l-bn">ডেটা পয়েন্টের সংখ্যা ও টাইম স্টেপ থেকে এই উদাহরণের ফলাফল টেবিলটি আবার গণনা করা হয়।</span></p>
+<h3 class="exh"><span class="l-bn">1. Sampling</span></h3>
+<div class="eqb"><div><i>T = N · dt = 4,000 × 0.005 = 20 s</i></div><div><i>F<sub>s</sub> = 1 / dt = 200 Hz ,  f<sub>Nyq</sub> = F<sub>s</sub> / 2 = 100 Hz</i></div><div><i>Δf = F<sub>s</sub> / N = 1 / T = 0.05 Hz</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">T</i> : <span class="l-bn">রেকর্ডের দৈর্ঘ্য</span></div><div class="wv"><i class="ws">N</i> : <span class="l-bn">ডেটা পয়েন্টের সংখ্যা, 4,000</span></div><div class="wv"><i class="ws">dt</i> : <span class="l-bn">টাইম স্টেপ, 0.005 s</span></div><div class="wv"><i class="ws">F<sub>s</sub></i> : <span class="l-bn">স্যাম্পলিং কম্পাঙ্ক</span></div><div class="wv"><i class="ws">f<sub>Nyq</sub></i> : <span class="l-bn">Nyquist কম্পাঙ্ক, অর্থাৎ বিশ্লেষণযোগ্য সর্বোচ্চ কম্পাঙ্ক</span></div><div class="wv"><i class="ws">Δf</i> : <span class="l-bn">কম্পাঙ্কের রেজোলিউশন</span></div></div></div>
+<p><span class="l-bn">Nyquist কম্পাঙ্ক 100 Hz, তাই আগ্রহের পরিসর 0.5 থেকে 50 Hz বিশ্লেষণ করা যায়।</span></p>
+<h3 class="exh"><span class="l-bn">2. প্রতিটি peak-এর কম্পাঙ্কের ক্রমিক নম্বর</span></h3>
+<div class="eqb"><div><i>k = f / Δf ,  |X[k]| = P<sub>1</sub> · N / 2 ,  period = 1 / f</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">k</i> : <span class="l-bn">FFT ফলাফলে কম্পাঙ্কের ক্রমিক নম্বর</span></div><div class="wv"><i class="ws">f</i> : <span class="l-bn">peak-এর কম্পাঙ্ক</span></div><div class="wv"><i class="ws">|X[k]|</i> : <span class="l-bn">FFT ফলাফলের magnitude</span></div><div class="wv"><i class="ws">P<sub>1</sub></i> : <span class="l-bn">single-sided amplitude</span></div></div></div>
+<div class="exw"><table class="ext"><tr><th>Peak</th><th>f (Hz)</th><th>k</th><th>|X[k]|</th><th>P<sub>1</sub> (G)</th><th><span class="l-bn">পর্যায়কাল (s)</span></th></tr><tr><td>1</td><td>3.20</td><td>64</td><td>245.8</td><td>0.1229</td><td>0.3125</td></tr><tr><td>2</td><td>8.35</td><td>167</td><td>208.6</td><td>0.1043</td><td>0.1198</td></tr><tr><td>3</td><td>14.20</td><td>284</td><td>198.8</td><td>0.0994</td><td>0.0704</td></tr></table></div>
+<p><span class="l-bn">যেমন, 3.20 Hz হলো 64তম কম্পাঙ্ক (3.20 / 0.05 = 64)।<br>FFT ফলাফলের magnitude 245.8-কে N = 4,000 দিয়ে ভাগ করে দ্বিগুণ করলে amplitude হয় 0.1229 G।</span></p>
+<h3 class="exh"><span class="l-bn">3. রেকর্ডের দৈর্ঘ্য ও peak</span></h3>
+<p><span class="l-bn">একই কম্পন আরও কম সময় ধরে রেকর্ড করলে কী হয়?<br>উদাহরণ হিসেবে, 8.35 Hz ও 0.104 G-এর একটি sine 5, 10 ও 20 s ধরে রেকর্ড করা হয়।<br>FFT শুধু Δf-এর গুণিতকে ফলাফল দেয়, তাই peak সবচেয়ে কাছের কম্পাঙ্কে দেখা যায়।</span></p>
+<div class="eqb"><div><i>δ = | f / Δf − k | ,  P<sub>1</sub> = A · sin(πδ) / (πδ)</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">δ</i> : <span class="l-bn">সিগন্যালের কম্পাঙ্ক ও সবচেয়ে কাছের ক্রমিক নম্বরের মধ্যে ব্যবধান</span></div><div class="wv"><i class="ws">A</i> : <span class="l-bn">sine-এর প্রকৃত amplitude, 0.104 G</span></div></div></div>
+<div class="exw"><table class="ext"><tr><th><span class="l-bn">রেকর্ড</span></th><th>Δf (Hz)</th><th>f / Δf</th><th>δ</th><th><span class="l-bn">Peak-এর অবস্থান (Hz)</span></th><th><span class="l-bn">Amplitude (G)</span></th></tr><tr><td>5 s</td><td>0.20</td><td>41.75</td><td>0.25</td><td>8.40</td><td>0.094</td></tr><tr><td>10 s</td><td>0.10</td><td>83.5</td><td>0.50</td><td>8.30, 8.40</td><td>0.066</td></tr><tr><td>20 s</td><td>0.05</td><td>167</td><td>0</td><td>8.35</td><td>0.104</td></tr></table></div>
+<div class="figs"><figure><picture><source media="(max-width:700px)" srcset="images/ex2_fft_m.svg" width="430" height="560"><img src="images/ex2_fft.svg" alt="Amplitude spectrum of the same 8.35 Hz sine with three record lengths. The dashed line is the actual amplitude." loading="lazy" width="820" height="330"></picture><figcaption><span class="l-bn">তিনটি ভিন্ন দৈর্ঘ্যের রেকর্ডে একই 8.35 Hz sine-এর amplitude spectrum। ড্যাশ লাইনটি প্রকৃত amplitude।</span></figcaption></figure></div>
+<h3 class="exh"><span class="l-bn">4. ফলাফল পর্যালোচনা</span></h3>
+<p><span class="l-bn">10 s রেকর্ডে amplitude হয় 0.066 G, যা প্রকৃত 0.104 G-এর চেয়ে 36 % কম।<br>ন্যূনতম amplitude 0.05 G হলে এই peak তবু শনাক্ত হয়, কিন্তু 0.078 G-এর একটি peak 0.050 G হয়ে যাবে এবং বাদ পড়বে।<br>তাই কোনো peak ন্যূনতম amplitude-এর কাছাকাছি হলে প্রথমে রেকর্ডের দৈর্ঘ্য ও Δf যাচাই করা হয়।</span></p>
+<p><span class="l-bn">তিনটি peak-এর যোগফল 0.327 G, যা PGA 1.20 G-এর চেয়ে অনেক কম।<br>মেঝের ত্বরণ কেবল তিনটি sine দিয়ে গঠিত নয়।<br>বাকি কম্পন peak-গুলোর আশপাশের অনেক কম্পাঙ্কে ছড়িয়ে থাকে।<br>তাই প্রধান কম্পাঙ্ক খুঁজতে amplitude spectrum ব্যবহার করা হয়, আর যন্ত্রের কোয়ালিফিকেশনে ব্যবহৃত মান রেসপন্স স্পেকট্রাম থেকে নেওয়া হয়।</span></p>
+</section>
+<!-- [추가 설명 끝] -->
+</article></div>
 <!-- 본문 끝 -->
 </main>
 <footer class="foot"><span><span class="l-bn">© 2025 Lee Sunghyung</span> · <a class="pp" href="bn/Privacy.html"><span class="l-bn">গোপনীয়তা নীতি</span></a></span><a href="mailto:mguklee0505@naver.com">mguklee0505@naver.com</a></footer>

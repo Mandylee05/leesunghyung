@@ -87,8 +87,35 @@
 <section class="card sec" id="block-4"><small class="ey"><span class="l-zh">示例 2</span></small>
 <h2><span class="l-zh">泵支架示例</span></h2>
 <p><span class="l-zh">本示例校核某安全相关泵支架（w = 1,500 mm，d = 1,200 mm）的焊缝组，该支架采用 3 面 C 形焊接。角焊缝为 8 mm，焊段长 75 mm、节距 200 mm，因此喉厚为 5.656 mm，共布置 22 个焊段（1,650 mm）。形心移至距左侧焊缝 x̄ = 545.5 mm 处。焊段精确积分得到 Ix = 2.80 × 10⁹ mm⁴、Iz = 2.50 × 10⁹ mm⁴、Jy = 5.30 × 10⁹ mm⁴，比简单节距比法（η = 0.375）大 8 至 13 %。</span></p><div class="figs">
-<figure><img src="images/w_ex2_input.png" alt="" loading="lazy" width="1449" height="541"></figure>
-<figure><img src="images/w_ex2_result.png" alt="" loading="lazy" width="1512" height="661"></figure></div></section></article></div>
+<figure><img src="images/w_ex2_input.png" alt="Example 2 of the weld group: input" loading="lazy" width="1449" height="541"></figure>
+<figure><img src="images/w_ex2_result.png" alt="Example 2 of the weld group: result" loading="lazy" width="1512" height="661"></figure></div></section>
+<!-- [추가 설명 시작] -->
+<section class="card sec" id="steps">
+<h2><span class="l-zh">示例 2 分步计算</span></h2>
+<p><span class="l-zh">根据每个焊段的位置，手算 C 形焊缝的截面特性。</span></p>
+<h3 class="exh"><span class="l-zh">1. 已知条件</span></h3>
+<div class="exw"><table class="ext"><tr><th><span class="l-zh">项目</span></th><th><span class="l-zh">数值</span></th></tr><tr><td><span class="l-zh">宽度 w × 深度 d</span></td><td>1,500 × 1,200 mm</td></tr><tr><td><span class="l-zh">焊缝布置</span></td><td><span class="l-zh">3 面（上、下、左）</span></td></tr><tr><td><span class="l-zh">角焊缝的焊脚尺寸 s</span></td><td>8 mm</td></tr><tr><td><span class="l-zh">焊段长度 l、节距 p</span></td><td>75 mm, 200 mm</td></tr></table></div>
+<div class="figs"><figure><picture><source media="(max-width:700px)" srcset="images/ex2_weld_m.svg" width="430" height="370"><img src="images/ex2_weld.svg" alt="Positions of the 22 beads and the centroid G. z is the distance from the center line to the center of a bead." loading="lazy" width="820" height="410"></picture><figcaption><span class="l-zh">22 个焊段的位置和形心 G。z 是中心线到焊段中心的距离。</span></figcaption></figure></div>
+<h3 class="exh"><span class="l-zh">2. 焊段的位置</span></h3>
+<p><span class="l-zh">先在每条边的两端布置焊段，其余焊段以边的中心为基准，按 200 mm 的节距对称布置。<br>因此，从边的中心到各焊段中心的距离如下。<br>中心的另一侧也有相同的焊段。</span></p>
+<div class="exw"><table class="ext"><tr><th><span class="l-zh">边</span></th><th><span class="l-zh">到焊段中心的距离 (mm)</span></th><th><span class="l-zh">焊段数</span></th><th><span class="l-zh">焊缝长度 (mm)</span></th></tr><tr><td><span class="l-zh">上、下 (1,500 mm)</span></td><td>100, 300, 500, 712.5</td><td><span class="l-zh">各 8</span></td><td>600 × 2</td></tr><tr><td><span class="l-zh">左 (1,200 mm)</span></td><td>100, 300, 562.5</td><td><span class="l-zh">6</span></td><td>450</td></tr><tr><td><b><span class="l-zh">合计</span></b></td><td><b></b></td><td><b><span class="l-zh">22</span></b></td><td><b>1,650</b></td></tr></table></div>
+<h3 class="exh"><span class="l-zh">3. 形心</span></h3>
+<p><span class="l-zh">右侧没有焊缝，因此形心向左偏移。<br>距离从左侧焊缝量起。</span></p>
+<div class="eqb"><div><i>x̄ = Σ L<sub>i</sub> x<sub>i</sub> / Σ L<sub>i</sub></i></div><div><i>= (600 × 750 + 600 × 750 + 450 × 0) / 1,650 = 545.5 mm</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">x̄</i> : <span class="l-zh">左侧焊缝到形心的距离</span></div><div class="wv"><i class="ws">L<sub>i</sub></i> : <span class="l-zh">第 i 条边的焊缝长度</span></div><div class="wv"><i class="ws">x<sub>i</sub></i> : <span class="l-zh">左侧焊缝到第 i 条边中心的距离</span></div></div></div>
+<h3 class="exh"><span class="l-zh">4. 惯性矩</span></h3>
+<p><span class="l-zh">首先，计算对水平轴的 I<sub>ux</sub>。<br>上、下焊缝到轴的距离都是 600 mm，左侧焊缝各焊段的距离则各不相同。</span></p>
+<div class="eqb"><div><i>I<sub>left</sub> = 2 · Σ ( l · z² + l³ / 12 )</i></div><div><i>= 2 × { 75 × (100² + 300² + 562.5²) + 3 × 75³ / 12 }</i></div><div><i>= 62,671,875 mm³</i></div><div><i>I<sub>ux</sub> = 2 × 600 × 600² + 62,671,875 = 494,671,875 mm³</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">l</i> : <span class="l-zh">焊段长度，75 mm</span></div><div class="wv"><i class="ws">z</i> : <span class="l-zh">轴到焊段中心的距离</span></div><div class="wv"><i class="ws">l³ / 12</i> : <span class="l-zh">焊段对自身中心的惯性矩</span></div><div class="wv"><i class="ws">2</i> : <span class="l-zh">中心线的两侧（上侧和下侧）</span></div></div></div>
+<p><span class="l-zh">接着，计算对竖直轴的 I<sub>uz</sub>。<br>先对左侧焊缝求值，再用平行轴定理移到形心。</span></p>
+<div class="eqb"><div><i>I<sub>top</sub> = 2 × { 75 × (100² + 300² + 500² + 712.5²) + 4 × 75³ / 12 }</i></div><div><i>= 128,929,688 mm³</i></div><div><i>I<sub>uz</sub> = 2 × (128,929,688 + 600 × 750²) − 1,650 × 545.45²</i></div><div><i>= 441,950,284 mm³</i></div></div>
+<h3 class="exh"><span class="l-zh">5. 实际截面特性</span></h3>
+<div class="eqb"><div><i>t = 0.707 × 8 = 5.656 mm</i></div><div><i>I<sub>x</sub> = I<sub>ux</sub> · t = 2.80 × 10⁹ mm⁴</i></div><div><i>I<sub>z</sub> = I<sub>uz</sub> · t = 2.50 × 10⁹ mm⁴</i></div><div><i>J<sub>y</sub> = I<sub>x</sub> + I<sub>z</sub> = 5.30 × 10⁹ mm⁴</i></div><div><i>Z<sub>x</sub> = I<sub>x</sub> / 600 = 4.66 × 10⁶ mm³</i></div><div><i>Z<sub>z</sub> = I<sub>z</sub> / (1,500 − 545.5) = 2.62 × 10⁶ mm³</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">t</i> : <span class="l-zh">喉厚</span></div><div class="wv"><i class="ws">I<sub>x</sub>, I<sub>z</sub></i> : <span class="l-zh">对水平轴和竖直轴的惯性矩</span></div><div class="wv"><i class="ws">J<sub>y</sub></i> : <span class="l-zh">极惯性矩，用于扭转计算</span></div><div class="wv"><i class="ws">Z<sub>x</sub>, Z<sub>z</sub></i> : <span class="l-zh">截面模量。采用形心到最远焊缝的距离。</span></div></div></div>
+<h3 class="exh"><span class="l-zh">6. 结果分析</span></h3>
+<div class="exw"><table class="ext"><tr><th><span class="l-zh">项目</span></th><th><span class="l-zh">按焊段位置积分</span></th><th><span class="l-zh">节距比 η = 0.375</span></th><th><span class="l-zh">差异</span></th></tr><tr><td>x̄ (mm)</td><td>545.5</td><td>535.7</td><td>+1.8 %</td></tr><tr><td>I<sub>x</sub> (mm⁴)</td><td>2.80 × 10⁹</td><td>2.60 × 10⁹</td><td>+7.8 %</td></tr><tr><td>I<sub>z</sub> (mm⁴)</td><td>2.50 × 10⁹</td><td>2.22 × 10⁹</td><td>+12.8 %</td></tr><tr><td>J<sub>y</sub> (mm⁴)</td><td>5.30 × 10⁹</td><td>4.81 × 10⁹</td><td>+10.1 %</td></tr></table></div>
+<p><span class="l-zh">节距比法假定焊缝均匀分布在整条边上。<br>实际上两端都有焊段，而两端离形心较远。<br>因此，实际值更大。<br>惯性矩越小，算得的应力越大，因此在本示例中，节距比法偏于保守。</span></p>
+<p><span class="l-zh">如果现场省略了两端的焊段，实际值就会小于计算值。<br>因此，按焊段位置计算时，必须在图纸上标明两端都要焊接。</span></p>
+</section>
+<!-- [추가 설명 끝] -->
+</article></div>
 <!-- 본문 끝 -->
 </main>
 <footer class="foot"><span><span class="l-zh">© 2025 Lee Sunghyung</span> · <a class="pp" href="zh/Privacy.html"><span class="l-zh">隐私政策</span></a></span><a href="mailto:mguklee0505@naver.com">mguklee0505@naver.com</a></footer>

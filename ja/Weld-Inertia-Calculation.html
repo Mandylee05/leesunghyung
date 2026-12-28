@@ -87,8 +87,35 @@
 <section class="card sec" id="block-4"><small class="ey"><span class="l-ja">例題 2</span></small>
 <h2><span class="l-ja">ポンプ支持フレームの例</span></h2>
 <p><span class="l-ja">この例では、C 字形に 3 面溶接された安全関連ポンプ支持フレーム（w = 1,500 mm、d = 1,200 mm）の溶接群を検討します。すみ肉溶接は 8 mm、ビードは 75 mm、ピッチは 200 mm であるため、のど厚は 5.656 mm となり、22 個のビード（1,650 mm）が配置されます。図心は左側の溶接から x̄ = 545.5 mm の位置に移動します。ビードの厳密積分により Ix = 2.80 × 10⁹ mm⁴、Iz = 2.50 × 10⁹ mm⁴、Jy = 5.30 × 10⁹ mm⁴ が得られ、これらは単純なピッチ比（η = 0.375）による値より 8～13 % 大きくなります。</span></p><div class="figs">
-<figure><img src="images/w_ex2_input.png" alt="" loading="lazy" width="1449" height="541"></figure>
-<figure><img src="images/w_ex2_result.png" alt="" loading="lazy" width="1512" height="661"></figure></div></section></article></div>
+<figure><img src="images/w_ex2_input.png" alt="Example 2 of the weld group: input" loading="lazy" width="1449" height="541"></figure>
+<figure><img src="images/w_ex2_result.png" alt="Example 2 of the weld group: result" loading="lazy" width="1512" height="661"></figure></div></section>
+<!-- [추가 설명 시작] -->
+<section class="card sec" id="steps">
+<h2><span class="l-ja">例題 2：計算過程</span></h2>
+<p><span class="l-ja">各ビードの位置から、C 字形溶接部の断面特性を手計算で求めます。</span></p>
+<h3 class="exh"><span class="l-ja">1. 計算条件</span></h3>
+<div class="exw"><table class="ext"><tr><th><span class="l-ja">項目</span></th><th><span class="l-ja">値</span></th></tr><tr><td><span class="l-ja">幅 w × 奥行き d</span></td><td>1,500 × 1,200 mm</td></tr><tr><td><span class="l-ja">溶接パターン</span></td><td><span class="l-ja">3 面（上、下、左）</span></td></tr><tr><td><span class="l-ja">すみ肉の脚長 s</span></td><td>8 mm</td></tr><tr><td><span class="l-ja">ビード長さ l、ピッチ p</span></td><td>75 mm, 200 mm</td></tr></table></div>
+<div class="figs"><figure><picture><source media="(max-width:700px)" srcset="images/ex2_weld_m.svg" width="430" height="370"><img src="images/ex2_weld.svg" alt="Positions of the 22 beads and the centroid G. z is the distance from the center line to the center of a bead." loading="lazy" width="820" height="410"></picture><figcaption><span class="l-ja">22 個のビードの位置と図心 G です。z は中心線からビード中心までの距離です。</span></figcaption></figure></div>
+<h3 class="exh"><span class="l-ja">2. ビードの位置</span></h3>
+<p><span class="l-ja">ビードはまず各辺の両端に配置し、残りは辺の中央に対して対称に 200 mm ピッチで配置します。<br>したがって、辺の中央からビード中心までの距離は次のとおりです。<br>中央の反対側にも同じようにビードがあります。</span></p>
+<div class="exw"><table class="ext"><tr><th><span class="l-ja">辺</span></th><th><span class="l-ja">ビード中心までの距離 (mm)</span></th><th><span class="l-ja">ビード数</span></th><th><span class="l-ja">溶接長さ (mm)</span></th></tr><tr><td><span class="l-ja">上、下（1,500 mm）</span></td><td>100, 300, 500, 712.5</td><td><span class="l-ja">各 8</span></td><td>600 × 2</td></tr><tr><td><span class="l-ja">左（1,200 mm）</span></td><td>100, 300, 562.5</td><td><span class="l-ja">6</span></td><td>450</td></tr><tr><td><b><span class="l-ja">合計</span></b></td><td><b></b></td><td><b><span class="l-ja">22</span></b></td><td><b>1,650</b></td></tr></table></div>
+<h3 class="exh"><span class="l-ja">3. 図心</span></h3>
+<p><span class="l-ja">右側には溶接がないため、図心は左側に寄ります。<br>距離は左側の溶接線から測ります。</span></p>
+<div class="eqb"><div><i>x̄ = Σ L<sub>i</sub> x<sub>i</sub> / Σ L<sub>i</sub></i></div><div><i>= (600 × 750 + 600 × 750 + 450 × 0) / 1,650 = 545.5 mm</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">x̄</i> : <span class="l-ja">左側の溶接線から図心までの距離</span></div><div class="wv"><i class="ws">L<sub>i</sub></i> : <span class="l-ja">辺 i の溶接長さ</span></div><div class="wv"><i class="ws">x<sub>i</sub></i> : <span class="l-ja">左側の溶接線から辺 i の中心までの距離</span></div></div></div>
+<h3 class="exh"><span class="l-ja">4. 断面二次モーメント</span></h3>
+<p><span class="l-ja">まず、水平軸まわりの I<sub>ux</sub> を計算します。<br>上下の溶接はすべて軸から 600 mm の距離にあり、左側の溶接のビードは距離がそれぞれ異なります。</span></p>
+<div class="eqb"><div><i>I<sub>left</sub> = 2 · Σ ( l · z² + l³ / 12 )</i></div><div><i>= 2 × { 75 × (100² + 300² + 562.5²) + 3 × 75³ / 12 }</i></div><div><i>= 62,671,875 mm³</i></div><div><i>I<sub>ux</sub> = 2 × 600 × 600² + 62,671,875 = 494,671,875 mm³</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">l</i> : <span class="l-ja">ビード長さ、75 mm</span></div><div class="wv"><i class="ws">z</i> : <span class="l-ja">軸からビード中心までの距離</span></div><div class="wv"><i class="ws">l³ / 12</i> : <span class="l-ja">ビード自身の中心まわりの断面二次モーメント</span></div><div class="wv"><i class="ws">2</i> : <span class="l-ja">中心線の両側の数（上側と下側）</span></div></div></div>
+<p><span class="l-ja">次に、鉛直軸まわりの I<sub>uz</sub> を計算します。<br>左側の溶接線まわりの値を求めてから、平行軸の定理により図心まわりの値に換算します。</span></p>
+<div class="eqb"><div><i>I<sub>top</sub> = 2 × { 75 × (100² + 300² + 500² + 712.5²) + 4 × 75³ / 12 }</i></div><div><i>= 128,929,688 mm³</i></div><div><i>I<sub>uz</sub> = 2 × (128,929,688 + 600 × 750²) − 1,650 × 545.45²</i></div><div><i>= 441,950,284 mm³</i></div></div>
+<h3 class="exh"><span class="l-ja">5. 実際の断面特性</span></h3>
+<div class="eqb"><div><i>t = 0.707 × 8 = 5.656 mm</i></div><div><i>I<sub>x</sub> = I<sub>ux</sub> · t = 2.80 × 10⁹ mm⁴</i></div><div><i>I<sub>z</sub> = I<sub>uz</sub> · t = 2.50 × 10⁹ mm⁴</i></div><div><i>J<sub>y</sub> = I<sub>x</sub> + I<sub>z</sub> = 5.30 × 10⁹ mm⁴</i></div><div><i>Z<sub>x</sub> = I<sub>x</sub> / 600 = 4.66 × 10⁶ mm³</i></div><div><i>Z<sub>z</sub> = I<sub>z</sub> / (1,500 − 545.5) = 2.62 × 10⁶ mm³</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">t</i> : <span class="l-ja">のど厚</span></div><div class="wv"><i class="ws">I<sub>x</sub>, I<sub>z</sub></i> : <span class="l-ja">水平軸まわりと鉛直軸まわりの断面二次モーメント</span></div><div class="wv"><i class="ws">J<sub>y</sub></i> : <span class="l-ja">断面二次極モーメント、ねじりの計算に使用</span></div><div class="wv"><i class="ws">Z<sub>x</sub>, Z<sub>z</sub></i> : <span class="l-ja">断面係数。図心から最も遠い溶接までの距離を使用します。</span></div></div></div>
+<h3 class="exh"><span class="l-ja">6. 結果の検討</span></h3>
+<div class="exw"><table class="ext"><tr><th><span class="l-ja">項目</span></th><th><span class="l-ja">ビードの位置</span></th><th><span class="l-ja">ピッチ比 η = 0.375</span></th><th><span class="l-ja">差</span></th></tr><tr><td>x̄ (mm)</td><td>545.5</td><td>535.7</td><td>+1.8 %</td></tr><tr><td>I<sub>x</sub> (mm⁴)</td><td>2.80 × 10⁹</td><td>2.60 × 10⁹</td><td>+7.8 %</td></tr><tr><td>I<sub>z</sub> (mm⁴)</td><td>2.50 × 10⁹</td><td>2.22 × 10⁹</td><td>+12.8 %</td></tr><tr><td>J<sub>y</sub> (mm⁴)</td><td>5.30 × 10⁹</td><td>4.81 × 10⁹</td><td>+10.1 %</td></tr></table></div>
+<p><span class="l-ja">ピッチ比による方法では、溶接が辺全体に均等に分布していると仮定します。<br>実際には辺の両端にビードがあり、両端は図心から離れています。<br>そのため、実際の値のほうが大きくなります。<br>断面二次モーメントが小さいほど応力は大きくなるため、この例題ではピッチ比による方法が保守的です。</span></p>
+<p><span class="l-ja">現場で両端のビードを省略すると、実際の値は計算値より小さくなります。<br>したがって、ビードの位置から計算する場合は、両端を溶接することを図面に示す必要があります。</span></p>
+</section>
+<!-- [추가 설명 끝] -->
+</article></div>
 <!-- 본문 끝 -->
 </main>
 <footer class="foot"><span><span class="l-ja">© 2025 Lee Sunghyung</span> · <a class="pp" href="ja/Privacy.html"><span class="l-ja">プライバシーポリシー</span></a></span><a href="mailto:mguklee0505@naver.com">mguklee0505@naver.com</a></footer>

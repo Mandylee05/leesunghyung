@@ -88,9 +88,37 @@
 <p class="where"><span class="l-ja"><i>ここで</i><br><i>C</i><sub><i>x,y</i></sub>(<i>f</i>) : 信号xとyのコヒーレンス<br><i>G</i><sub><i>xy</i></sub>(<i>f</i>) : xとyのクロススペクトル密度（CSD）<br><i>G</i><sub><i>xx</i></sub>(<i>f</i>), <i>G</i><sub><i>yy</i></sub>(<i>f</i>) : xとyのパワースペクトル密度（PSD）<br><i>f</i> : 周波数 [Hz]<br><br>Coherenceは、CSDの振幅の2乗を2つのPSDの積で割ったもので、0は信号が無関係であることを、1は完全な線形関係を意味します。<br>耐震検証では3方向の入力が互いに独立している必要があるため、この値を用いて入力時刻歴を確認します。<br>複数のセグメントで平均化する（Welch法）ことで、ノイズによって値が1に近づくのを防ぎます。</span></p></section>
 <section class="card sec" id="block-4"><small class="ey"><span class="l-ja">例題 2</span></small>
 <h2><span class="l-ja">3方向地震入力の例題</span></h2>
-<p><span class="l-ja">この例題では、3方向の模擬地震加速度（XとY：PGA 0.30 g、Z：PGA 0.20 g、20 s、dt = 0.005 s）間のコヒーレンスを確認します。コヒーレンスはWelch法（Hann窓、1024点、50 %オーバーラップ）で計算し、0.5 Hzから50 Hzまでの1/3オクターブバンドで平均化します。各組の平均コヒーレンスは約0.23～0.25で、相関係数は0.05未満であり、3方向の入力が互いに相関していないことを示しています。</span></p><div class="figs">
-<figure><img src="images/coh_input.png" alt="" loading="lazy" width="1600" height="832"></figure>
-<figure><img src="images/coh_result.png" alt="" loading="lazy" width="1480" height="893"></figure></div></section></article></div>
+<p><span class="l-ja">この例題では、3方向の模擬地震加速度（XとY：PGA 0.30 g、Z：PGA 0.20 g、20 s、dt = 0.005 s）間のコヒーレンスを確認します。コヒーレンスはWelch法（Hann窓、1024点、50 %オーバーラップ）で計算し、0.5 Hzから50 Hzまでの1/3オクターブバンドで平均化します。各組の平均コヒーレンスは約0.23～0.25で、相関係数は0.05未満です。つまり、3方向の入力の相関は、平均的に低いといえます。</span></p><div class="figs">
+<figure><img src="images/coh_input.png" alt="Example 2 of the Coherence: input" loading="lazy" width="1600" height="832"></figure>
+<figure><img src="images/coh_result.png" alt="Example 2 of the Coherence: result" loading="lazy" width="1480" height="893"></figure></div></section>
+<!-- [추가 설명 시작] -->
+<section class="card sec" id="steps">
+<h2><span class="l-ja">例題 2：計算過程</span></h2>
+<p><span class="l-ja">この例題の設定から区間数と周波数分解能を計算し、結果の表の値を検討します。</span></p>
+<h3 class="exh"><span class="l-ja">1. 計算条件</span></h3>
+<div class="exw"><table class="ext"><tr><th><span class="l-ja">項目</span></th><th><span class="l-ja">値</span></th></tr><tr><td><span class="l-ja">記録時間</span></td><td>20 s</td></tr><tr><td><span class="l-ja">時間刻み dt</span></td><td>0.005 s</td></tr><tr><td><span class="l-ja">データ点数 N</span></td><td>4,000</td></tr><tr><td><span class="l-ja">区間長 L</span></td><td><span class="l-ja">1,024点</span></td></tr><tr><td>Overlap</td><td>50 %</td></tr></table></div>
+<h3 class="exh"><span class="l-ja">2. 区間数</span></h3>
+<p><span class="l-ja">Welch法では、記録を複数の区間に分割し、各区間のFFT結果を平均します。<br>オーバーラップが50 %の場合、次の区間は区間長の半分だけ後ろから始まります。</span></p>
+<div class="eqb"><div><i>D = L × (1 − 0.5) = 512</i></div><div><i>K = floor{ (N − L) / D } + 1</i></div><div><i>= floor{ (4,000 − 1,024) / 512 } + 1 = 5 + 1 = 6</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">L</i> : <span class="l-ja">区間長、1,024点 = 5.12 s</span></div><div class="wv"><i class="ws">D</i> : <span class="l-ja">隣り合う区間の開始位置の間隔</span></div><div class="wv"><i class="ws">N</i> : <span class="l-ja">データ点数</span></div><div class="wv"><i class="ws">K</i> : <span class="l-ja">区間数</span></div><div class="wv"><i class="ws">floor</i> : <span class="l-ja">小数点以下の切り捨て</span></div></div></div>
+<div class="figs"><figure><picture><source media="(max-width:700px)" srcset="images/ex2_coh_m.svg" width="430" height="330"><img src="images/ex2_coh.svg" alt="The six segments of the 20 s record. The last two lie in the part where the motion is small." loading="lazy" width="820" height="330"></picture><figcaption><span class="l-ja">20 sの記録における6つの区間です。最後の2つは、振動が小さい部分にあります。</span></figcaption></figure></div>
+<h3 class="exh"><span class="l-ja">3. 周波数分解能</span></h3>
+<div class="eqb"><div><i>Δf = 1 / (L · dt) = 1 / (1,024 × 0.005) = 0.195 Hz</i></div><div><i>f<sub>c</sub> / 2<sup>1/6</sup> ≤ f &lt; f<sub>c</sub> · 2<sup>1/6</sup></i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">Δf</i> : <span class="l-ja">結果が得られる周波数の間隔</span></div><div class="wv"><i class="ws">f<sub>c</sub></i> : <span class="l-ja">1/3オクターブバンドの中心周波数</span></div></div></div>
+<p><span class="l-ja">結果の表の値は、1/3オクターブバンドごとの平均値です。<br>バンドの幅は周波数に比例するため、バンドに含まれる点の数は周波数によって異なります。</span></p>
+<div class="exw"><table class="ext"><tr><th><span class="l-ja">中心周波数 (Hz)</span></th><th><span class="l-ja">バンド (Hz)</span></th><th><span class="l-ja">点数</span></th></tr><tr><td>0.79</td><td>0.70 ~ 0.89</td><td>1</td></tr><tr><td>1.00</td><td>0.89 ~ 1.12</td><td>1</td></tr><tr><td>3.17</td><td>2.82 ~ 3.56</td><td>4</td></tr><tr><td>10.08</td><td>8.98 ~ 11.31</td><td>12</td></tr><tr><td>31.75</td><td>28.29 ~ 35.64</td><td>38</td></tr></table></div>
+<p><span class="l-ja">1 Hzには点が1つしかないため、2 Hz以下の値は0.025～0.352の範囲でばらつきます。<br>25 Hz以上では多くの点を平均するため、値は0.19～0.28に収まります。</span></p>
+<h3 class="exh"><span class="l-ja">4. 平均が約0.24になる理由</span></h3>
+<p><span class="l-ja">2つの信号が完全に独立であっても、区間数が少ないとコヒーレンスは0になりません。<br>独立な信号の場合、平均はおよそ1 / Kです。</span></p>
+<div class="eqb"><div><i>1 / K = 1 / 6 = 0.17</i></div></div>
+<p><span class="l-ja">この例題の結果である0.23～0.25は、この値より大きくなっています。<br>振動が大きいのは約3～11 sの間だけなので、6つの区間が平均に等しく寄与するわけではありません。<br>振幅が同じように変化する独立なランダム信号300組を同じ設定で計算すると、平均は0.24でした。<br>振幅が一定の場合は0.17でした。<br>したがって、0.23～0.25は、方向の間に何の関係がなくても現れるレベルです。</span></p>
+<h3 class="exh"><span class="l-ja">5. 結果の検討</span></h3>
+<div class="exw"><table class="ext"><tr><th><span class="l-ja">方向の組</span></th><th><span class="l-ja">平均</span></th><th><span class="l-ja">最大のバンド値</span></th><th><span class="l-ja">相関係数</span></th></tr><tr><td>X-Y</td><td>0.245</td><td>0.370 (6.35 Hz)</td><td>0.020</td></tr><tr><td>Y-Z</td><td>0.241</td><td>0.347 (2.52 Hz)</td><td>0.033</td></tr><tr><td>Z-X</td><td>0.229</td><td>0.508 (3.17 Hz)</td><td>0.047</td></tr></table></div>
+<p><span class="l-ja">平均はいずれも低い値ですが、Z-Xは3.17 Hzのバンドで0.5を超えます。<br>したがって、平均だけでなく、バンドごとの値も確認する必要があります。<br>このバンドの点は4つ、区間は6つしかないため、この結果だけでは2つの方向に実際に関係があるかどうかを判断できません。</span></p>
+<p><span class="l-ja">この場合は、区間数を増やしてコヒーレンスを計算し直します。<br>区間を短くするとΔfも大きくなるため、区間を短くするよりも記録時間を長くするほうが適切です。</span></p>
+<div class="exw"><table class="ext"><tr><th><span class="l-ja">記録時間</span></th><th><span class="l-ja">区間長</span></th><th><span class="l-ja">区間数 K</span></th><th>Δf (Hz)</th><th>1 / K</th></tr><tr><td>20 s</td><td><span class="l-ja">1,024点</span></td><td>6</td><td>0.195</td><td>0.17</td></tr><tr><td>20 s</td><td><span class="l-ja">512点</span></td><td>14</td><td>0.391</td><td>0.07</td></tr><tr><td>40 s</td><td><span class="l-ja">1,024点</span></td><td>14</td><td>0.195</td><td>0.07</td></tr><tr><td>80 s</td><td><span class="l-ja">1,024点</span></td><td>30</td><td>0.195</td><td>0.03</td></tr></table></div>
+<p><span class="l-ja">区間数が十分でも値が0.5を超える場合は、時刻歴を作成し直す必要があります。</span></p>
+</section>
+<!-- [추가 설명 끝] -->
+</article></div>
 <!-- 본문 끝 -->
 </main>
 <footer class="foot"><span><span class="l-ja">© 2025 Lee Sunghyung</span> · <a class="pp" href="ja/Privacy.html"><span class="l-ja">プライバシーポリシー</span></a></span><a href="mailto:mguklee0505@naver.com">mguklee0505@naver.com</a></footer>

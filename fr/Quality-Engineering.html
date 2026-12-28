@@ -34,7 +34,7 @@
 <link rel="stylesheet" href="home/page.css?v=e2d16a4c">
 <link rel="stylesheet" href="home/theme.css?v=4a5c96fa">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@800;900&display=swap">
-<link rel="stylesheet" href="home/qe.css?v=a6c1584c">
+<link rel="stylesheet" href="home/qe.css?v=46231498">
 </head>
 <body class="pg">
 <header class="card top">
@@ -81,6 +81,37 @@
 <div class="qi" id="L12"><h2><button type="button" aria-expanded="false" aria-controls="B12"><b>12.</b><span><span class="l-fr">Mille lancers dans un ordinateur</span></span></button></h2><div class="qb" id="B12" hidden></div></div>
 <div class="qi" id="L13"><h2><button type="button" aria-expanded="false" aria-controls="B13"><b>13.</b><span><span class="l-fr">Petit glossaire et questions fréquentes</span></span></button></h2><div class="qb" id="B13" hidden></div></div>
 </div>
+<!-- [추가 설명 시작] -->
+<section class="card sec qtx" id="summary">
+<h2><span class="l-fr">Résumé des 13 histoires</span></h2>
+<h3>1. <span class="l-fr">Fonction de perte</span></h3>
+<p><span class="l-fr">Le poids cible d’une gaufre est de 100 g.<br>À 95 g, c’est le client qui perd ; à 105 g, c’est la boutique, car elle utilise plus de garniture.<br>La perte est proportionnelle au carré de l’écart à la cible.<br>Si la perte vaut 1 pour un écart de 1 g, elle vaut 5 × 5 = 25 pour un écart de 5 g.<br>Il ne suffit donc pas de rester dans la plage admissible.<br>Plus on est proche de la cible, plus la perte est faible.</span></p>
+<h3>2. <span class="l-fr">Interaction</span></h3>
+<p><span class="l-fr">À feu doux, 4 minutes valent mieux que 2 minutes.<br>À feu vif, 2 minutes valent mieux, et 4 minutes brûlent la gaufre.<br>Autrement dit, l’effet du temps dépend du feu.<br>C’est ce qu’on appelle une interaction.<br>Si on ne change qu’une condition à la fois, on ne peut pas la découvrir.<br>Il faut comparer les quatre combinaisons de feu et de temps.</span></p>
+<h3>3. <span class="l-fr">Dispersion</span></h3>
+<p><span class="l-fr">Trois gaufres d’une boutique pèsent 98, 100 et 102 g, et celles d’une autre pèsent 90, 100 et 110 g.<br>La moyenne est de 100 g dans les deux cas, mais les écarts types sont de 2 g et de 10 g.<br>Le client reçoit une gaufre, et non la moyenne.<br>La dispersion doit donc être vérifiée en même temps que la moyenne.</span></p>
+<h3>4. <span class="l-fr">Analyse de la variance</span></h3>
+<p><span class="l-fr">Les gaufres faites avec la pâte d’origine pèsent 99, 100 et 101 g, et celles faites avec la nouvelle pâte 103, 104 et 105 g.<br>Pour une même pâte, les poids diffèrent d’environ 1 g, et les moyennes des deux pâtes diffèrent de 4 g.<br>La variance entre les pâtes est de 24 et la variance au sein d’une même pâte est de 1 ; le rapport F est donc de 24.<br>Cette valeur est supérieure à 7.71, la limite au seuil de signification de 5 %.<br>On conclut donc que la différence vient de la pâte, et non du hasard.</span></p>
+<h3>5. <span class="l-fr">Rapport signal/bruit</span></h3>
+<p><span class="l-fr">La même voix s’entend bien dans un lieu calme, mais pas dans un lieu bruyant.<br>Ce qui compte n’est pas la force de la voix, mais combien de fois elle est plus forte que le bruit.<br>C’est le rapport SN (signal/bruit).<br>En ingénierie de la qualité, le rapport des valeurs au carré s’exprime en dB. Un rapport de 10 correspond à 10 dB, et un rapport de 100 à 20 dB.<br>Plus le rapport SN est grand, moins le résultat est influencé par le bruit.</span></p>
+<h3>6. <span class="l-fr">Table orthogonale</span></h3>
+<p><span class="l-fr">Lorsque trois conditions (feu, temps, pâte) ont chacune deux niveaux, il y a 2 × 2 × 2 = 8 combinaisons.<br>Avec une table orthogonale, on n’en teste que 4.<br>Chaque niveau apparaît le même nombre de fois ; l’effet de chaque condition peut donc être comparé équitablement.<br>Plus il y a de conditions, plus la différence est grande.<br>Pour 7 conditions à deux niveaux, on passe de 128 combinaisons à 8 essais.<br>Cependant, une forte interaction se mélange à l’effet d’une autre condition ; la meilleure condition doit donc être confirmée par un essai supplémentaire.</span></p>
+<h3>7. <span class="l-fr">Conception des paramètres</span></h3>
+<p><span class="l-fr">Les gaufres pèsent 110 g par temps froid et 90 g par temps chaud, car la quantité d’eau qui s’évapore est différente.<br>On ne peut pas changer le temps qu’il fait, mais on peut décider d’utiliser ou non un couvercle.<br>Avec le couvercle fermé, l’écart est passé de 20 g à 10 g.<br>La conception des paramètres réduit ainsi l’effet du bruit sans supprimer le bruit lui-même.</span></p>
+<h3>8. <span class="l-fr">Caractéristique dynamique</span></h3>
+<p><span class="l-fr">Lorsqu’on appuie sur la poignée de 1, 2 et 3 crans, un bon pichet verse 20, 40 et 60 g.<br>Dans ce cas, la sortie est proportionnelle à l’entrée, et la pente est de 20 g par cran.<br>Un pichet qui verse plus de 20 g à 1 cran et moins de 40 g à 2 crans n’est pas proportionnel ; on ne peut donc pas régler la quantité.<br>Un équipement dont la sortie dépend de l’entrée est donc évalué sur toute la plage d’entrée, et non en un seul point.</span></p>
+<h3>9. <span class="l-fr">Analyse par accumulation</span></h3>
+<p><span class="l-fr">Dix gaufres de chaque boutique ont été classées en trois catégories : bien cuites, un peu brûlées et très brûlées.<br>Une boutique en a 8, 1 et 1, l’autre 4, 5 et 1.<br>Si on ne compte que les gaufres très brûlées, les deux en ont 1 et il n’y a pas de différence.<br>En additionnant les nombres dans l’ordre, on obtient 8, 9, 10 et 4, 9, 10, et la différence apparaît dès la première catégorie.<br>L’analyse par accumulation s’utilise lorsque le résultat est une catégorie et non un nombre mesuré.</span></p>
+<h3>10. <span class="l-fr">Technique du niveau fictif</span></h3>
+<p><span class="l-fr">Le tableau a trois places pour chaque condition, mais il n’y a que deux garnitures : haricot rouge et crème pâtissière.<br>Si on laisse une place vide, certains essais ne peuvent pas être faits, et la comparaison des autres conditions n’est plus équitable non plus.<br>On inscrit donc une seconde fois l’une des deux, le haricot rouge, à la place vide.<br>Dans ce cas, le haricot rouge est testé deux fois plus souvent ; les résultats sont donc comparés par leur moyenne, et non par leur somme.</span></p>
+<h3>11. <span class="l-fr">Équation de régression</span></h3>
+<p><span class="l-fr">En cinq jours, on a vendu 22 gaufres à 2 °C, 15 à 4 °C, 13 à 6 °C, 11 à 8 °C et 4 à 10 °C.<br>La droite qui s’ajuste le mieux à ces cinq points est : nombre vendu = 25 − 2 × température.<br>À 3 °C, on prévoit 25 − 2 × 3 = 19 gaufres vendues.<br>Cette équation n’est valable que dans la plage mesurée.<br>À 13 °C, par exemple, le résultat est négatif ; on ne peut donc pas l’utiliser.</span></p>
+<h3>12. <span class="l-fr">Simulation</span></h3>
+<p><span class="l-fr">On lance un sachet dans un panier, et l’angle de la main varie jusqu’à 3° d’un lancer à l’autre.<br>La distance est proportionnelle à sin(2 × angle).<br>Si l’angle est de 20°, une erreur de 3° modifie la distance d’environ 12 à 13 %.<br>Si l’angle est de 45°, la même erreur ne la modifie que de 0.5 %.<br>Dans un ordinateur, on peut répéter le lancer 1,000 fois sans gaspiller de gaufres et trouver ainsi une condition peu sensible à l’erreur.</span></p>
+<h3>13. <span class="l-fr">Ingénierie de la qualité</span></h3>
+<p><span class="l-fr">Les histoires ci-dessus forment un seul processus.<br>On calcule d’abord la perte due à l’écart par rapport à la cible (1, 3).<br>On compare ensuite les conditions avec un petit nombre d’essais (2, 4, 6, 10).<br>Puis on choisit, à l’aide du rapport SN, la condition la moins influencée par le bruit (5, 7, 8), et on la confirme par un nouvel essai.<br>Dans les essais sismiques aussi, les résultats varient avec le couple de serrage des boulons et l’état de l’équipement ; on peut donc raisonner de la même manière.</span></p>
+</section>
+<!-- [추가 설명 끝] -->
 <p class="qthanks"><span class="l-fr">La théorie et les exemples de cette page s’appuient sur le <a href="http://q-engineering.pe.kr/" target="_blank" rel="noopener">cours d’ingénierie de la qualité</a> (en coréen).<br>Un grand merci à son auteur d’avoir rendu public un si bon cours.</span></p>
 </article>
 <!-- 본문 끝 -->

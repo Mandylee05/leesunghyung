@@ -87,8 +87,35 @@
 <section class="card sec" id="block-4"><small class="ey"><span class="l-es">EJEMPLO 2</span></small>
 <h2><span class="l-es">Ejemplo de cargas de anclaje</span></h2>
 <p><span class="l-es">Este ejemplo lee los tres listados de reacciones SSE (espectros X, Y y Z, amortiguamiento del 3 %) del gabinete de acero sintético de 412 kg con All mode, de modo que cada uno de los cuatro nodos de anclaje obtiene FX, FY y FZ en tres hojas. Luego las direcciones se combinan por SRSS en cada nodo: el nodo 64 gobierna el cortante con 5,443 N y el nodo 43 gobierna la tracción con 11,915 N; esta es la parte sísmica, a la que se suman la carga muerta y el efecto de palanca (prying) de los pernos para la verificación de anclajes.</span></p><div class="figs">
-<figure><img src="images/e_ex2_input.png" alt="" loading="lazy" width="1474" height="667"></figure>
-<figure><img src="images/e_ex2_result.png" alt="" loading="lazy" width="1575" height="642"></figure></div></section></article></div>
+<figure><img src="images/e_ex2_input.png" alt="Example 2 of the nodal load: input" loading="lazy" width="1474" height="667"></figure>
+<figure><img src="images/e_ex2_result.png" alt="Example 2 of the nodal load: result" loading="lazy" width="1575" height="642"></figure></div></section>
+<!-- [추가 설명 시작] -->
+<section class="card sec" id="steps">
+<h2><span class="l-es">Ejemplo 2, paso a paso</span></h2>
+<p><span class="l-es">A partir de los tres archivos de salida se calculan las cargas de los dos anclajes que gobiernan el resultado, los nodos 64 y 43.</span></p>
+<h3 class="exh"><span class="l-es">1. Reacciones en los tres archivos</span></h3>
+<p><span class="l-es">Cada archivo contiene las reacciones debidas al sismo en una dirección.</span></p>
+<div class="exw"><table class="ext"><tr><th>Node</th><th><span class="l-es">Reacción (N)</span></th><th><span class="l-es">Sismo en X</span></th><th><span class="l-es">Sismo en Y</span></th><th><span class="l-es">Sismo en Z</span></th><th>SRSS</th></tr><tr><td>64</td><td>FX</td><td>5,429.1</td><td>297.8</td><td>56.6</td><td>5,438</td></tr><tr><td>64</td><td>FY</td><td>32.8</td><td>243.3</td><td>11.2</td><td>246</td></tr><tr><td>64</td><td>FZ</td><td>10,732.0</td><td>4,501.8</td><td>343.4</td><td>11,643</td></tr><tr><td>43</td><td>FX</td><td>583.2</td><td>38.0</td><td>5.6</td><td>584</td></tr><tr><td>43</td><td>FY</td><td>26.9</td><td>212.1</td><td>6.6</td><td>214</td></tr><tr><td>43</td><td>FZ</td><td>11,212.0</td><td>4,026.1</td><td>216.3</td><td>11,915</td></tr></table></div>
+<h3 class="exh"><span class="l-es">2. Combinación de las direcciones</span></h3>
+<p><span class="l-es">Las respuestas máximas en las tres direcciones no ocurren al mismo tiempo, por lo que se combinan por SRSS.</span></p>
+<div class="eqb"><div><i>F<sub>j</sub> = √( F<sub>j,X</sub>² + F<sub>j,Y</sub>² + F<sub>j,Z</sub>² )</i></div><div><i>FX (Node 64) = √( 5,429.1² + 297.8² + 56.6² ) = 5,438 N</i></div><div><i>FZ (Node 43) = √( 11,212² + 4,026.1² + 216.3² ) = 11,915 N</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">F<sub>j</sub></i> : <span class="l-es">reacción combinada en la dirección j (FX, FY, FZ)</span></div><div class="wv"><i class="ws">F<sub>j,X</sub>, F<sub>j,Y</sub>, F<sub>j,Z</sub></i> : <span class="l-es">reacción en la dirección j debida al sismo en X, Y, Z</span></div></div></div>
+<h3 class="exh"><span class="l-es">3. Cortante y tracción</span></h3>
+<p><span class="l-es">FX y FY son paralelas al suelo, por lo que constituyen el cortante del anclaje.<br>FZ es perpendicular al suelo, por lo que es la tracción.</span></p>
+<div class="eqb"><div><i>V = √( FX² + FY² ) ,  T = FZ</i></div><div><i>V (Node 64) = √( 5,438² + 246² ) = 5,443 N</i></div><div><i>T (Node 43) = 11,915 N</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">V</i> : <span class="l-es">cortante del anclaje</span></div><div class="wv"><i class="ws">T</i> : <span class="l-es">tracción del anclaje</span></div></div></div>
+<div class="figs"><figure><picture><source media="(max-width:700px)" srcset="images/ex2_nodal_m.svg" width="430" height="335"><img src="images/ex2_nodal.svg" alt="Shear V and tension T of the four anchors (SSE, seismic load only)" loading="lazy" width="820" height="340"></picture><figcaption><span class="l-es">Cortante V y tracción T de los cuatro anclajes (SSE, solo carga sísmica)</span></figcaption></figure></div>
+<h3 class="exh"><span class="l-es">4. Comprobación de los valores</span></h3>
+<p><span class="l-es">¿Son razonables estos valores?<br>Se pueden comprobar con el momento de vuelco del sismo en X.<br>En cada lado, los dos anclajes, separados 0.8 m, resisten el momento como un par de fuerzas.</span></p>
+<div class="eqb"><div><i>M = F<sub>Z</sub> · s = (10,972 + 661) × 0.8 = 9,306 N·m</i></div><div><i>h = M / V<sub>X</sub> = 9,306 / 7,156 = 1.3 m</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">F<sub>Z</sub></i> : <span class="l-es">reacción vertical media de los dos anclajes del lado arriostrado (10,972 N) y del otro lado (661 N)</span></div><div class="wv"><i class="ws">s</i> : <span class="l-es">separación entre anclajes en la dirección X, 0.8 m</span></div><div class="wv"><i class="ws">V<sub>X</sub></i> : <span class="l-es">cortante basal total para el sismo en X, 7,156 N</span></div><div class="wv"><i class="ws">h</i> : <span class="l-es">altura a la que actúa la fuerza sísmica</span></div></div></div>
+<p><span class="l-es">Las masas están en las repisas de 700 mm y 1,400 mm, por lo que 1.3 m es una altura razonable.<br>Si h es mayor que la altura del gabinete o cercana a 0, puede que falte un archivo o que las unidades sean incorrectas.</span></p>
+<p><span class="l-es">El nodo 64 recibe el 76 % del cortante en la dirección X (5,429 / 7,156), porque la riostra arranca de este punto.<br>Es decir, la carga no se reparte por igual entre los cuatro anclajes, por lo que no se debe usar en la verificación la carga total dividida entre 4.</span></p>
+<h3 class="exh"><span class="l-es">5. Peso propio</span></h3>
+<p><span class="l-es">Los valores anteriores corresponden solo a la carga sísmica.<br>Si el centro de gravedad está en el centro de la base, el peso propio se reparte entre los cuatro anclajes.</span></p>
+<div class="eqb"><div><i>W / 4 = 412.4 × 9.81 / 4 = 1,011 N</i></div><div><i>T − W / 4 = 11,915 − 1,011 = 10,904 N</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">W</i> : <span class="l-es">peso del gabinete</span></div><div class="wv"><i class="ws">T</i> : <span class="l-es">tracción sísmica del nodo 43</span></div></div></div>
+<p><span class="l-es">El peso propio reduce la tracción solo un 8 %.<br>Si no se conoce con certeza el centro de gravedad, se usa como valor conservador la tracción sin esta reducción, 11,915 N.</span></p>
+<p><span class="l-es">La verificación del perno de anclaje con estos valores está en la página <a href="es/PyMathcad-Calculation.html">Cálculo de PyMathcad Worksheet</a>.</span></p>
+</section>
+<!-- [추가 설명 끝] -->
+</article></div>
 <!-- 본문 끝 -->
 </main>
 <footer class="foot"><span><span class="l-es">© 2025 Lee Sunghyung</span> · <a class="pp" href="es/Privacy.html"><span class="l-es">Política de privacidad</span></a></span><a href="mailto:mguklee0505@naver.com">mguklee0505@naver.com</a></footer>

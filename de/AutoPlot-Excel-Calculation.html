@@ -87,8 +87,31 @@
 <section class="card sec" id="block-4"><small class="ey"><span class="l-de">BEISPIEL 2</span></small>
 <h2><span class="l-de">Beispiel: Versuchsprognose</span></h2>
 <p><span class="l-de">Dieses Beispiel prognostiziert den Qualifizierungsversuch, der mit dem New RRS aus Schritt 4 durchgeführt wird. Das gemessene Versuchs-IERS wird auf einer zusammengeführten Frequenzachse mit NewRRS(f) / RRS(f) multipliziert, während für das Analyse-IERS Target_RRS = RRS beibehalten wird. Das prognostizierte Versuchs-IERS umhüllt das Analyse-IERS in jeder Gruppe und Richtung mit einer minimalen Reserve von 1.10 in X, sodass keine Verhältnisbeschriftung übrig bleibt.</span></p><div class="figs">
-<figure><img src="images/p_ex2_input.png" alt="" loading="lazy" width="1512" height="655"></figure>
-<figure><img src="images/p_ex2_result.png" alt="" loading="lazy" width="1512" height="667"></figure></div></section></article></div>
+<figure><img src="images/p_ex2_input.png" alt="Example 2 of the AutoPlot: input" loading="lazy" width="1512" height="655"></figure>
+<figure><img src="images/p_ex2_result.png" alt="Example 2 of the AutoPlot: result" loading="lazy" width="1512" height="667"></figure></div></section>
+<!-- [추가 설명 시작] -->
+<section class="card sec" id="steps">
+<h2><span class="l-de">Beispiel 2, Schritt für Schritt</span></h2>
+<p><span class="l-de">Das Prognoseverfahren wird an einem einzelnen Peak durchgerechnet.<br>Die Zahlen stammen aus dem Rechenbeispiel auf der Seite <a href="de/AutoPlot-Excel-to-Word.html#example">AutoPlot Excel to Word</a>.</span></p>
+<h3 class="exh"><span class="l-de">1. Gegebene Werte</span></h3>
+<div class="exw"><table class="ext"><tr><th><span class="l-de">Größe (12 Hz)</span></th><th><span class="l-de">Wert (g)</span></th></tr><tr><td><span class="l-de">Analyse-IERS</span></td><td>4.2</td></tr><tr><td><span class="l-de">Versuchs-IERS, mit dem bestehenden RRS gemessen</span></td><td>3.5</td></tr><tr><td><span class="l-de">Bestehendes RRS</span></td><td>1.84</td></tr><tr><td>New RRS</td><td>2.43</td></tr></table></div>
+<h3 class="exh"><span class="l-de">2. Prognostiziertes Versuchs-IERS</span></h3>
+<p><span class="l-de">Verhält sich die Komponente linear, ist die Antwort proportional zur Anregung.<br>Das gemessene IERS wird daher mit dem Verhältnis der neuen zur bisherigen Anregung multipliziert.</span></p>
+<div class="eqb"><div><i>IERS<sub>pred</sub> = IERS<sub>T</sub> × NewRRS / RRS</i></div><div><i>= 3.5 × 2.43 / 1.84 = 4.62 g</i></div><div><i>IERS<sub>pred</sub> / IERS<sub>A</sub> = 4.62 / 4.2 = 1.10</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">IERS<sub>pred</sub></i> : <span class="l-de">prognostiziertes Versuchs-IERS</span></div><div class="wv"><i class="ws">IERS<sub>T</sub></i> : <span class="l-de">gemessenes Versuchs-IERS</span></div><div class="wv"><i class="ws">IERS<sub>A</sub></i> : <span class="l-de">Analyse-IERS</span></div></div></div>
+<p><span class="l-de">Das prognostizierte Versuchs-IERS liegt 10 % über dem Analyse-IERS.</span></p>
+<h3 class="exh"><span class="l-de">3. Warum die Reserve 1.10 beträgt</span></h3>
+<p><span class="l-de">Am Peak beträgt das New RRS 1.10 × r<sub>p</sub> × RRS, und r<sub>p</sub> ist IERS<sub>A</sub> / IERS<sub>T</sub>. Setzt man dies in die obige Gleichung ein, kürzen sich alle Terme außer 1.10 heraus.</span></p>
+<div class="eqb"><div><i>IERS<sub>pred</sub> / IERS<sub>A</sub></i></div><div><i>= (IERS<sub>T</sub> / IERS<sub>A</sub>) × 1.10 × (IERS<sub>A</sub> / IERS<sub>T</sub>) = 1.10</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">r<sub>p</sub></i> : <span class="l-de">Überschreitungsverhältnis am Peak, 4.2 / 3.5 = 1.2</span></div><div class="wv"><i class="ws">1.10</i> : <span class="l-de">Reservefaktor für 10 % Reserve</span></div></div></div>
+<p><span class="l-de">Die Reserve der Gruppe, die den Peak bestimmt hat, ist also immer gleich dem Reservefaktor.<br>In der Ergebnistabelle oben hat Group 1 in X-Richtung mit 1.10 den kleinsten Wert.<br>Die übrigen Gruppen und Richtungen liegen mit 1.18 bis 1.19 darüber.</span></p>
+<h3 class="exh"><span class="l-de">4. Wenn sich der Peak verschiebt</span></h3>
+<p><span class="l-de">Die Steifigkeit eines verschraubten Schranks nimmt bei stärkerer Schwingung ab, daher kann sich der Peak im tatsächlichen Versuch zu einer niedrigeren Frequenz verschieben.<br>Es wird angenommen, dass die Verstärkung am Peak, 3.5 / 1.84 = 1.90, unverändert bleibt und sich nur die Frequenz des Peaks ändert.</span></p>
+<div class="exw"><table class="ext"><tr><th><span class="l-de">Peak im Versuch (Hz)</span></th><th>RRS (g)</th><th>New RRS (g)</th><th><span class="l-de">Prognostiziertes IERS (g)</span></th><th><span class="l-de">/ Analyse 4.2 g</span></th><th><span class="l-de">Nachweis</span></th></tr><tr><td>9.6 (−20.0 %)</td><td>2.00</td><td>2.20</td><td>4.18</td><td>0.996</td><td>N.G</td></tr><tr><td>10.5 (−12.5 %)</td><td>1.96</td><td>2.43</td><td>4.62</td><td>1.100</td><td>O.K</td></tr><tr><td>12 (0 %)</td><td>1.84</td><td>2.43</td><td>4.62</td><td>1.100</td><td>O.K</td></tr><tr><td>13.5 (+12.5 %)</td><td>1.72</td><td>2.43</td><td>4.62</td><td>1.100</td><td>O.K</td></tr><tr><td>14.4 (+20.0 %)</td><td>1.65</td><td>1.81</td><td>3.45</td><td>0.821</td><td>N.G</td></tr></table></div>
+<div class="figs"><figure><picture><source media="(max-width:700px)" srcset="images/ex2_auto_m.svg" width="430" height="380"><img src="images/ex2_auto.svg" alt="Predicted margin when the peak moves. The shaded range is the peak broadened by ±15 % (10.2 to 13.8 Hz)." loading="lazy" width="820" height="380"></picture><figcaption><span class="l-de">Prognostizierte Reserve bei verschobenem Peak. Der schattierte Bereich ist der um ±15 % verbreiterte Peak (10.2 bis 13.8 Hz).</span></figcaption></figure></div>
+<h3 class="exh"><span class="l-de">5. Bewertung des Ergebnisses</span></h3>
+<p><span class="l-de">Innerhalb des Bereichs von ±15 % ist das New RRS konstant, daher bleibt die Reserve auch bei verschobenem Peak bei 1.10.<br>Außerhalb dieses Bereichs, bei 9.6 Hz und 14.4 Hz, wird die Reserve kleiner als 1.<br>Vor dem Hauptversuch wird daher die Eigenfrequenz aus der Resonanzsuche mit der Frequenz verglichen, die für das New RRS verwendet wurde.<br>Beträgt der Unterschied mehr als 15 %, muss das New RRS neu berechnet werden.</span></p>
+</section>
+<!-- [추가 설명 끝] -->
+</article></div>
 <!-- 본문 끝 -->
 </main>
 <footer class="foot"><span><span class="l-de">© 2025 Lee Sunghyung</span> · <a class="pp" href="de/Privacy.html"><span class="l-de">Datenschutzerklärung</span></a></span><a href="mailto:mguklee0505@naver.com">mguklee0505@naver.com</a></footer>

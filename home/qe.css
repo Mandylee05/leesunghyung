@@ -29,6 +29,8 @@
 .story input::-moz-range-track{height:4px;border-radius:2px;background:var(--line)}.story input::-moz-range-progress{height:4px;border-radius:2px;background:var(--pri)}.story input::-moz-range-thumb{width:14px;height:14px;border:0;border-radius:50%;background:var(--pri)}
 .story .tm{flex:none;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap;margin-left:6px}
 .story .cc{direction:inherit;unicode-bidi:plaintext;font-size:14px;color:var(--mute);margin:4px auto;text-align:center;line-height:1.6}
+/* 아래쪽 내용 정리: 목록과 같은 폭, 왼쪽 정렬 */
+.qtx.sec{max-width:760px;margin:26px auto 0;padding:20px 24px}.qtx.sec h2{font-size:20px;text-align:start;margin:0 0 6px}.qtx.sec h3{font-size:15.5px;text-align:start;margin:16px 0 4px}.qtx.sec p{font-size:14.5px;line-height:1.75;text-align:start;margin:0}
 .qthanks{max-width:760px;margin:22px auto 8px;text-align:center;font-size:14px;line-height:1.7;color:var(--mute)}.qthanks a{text-decoration:underline;text-underline-offset:2px}
 @media(max-width:700px){.qe article{margin-top:16px}.qe .hero3 .lead,html[lang] .qe .hero3 .lead{text-align:center}.qi h2{font-size:16px}.qi h2>button{padding-block:13px;padding-inline:8px 14px;min-height:52px;gap:8px}}
 /* 한국어만 낱말 단위로 줄을 바꾼다. 일본어·중국어는 띄어쓰기가 없어 keep-all 이면 좁은 화면에서 제목이 넘친다 */

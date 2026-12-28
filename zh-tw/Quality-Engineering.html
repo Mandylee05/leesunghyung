@@ -34,7 +34,7 @@
 <link rel="stylesheet" href="home/page.css?v=e2d16a4c">
 <link rel="stylesheet" href="home/theme.css?v=4a5c96fa">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@800;900&display=swap">
-<link rel="stylesheet" href="home/qe.css?v=a6c1584c">
+<link rel="stylesheet" href="home/qe.css?v=46231498">
 </head>
 <body class="pg">
 <header class="card top">
@@ -81,6 +81,37 @@
 <div class="qi" id="L12"><h2><button type="button" aria-expanded="false" aria-controls="B12"><b>12.</b><span><span class="l-zt">在電腦裡投一千次</span></span></button></h2><div class="qb" id="B12" hidden></div></div>
 <div class="qi" id="L13"><h2><button type="button" aria-expanded="false" aria-controls="B13"><b>13.</b><span><span class="l-zt">簡單詞語解釋和常見問題</span></span></button></h2><div class="qb" id="B13" hidden></div></div>
 </div>
+<!-- [추가 설명 시작] -->
+<section class="card sec qtx" id="summary">
+<h2><span class="l-zt">13 篇故事的內容整理</span></h2>
+<h3>1. <span class="l-zt">損失函數</span></h3>
+<p><span class="l-zt">鯛魚燒的目標重量是 100 g。<br>重 95 g 時顧客吃虧；重 105 g 時內餡用得較多，店家吃虧。<br>損失與偏離目標的量的平方成正比。<br>假設偏離 1 g 的損失是 1，偏離 5 g 的損失就是 5 × 5 = 25。<br>因此，只落在容許範圍內還不夠。<br>越接近目標，損失越小。</span></p>
+<h3>2. <span class="l-zt">交互作用</span></h3>
+<p><span class="l-zt">火小的時候，烤 4 分鐘比烤 2 分鐘好。<br>火大的時候，烤 2 分鐘比較好，烤 4 分鐘就會烤焦。<br>也就是說，時間的效果會隨火力而不同。<br>這稱為交互作用。<br>若每次只改變一個條件，就看不出交互作用。<br>必須比較火力與時間的全部四種組合。</span></p>
+<h3>3. <span class="l-zt">變異</span></h3>
+<p><span class="l-zt">一家店的三個鯛魚燒重 98、100、102 g，另一家店的重 90、100、110 g。<br>兩家的平均值都是 100 g，但標準差分別為 2 g 與 10 g。<br>顧客拿到的是一個鯛魚燒，而不是平均值。<br>因此，平均值與變異必須一起檢查。</span></p>
+<h3>4. <span class="l-zt">變異數分析</span></h3>
+<p><span class="l-zt">用原來的麵糊烤出的鯛魚燒重 99、100、101 g，用新麵糊烤出的重 103、104、105 g。<br>同一種麵糊之內，重量相差約 1 g；兩種麵糊的平均值則相差 4 g。<br>兩種麵糊之間的變異數為 24，同一種麵糊內的變異數為 1，因此比值 F 為 24。<br>這個值大於顯著水準 5 % 的界限值 7.71。<br>因此，可以判斷這個差異來自麵糊，而不是偶然。</span></p>
+<h3>5. <span class="l-zt">訊號雜訊比</span></h3>
+<p><span class="l-zt">同樣的說話聲，在安靜的地方聽得清楚，在吵雜的地方卻聽不清楚。<br>重要的不是說話聲有多大，而是它比雜訊大幾倍。<br>這就是 SN 比（訊號雜訊比）。<br>在品質工程學中，平方值的比值以 dB 表示。比值為 10 時是 10 dB，比值為 100 時是 20 dB。<br>SN 比越大，結果受雜訊的影響越小。</span></p>
+<h3>6. <span class="l-zt">直交表</span></h3>
+<p><span class="l-zt">三個條件（火力、時間、麵糊）各取兩個水準時，共有 2 × 2 × 2 = 8 種組合。<br>使用直交表時，只需試驗其中的 4 種。<br>每個水準出現的次數相同，因此可以公平地比較各條件的效果。<br>條件越多，差距越大。<br>有 7 個條件、每個條件兩個水準時，128 種組合可以減少到 8 次試驗。<br>不過，若有很強的交互作用，它會與其他條件的效果混在一起，因此最佳條件必須再試驗一次加以確認。</span></p>
+<h3>7. <span class="l-zt">參數設計</span></h3>
+<p><span class="l-zt">鯛魚燒在冷天重 110 g，在熱天重 90 g，因為烤的時候蒸發的水分量不同。<br>天氣無法改變，但要不要蓋上蓋子可以自己決定。<br>蓋上蓋子後，差距從原本的 20 g 變成 10 g。<br>像這樣，參數設計不是消除雜訊本身，而是減少雜訊的影響。</span></p>
+<h3>8. <span class="l-zt">動態特性</span></h3>
+<p><span class="l-zt">把手柄按下 1、2、3 格時，好的麵糊壺會分別倒出 20、40、60 g。<br>此時輸出與輸入成正比，斜率為每格 20 g。<br>按 1 格時倒出超過 20 g、按 2 格時倒出不到 40 g 的壺不成正比，因此無法控制用量。<br>因此，對於有輸入的設備，要在整個輸入範圍內評估，而不是只看一個點。</span></p>
+<h3>9. <span class="l-zt">累積分析</span></h3>
+<p><span class="l-zt">將每家店的十個鯛魚燒分成三個等級：烤得好、稍微烤焦、嚴重烤焦。<br>一家店是 8、1、1 個，另一家店是 4、5、1 個。<br>若只數嚴重烤焦的，兩家都是 1 個，看不出差異。<br>將個數依序累加後，變成 8、9、10 與 4、9、10，差異在第一個等級就顯現出來。<br>累積分析用於結果是等級而不是量測數值的情況。</span></p>
+<h3>10. <span class="l-zt">虛擬水準法</span></h3>
+<p><span class="l-zt">表格中每個條件有三個位置，但內餡只有紅豆與卡士達兩種。<br>若空著一個位置，部分試驗就無法進行，其他條件的比較也會變得不公平。<br>因此，將兩者中的一種，也就是紅豆，在空位再填一次。<br>此時，紅豆的試驗次數是另一種的兩倍，因此要用平均值而不是總和來比較結果。</span></p>
+<h3>11. <span class="l-zt">迴歸方程式</span></h3>
+<p><span class="l-zt">五天賣出的鯛魚燒數量為：2 °C 時 22 個，4 °C 時 15 個，6 °C 時 13 個，8 °C 時 11 個，10 °C 時 4 個。<br>最符合這五個點的直線是：賣出數量 = 25 − 2 × 氣溫。<br>3 °C 時，預計賣出 25 − 2 × 3 = 19 個。<br>這個方程式只在量測範圍內有效。<br>例如，13 °C 時的結果為負數，因此不能使用。</span></p>
+<h3>12. <span class="l-zt">模擬</span></h3>
+<p><span class="l-zt">把袋子丟進籃子時，手的角度每次最多會改變 3°。<br>距離與 sin(2 × 角度) 成正比。<br>角度為 20° 時，3° 的誤差會使距離改變約 12~13 %。<br>角度為 45° 時，同樣的誤差只會使距離改變 0.5 %。<br>在電腦中，可以重複投擲 1,000 次而不浪費鯛魚燒，藉此找出對誤差不敏感的條件。</span></p>
+<h3>13. <span class="l-zt">品質工程學</span></h3>
+<p><span class="l-zt">以上的故事是一個連貫的過程。<br>首先，計算偏離目標所造成的損失（1、3）。<br>接著，以少量試驗檢驗各種條件（2、4、6、10）。<br>然後，用 SN 比選出受雜訊影響最小的條件（5、7、8），再以試驗加以確認。<br>在耐震試驗中，結果也會隨螺栓的鎖緊扭矩與設備的狀態而改變，因此可以採用相同的思考方式。</span></p>
+</section>
+<!-- [추가 설명 끝] -->
 <p class="qthanks"><span class="l-zt">本頁的理論和例題參考了<a href="http://q-engineering.pe.kr/" target="_blank" rel="noopener">品質工程學講座</a>（韓語）。<br>衷心感謝講座作者公開這麼好的內容。</span></p>
 </article>
 <!-- 본문 끝 -->

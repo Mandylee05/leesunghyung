@@ -87,8 +87,35 @@
 <section class="card sec" id="block-4"><small class="ey"><span class="l-bn">উদাহরণ 2</span></small>
 <h2><span class="l-bn">অ্যাঙ্কর লোডের উদাহরণ</span></h2>
 <p><span class="l-bn">এই উদাহরণে 412 kg-এর কৃত্রিম স্টিল ক্যাবিনেটের তিনটি SSE রিঅ্যাকশন লিস্টিং (X, Y ও Z spectrum, 3 % damping) All mode-এ পড়া হয়েছে, ফলে চারটি অ্যাঙ্কর node-এর প্রতিটির FX, FY ও FZ তিনটি শিটে পাওয়া যায়। এরপর প্রতিটি node-এর জন্য দিকগুলো SRSS দ্বারা একত্রিত করা হয়: node 64 শিয়ারে নিয়ন্ত্রক (5,443 N) এবং node 43 টেনশনে নিয়ন্ত্রক (11,915 N); এটি সিসমিক অংশ, যার সাথে অ্যাঙ্কর যাচাইয়ের জন্য dead load ও বোল্ট prying যোগ করা হয়।</span></p><div class="figs">
-<figure><img src="images/e_ex2_input.png" alt="" loading="lazy" width="1474" height="667"></figure>
-<figure><img src="images/e_ex2_result.png" alt="" loading="lazy" width="1575" height="642"></figure></div></section></article></div>
+<figure><img src="images/e_ex2_input.png" alt="Example 2 of the nodal load: input" loading="lazy" width="1474" height="667"></figure>
+<figure><img src="images/e_ex2_result.png" alt="Example 2 of the nodal load: result" loading="lazy" width="1575" height="642"></figure></div></section>
+<!-- [추가 설명 시작] -->
+<section class="card sec" id="steps">
+<h2><span class="l-bn">উদাহরণ 2: ধাপে ধাপে গণনা</span></h2>
+<p><span class="l-bn">ফলাফল নিয়ন্ত্রণকারী দুটি অ্যাঙ্কর, Node 64 ও Node 43-এর লোড তিনটি আউটপুট ফাইল থেকে গণনা করা হয়।</span></p>
+<h3 class="exh"><span class="l-bn">1. তিনটি ফাইলের রিঅ্যাকশন</span></h3>
+<p><span class="l-bn">প্রতিটি ফাইলে এক দিকের ভূমিকম্পের রিঅ্যাকশন থাকে।</span></p>
+<div class="exw"><table class="ext"><tr><th>Node</th><th><span class="l-bn">রিঅ্যাকশন (N)</span></th><th><span class="l-bn">X ভূমিকম্প</span></th><th><span class="l-bn">Y ভূমিকম্প</span></th><th><span class="l-bn">Z ভূমিকম্প</span></th><th>SRSS</th></tr><tr><td>64</td><td>FX</td><td>5,429.1</td><td>297.8</td><td>56.6</td><td>5,438</td></tr><tr><td>64</td><td>FY</td><td>32.8</td><td>243.3</td><td>11.2</td><td>246</td></tr><tr><td>64</td><td>FZ</td><td>10,732.0</td><td>4,501.8</td><td>343.4</td><td>11,643</td></tr><tr><td>43</td><td>FX</td><td>583.2</td><td>38.0</td><td>5.6</td><td>584</td></tr><tr><td>43</td><td>FY</td><td>26.9</td><td>212.1</td><td>6.6</td><td>214</td></tr><tr><td>43</td><td>FZ</td><td>11,212.0</td><td>4,026.1</td><td>216.3</td><td>11,915</td></tr></table></div>
+<h3 class="exh"><span class="l-bn">2. দিকগুলোর সমন্বয়</span></h3>
+<p><span class="l-bn">তিন দিকের সর্বোচ্চ রেসপন্স একই সময়ে ঘটে না, তাই এগুলো SRSS দিয়ে একত্র করা হয়।</span></p>
+<div class="eqb"><div><i>F<sub>j</sub> = √( F<sub>j,X</sub>² + F<sub>j,Y</sub>² + F<sub>j,Z</sub>² )</i></div><div><i>FX (Node 64) = √( 5,429.1² + 297.8² + 56.6² ) = 5,438 N</i></div><div><i>FZ (Node 43) = √( 11,212² + 4,026.1² + 216.3² ) = 11,915 N</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">F<sub>j</sub></i> : <span class="l-bn">j দিকের সমন্বিত রিঅ্যাকশন (FX, FY, FZ)</span></div><div class="wv"><i class="ws">F<sub>j,X</sub>, F<sub>j,Y</sub>, F<sub>j,Z</sub></i> : <span class="l-bn">X, Y, Z ভূমিকম্পের কারণে j দিকের রিঅ্যাকশন</span></div></div></div>
+<h3 class="exh"><span class="l-bn">3. শিয়ার ও টান</span></h3>
+<p><span class="l-bn">FX ও FY মেঝের সমান্তরাল, তাই এগুলো অ্যাঙ্করের শিয়ার।<br>FZ মেঝের ওপর লম্ব, তাই এটি টান।</span></p>
+<div class="eqb"><div><i>V = √( FX² + FY² ) ,  T = FZ</i></div><div><i>V (Node 64) = √( 5,438² + 246² ) = 5,443 N</i></div><div><i>T (Node 43) = 11,915 N</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">V</i> : <span class="l-bn">অ্যাঙ্করের শিয়ার বল</span></div><div class="wv"><i class="ws">T</i> : <span class="l-bn">অ্যাঙ্করের টান</span></div></div></div>
+<div class="figs"><figure><picture><source media="(max-width:700px)" srcset="images/ex2_nodal_m.svg" width="430" height="335"><img src="images/ex2_nodal.svg" alt="Shear V and tension T of the four anchors (SSE, seismic load only)" loading="lazy" width="820" height="340"></picture><figcaption><span class="l-bn">চারটি অ্যাঙ্করের শিয়ার বল V ও টান T (SSE, শুধু সিসমিক লোড)</span></figcaption></figure></div>
+<h3 class="exh"><span class="l-bn">4. মান যাচাই</span></h3>
+<p><span class="l-bn">এই মানগুলো কি যুক্তিসঙ্গত?<br>X ভূমিকম্পের ওভারটার্নিং মোমেন্ট দিয়ে এগুলো যাচাই করা যায়।<br>প্রতি পাশের দুটি অ্যাঙ্কর 0.8 m ব্যবধানে এক জোড়া বল হিসেবে এই মোমেন্ট বহন করে।</span></p>
+<div class="eqb"><div><i>M = F<sub>Z</sub> · s = (10,972 + 661) × 0.8 = 9,306 N·m</i></div><div><i>h = M / V<sub>X</sub> = 9,306 / 7,156 = 1.3 m</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">F<sub>Z</sub></i> : <span class="l-bn">ব্রেস থাকা পাশের দুটি অ্যাঙ্করের গড় উল্লম্ব রিঅ্যাকশন (10,972 N) ও অন্য পাশের গড় রিঅ্যাকশন (661 N)</span></div><div class="wv"><i class="ws">s</i> : <span class="l-bn">X দিকে অ্যাঙ্করের মধ্যবর্তী দূরত্ব, 0.8 m</span></div><div class="wv"><i class="ws">V<sub>X</sub></i> : <span class="l-bn">X ভূমিকম্পের মোট বেস শিয়ার, 7,156 N</span></div><div class="wv"><i class="ws">h</i> : <span class="l-bn">যে উচ্চতায় সিসমিক বল কাজ করে</span></div></div></div>
+<p><span class="l-bn">ভরগুলো 700 mm ও 1,400 mm শেলফে আছে, তাই 1.3 m একটি যুক্তিসঙ্গত উচ্চতা।<br>h ক্যাবিনেটের উচ্চতার চেয়ে বেশি হলে বা 0-এর কাছাকাছি হলে কোনো ফাইল বাদ পড়ে থাকতে পারে, অথবা একক ভুল হতে পারে।</span></p>
+<p><span class="l-bn">X দিকের শিয়ারের 76 % (5,429 / 7,156) বহন করে Node 64, কারণ ব্রেসটি এই বিন্দু থেকে শুরু হয়েছে।<br>অর্থাৎ লোড চারটি অ্যাঙ্করে সমানভাবে ভাগ হয় না, তাই মোট লোডকে 4 দিয়ে ভাগ করা মান যাচাইয়ে ব্যবহার করা যাবে না।</span></p>
+<h3 class="exh"><span class="l-bn">5. নিজের ওজন</span></h3>
+<p><span class="l-bn">ওপরের মানগুলো শুধু সিসমিক লোডের।<br>ভারকেন্দ্র ভিত্তির কেন্দ্রে থাকলে নিজের ওজন চার ভাগে সমানভাবে ভাগ হয়।</span></p>
+<div class="eqb"><div><i>W / 4 = 412.4 × 9.81 / 4 = 1,011 N</i></div><div><i>T − W / 4 = 11,915 − 1,011 = 10,904 N</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">W</i> : <span class="l-bn">ক্যাবিনেটের ওজন</span></div><div class="wv"><i class="ws">T</i> : <span class="l-bn">Node 43-এর সিসমিক টান</span></div></div></div>
+<p><span class="l-bn">নিজের ওজনের কারণে টান মাত্র 8 % কমে।<br>ভারকেন্দ্র নিশ্চিত না হলে এই হ্রাস না ধরে 11,915 N টানকেই রক্ষণশীল মান হিসেবে ব্যবহার করা হয়।</span></p>
+<p><span class="l-bn">এই মানগুলো দিয়ে অ্যাঙ্কর বোল্টের যাচাই <a href="bn/PyMathcad-Calculation.html">PyMathcad Worksheet গণনা</a> পেজে আছে।</span></p>
+</section>
+<!-- [추가 설명 끝] -->
+</article></div>
 <!-- 본문 끝 -->
 </main>
 <footer class="foot"><span><span class="l-bn">© 2025 Lee Sunghyung</span> · <a class="pp" href="bn/Privacy.html"><span class="l-bn">গোপনীয়তা নীতি</span></a></span><a href="mailto:mguklee0505@naver.com">mguklee0505@naver.com</a></footer>

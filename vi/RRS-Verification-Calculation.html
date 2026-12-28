@@ -87,8 +87,35 @@
 <section class="card sec" id="block-4"><small class="ey"><span class="l-vi">VÍ DỤ 2</span></small>
 <h2><span class="l-vi">Ví dụ thử nghiệm lại giá thiết bị đo</span></h2>
 <p><span class="l-vi">Ví dụ này kiểm tra phổ thử nghiệm phương đứng trong lần thử nghiệm lại một giá thiết bị đo liên quan đến an toàn so với phổ phản ứng sàn (SSE, tỷ số cản 3 %, phương V-S, 0.5 đến 50 Hz). Bàn rung đã giới hạn đầu vào phương đứng ở trên 14 Hz, và 19 điểm RRS được dán từ Excel. Chương trình đọc nhãn Direction là V-S, tìm được vùng đồ thị (x 102 đến 837 px, y 112 đến 568 px) và vẽ đường RRS. Đường màu đỏ nằm dưới FRS trong khoảng 13.9 đến 24.0 Hz với tỷ số dự trữ nhỏ nhất 0.70 tại 19.8 Hz, vì vậy RRS không bao FRS và dải này phải được thử nghiệm lại hoặc giải trình.</span></p><div class="figs">
-<figure><img src="images/r_ex2_input.png" alt="" loading="lazy" width="1449" height="642"></figure>
-<figure><img src="images/r_ex2_result.png" alt="" loading="lazy" width="1512" height="693"></figure></div></section></article></div>
+<figure><img src="images/r_ex2_input.png" alt="Example 2 of the RRS verification: input" loading="lazy" width="1449" height="642"></figure>
+<figure><img src="images/r_ex2_result.png" alt="Example 2 of the RRS verification: result" loading="lazy" width="1512" height="693"></figure></div></section>
+<!-- [추가 설명 시작] -->
+<section class="card sec" id="steps">
+<h2><span class="l-vi">Ví dụ 2: Tính toán từng bước</span></h2>
+<p><span class="l-vi">Phần này tính tỷ số dự trữ nhỏ nhất 0.70 bằng các số liệu của ví dụ.<br>FRS được cho dưới dạng đồ thị, nên các giá trị dưới đây được đọc từ đường cong và làm tròn đến hai chữ số thập phân.</span></p>
+<h3 class="exh"><span class="l-vi">1. Thuật ngữ</span></h3>
+<div class="eqb"><div><i>Margin(f) = RRS(f) / FRS(f)</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">FRS</i> : <span class="l-vi">phổ phản ứng sàn, mức xuất hiện tại sàn nơi lắp đặt thiết bị</span></div><div class="wv"><i class="ws">RRS</i> : <span class="l-vi">phổ phản ứng yêu cầu, mức yêu cầu đối với thử nghiệm</span></div><div class="wv"><i class="ws">Margin</i> : <span class="l-vi">tỷ số giữa hai giá trị. Nếu tỷ số này nhỏ hơn 1, RRS thấp hơn FRS.</span></div></div></div>
+<h3 class="exh"><span class="l-vi">2. Số liệu cho trước</span></h3>
+<p><span class="l-vi">Chỉ sử dụng các điểm RRS xung quanh dải không đạt.</span></p>
+<div class="exw"><table class="ext"><tr><th><span class="l-vi">Tần số (Hz)</span></th><th>12.5</th><th>16</th><th>20</th><th>25</th></tr><tr><td>RRS (g)</td><td>3.46</td><td>2.15</td><td>1.66</td><td>1.93</td></tr></table></div>
+<h3 class="exh"><span class="l-vi">3. RRS giữa hai điểm</span></h3>
+<p><span class="l-vi">Tại 19.8 Hz không có điểm RRS nào, nên phải nội suy giữa 16 Hz và 20 Hz.<br>Cả hai trục của đồ thị đều là trục logarit.<br>Vì vậy, đường thẳng trên đồ thị tương ứng với phương trình sau.</span></p>
+<div class="eqb"><div><i>n = ln(a<sub>2</sub> / a<sub>1</sub>) / ln(f<sub>2</sub> / f<sub>1</sub>)</i></div><div><i>RRS(f) = a<sub>1</sub> · (f / f<sub>1</sub>)<sup>n</sup></i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">f<sub>1</sub>, a<sub>1</sub></i> : <span class="l-vi">tần số và gia tốc của điểm bên trái, 16 Hz và 2.15 g</span></div><div class="wv"><i class="ws">f<sub>2</sub>, a<sub>2</sub></i> : <span class="l-vi">tần số và gia tốc của điểm bên phải, 20 Hz và 1.66 g</span></div><div class="wv"><i class="ws">n</i> : <span class="l-vi">độ dốc của đường thẳng trên đồ thị log-log</span></div><div class="wv"><i class="ws">f</i> : <span class="l-vi">tần số cần tính, 19.8 Hz</span></div></div></div>
+<div class="eqb"><div><i>n = ln(1.66 / 2.15) / ln(20 / 16) = −0.2587 / 0.2231 = −1.159</i></div><div><i>RRS(19.8) = 2.15 × (19.8 / 16)<sup>−1.159</sup> = 1.68 g</i></div></div>
+<h3 class="exh"><span class="l-vi">4. Tỷ số dự trữ</span></h3>
+<p><span class="l-vi">Giá trị FRS đọc được tại 19.8 Hz là 2.40 g.</span></p>
+<div class="eqb"><div><i>Margin(19.8) = 1.68 / 2.40 = 0.70</i></div></div>
+<p><span class="l-vi">Các tần số khác được tính theo cách tương tự.</span></p>
+<div class="exw"><table class="ext"><tr><th><span class="l-vi">Tần số (Hz)</span></th><th>RRS (g)</th><th>FRS (g)</th><th><span class="l-vi">Tỷ số dự trữ</span></th><th><span class="l-vi">Đánh giá</span></th></tr><tr><td>12.5</td><td>3.46</td><td>2.99</td><td>1.16</td><td>O.K</td></tr><tr><td>14</td><td>2.78</td><td>2.97</td><td>0.94</td><td>N.G</td></tr><tr><td>16</td><td>2.15</td><td>1.50</td><td>1.43</td><td>O.K</td></tr><tr><td>18</td><td>1.88</td><td>2.40</td><td>0.78</td><td>N.G</td></tr><tr><td>19.8</td><td>1.68</td><td>2.40</td><td>0.70</td><td>N.G</td></tr><tr><td>20</td><td>1.66</td><td>2.40</td><td>0.69</td><td>N.G</td></tr><tr><td>22</td><td>1.77</td><td>2.40</td><td>0.74</td><td>N.G</td></tr><tr><td>24</td><td>1.88</td><td>2.30</td><td>0.82</td><td>N.G</td></tr><tr><td>25</td><td>1.93</td><td>1.81</td><td>1.07</td><td>O.K</td></tr></table></div>
+<p><span class="l-vi">Giá trị nhỏ nhất trong bảng là 0.69 tại 20 Hz.<br>Chương trình cho kết quả 0.70 tại 19.8 Hz.<br>Chênh lệch này tương đương với sai số khi đọc đường cong từ hình ảnh.</span></p>
+<div class="figs"><figure><picture><source media="(max-width:700px)" srcset="images/ex2_rrs_m.svg" width="430" height="400"><img src="images/ex2_rrs.svg" alt="RRS and FRS from 10 to 33 Hz. The shaded ranges are where the RRS is lower than the FRS." loading="lazy" width="820" height="400"></picture><figcaption><span class="l-vi">RRS và FRS từ 10 đến 33 Hz. Các dải được tô màu là nơi RRS thấp hơn FRS.</span></figcaption></figure></div>
+<h3 class="exh"><span class="l-vi">5. Nhận xét kết quả</span></h3>
+<p><span class="l-vi">Nếu chỉ kiểm tra tỷ số dự trữ tại các điểm RRS thì 16 Hz và 25 Hz là O.K, chỉ có 20 Hz là N.G.<br>Tuy nhiên, các giá trị nội suy cho thấy RRS cũng không đủ ở gần 14 Hz và từ khoảng 17.5 đến 24 Hz.<br>Vì vậy, phải kiểm tra trên toàn bộ dải tần số, không chỉ tại các điểm đã nhập.</span></p>
+<p><span class="l-vi">Ở giữa, từ 15 đến 17 Hz, FRS giảm xuống nên tỷ số dự trữ lớn hơn 1.<br>Chương trình báo 13.9 đến 24.0 Hz là một dải vì chỉ đưa ra tần số đầu tiên và tần số cuối cùng có tỷ số nhỏ hơn 1.</span></p>
+<p><span class="l-vi">Cần nâng RRS lên bao nhiêu?<br>Tại 20 Hz, FRS là 2.40 g và RRS là 1.66 g, nên phải nâng RRS lên ít nhất 2.40 / 1.66 = 1.45 lần.<br>Nếu bàn rung không đạt được mức này, dải từ 14 đến 24 Hz phải được kiểm định bằng một thử nghiệm khác hoặc bằng phân tích.</span></p>
+</section>
+<!-- [추가 설명 끝] -->
+</article></div>
 <!-- 본문 끝 -->
 </main>
 <footer class="foot"><span><span class="l-vi">© 2025 Lee Sunghyung</span> · <a class="pp" href="vi/Privacy.html"><span class="l-vi">Chính sách quyền riêng tư</span></a></span><a href="mailto:mguklee0505@naver.com">mguklee0505@naver.com</a></footer>

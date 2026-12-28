@@ -87,8 +87,35 @@
 <section class="card sec" id="block-4"><small class="ey"><span class="l-zt">範例 2</span></small>
 <h2><span class="l-zt">儀器架重新試驗範例</span></h2>
 <p><span class="l-zt">本範例將安全相關儀器架重新試驗的垂直向試驗反應譜與樓層反應譜進行比對（SSE、3 % 阻尼、V-S 方向、0.5 至 50 Hz）。振動台限制了 14 Hz 以上的垂直向輸入，19 個 RRS 點係從 Excel 貼上。程式將 Direction 標籤讀取為 V-S，找出繪圖區（x 102 至 837 px、y 112 至 568 px），並繪製 RRS 線。紅線在 13.9 至 24.0 Hz 之間低於 FRS，最小裕度為 19.8 Hz 處的 0.70，因此 RRS 未能包絡 FRS，此範圍必須重新試驗或提出合理性說明。</span></p><div class="figs">
-<figure><img src="images/r_ex2_input.png" alt="" loading="lazy" width="1449" height="642"></figure>
-<figure><img src="images/r_ex2_result.png" alt="" loading="lazy" width="1512" height="693"></figure></div></section></article></div>
+<figure><img src="images/r_ex2_input.png" alt="Example 2 of the RRS verification: input" loading="lazy" width="1449" height="642"></figure>
+<figure><img src="images/r_ex2_result.png" alt="Example 2 of the RRS verification: result" loading="lazy" width="1512" height="693"></figure></div></section>
+<!-- [추가 설명 시작] -->
+<section class="card sec" id="steps">
+<h2><span class="l-zt">範例 2 逐步計算</span></h2>
+<p><span class="l-zt">以下用本範例的數值計算最小裕度 0.70。<br>FRS 以曲線圖的形式提供，因此以下的 FRS 值是從曲線讀取，並取到小數點後兩位。</span></p>
+<h3 class="exh"><span class="l-zt">1. 名詞說明</span></h3>
+<div class="eqb"><div><i>Margin(f) = RRS(f) / FRS(f)</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">FRS</i> : <span class="l-zt">樓層反應譜，即設備安裝樓層所產生的加速度大小</span></div><div class="wv"><i class="ws">RRS</i> : <span class="l-zt">需求反應譜，即試驗所要求的加速度大小</span></div><div class="wv"><i class="ws">Margin</i> : <span class="l-zt">兩者的比值。小於 1 時，RRS 低於 FRS。</span></div></div></div>
+<h3 class="exh"><span class="l-zt">2. 已知條件</span></h3>
+<p><span class="l-zt">只使用裕度不足範圍附近的 RRS 點。</span></p>
+<div class="exw"><table class="ext"><tr><th><span class="l-zt">頻率 (Hz)</span></th><th>12.5</th><th>16</th><th>20</th><th>25</th></tr><tr><td>RRS (g)</td><td>3.46</td><td>2.15</td><td>1.66</td><td>1.93</td></tr></table></div>
+<h3 class="exh"><span class="l-zt">3. 兩點之間的 RRS</span></h3>
+<p><span class="l-zt">19.8 Hz 沒有 RRS 點，因此必須在 16 Hz 與 20 Hz 之間內插。<br>圖形的兩軸都是對數刻度。<br>因此，圖上的直線相當於下列公式。</span></p>
+<div class="eqb"><div><i>n = ln(a<sub>2</sub> / a<sub>1</sub>) / ln(f<sub>2</sub> / f<sub>1</sub>)</i></div><div><i>RRS(f) = a<sub>1</sub> · (f / f<sub>1</sub>)<sup>n</sup></i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">f<sub>1</sub>, a<sub>1</sub></i> : <span class="l-zt">左側點的頻率與加速度，16 Hz 與 2.15 g</span></div><div class="wv"><i class="ws">f<sub>2</sub>, a<sub>2</sub></i> : <span class="l-zt">右側點的頻率與加速度，20 Hz 與 1.66 g</span></div><div class="wv"><i class="ws">n</i> : <span class="l-zt">雙對數圖上直線的斜率</span></div><div class="wv"><i class="ws">f</i> : <span class="l-zt">要計算的頻率，19.8 Hz</span></div></div></div>
+<div class="eqb"><div><i>n = ln(1.66 / 2.15) / ln(20 / 16) = −0.2587 / 0.2231 = −1.159</i></div><div><i>RRS(19.8) = 2.15 × (19.8 / 16)<sup>−1.159</sup> = 1.68 g</i></div></div>
+<h3 class="exh"><span class="l-zt">4. 裕度</span></h3>
+<p><span class="l-zt">從曲線讀得 19.8 Hz 的 FRS 為 2.40 g。</span></p>
+<div class="eqb"><div><i>Margin(19.8) = 1.68 / 2.40 = 0.70</i></div></div>
+<p><span class="l-zt">其他頻率也以相同方法計算。</span></p>
+<div class="exw"><table class="ext"><tr><th><span class="l-zt">頻率 (Hz)</span></th><th>RRS (g)</th><th>FRS (g)</th><th><span class="l-zt">裕度</span></th><th><span class="l-zt">判定</span></th></tr><tr><td>12.5</td><td>3.46</td><td>2.99</td><td>1.16</td><td>O.K</td></tr><tr><td>14</td><td>2.78</td><td>2.97</td><td>0.94</td><td>N.G</td></tr><tr><td>16</td><td>2.15</td><td>1.50</td><td>1.43</td><td>O.K</td></tr><tr><td>18</td><td>1.88</td><td>2.40</td><td>0.78</td><td>N.G</td></tr><tr><td>19.8</td><td>1.68</td><td>2.40</td><td>0.70</td><td>N.G</td></tr><tr><td>20</td><td>1.66</td><td>2.40</td><td>0.69</td><td>N.G</td></tr><tr><td>22</td><td>1.77</td><td>2.40</td><td>0.74</td><td>N.G</td></tr><tr><td>24</td><td>1.88</td><td>2.30</td><td>0.82</td><td>N.G</td></tr><tr><td>25</td><td>1.93</td><td>1.81</td><td>1.07</td><td>O.K</td></tr></table></div>
+<p><span class="l-zt">表中的最小值是 20 Hz 的 0.69。<br>程式得到的結果是 19.8 Hz 的 0.70。<br>兩者的差異，約相當於從影像讀取曲線時的誤差。</span></p>
+<div class="figs"><figure><picture><source media="(max-width:700px)" srcset="images/ex2_rrs_m.svg" width="430" height="400"><img src="images/ex2_rrs.svg" alt="RRS and FRS from 10 to 33 Hz. The shaded ranges are where the RRS is lower than the FRS." loading="lazy" width="820" height="400"></picture><figcaption><span class="l-zt">10~33 Hz 的 RRS 與 FRS。陰影部分是 RRS 低於 FRS 的範圍。</span></figcaption></figure></div>
+<h3 class="exh"><span class="l-zt">5. 結果檢討</span></h3>
+<p><span class="l-zt">若只在 RRS 的各點檢查裕度，16 Hz 與 25 Hz 為 O.K，只有 20 Hz 為 N.G。<br>但內插後的數值顯示，在 14 Hz 附近以及約 17.5~24 Hz 之間，RRS 也偏低。<br>因此，必須在整個頻率範圍內檢查裕度，不能只檢查輸入的點。</span></p>
+<p><span class="l-zt">在中間的 15~17 Hz，FRS 下降，裕度大於 1。<br>程式將 13.9~24.0 Hz 列為同一個範圍，是因為它輸出的是裕度低於 1 的第一個頻率與最後一個頻率。</span></p>
+<p><span class="l-zt">RRS 需要提高多少？<br>在 20 Hz，FRS 為 2.40 g，RRS 為 1.66 g，因此至少要提高到 2.40 / 1.66 = 1.45 倍。<br>若振動台達不到這個加速度，14~24 Hz 的範圍就必須以其他試驗或分析來驗證。</span></p>
+</section>
+<!-- [추가 설명 끝] -->
+</article></div>
 <!-- 본문 끝 -->
 </main>
 <footer class="foot"><span><span class="l-zt">© 2025 Lee Sunghyung</span> · <a class="pp" href="zh-tw/Privacy.html"><span class="l-zt">隱私權政策</span></a></span><a href="mailto:mguklee0505@naver.com">mguklee0505@naver.com</a></footer>

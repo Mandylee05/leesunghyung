@@ -87,8 +87,35 @@
 <section class="card sec" id="block-4"><small class="ey"><span class="l-ja">例題 2</span></small>
 <h2><span class="l-ja">計器ラック再試験の例</span></h2>
 <p><span class="l-ja">この例では、安全関連の計器ラック再試験における鉛直方向の試験スペクトルを、床応答スペクトル（SSE、減衰 3 %、V-S 方向、0.5～50 Hz）と比較します。振動台の制約により 14 Hz 以上では鉛直入力が制限されており、RRS の 19 点は Excel から貼り付けました。本プログラムは Direction 表記を V-S と読み取り、プロット領域（x 102～837 px、y 112～568 px）を検出して RRS の線を描きました。赤い線は 13.9～24.0 Hz の間で FRS を下回り、最小余裕比は 19.8 Hz で 0.70 となるため、RRS は FRS を包絡しておらず、この範囲は再試験または妥当性の説明が必要です。</span></p><div class="figs">
-<figure><img src="images/r_ex2_input.png" alt="" loading="lazy" width="1449" height="642"></figure>
-<figure><img src="images/r_ex2_result.png" alt="" loading="lazy" width="1512" height="693"></figure></div></section></article></div>
+<figure><img src="images/r_ex2_input.png" alt="Example 2 of the RRS verification: input" loading="lazy" width="1449" height="642"></figure>
+<figure><img src="images/r_ex2_result.png" alt="Example 2 of the RRS verification: result" loading="lazy" width="1512" height="693"></figure></div></section>
+<!-- [추가 설명 시작] -->
+<section class="card sec" id="steps">
+<h2><span class="l-ja">例題 2：計算過程</span></h2>
+<p><span class="l-ja">ここでは、最小余裕比 0.70 をこの例題の数値で計算します。<br>FRS はグラフで与えられるため、以下の値は曲線から読み取り、小数点以下2桁に丸めたものです。</span></p>
+<h3 class="exh"><span class="l-ja">1. 用語</span></h3>
+<div class="eqb"><div><i>Margin(f) = RRS(f) / FRS(f)</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">FRS</i> : <span class="l-ja">床応答スペクトル。機器を設置する床で生じるレベル</span></div><div class="wv"><i class="ws">RRS</i> : <span class="l-ja">要求応答スペクトル。試験で要求されるレベル</span></div><div class="wv"><i class="ws">Margin</i> : <span class="l-ja">両者の比。1 より小さい場合、RRS は FRS を下回ります。</span></div></div></div>
+<h3 class="exh"><span class="l-ja">2. 計算条件</span></h3>
+<p><span class="l-ja">不足する範囲の前後にある RRS の点だけを使用します。</span></p>
+<div class="exw"><table class="ext"><tr><th><span class="l-ja">振動数 (Hz)</span></th><th>12.5</th><th>16</th><th>20</th><th>25</th></tr><tr><td>RRS (g)</td><td>3.46</td><td>2.15</td><td>1.66</td><td>1.93</td></tr></table></div>
+<h3 class="exh"><span class="l-ja">3. 2点間の RRS</span></h3>
+<p><span class="l-ja">19.8 Hz には RRS の点がないため、16 Hz と 20 Hz の間で補間する必要があります。<br>グラフの軸はどちらも対数軸です。<br>したがって、グラフ上の直線は次の式で表されます。</span></p>
+<div class="eqb"><div><i>n = ln(a<sub>2</sub> / a<sub>1</sub>) / ln(f<sub>2</sub> / f<sub>1</sub>)</i></div><div><i>RRS(f) = a<sub>1</sub> · (f / f<sub>1</sub>)<sup>n</sup></i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">f<sub>1</sub>, a<sub>1</sub></i> : <span class="l-ja">左側の点の振動数と加速度、16 Hz、2.15 g</span></div><div class="wv"><i class="ws">f<sub>2</sub>, a<sub>2</sub></i> : <span class="l-ja">右側の点の振動数と加速度、20 Hz、1.66 g</span></div><div class="wv"><i class="ws">n</i> : <span class="l-ja">両対数グラフ上の直線の傾き</span></div><div class="wv"><i class="ws">f</i> : <span class="l-ja">計算する振動数、19.8 Hz</span></div></div></div>
+<div class="eqb"><div><i>n = ln(1.66 / 2.15) / ln(20 / 16) = −0.2587 / 0.2231 = −1.159</i></div><div><i>RRS(19.8) = 2.15 × (19.8 / 16)<sup>−1.159</sup> = 1.68 g</i></div></div>
+<h3 class="exh"><span class="l-ja">4. 余裕比</span></h3>
+<p><span class="l-ja">19.8 Hz で読み取った FRS は 2.40 g です。</span></p>
+<div class="eqb"><div><i>Margin(19.8) = 1.68 / 2.40 = 0.70</i></div></div>
+<p><span class="l-ja">他の振動数も同じ方法で計算します。</span></p>
+<div class="exw"><table class="ext"><tr><th><span class="l-ja">振動数 (Hz)</span></th><th>RRS (g)</th><th>FRS (g)</th><th><span class="l-ja">余裕比</span></th><th><span class="l-ja">判定</span></th></tr><tr><td>12.5</td><td>3.46</td><td>2.99</td><td>1.16</td><td>O.K</td></tr><tr><td>14</td><td>2.78</td><td>2.97</td><td>0.94</td><td>N.G</td></tr><tr><td>16</td><td>2.15</td><td>1.50</td><td>1.43</td><td>O.K</td></tr><tr><td>18</td><td>1.88</td><td>2.40</td><td>0.78</td><td>N.G</td></tr><tr><td>19.8</td><td>1.68</td><td>2.40</td><td>0.70</td><td>N.G</td></tr><tr><td>20</td><td>1.66</td><td>2.40</td><td>0.69</td><td>N.G</td></tr><tr><td>22</td><td>1.77</td><td>2.40</td><td>0.74</td><td>N.G</td></tr><tr><td>24</td><td>1.88</td><td>2.30</td><td>0.82</td><td>N.G</td></tr><tr><td>25</td><td>1.93</td><td>1.81</td><td>1.07</td><td>O.K</td></tr></table></div>
+<p><span class="l-ja">表の最小値は 20 Hz の 0.69 です。<br>プログラムの結果は、19.8 Hz で 0.70 でした。<br>この差は、画像から曲線を読み取るときの誤差と同程度です。</span></p>
+<div class="figs"><figure><picture><source media="(max-width:700px)" srcset="images/ex2_rrs_m.svg" width="430" height="400"><img src="images/ex2_rrs.svg" alt="RRS and FRS from 10 to 33 Hz. The shaded ranges are where the RRS is lower than the FRS." loading="lazy" width="820" height="400"></picture><figcaption><span class="l-ja">10～33 Hz の RRS と FRS です。着色した範囲では、RRS が FRS を下回ります。</span></figcaption></figure></div>
+<h3 class="exh"><span class="l-ja">5. 結果の検討</span></h3>
+<p><span class="l-ja">RRS の点だけで余裕比を確認すると、16 Hz と 25 Hz は O.K で、20 Hz だけが N.G になります。<br>しかし、補間した値を見ると、14 Hz 付近と約 17.5～24 Hz の範囲でも RRS が不足しています。<br>したがって、入力した点だけでなく、振動数範囲全体で確認する必要があります。</span></p>
+<p><span class="l-ja">その中間の 15～17 Hz では FRS が下がるため、余裕比は 1 より大きくなります。<br>プログラムは余裕比が 1 を下回る最初と最後の振動数を示すため、13.9～24.0 Hz を一つの範囲として表示します。</span></p>
+<p><span class="l-ja">RRS はどの程度引き上げる必要があるでしょうか。<br>20 Hz では FRS が 2.40 g、RRS が 1.66 g なので、少なくとも 2.40 / 1.66 = 1.45 倍にする必要があります。<br>振動台でこのレベルを出せない場合は、14～24 Hz の範囲を別の試験または解析で検証する必要があります。</span></p>
+</section>
+<!-- [추가 설명 끝] -->
+</article></div>
 <!-- 본문 끝 -->
 </main>
 <footer class="foot"><span><span class="l-ja">© 2025 Lee Sunghyung</span> · <a class="pp" href="ja/Privacy.html"><span class="l-ja">プライバシーポリシー</span></a></span><a href="mailto:mguklee0505@naver.com">mguklee0505@naver.com</a></footer>

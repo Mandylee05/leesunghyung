@@ -87,8 +87,30 @@
 <section class="card sec" id="block-4"><small class="ey"><span class="l-ja">例題 2</span></small>
 <h2><span class="l-ja">床加速度スペクトルの例</span></h2>
 <p><span class="l-ja">この例では、原子力建屋の模擬床加速度時刻歴(N = 4000, dt = 0.005 s, Fs = 200 Hz, PGA 1.20 G)を解析します。この記録は 0.5-50 Hz に帯域制限され、減衰 3 % の 3 つの構造モードを通過させたものです。FFT Analyzer による周波数分解能は 0.05 Hz で、最小振幅 0.05 G を超える卓越ピークとして 3.20 Hz (0.123 G)、8.35 Hz (0.104 G)、14.20 Hz (0.099 G) が検出されます。</span></p><div class="figs">
-<figure><img src="images/fft_ex2_input.png" alt="" loading="lazy" width="2100" height="630"></figure>
-<figure><img src="images/fft_ex2_result.png" alt="" loading="lazy" width="1638" height="756"></figure></div></section></article></div>
+<figure><img src="images/fft_ex2_input.png" alt="Example 2 of the FFT: input" loading="lazy" width="2100" height="630"></figure>
+<figure><img src="images/fft_ex2_result.png" alt="Example 2 of the FFT: result" loading="lazy" width="1638" height="756"></figure></div></section>
+<!-- [추가 설명 시작] -->
+<section class="card sec" id="steps">
+<h2><span class="l-ja">例題 2：計算過程</span></h2>
+<p><span class="l-ja">データ点数と時間刻みから、この例題の結果の表をあらためて計算します。</span></p>
+<h3 class="exh"><span class="l-ja">1. サンプリング</span></h3>
+<div class="eqb"><div><i>T = N · dt = 4,000 × 0.005 = 20 s</i></div><div><i>F<sub>s</sub> = 1 / dt = 200 Hz ,  f<sub>Nyq</sub> = F<sub>s</sub> / 2 = 100 Hz</i></div><div><i>Δf = F<sub>s</sub> / N = 1 / T = 0.05 Hz</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">T</i> : <span class="l-ja">記録時間</span></div><div class="wv"><i class="ws">N</i> : <span class="l-ja">データ点数、4,000</span></div><div class="wv"><i class="ws">dt</i> : <span class="l-ja">時間刻み、0.005 s</span></div><div class="wv"><i class="ws">F<sub>s</sub></i> : <span class="l-ja">サンプリング周波数</span></div><div class="wv"><i class="ws">f<sub>Nyq</sub></i> : <span class="l-ja">ナイキスト周波数、解析できる最高周波数</span></div><div class="wv"><i class="ws">Δf</i> : <span class="l-ja">周波数分解能</span></div></div></div>
+<p><span class="l-ja">ナイキスト周波数は 100 Hz なので、対象とする 0.5～50 Hz の範囲を解析できます。</span></p>
+<h3 class="exh"><span class="l-ja">2. 各ピークの周波数番号</span></h3>
+<div class="eqb"><div><i>k = f / Δf ,  |X[k]| = P<sub>1</sub> · N / 2 ,  period = 1 / f</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">k</i> : <span class="l-ja">FFT 結果における周波数番号</span></div><div class="wv"><i class="ws">f</i> : <span class="l-ja">ピークの周波数</span></div><div class="wv"><i class="ws">|X[k]|</i> : <span class="l-ja">FFT 結果の大きさ</span></div><div class="wv"><i class="ws">P<sub>1</sub></i> : <span class="l-ja">片側振幅</span></div></div></div>
+<div class="exw"><table class="ext"><tr><th>Peak</th><th>f (Hz)</th><th>k</th><th>|X[k]|</th><th>P<sub>1</sub> (G)</th><th><span class="l-ja">周期 (s)</span></th></tr><tr><td>1</td><td>3.20</td><td>64</td><td>245.8</td><td>0.1229</td><td>0.3125</td></tr><tr><td>2</td><td>8.35</td><td>167</td><td>208.6</td><td>0.1043</td><td>0.1198</td></tr><tr><td>3</td><td>14.20</td><td>284</td><td>198.8</td><td>0.0994</td><td>0.0704</td></tr></table></div>
+<p><span class="l-ja">たとえば、3.20 Hz は 64 番目の周波数です（3.20 / 0.05 = 64）。<br>FFT 結果の大きさ 245.8 を N = 4,000 で割って 2 倍すると、振幅は 0.1229 G になります。</span></p>
+<h3 class="exh"><span class="l-ja">3. 記録時間とピーク</span></h3>
+<p><span class="l-ja">同じ振動をより短い時間で記録するとどうなるでしょうか。<br>例として、8.35 Hz、0.104 G の正弦波を 5 s、10 s、20 s 記録した場合を計算します。<br>FFT の結果は Δf の整数倍の周波数でしか得られないため、ピークは最も近い周波数に現れます。</span></p>
+<div class="eqb"><div><i>δ = | f / Δf − k | ,  P<sub>1</sub> = A · sin(πδ) / (πδ)</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">δ</i> : <span class="l-ja">信号の周波数と、最も近い周波数番号との差</span></div><div class="wv"><i class="ws">A</i> : <span class="l-ja">正弦波の実際の振幅、0.104 G</span></div></div></div>
+<div class="exw"><table class="ext"><tr><th><span class="l-ja">記録時間</span></th><th>Δf (Hz)</th><th>f / Δf</th><th>δ</th><th><span class="l-ja">ピークの位置 (Hz)</span></th><th><span class="l-ja">振幅 (G)</span></th></tr><tr><td>5 s</td><td>0.20</td><td>41.75</td><td>0.25</td><td>8.40</td><td>0.094</td></tr><tr><td>10 s</td><td>0.10</td><td>83.5</td><td>0.50</td><td>8.30, 8.40</td><td>0.066</td></tr><tr><td>20 s</td><td>0.05</td><td>167</td><td>0</td><td>8.35</td><td>0.104</td></tr></table></div>
+<div class="figs"><figure><picture><source media="(max-width:700px)" srcset="images/ex2_fft_m.svg" width="430" height="560"><img src="images/ex2_fft.svg" alt="Amplitude spectrum of the same 8.35 Hz sine with three record lengths. The dashed line is the actual amplitude." loading="lazy" width="820" height="330"></picture><figcaption><span class="l-ja">同じ 8.35 Hz の正弦波を3通りの記録時間で記録したときの振幅スペクトルです。破線は実際の振幅です。</span></figcaption></figure></div>
+<h3 class="exh"><span class="l-ja">4. 結果の検討</span></h3>
+<p><span class="l-ja">記録時間が 10 s の場合、振幅は 0.066 G となり、実際の 0.104 G より 36 % 小さくなります。<br>最小振幅の 0.05 G を上回るため、このピークは検出されますが、0.078 G のピークであれば 0.050 G となり、検出されません。<br>したがって、最小振幅に近いピークがある場合は、まず記録時間と Δf を確認します。</span></p>
+<p><span class="l-ja">3つのピークの合計は 0.327 G で、PGA の 1.20 G よりはるかに小さい値です。<br>床の加速度は、3つの正弦波だけでできているわけではありません。<br>残りの振動は、ピーク周辺の多くの周波数に分散しています。<br>したがって、振幅スペクトルは卓越周波数を調べるために使い、機器の検証に用いる大きさは応答スペクトルから求めます。</span></p>
+</section>
+<!-- [추가 설명 끝] -->
+</article></div>
 <!-- 본문 끝 -->
 </main>
 <footer class="foot"><span><span class="l-ja">© 2025 Lee Sunghyung</span> · <a class="pp" href="ja/Privacy.html"><span class="l-ja">プライバシーポリシー</span></a></span><a href="mailto:mguklee0505@naver.com">mguklee0505@naver.com</a></footer>

@@ -86,9 +86,36 @@
 <p><span class="l-zt">計算書中的表格格式一致時，較容易審查。<br>程式依固定順序建立頻率、各方向 Ratio 與有效質量欄，以粗體顯示主控模態，並讓數值保持相同位數。<br>分析結果變更時，可立即重新產生相同格式的表格。</span></p></section>
 <section class="card sec" id="block-4"><small class="ey"><span class="l-zt">範例 2</span></small>
 <h2><span class="l-zt">重負載範例</span></h2>
-<p><span class="l-zt">本範例在同一個鋼製機櫃頂部加裝 220 kg 的繼電器架（總重 632 kg），並以 5 欄與「第 10 個 + 主要模態」選項貼上新的參與因子文字。前兩個模態由 17.77 及 22.49 Hz 降至 10.57 及 12.59 Hz，更接近水平 RRS 的峰值（3 % 阻尼，0.5 至 50 Hz），垂直方向的主控模態 13 則由 219.6 Hz 降至 152.7 Hz。表格列出模態 1 至 10、模態 13 與模態 20 以及合計列，主控質量 474.4 kg（X）、464.3 kg（Y）與 360.7 kg（Z）以粗體顯示。</span></p><div class="figs">
-<figure><img src="images/m_ex2_input.png" alt="" loading="lazy" width="1764" height="604"></figure>
-<figure><img src="images/m_ex2_result.png" alt="" loading="lazy" width="1675" height="655"></figure></div></section></article></div>
+<p><span class="l-zt">本範例在同一個鋼製機櫃頂部加裝 240 kg 的繼電器架（總重 652 kg），並以 5 欄與「第 10 個 + 主要模態」選項貼上新的參與因子文字。前兩個模態由 17.77 及 22.49 Hz 降至 10.57 及 12.59 Hz，更接近水平 RRS 的峰值（3 % 阻尼，0.5 至 50 Hz），垂直方向的主控模態 13 則由 219.6 Hz 降至 152.7 Hz。表格列出模態 1 至 10、模態 13 與模態 20 以及合計列，主控質量 474.4 kg（X）、464.3 kg（Y）與 360.7 kg（Z）以粗體顯示。</span></p><div class="figs">
+<figure><img src="images/m_ex2_input.png" alt="Example 2 of the modal result: input" loading="lazy" width="1764" height="604"></figure>
+<figure><img src="images/m_ex2_result.png" alt="Example 2 of the modal result: result" loading="lazy" width="1675" height="655"></figure></div></section>
+<!-- [추가 설명 시작] -->
+<section class="card sec" id="steps">
+<h2><span class="l-zt">範例 2 逐步計算</span></h2>
+<p><span class="l-zt">由 ANSYS 輸出重新計算表中的數值，並檢查 20 個模態是否足夠。</span></p>
+<h3 class="exh"><span class="l-zt">1. 輸出中的一列</span></h3>
+<p><span class="l-zt">X 方向的第一列如下。</span></p>
+<div class="exw"><table class="ext"><tr><th><span class="l-zt">欄名</span></th><th><span class="l-zt">數值</span></th><th><span class="l-zt">意義</span></th></tr><tr><td>MODE</td><td>1</td><td><span class="l-zt">模態編號</span></td></tr><tr><td>FREQUENCY</td><td>10.5689</td><td><span class="l-zt">自然頻率 (Hz)</span></td></tr><tr><td>PARTIC.FACTOR</td><td>21.78095</td><td>Participation Factor</td></tr><tr><td>RATIO</td><td>1.000000</td><td><span class="l-zt">與最大參與因子的比值</span></td></tr><tr><td>EFFECTIVE MASS</td><td>474.4097</td><td><span class="l-zt">有效質量 (kg)</span></td></tr><tr><td>CUMULATIVE MASS FRACTION</td><td>0.751168</td><td><span class="l-zt">有效質量的累積比例</span></td></tr></table></div>
+<div class="eqb"><div><i>M<sub>eff,i</sub> = Γ<sub>i</sub>²  →  21.78095² = 474.41 kg</i></div><div><i>RATIO<sub>i</sub> = |Γ<sub>i</sub>| / |Γ|<sub>max</sub>  →  Mode 5: 7.48532 / 21.78095 = 0.344</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">Γ<sub>i</sub></i> : <span class="l-zt">第 i 個模態的參與因子。ANSYS 將振態對質量矩陣正規化，因此其平方就是有效質量。</span></div><div class="wv"><i class="ws">M<sub>eff,i</sub></i> : <span class="l-zt">第 i 個模態的有效質量（Effective Mass）</span></div><div class="wv"><i class="ws">|Γ|<sub>max</sub></i> : <span class="l-zt">該方向最大的參與因子</span></div></div></div>
+<p><span class="l-zt">RATIO 不是質量的比值。<br>它是參與因子的比值，因此在每個方向，主控模態的 RATIO 都是 1.0。</span></p>
+<h3 class="exh"><span class="l-zt">2. 占總質量的比例</span></h3>
+<p><span class="l-zt">模型的總質量為 412.4 + 240 = 652.4 kg。<br>CUMULATIVE MASS FRACTION 是相對於所擷取 20 個模態總和（X: 631.6 kg）的比例，而不是相對於總質量的比例。</span></p>
+<div class="eqb"><div><i>474.41 / 631.563 = 0.751</i></div><div><i>474.41 / 652.4 = 0.727</i></div></div>
+<div class="exw"><table class="ext"><tr><th><span class="l-zt">方向</span></th><th><span class="l-zt">主控模態</span></th><th><span class="l-zt">20 個模態的總和 (kg)</span></th><th><span class="l-zt">/ 652.4 kg</span></th><th><span class="l-zt">遺漏質量 (kg)</span></th></tr><tr><td>X</td><td><span class="l-zt">模態 1，10.57 Hz</span></td><td>631.6</td><td>96.8 %</td><td>20.8</td></tr><tr><td>Y</td><td><span class="l-zt">模態 2，12.59 Hz</span></td><td>631.4</td><td>96.8 %</td><td>21.0</td></tr><tr><td>Z</td><td><span class="l-zt">模態 13，152.7 Hz</span></td><td>577.9</td><td>88.6 %</td><td>74.5</td></tr></table></div>
+<div class="figs"><figure><picture><source media="(max-width:700px)" srcset="images/ex2_modal_m.svg" width="430" height="380"><img src="images/ex2_modal.svg" alt="Cumulative effective mass. The Z direction stays near 0 until mode 9." loading="lazy" width="820" height="380"></picture><figcaption><span class="l-zt">累積有效質量。Z 方向到模態 9 為止都接近 0。</span></figcaption></figure></div>
+<h3 class="exh"><span class="l-zt">3. X 方向的主控模態與地震力</span></h3>
+<p><span class="l-zt">10.57 Hz 的譜加速度為 4.29 g（SSE，阻尼 3 %）。</span></p>
+<div class="eqb"><div><i>V<sub>1</sub> = 474.4 × 4.29 × 9.81 = 19,965 N</i></div><div><i>V<sub>miss</sub> = 20.8 × 0.86 × 9.81 = 175 N</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">V<sub>1</sub></i> : <span class="l-zt">模態 1 的基底剪力</span></div><div class="wv"><i class="ws">V<sub>miss</sub></i> : <span class="l-zt">遺漏質量產生的力。遺漏質量會隨地板一起運動，因此採用 ZPA 0.86 g。</span></div></div></div>
+<p><span class="l-zt">在 X 方向，反應由一個模態決定，遺漏質量很小。</span></p>
+<h3 class="exh"><span class="l-zt">4. Z 方向的地震力</span></h3>
+<p><span class="l-zt">在 Z 方向，有效質量從模態 10（116 Hz）才開始出現，此頻率高於 50 Hz。<br>也就是說，這些模態都是剛性的，會隨地板一起運動。<br>它們的反應同時發生，因此不用 SRSS，而是直接相加。</span></p>
+<div class="eqb"><div><i>V<sub>Z</sub> = 652.4 × 0.56 × 9.81 = 3,584 N</i></div><div><i>SRSS → 2,123 N</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">V<sub>Z</sub></i> : <span class="l-zt">全部質量的垂直地震力</span></div><div class="wv"><i class="ws">0.56 g</i> : <span class="l-zt">本範例的垂直 ZPA (SSE)</span></div><div class="wv"><i class="ws">SRSS</i> : <span class="l-zt">以 SRSS 組合 20 個模態並忽略遺漏質量時的結果</span></div></div></div>
+<p><span class="l-zt">若只以 SRSS 組合各模態，垂直方向的力會比實際值小 41 %。<br>因此，剛性模態與遺漏質量要像 Gupta 法與 RG 1.92 那樣，以 ZPA 另外考慮。</span></p>
+<h3 class="exh"><span class="l-zt">5. 結果檢討</span></h3>
+<p><span class="l-zt">雖然擷取的是同樣的 20 個模態，X 方向的總和為 96.8 %，Z 方向卻只有 88.6 %。<br>因此，必須逐一檢查各方向的比例。<br>若低於 90 %，就要擷取更多模態，或加入遺漏質量。</span></p>
+</section>
+<!-- [추가 설명 끝] -->
+</article></div>
 <!-- 본문 끝 -->
 </main>
 <footer class="foot"><span><span class="l-zt">© 2025 Lee Sunghyung</span> · <a class="pp" href="zh-tw/Privacy.html"><span class="l-zt">隱私權政策</span></a></span><a href="mailto:mguklee0505@naver.com">mguklee0505@naver.com</a></footer>

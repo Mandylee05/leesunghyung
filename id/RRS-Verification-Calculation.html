@@ -87,8 +87,35 @@
 <section class="card sec" id="block-4"><small class="ey"><span class="l-id">CONTOH 2</span></small>
 <h2><span class="l-id">Contoh Uji Ulang Rak Instrumen</span></h2>
 <p><span class="l-id">Contoh ini memeriksa spektrum uji vertikal dari uji ulang rak instrumen yang terkait keselamatan terhadap spektrum respons lantai (SSE, redaman 3 %, arah V-S, 0.5 sampai 50 Hz). Shake table membatasi input vertikal di atas 14 Hz, dan 19 titik RRS ditempelkan dari Excel. Program membaca label Direction sebagai V-S, menemukan area plot (x 102 sampai 837 px, y 112 sampai 568 px), dan menggambar garis RRS. Garis merah turun di bawah FRS antara 13.9 dan 24.0 Hz dengan margin minimum 0.70 pada 19.8 Hz, sehingga RRS tidak menyelubungi FRS dan rentang ini harus diuji ulang atau dijustifikasi.</span></p><div class="figs">
-<figure><img src="images/r_ex2_input.png" alt="" loading="lazy" width="1449" height="642"></figure>
-<figure><img src="images/r_ex2_result.png" alt="" loading="lazy" width="1512" height="693"></figure></div></section></article></div>
+<figure><img src="images/r_ex2_input.png" alt="Example 2 of the RRS verification: input" loading="lazy" width="1449" height="642"></figure>
+<figure><img src="images/r_ex2_result.png" alt="Example 2 of the RRS verification: result" loading="lazy" width="1512" height="693"></figure></div></section>
+<!-- [추가 설명 시작] -->
+<section class="card sec" id="steps">
+<h2><span class="l-id">Contoh 2, Langkah demi Langkah</span></h2>
+<p><span class="l-id">Margin minimum 0.70 dihitung di sini dengan nilai-nilai dari contoh ini.<br>FRS diberikan dalam bentuk grafik, sehingga nilai FRS di bawah ini dibaca dari kurva dan dibulatkan ke dua angka di belakang koma.</span></p>
+<h3 class="exh"><span class="l-id">1. Istilah</span></h3>
+<div class="eqb"><div><i>Margin(f) = RRS(f) / FRS(f)</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">FRS</i> : <span class="l-id">spektrum respons lantai, tingkat getaran yang terjadi di lantai tempat peralatan dipasang</span></div><div class="wv"><i class="ws">RRS</i> : <span class="l-id">spektrum respons yang disyaratkan, tingkat getaran yang disyaratkan untuk uji</span></div><div class="wv"><i class="ws">Margin</i> : <span class="l-id">rasio keduanya. Jika lebih kecil dari 1, RRS lebih rendah daripada FRS.</span></div></div></div>
+<h3 class="exh"><span class="l-id">2. Data yang diketahui</span></h3>
+<p><span class="l-id">Titik RRS yang digunakan hanya titik di sekitar rentang yang tidak mencukupi.</span></p>
+<div class="exw"><table class="ext"><tr><th><span class="l-id">Frekuensi (Hz)</span></th><th>12.5</th><th>16</th><th>20</th><th>25</th></tr><tr><td>RRS (g)</td><td>3.46</td><td>2.15</td><td>1.66</td><td>1.93</td></tr></table></div>
+<h3 class="exh"><span class="l-id">3. RRS di antara dua titik</span></h3>
+<p><span class="l-id">Tidak ada titik RRS pada 19.8 Hz, sehingga nilainya harus diinterpolasi antara 16 Hz dan 20 Hz.<br>Kedua sumbu grafik berskala logaritmik.<br>Oleh karena itu, garis lurus pada grafik dinyatakan dengan persamaan berikut.</span></p>
+<div class="eqb"><div><i>n = ln(a<sub>2</sub> / a<sub>1</sub>) / ln(f<sub>2</sub> / f<sub>1</sub>)</i></div><div><i>RRS(f) = a<sub>1</sub> · (f / f<sub>1</sub>)<sup>n</sup></i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">f<sub>1</sub>, a<sub>1</sub></i> : <span class="l-id">frekuensi dan percepatan titik kiri, 16 Hz dan 2.15 g</span></div><div class="wv"><i class="ws">f<sub>2</sub>, a<sub>2</sub></i> : <span class="l-id">frekuensi dan percepatan titik kanan, 20 Hz dan 1.66 g</span></div><div class="wv"><i class="ws">n</i> : <span class="l-id">kemiringan garis pada grafik log-log</span></div><div class="wv"><i class="ws">f</i> : <span class="l-id">frekuensi yang akan dihitung, 19.8 Hz</span></div></div></div>
+<div class="eqb"><div><i>n = ln(1.66 / 2.15) / ln(20 / 16) = −0.2587 / 0.2231 = −1.159</i></div><div><i>RRS(19.8) = 2.15 × (19.8 / 16)<sup>−1.159</sup> = 1.68 g</i></div></div>
+<h3 class="exh"><span class="l-id">4. Margin</span></h3>
+<p><span class="l-id">FRS yang dibaca pada 19.8 Hz adalah 2.40 g.</span></p>
+<div class="eqb"><div><i>Margin(19.8) = 1.68 / 2.40 = 0.70</i></div></div>
+<p><span class="l-id">Frekuensi lainnya dihitung dengan cara yang sama.</span></p>
+<div class="exw"><table class="ext"><tr><th><span class="l-id">Frekuensi (Hz)</span></th><th>RRS (g)</th><th>FRS (g)</th><th><span class="l-id">Margin</span></th><th><span class="l-id">Kriteria penerimaan</span></th></tr><tr><td>12.5</td><td>3.46</td><td>2.99</td><td>1.16</td><td>O.K</td></tr><tr><td>14</td><td>2.78</td><td>2.97</td><td>0.94</td><td>N.G</td></tr><tr><td>16</td><td>2.15</td><td>1.50</td><td>1.43</td><td>O.K</td></tr><tr><td>18</td><td>1.88</td><td>2.40</td><td>0.78</td><td>N.G</td></tr><tr><td>19.8</td><td>1.68</td><td>2.40</td><td>0.70</td><td>N.G</td></tr><tr><td>20</td><td>1.66</td><td>2.40</td><td>0.69</td><td>N.G</td></tr><tr><td>22</td><td>1.77</td><td>2.40</td><td>0.74</td><td>N.G</td></tr><tr><td>24</td><td>1.88</td><td>2.30</td><td>0.82</td><td>N.G</td></tr><tr><td>25</td><td>1.93</td><td>1.81</td><td>1.07</td><td>O.K</td></tr></table></div>
+<p><span class="l-id">Nilai terkecil dalam tabel adalah 0.69 pada 20 Hz.<br>Program memberikan 0.70 pada 19.8 Hz.<br>Selisihnya kira-kira sebesar kesalahan pembacaan kurva dari gambar.</span></p>
+<div class="figs"><figure><picture><source media="(max-width:700px)" srcset="images/ex2_rrs_m.svg" width="430" height="400"><img src="images/ex2_rrs.svg" alt="RRS and FRS from 10 to 33 Hz. The shaded ranges are where the RRS is lower than the FRS." loading="lazy" width="820" height="400"></picture><figcaption><span class="l-id">RRS dan FRS dari 10 sampai 33 Hz. Bagian yang diarsir adalah rentang tempat RRS lebih rendah daripada FRS.</span></figcaption></figure></div>
+<h3 class="exh"><span class="l-id">5. Tinjauan hasil</span></h3>
+<p><span class="l-id">Jika margin hanya diperiksa pada titik RRS, 16 Hz dan 25 Hz dinilai O.K dan hanya 20 Hz yang N.G.<br>Namun, nilai interpolasi menunjukkan bahwa RRS juga kurang di sekitar 14 Hz dan dari sekitar 17.5 sampai 24 Hz.<br>Oleh karena itu, pemeriksaan harus dilakukan pada seluruh rentang frekuensi, tidak hanya pada titik yang dimasukkan.</span></p>
+<p><span class="l-id">Di bagian tengah, pada 15 sampai 17 Hz, FRS turun dan margin lebih besar dari 1.<br>Program melaporkan 13.9 sampai 24.0 Hz sebagai satu rentang karena yang ditampilkan adalah frekuensi pertama dan terakhir dengan margin di bawah 1.</span></p>
+<p><span class="l-id">Seberapa besar RRS harus dinaikkan?<br>Pada 20 Hz, FRS adalah 2.40 g dan RRS adalah 1.66 g, sehingga diperlukan sekurang-kurangnya 2.40 / 1.66 = 1.45 kali.<br>Jika shake table tidak dapat mencapai tingkat ini, rentang 14 sampai 24 Hz harus dicakup dengan uji lain atau dengan analisis.</span></p>
+</section>
+<!-- [추가 설명 끝] -->
+</article></div>
 <!-- 본문 끝 -->
 </main>
 <footer class="foot"><span><span class="l-id">© 2025 Lee Sunghyung</span> · <a class="pp" href="id/Privacy.html"><span class="l-id">Kebijakan Privasi</span></a></span><a href="mailto:mguklee0505@naver.com">mguklee0505@naver.com</a></footer>

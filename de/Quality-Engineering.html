@@ -34,7 +34,7 @@
 <link rel="stylesheet" href="home/page.css?v=e2d16a4c">
 <link rel="stylesheet" href="home/theme.css?v=4a5c96fa">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@800;900&display=swap">
-<link rel="stylesheet" href="home/qe.css?v=a6c1584c">
+<link rel="stylesheet" href="home/qe.css?v=46231498">
 </head>
 <body class="pg">
 <header class="card top">
@@ -81,6 +81,37 @@
 <div class="qi" id="L12"><h2><button type="button" aria-expanded="false" aria-controls="B12"><b>12.</b><span><span class="l-de">Tausend Würfe im Computer</span></span></button></h2><div class="qb" id="B12" hidden></div></div>
 <div class="qi" id="L13"><h2><button type="button" aria-expanded="false" aria-controls="B13"><b>13.</b><span><span class="l-de">Einfache Worterklärungen und häufige Fragen</span></span></button></h2><div class="qb" id="B13" hidden></div></div>
 </div>
+<!-- [추가 설명 시작] -->
+<section class="card sec qtx" id="summary">
+<h2><span class="l-de">Zusammenfassung der 13 Geschichten</span></h2>
+<h3>1. <span class="l-de">Verlustfunktion</span></h3>
+<p><span class="l-de">Das Zielgewicht einer Fischwaffel beträgt 100 g.<br>Bei 95 g ist der Kunde im Nachteil, bei 105 g der Laden, weil mehr Füllung verbraucht wird.<br>Der Verlust ist proportional zum Quadrat der Abweichung vom Ziel.<br>Beträgt der Verlust bei 1 g Abweichung 1, so beträgt er bei 5 g Abweichung 5 × 5 = 25.<br>Es genügt daher nicht, innerhalb des zulässigen Bereichs zu liegen.<br>Je näher am Ziel, desto kleiner der Verlust.</span></p>
+<h3>2. <span class="l-de">Wechselwirkung</span></h3>
+<p><span class="l-de">Bei schwacher Hitze sind 4 Minuten besser als 2 Minuten.<br>Bei starker Hitze sind 2 Minuten besser, und nach 4 Minuten ist die Waffel verbrannt.<br>Die Wirkung der Backzeit hängt also von der Hitze ab.<br>Dies nennt man Wechselwirkung.<br>Ändert man immer nur eine Bedingung, lässt sie sich nicht erkennen.<br>Es müssen alle vier Kombinationen von Hitze und Zeit verglichen werden.</span></p>
+<h3>3. <span class="l-de">Streuung</span></h3>
+<p><span class="l-de">Drei Waffeln des einen Ladens wiegen 98, 100 und 102 g, drei des anderen 90, 100 und 110 g.<br>Der Mittelwert beträgt bei beiden 100 g, die Standardabweichungen betragen jedoch 2 g und 10 g.<br>Ein Kunde bekommt eine einzelne Waffel, nicht den Mittelwert.<br>Daher muss neben dem Mittelwert auch die Streuung geprüft werden.</span></p>
+<h3>4. <span class="l-de">Varianzanalyse</span></h3>
+<p><span class="l-de">Mit dem ursprünglichen Teig wogen die Waffeln 99, 100 und 101 g, mit dem neuen Teig 103, 104 und 105 g.<br>Innerhalb desselben Teigs unterscheiden sich die Gewichte um etwa 1 g, die Mittelwerte der beiden Teige um 4 g.<br>Die Varianz zwischen den Teigen beträgt 24 und die Varianz innerhalb eines Teigs 1, das Verhältnis F ist also 24.<br>Dieser Wert ist größer als 7.71, der Grenzwert bei einem Signifikanzniveau von 5 %.<br>Daher wird der Unterschied auf den Teig zurückgeführt und nicht auf den Zufall.</span></p>
+<h3>5. <span class="l-de">Signal-Rausch-Verhältnis (SN-Verhältnis)</span></h3>
+<p><span class="l-de">Dieselbe Stimme ist an einem ruhigen Ort gut zu hören, an einem lauten Ort dagegen nicht.<br>Entscheidend ist nicht, wie laut die Stimme ist, sondern um welchen Faktor sie lauter ist als der Lärm.<br>Dies ist das SN-Verhältnis.<br>Im Quality Engineering wird das Verhältnis der quadrierten Werte in dB angegeben. Ein Verhältnis von 10 entspricht 10 dB, ein Verhältnis von 100 entspricht 20 dB.<br>Je größer das SN-Verhältnis, desto weniger wird das Ergebnis von Störungen beeinflusst.</span></p>
+<h3>6. <span class="l-de">Orthogonales Feld</span></h3>
+<p><span class="l-de">Haben drei Bedingungen (Hitze, Zeit, Teig) je zwei Stufen, gibt es 2 × 2 × 2 = 8 Kombinationen.<br>Mit einem orthogonalen Feld werden davon nur 4 getestet.<br>Jede Stufe kommt gleich oft vor, daher lässt sich die Wirkung jeder Bedingung fair vergleichen.<br>Je mehr Bedingungen es gibt, desto größer ist der Unterschied.<br>Bei 7 Bedingungen mit zwei Stufen verringern sich 128 Kombinationen auf 8 Versuche.<br>Eine starke Wechselwirkung vermischt sich jedoch mit der Wirkung einer anderen Bedingung, daher muss das beste Ergebnis durch einen weiteren Versuch bestätigt werden.</span></p>
+<h3>7. <span class="l-de">Parameterdesign</span></h3>
+<p><span class="l-de">Die Waffeln wiegen an einem kalten Tag 110 g und an einem heißen Tag 90 g, weil unterschiedlich viel Wasser verdampft.<br>Das Wetter lässt sich nicht ändern, aber man kann entscheiden, ob ein Deckel verwendet wird.<br>Mit geschlossenem Deckel betrug der Unterschied nur noch 10 g statt 20 g.<br>Auf diese Weise verringert das Parameterdesign die Wirkung der Störung, ohne die Störung selbst zu beseitigen.</span></p>
+<h3>8. <span class="l-de">Dynamische Charakteristik</span></h3>
+<p><span class="l-de">Drückt man den Griff um 1, 2 und 3 Rasten, gibt eine gute Teigkanne 20, 40 und 60 g ab.<br>Die Ausgabe ist dann proportional zur Eingabe, und die Steigung beträgt 20 g je Raste.<br>Eine Kanne, die bei 1 Raste mehr als 20 g und bei 2 Rasten weniger als 40 g abgibt, arbeitet nicht proportional; die Menge lässt sich damit nicht einstellen.<br>Geräte mit einer Eingangsgröße werden daher über den gesamten Eingangsbereich bewertet, nicht nur an einem Punkt.</span></p>
+<h3>9. <span class="l-de">Akkumulationsanalyse</span></h3>
+<p><span class="l-de">Je zehn Waffeln der beiden Läden wurden in drei Klassen eingeteilt: gut gebacken, leicht verbrannt und stark verbrannt.<br>Der eine Laden hat 8, 1 und 1, der andere 4, 5 und 1.<br>Zählt man nur die stark verbrannten Waffeln, ergibt sich bei beiden 1, also kein Unterschied.<br>Addiert man die Anzahlen der Reihe nach, ergeben sich 8, 9, 10 und 4, 9, 10, und der Unterschied zeigt sich in der ersten Klasse.<br>Die Akkumulationsanalyse wird verwendet, wenn das Ergebnis eine Klasse und kein Messwert ist.</span></p>
+<h3>10. <span class="l-de">Dummy-Level-Technik</span></h3>
+<p><span class="l-de">Die Tabelle hat für jede Bedingung drei Plätze, es gibt aber nur zwei Füllungen: rote Bohnen und Vanillecreme.<br>Bleibt ein Platz leer, können einige Versuche nicht durchgeführt werden, und auch der Vergleich der anderen Bedingungen ist nicht mehr fair.<br>Daher wird eine der beiden Füllungen, rote Bohnen, noch einmal in den leeren Platz eingetragen.<br>Rote Bohnen werden dann doppelt so oft getestet, daher werden die Ergebnisse anhand des Mittelwerts verglichen, nicht anhand der Summe.</span></p>
+<h3>11. <span class="l-de">Regressionsgleichung</span></h3>
+<p><span class="l-de">An fünf Tagen wurden 22 Waffeln bei 2 °C, 15 bei 4 °C, 13 bei 6 °C, 11 bei 8 °C und 4 bei 10 °C verkauft.<br>Die Gerade, die am besten zu diesen fünf Punkten passt, lautet: verkaufte Anzahl = 25 − 2 × Temperatur.<br>Bei 3 °C sind 25 − 2 × 3 = 19 verkaufte Waffeln zu erwarten.<br>Diese Gleichung gilt nur innerhalb des gemessenen Bereichs.<br>Bei 13 °C zum Beispiel ist das Ergebnis negativ, die Gleichung ist dort also nicht verwendbar.</span></p>
+<h3>12. <span class="l-de">Simulation</span></h3>
+<p><span class="l-de">Eine Tüte wird in einen Korb geworfen, und der Winkel der Hand schwankt bei jedem Wurf um bis zu 3°.<br>Die Wurfweite ist proportional zu sin(2 × Winkel).<br>Bei einem Winkel von 20° ändert ein Fehler von 3° die Weite um etwa 12 bis 13 %.<br>Bei einem Winkel von 45° ändert derselbe Fehler sie nur um 0.5 %.<br>Im Computer lässt sich der Wurf 1,000-mal wiederholen, ohne Waffeln zu verschwenden, und es lässt sich eine Bedingung finden, die unempfindlich gegen diesen Fehler ist.</span></p>
+<h3>13. <span class="l-de">Quality Engineering</span></h3>
+<p><span class="l-de">Die obigen Geschichten bilden einen zusammenhängenden Ablauf.<br>Zuerst wird der Verlust durch das Verfehlen des Ziels berechnet (1, 3).<br>Danach werden die Bedingungen mit wenigen Versuchen getestet (2, 4, 6, 10).<br>Anschließend wird mit dem SN-Verhältnis die Bedingung ausgewählt, die am wenigsten von Störungen beeinflusst wird (5, 7, 8), und durch einen weiteren Versuch bestätigt.<br>Auch bei Erdbebenprüfungen schwanken die Ergebnisse mit dem Anziehdrehmoment der Schrauben und dem Zustand der Komponente, daher lässt sich dieselbe Denkweise anwenden.</span></p>
+</section>
+<!-- [추가 설명 끝] -->
 <p class="qthanks"><span class="l-de">Theorie und Beispiele auf dieser Seite stützen sich auf den <a href="http://q-engineering.pe.kr/" target="_blank" rel="noopener">Quality-Engineering-Kurs</a> (auf Koreanisch).<br>Herzlichen Dank an den Autor, der diesen guten Kurs veröffentlicht hat.</span></p>
 </article>
 <!-- 본문 끝 -->

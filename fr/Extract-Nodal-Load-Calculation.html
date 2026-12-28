@@ -87,8 +87,35 @@
 <section class="card sec" id="block-4"><small class="ey"><span class="l-fr">EXEMPLE 2</span></small>
 <h2><span class="l-fr">Exemple de charges d'ancrage</span></h2>
 <p><span class="l-fr">Cet exemple lit les trois listes de réactions SSE (spectres X, Y et Z, amortissement de 3 %) de l'armoire synthétique en acier de 412 kg avec le mode All ; chacun des quatre nœuds d'ancrage reçoit ainsi FX, FY et FZ dans trois feuilles. Les directions sont ensuite combinées par SRSS pour chaque nœud : le nœud 64 gouverne le cisaillement avec 5 443 N et le nœud 43 gouverne la traction avec 11 915 N, soit la part sismique à laquelle s'ajoutent le poids propre et l'effet de levier des boulons pour la vérification des ancrages.</span></p><div class="figs">
-<figure><img src="images/e_ex2_input.png" alt="" loading="lazy" width="1474" height="667"></figure>
-<figure><img src="images/e_ex2_result.png" alt="" loading="lazy" width="1575" height="642"></figure></div></section></article></div>
+<figure><img src="images/e_ex2_input.png" alt="Example 2 of the nodal load: input" loading="lazy" width="1474" height="667"></figure>
+<figure><img src="images/e_ex2_result.png" alt="Example 2 of the nodal load: result" loading="lazy" width="1575" height="642"></figure></div></section>
+<!-- [추가 설명 시작] -->
+<section class="card sec" id="steps">
+<h2><span class="l-fr">Exemple 2, pas à pas</span></h2>
+<p><span class="l-fr">Les charges des deux ancrages qui gouvernent le résultat, aux nœuds 64 et 43, sont calculées à partir des trois fichiers de sortie.</span></p>
+<h3 class="exh"><span class="l-fr">1. Réactions dans les trois fichiers</span></h3>
+<p><span class="l-fr">Chaque fichier contient les réactions dues au séisme dans une direction.</span></p>
+<div class="exw"><table class="ext"><tr><th>Node</th><th><span class="l-fr">Réaction (N)</span></th><th><span class="l-fr">Séisme X</span></th><th><span class="l-fr">Séisme Y</span></th><th><span class="l-fr">Séisme Z</span></th><th>SRSS</th></tr><tr><td>64</td><td>FX</td><td>5,429.1</td><td>297.8</td><td>56.6</td><td>5,438</td></tr><tr><td>64</td><td>FY</td><td>32.8</td><td>243.3</td><td>11.2</td><td>246</td></tr><tr><td>64</td><td>FZ</td><td>10,732.0</td><td>4,501.8</td><td>343.4</td><td>11,643</td></tr><tr><td>43</td><td>FX</td><td>583.2</td><td>38.0</td><td>5.6</td><td>584</td></tr><tr><td>43</td><td>FY</td><td>26.9</td><td>212.1</td><td>6.6</td><td>214</td></tr><tr><td>43</td><td>FZ</td><td>11,212.0</td><td>4,026.1</td><td>216.3</td><td>11,915</td></tr></table></div>
+<h3 class="exh"><span class="l-fr">2. Combinaison des directions</span></h3>
+<p><span class="l-fr">Les réponses maximales dans les trois directions ne se produisent pas au même instant ; elles sont donc combinées par SRSS.</span></p>
+<div class="eqb"><div><i>F<sub>j</sub> = √( F<sub>j,X</sub>² + F<sub>j,Y</sub>² + F<sub>j,Z</sub>² )</i></div><div><i>FX (Node 64) = √( 5,429.1² + 297.8² + 56.6² ) = 5,438 N</i></div><div><i>FZ (Node 43) = √( 11,212² + 4,026.1² + 216.3² ) = 11,915 N</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">F<sub>j</sub></i> : <span class="l-fr">réaction combinée dans la direction j (FX, FY, FZ)</span></div><div class="wv"><i class="ws">F<sub>j,X</sub>, F<sub>j,Y</sub>, F<sub>j,Z</sub></i> : <span class="l-fr">réaction dans la direction j due au séisme X, Y, Z</span></div></div></div>
+<h3 class="exh"><span class="l-fr">3. Cisaillement et traction</span></h3>
+<p><span class="l-fr">FX et FY sont parallèles au sol ; elles constituent donc le cisaillement de l’ancrage.<br>FZ est perpendiculaire au sol ; c’est donc la traction.</span></p>
+<div class="eqb"><div><i>V = √( FX² + FY² ) ,  T = FZ</i></div><div><i>V (Node 64) = √( 5,438² + 246² ) = 5,443 N</i></div><div><i>T (Node 43) = 11,915 N</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">V</i> : <span class="l-fr">cisaillement de l’ancrage</span></div><div class="wv"><i class="ws">T</i> : <span class="l-fr">traction de l’ancrage</span></div></div></div>
+<div class="figs"><figure><picture><source media="(max-width:700px)" srcset="images/ex2_nodal_m.svg" width="430" height="335"><img src="images/ex2_nodal.svg" alt="Shear V and tension T of the four anchors (SSE, seismic load only)" loading="lazy" width="820" height="340"></picture><figcaption><span class="l-fr">Cisaillement V et traction T des quatre ancrages (SSE, charge sismique seule)</span></figcaption></figure></div>
+<h3 class="exh"><span class="l-fr">4. Vérification des valeurs</span></h3>
+<p><span class="l-fr">Ces valeurs sont-elles raisonnables ?<br>On peut les vérifier avec le moment de renversement du séisme X.<br>De chaque côté, les deux ancrages, distants de 0.8 m, reprennent le moment sous forme d’un couple de forces.</span></p>
+<div class="eqb"><div><i>M = F<sub>Z</sub> · s = (10,972 + 661) × 0.8 = 9,306 N·m</i></div><div><i>h = M / V<sub>X</sub> = 9,306 / 7,156 = 1.3 m</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">F<sub>Z</sub></i> : <span class="l-fr">réaction verticale moyenne des deux ancrages du côté contreventé (10,972 N) et de l’autre côté (661 N)</span></div><div class="wv"><i class="ws">s</i> : <span class="l-fr">espacement des ancrages dans la direction X, 0.8 m</span></div><div class="wv"><i class="ws">V<sub>X</sub></i> : <span class="l-fr">effort tranchant total à la base pour le séisme X, 7,156 N</span></div><div class="wv"><i class="ws">h</i> : <span class="l-fr">hauteur à laquelle agit la force sismique</span></div></div></div>
+<p><span class="l-fr">Les masses se trouvent sur les étagères de 700 mm et de 1,400 mm ; 1.3 m est donc une hauteur raisonnable.<br>Si h est supérieure à la hauteur de l’armoire ou proche de 0, il se peut qu’un fichier manque ou que les unités soient erronées.</span></p>
+<p><span class="l-fr">Le nœud 64 reprend 76 % du cisaillement dans la direction X (5,429 / 7,156), car la diagonale de contreventement part de ce point.<br>Autrement dit, la charge n’est pas répartie également entre les quatre ancrages ; il ne faut donc pas utiliser la charge totale divisée par 4 pour la vérification.</span></p>
+<h3 class="exh"><span class="l-fr">5. Poids propre</span></h3>
+<p><span class="l-fr">Les valeurs ci-dessus ne concernent que la charge sismique.<br>Si le centre de gravité se trouve au centre de la base, le poids propre se répartit également entre les quatre ancrages.</span></p>
+<div class="eqb"><div><i>W / 4 = 412.4 × 9.81 / 4 = 1,011 N</i></div><div><i>T − W / 4 = 11,915 − 1,011 = 10,904 N</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">W</i> : <span class="l-fr">poids de l’armoire</span></div><div class="wv"><i class="ws">T</i> : <span class="l-fr">traction sismique du nœud 43</span></div></div></div>
+<p><span class="l-fr">Le poids propre ne réduit la traction que de 8 %.<br>Si la position du centre de gravité n’est pas certaine, on retient comme valeur conservative la traction sans cette réduction, soit 11,915 N.</span></p>
+<p><span class="l-fr">La vérification du boulon d’ancrage avec ces valeurs se trouve sur la page <a href="fr/PyMathcad-Calculation.html">Calculs de PyMathcad Worksheet</a>.</span></p>
+</section>
+<!-- [추가 설명 끝] -->
+</article></div>
 <!-- 본문 끝 -->
 </main>
 <footer class="foot"><span><span class="l-fr">© 2025 Lee Sunghyung</span> · <a class="pp" href="fr/Privacy.html"><span class="l-fr">Politique de confidentialité</span></a></span><a href="mailto:mguklee0505@naver.com">mguklee0505@naver.com</a></footer>

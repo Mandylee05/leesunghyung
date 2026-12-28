@@ -87,8 +87,33 @@
 <section class="card sec" id="block-4"><small class="ey"><span class="l-hi">उदाहरण 2</span></small>
 <h2><span class="l-hi">एंकर बोल्ट जाँच का उदाहरण</span></h2>
 <p><span class="l-hi">इस उदाहरण में Extract Nodal Load से प्राप्त reactions का उपयोग करके SSE (3 % damping) के तहत 412 kg कैबिनेट के M12 एंकर बोल्ट की जाँच की जाती है। SRSS से V = 5.443 kN और T = 11.915 kN मिलते हैं, इसलिए f_t = 141.3 MPa और f_v = 64.6 MPa होते हैं, जबकि allowable मान 300 MPa और 160 MPa हैं। Interaction ratio 0.385 है, if() O.K प्रिंट करता है और शीट को A4 PDF में export किया जाता है।</span></p><div class="figs">
-<figure><img src="images/c_ex2_input.png" alt="" loading="lazy" width="1713" height="604"></figure>
-<figure><img src="images/c_ex2_result.png" alt="" loading="lazy" width="1486" height="844"></figure></div></section></article></div>
+<figure><img src="images/c_ex2_input.png" alt="Example 2 of the anchor bolt worksheet: input" loading="lazy" width="1713" height="604"></figure>
+<figure><img src="images/c_ex2_result.png" alt="Example 2 of the anchor bolt worksheet: result" loading="lazy" width="1486" height="844"></figure></div></section>
+<!-- [추가 설명 시작] -->
+<section class="card sec" id="steps">
+<h2><span class="l-hi">उदाहरण 2: चरण-दर-चरण गणना</span></h2>
+<p><span class="l-hi">इस उदाहरण की गणना शीट को इकाइयों से लेकर निर्णय तक क्रम से हल किया जाता है।</span></p>
+<h3 class="exh"><span class="l-hi">1. दिए गए मान</span></h3>
+<div class="exw"><table class="ext"><tr><th><span class="l-hi">मद</span></th><th><span class="l-hi">मान</span></th></tr><tr><td><span class="l-hi">शियर बल V (Node 64)</span></td><td>5.443 kN</td></tr><tr><td><span class="l-hi">तनन बल T (Node 43)</span></td><td>11.915 kN</td></tr><tr><td><span class="l-hi">M12 का tensile stress area A<sub>s</sub></span></td><td>84.3 mm²</td></tr><tr><td><span class="l-hi">अनुमेय तनन प्रतिबल F<sub>t</sub></span></td><td>300 MPa</td></tr><tr><td><span class="l-hi">अनुमेय शियर प्रतिबल F<sub>v</sub></span></td><td>160 MPa</td></tr></table></div>
+<p><span class="l-hi">A<sub>s</sub> चूड़ी वाले भाग का क्षेत्रफल है।<br>यह 12 mm shank के क्षेत्रफल (113.1 mm²) से कम है, इसलिए प्रतिबल की गणना A<sub>s</sub> से की जाती है।</span></p>
+<h3 class="exh"><span class="l-hi">2. प्रतिबल</span></h3>
+<div class="eqb"><div><i>f<sub>t</sub> := T / A<sub>s</sub> = 11,915 N / 84.3 mm² = 141.3 MPa</i></div><div><i>f<sub>v</sub> := V / A<sub>s</sub> = 5,443 N / 84.3 mm² = 64.6 MPa</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">f<sub>t</sub></i> : <span class="l-hi">बोल्ट का तनन प्रतिबल</span></div><div class="wv"><i class="ws">f<sub>v</sub></i> : <span class="l-hi">बोल्ट का शियर प्रतिबल</span></div></div></div>
+<p><span class="l-hi">1 kN का अर्थ 1,000 N और 1 N/mm² का अर्थ 1 MPa है।<br>गणना शीट यह रूपांतरण अपने-आप करती है।<br>हर प्रतिबल अपने अनुमेय मान से कम है, लेकिन बोल्ट पर तनन और शियर एक साथ लगते हैं।<br>इसलिए दोनों की जाँच एक साथ की जाती है।</span></p>
+<h3 class="exh"><span class="l-hi">3. Interaction जाँच</span></h3>
+<div class="eqb"><div><i>IR := (f<sub>t</sub> / F<sub>t</sub>)² + (f<sub>v</sub> / F<sub>v</sub>)²</i></div><div><i>= (141.3 / 300)² + (64.6 / 160)² = 0.222 + 0.163 = 0.385</i></div><div><i>if(IR ≤ 1, "O.K", "N.G") = "O.K"</i></div><div><i>SF = 1 / √IR = 1.61</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">IR</i> : <span class="l-hi">interaction ratio</span></div><div class="wv"><i class="ws">SF</i> : <span class="l-hi">Safety Factor। भार को इतने गुना बढ़ाने पर IR का मान 1 हो जाता है।</span></div></div></div>
+<p><span class="l-hi">IR भार के वर्ग के समानुपाती है।<br>इसलिए Safety Factor 1 / 0.385 = 2.60 नहीं, बल्कि 1 / √0.385 = 1.61 है।</span></p>
+<h3 class="exh"><span class="l-hi">4. हर बोल्ट की जाँच</span></h3>
+<p><span class="l-hi">सबसे बड़ा शियर बल और सबसे बड़ा तनन बल अलग-अलग Node पर आते हैं।<br>ऊपर की गणना में दोनों को एक ही बोल्ट पर लगाया गया था (envelope)।<br>अब इसकी तुलना हर Node के वास्तविक मानों से की जाती है।</span></p>
+<div class="exw"><table class="ext"><tr><th>Node</th><th>1</th><th>22</th><th>43</th><th>64</th><th>Envelope</th></tr><tr><td>V (N)</td><td>3,107</td><td>3,132</td><td>622</td><td>5,443</td><td>5,443</td></tr><tr><td>T (N)</td><td>4,450</td><td>4,192</td><td>11,915</td><td>11,643</td><td>11,915</td></tr><tr><td>f<sub>v</sub> (MPa)</td><td>36.9</td><td>37.2</td><td>7.4</td><td>64.6</td><td>64.6</td></tr><tr><td>f<sub>t</sub> (MPa)</td><td>52.8</td><td>49.7</td><td>141.3</td><td>138.1</td><td>141.3</td></tr><tr><td>IR</td><td>0.084</td><td>0.081</td><td>0.224</td><td>0.375</td><td>0.385</td></tr><tr><td><span class="l-hi">Safety Factor</span></td><td>3.45</td><td>3.51</td><td>2.11</td><td>1.63</td><td>1.61</td></tr></table></div>
+<div class="figs"><figure><picture><source media="(max-width:700px)" srcset="images/ex2_bolt_m.svg" width="430" height="400"><img src="images/ex2_bolt.svg" alt="Stresses of the four bolts and the limit of the interaction (dashed line)" loading="lazy" width="820" height="400"></picture><figcaption><span class="l-hi">चारों बोल्ट के प्रतिबल और interaction की सीमा (डैश रेखा)</span></figcaption></figure></div>
+<h3 class="exh"><span class="l-hi">5. परिणाम की समीक्षा</span></h3>
+<p><span class="l-hi">वास्तव में निर्णायक बोल्ट Node 64 का है, जिसमें IR = 0.375 है।<br>Envelope का मान 0.385 इससे थोड़ा अधिक है, इसलिए वह conservative है।<br>यदि यह मान मानदंड को पूरा करता है, तो चारों बोल्ट भी पूरा करते हैं, इसलिए रिपोर्ट में एक ही गणना लिखना पर्याप्त है।</span></p>
+<p><span class="l-hi">इसमें prying अभी शामिल नहीं है।<br>तनन बल कितना बढ़ सकता है?<br>शियर बल वही रहने पर, IR का मान 1 तब होता है जब तनन बल नीचे दिए गए मान तक पहुँचता है।</span></p>
+<div class="eqb"><div><i>T<sub>max</sub> = F<sub>t</sub> · A<sub>s</sub> · √( 1 − (f<sub>v</sub> / F<sub>v</sub>)² )</i></div><div><i>= 300 × 84.3 × √( 1 − 0.163 ) = 23,140 N</i></div><div><i>T<sub>max</sub> / T = 23,140 / 11,915 = 1.94</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">T<sub>max</sub></i> : <span class="l-hi">interaction की शर्त पूरी करने वाला अधिकतम तनन बल</span></div></div></div>
+<p><span class="l-hi">इसलिए prying सहित तनन बल परिकलित मान के 1.94 गुना के भीतर हो, तो यह बोल्ट मानदंड को पूरा करता है।</span></p>
+</section>
+<!-- [추가 설명 끝] -->
+</article></div>
 <!-- 본문 끝 -->
 </main>
 <footer class="foot"><span><span class="l-hi">© 2025 Lee Sunghyung</span> · <a class="pp" href="hi/Privacy.html"><span class="l-hi">गोपनीयता नीति</span></a></span><a href="mailto:mguklee0505@naver.com">mguklee0505@naver.com</a></footer>

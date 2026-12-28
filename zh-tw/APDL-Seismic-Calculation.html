@@ -86,9 +86,42 @@
 <p class="where"><span class="l-zt"><i>其中</i><br><i>R</i><sub><i>X</i></sub>, <i>R</i><sub><i>Y</i></sub>, <i>R</i><sub><i>Z</i></sub>：X、Y、Z 方向激振下的反應<br><i>R</i><sub><i>XYZ</i></sub>：三方向組合反應<br>Set<sub><i>X, Y, Z</i></sub>：各方向的結果集編號<br>Set<sub><i>SRSS</i></sub>：SRSS 組合的結果集編號<br><i>n</i><sub><i>Mode</i></sub>：擷取的模態數<br><br>地震同時作用於 X、Y、Z 三個方向，因此必須將各方向的結果組合為一個。<br>程式會撰寫以 SRSS 組合三方向結果的指令，並指定結果集編號，以便立即檢核應力與反力。<br>組合後的結果即為設計檢核所用的最終反應。</span></p></section>
 <section class="card sec" id="block-4"><small class="ey"><span class="l-zt">範例 2</span></small>
 <h2><span class="l-zt">頂部酬載變更範例</span></h2>
-<p><span class="l-zt">本範例在同一鋼製機櫃的頂部框架（2000 mm）加裝四台 60 kg 的儀器，並以水平與垂直 RRS（3 % 阻尼，0.5 至 50 Hz）重新分析。程式讀取含 244 個 Element 的新模型，並撰寫相同的模態與 Spectrum 程式碼。第一模態由 17.77 Hz 降至 10.57 Hz，接近水平 RRS 8 至 10 Hz 的峰值，因此譜加速度由 2.67 g 升高至 4.29 g。700 mm 層架樑的 SRSS 組合應力達 241.5 MPa，超過容許值 211.5 MPa（比值 1.14），因此須補強框架或將頂部儀器移位。本範例中的頻率與應力，來自依所產生 APDL 步驟建立的同一機櫃 Python 梁模型。</span></p><div class="figs">
-<figure><img src="images/a_ex2_input.png" alt="" loading="lazy" width="1512" height="655"></figure>
-<figure><img src="images/a_ex2_result.png" alt="" loading="lazy" width="1512" height="642"></figure></div></section></article></div>
+<p><span class="l-zt">本範例在同一鋼製機櫃的頂部框架（2000 mm）加裝四台 60 kg 的儀器，並以水平與垂直 RRS（3 % 阻尼，0.5 至 50 Hz）重新分析。程式讀取含 244 個 Element 的新模型，並撰寫相同的模態與 Spectrum 程式碼。第一模態由 17.77 Hz 降至 10.57 Hz，接近水平 RRS 8 至 10 Hz 的峰值，因此譜加速度由 2.67 g 升高至 4.29 g。700 mm 層架樑的 SRSS 組合應力達 268.4 MPa，超過容許值 211.5 MPa（比值 1.27），因此須補強框架或將頂部儀器移位。本範例中的頻率與應力，來自依所產生 APDL 步驟建立的同一機櫃 Python 梁模型。</span></p><div class="figs">
+<figure><img src="images/a_ex2_input.png" alt="Example 2 of the APDL seismic analysis: input" loading="lazy" width="1512" height="655"></figure>
+<figure><img src="images/a_ex2_result.png" alt="Example 2 of the APDL seismic analysis: result" loading="lazy" width="1512" height="642"></figure></div></section>
+<!-- [추가 설명 시작] -->
+<section class="card sec" id="steps">
+<h2><span class="l-zt">範例 2 逐步計算</span></h2>
+<p><span class="l-zt">從頻率到安全係數，逐步計算結果的變化。<br>接著改變儀器的位置與橫梁的尺寸，並比較結果。</span></p>
+<h3 class="exh"><span class="l-zt">1. 已知條件</span></h3>
+<div class="exw"><table class="ext"><tr><th><span class="l-zt">項目</span></th><th><span class="l-zt">數值</span></th></tr><tr><td><span class="l-zt">總質量</span></td><td><span class="l-zt">412 kg → 652 kg（增加 4 × 60 kg）</span></td></tr><tr><td><span class="l-zt">橫梁</span></td><td><span class="l-zt">方管 50 × 50 × 3 mm</span></td></tr><tr><td><span class="l-zt">輸入</span></td><td><span class="l-zt">水平 RRS、SSE、阻尼 3 %</span></td></tr><tr><td><span class="l-zt">容許應力</span></td><td>1.5 × 0.6 S<sub>y</sub> = 1.5 × 0.6 × 235 = 211.5 MPa</td></tr></table></div>
+<p><span class="l-zt">S<sub>y</sub> 是框架的降伏強度。</span></p>
+<h3 class="exh"><span class="l-zt">2. 自然頻率</span></h3>
+<p><span class="l-zt">不含阻尼與外力的運動方程式如下。<br>若勁度不變，只有質量增加，頻率就會降低。</span></p>
+<div class="eqb"><div><i>m ü + k u = 0</i></div><div><i>f = (1 / 2π) · √(k / m)</i></div><div><i>m<sub>2</sub> / m<sub>1</sub> = (f<sub>1</sub> / f<sub>2</sub>)² = (17.77 / 10.57)² = 2.83</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">m, k</i> : <span class="l-zt">第一模態中參與運動的質量與勁度</span></div><div class="wv"><i class="ws">u</i> : <span class="l-zt">相對位移</span></div><div class="wv"><i class="ws">f<sub>1</sub>, f<sub>2</sub></i> : <span class="l-zt">變更前後的第一個自然頻率</span></div></div></div>
+<p><span class="l-zt">總質量變成 1.58 倍（652 / 412），但第一模態中參與運動的質量變成 2.83 倍。<br>在第一模態中，機櫃頂部的運動最大。<br>因此，放在頂部的質量，其影響大於它所占的重量比例。</span></p>
+<h3 class="exh"><span class="l-zt">3. 譜加速度</span></h3>
+<p><span class="l-zt">RRS 在 10 Hz 為 4.63 g，在 12.5 Hz 為 3.42 g。<br>10.57 Hz 的數值在雙對數圖上內插求得。</span></p>
+<div class="eqb"><div><i>n = ln(3.42 / 4.63) / ln(12.5 / 10) = −1.357</i></div><div><i>S<sub>a</sub> = 4.63 × (10.57 / 10)<sup>−1.357</sup> = 4.29 g</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">n</i> : <span class="l-zt">雙對數圖上 RRS 的斜率</span></div><div class="wv"><i class="ws">S<sub>a</sub></i> : <span class="l-zt">第一模態的譜加速度</span></div></div></div>
+<h3 class="exh"><span class="l-zt">4. 基底剪力</span></h3>
+<div class="eqb"><div><i><span class="l-zt">V<sub>1</sub> = M<sub>eff,1</sub> · S<sub>a</sub> · g</span></i></div><div><i><span class="l-zt">變更前：272.3 × 2.67 × 9.81 = 7,132 N</span></i></div><div><i><span class="l-zt">變更後：474.4 × 4.29 × 9.81 = 19,965 N</span></i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">V<sub>1</sub></i> : <span class="l-zt">第一模態的基底剪力</span></div><div class="wv"><i class="ws">M<sub>eff,1</sub></i> : <span class="l-zt">第一模態在 X 方向的有效質量 (kg)</span></div><div class="wv"><i class="ws">g</i> : <span class="l-zt">重力加速度，9.81 m/s²</span></div></div></div>
+<p><span class="l-zt">納入所有模態的分析結果為 7,161 N 與 19,994 N，因此反應大部分來自第一模態。<br>基底剪力變成 2.8 倍。<br>有效質量為 1.74 倍，加速度為 1.61 倍，兩者相乘即得到這個結果。</span></p>
+<h3 class="exh"><span class="l-zt">5. 應力與安全係數</span></h3>
+<p><span class="l-zt">最大應力發生在 700 mm 層板梁的端部。<br>這支梁同時在兩個方向受彎。<br>在方管的角部，兩個方向的彎曲應力發生在同一點，因此直接相加。</span></p>
+<div class="eqb"><div><i>σ = |N| / A + |M<sub>y</sub>| / Z + |M<sub>z</sub>| / Z</i></div><div><i>= 0.2 + 1,713,000 / 8,340 + 522,000 / 8,340</i></div><div><i>= 0.2 + 205.4 + 62.6 = 268.2 MPa</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">N, A</i> : <span class="l-zt">軸力與斷面積</span></div><div class="wv"><i class="ws">M<sub>y</sub>, M<sub>z</sub></i> : <span class="l-zt">兩個方向的彎矩 (N·mm)</span></div><div class="wv"><i class="ws">Z</i> : <span class="l-zt">50 × 50 × 3 mm 方管的斷面模數，8,340 mm³</span></div></div></div>
+<p><span class="l-zt">再以 SRSS 組合 Y、Z 方向的結果後，應力為 268.4 MPa。<br>若不直接相加，而改用 √(σ<sub>y</sub>² + σ<sub>z</sub>²)，結果為 214.9 MPa，低了 20 %。<br>這個公式適用於圓管，因此不用於方管。</span></p>
+<div class="eqb"><div><i>SF = 211.5 / 268.4 = 0.79 &lt; 1.0</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">SF</i> : <span class="l-zt">安全係數，容許應力 / 計算應力</span></div></div></div>
+<p><span class="l-zt">安全係數小於 1，因此必須變更設計。</span></p>
+<h3 class="exh"><span class="l-zt">6. 替代方案比較</span></h3>
+<p><span class="l-zt">前幾種情況是將同樣的 240 kg 移到較低的層板，最後一種情況則是儀器仍放在頂部，將橫梁改為 75 × 75 × 4.5 mm。<br>所有情況都以相同的模型與相同的 RRS 計算。</span></p>
+<div class="exw"><table class="ext"><tr><th><span class="l-zt">儀器位置</span></th><th>f<sub>1</sub> (Hz)</th><th>S<sub>a</sub> (g)</th><th><span class="l-zt">X 方向基底剪力 (N)</span></th><th><span class="l-zt">應力 (MPa)</span></th><th><span class="l-zt">安全係數</span></th><th><span class="l-zt">判定</span></th></tr><tr><td><span class="l-zt">變更前</span></td><td>17.77</td><td>2.67</td><td>7,161</td><td>89.8</td><td>2.35</td><td>O.K</td></tr><tr><td><span class="l-zt">頂部，2,000 mm</span></td><td>10.57</td><td>4.29</td><td>19,994</td><td>268.4</td><td>0.79</td><td>N.G</td></tr><tr><td><span class="l-zt">層板，1,400 mm</span></td><td>12.80</td><td>3.42</td><td>16,321</td><td>211.7</td><td>0.999</td><td>N.G</td></tr><tr><td><span class="l-zt">層板，700 mm</span></td><td>16.84</td><td>3.03</td><td>11,674</td><td>134.6</td><td>1.57</td><td>O.K</td></tr><tr><td><span class="l-zt">頂部，加大橫梁</span></td><td>15.02</td><td>3.42</td><td>17,232</td><td>168.1</td><td>1.26</td><td>O.K</td></tr></table></div>
+<div class="figs"><figure><picture><source media="(max-width:700px)" srcset="images/ex2_apdl_m.svg" width="430" height="400"><img src="images/ex2_apdl.svg" alt="Horizontal RRS and the first mode for each position. The lower the position, the farther the mode moves from the peak." loading="lazy" width="820" height="400"></picture><figcaption><span class="l-zt">水平 RRS 與各位置的第一模態。位置越低，模態離峰值越遠。</span></figcaption></figure></div>
+<h3 class="exh"><span class="l-zt">7. 結果檢討</span></h3>
+<p><span class="l-zt">放在 1,400 mm 層板時，應力為 211.7 MPa，安全係數為 0.999。<br>四捨五入成 1.00 後看似合格，但應力已超過容許應力，因此為 N.G。<br>放在 700 mm 層板時，第一模態為 16.84 Hz，接近變更前的數值，安全係數為 1.57。</span></p>
+<p><span class="l-zt">若儀器必須留在頂部，就要加大橫梁。<br>總質量變成 712 kg，但勁度增加的幅度大於質量，因此第一模態升高到 15.02 Hz。<br>此時，最大應力的位置從層板梁移到立柱。<br>因此，補強之後必須重新檢查整個模型，不能只檢查補強的部位。</span></p>
+</section>
+<!-- [추가 설명 끝] -->
+</article></div>
 <!-- 본문 끝 -->
 </main>
 <footer class="foot"><span><span class="l-zt">© 2025 Lee Sunghyung</span> · <a class="pp" href="zh-tw/Privacy.html"><span class="l-zt">隱私權政策</span></a></span><a href="mailto:mguklee0505@naver.com">mguklee0505@naver.com</a></footer>

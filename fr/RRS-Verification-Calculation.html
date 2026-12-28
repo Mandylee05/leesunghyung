@@ -87,8 +87,35 @@
 <section class="card sec" id="block-4"><small class="ey"><span class="l-fr">EXEMPLE 2</span></small>
 <h2><span class="l-fr">Exemple de nouvel essai d'un rack d'instrumentation</span></h2>
 <p><span class="l-fr">Cet exemple compare le spectre d'essai vertical d'un nouvel essai d'un rack d'instrumentation classé de sûreté au spectre de réponse de plancher (SSE, amortissement de 3 %, direction V-S, de 0.5 à 50 Hz). La table vibrante a limité l'excitation verticale au-dessus de 14 Hz, et les 19 points du RRS ont été collés depuis Excel. Le programme a lu l'étiquette Direction comme V-S, a trouvé la zone de tracé (x de 102 à 837 px, y de 112 à 568 px) et a tracé la ligne du RRS. La ligne rouge passe sous le FRS entre 13.9 et 24.0 Hz, avec une marge minimale de 0.70 à 19.8 Hz ; le RRS n'enveloppe donc pas le FRS et cette plage doit faire l'objet d'un nouvel essai ou d'une justification.</span></p><div class="figs">
-<figure><img src="images/r_ex2_input.png" alt="" loading="lazy" width="1449" height="642"></figure>
-<figure><img src="images/r_ex2_result.png" alt="" loading="lazy" width="1512" height="693"></figure></div></section></article></div>
+<figure><img src="images/r_ex2_input.png" alt="Example 2 of the RRS verification: input" loading="lazy" width="1449" height="642"></figure>
+<figure><img src="images/r_ex2_result.png" alt="Example 2 of the RRS verification: result" loading="lazy" width="1512" height="693"></figure></div></section>
+<!-- [추가 설명 시작] -->
+<section class="card sec" id="steps">
+<h2><span class="l-fr">Exemple 2, pas à pas</span></h2>
+<p><span class="l-fr">La marge minimale de 0.70 est calculée ici avec les valeurs de cet exemple.<br>Le FRS est donné sous forme de graphique ; les valeurs ci-dessous sont donc lues sur la courbe et arrondies à deux décimales.</span></p>
+<h3 class="exh"><span class="l-fr">1. Termes</span></h3>
+<div class="eqb"><div><i>Margin(f) = RRS(f) / FRS(f)</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">FRS</i> : <span class="l-fr">spectre de réponse de plancher, niveau atteint au plancher où l’équipement est installé</span></div><div class="wv"><i class="ws">RRS</i> : <span class="l-fr">spectre de réponse requis, niveau exigé pour l’essai</span></div><div class="wv"><i class="ws">Margin</i> : <span class="l-fr">rapport des deux. S’il est inférieur à 1, le RRS est inférieur au FRS.</span></div></div></div>
+<h3 class="exh"><span class="l-fr">2. Données</span></h3>
+<p><span class="l-fr">Seuls les points du RRS proches de la plage insuffisante sont utilisés.</span></p>
+<div class="exw"><table class="ext"><tr><th><span class="l-fr">Fréquence (Hz)</span></th><th>12.5</th><th>16</th><th>20</th><th>25</th></tr><tr><td>RRS (g)</td><td>3.46</td><td>2.15</td><td>1.66</td><td>1.93</td></tr></table></div>
+<h3 class="exh"><span class="l-fr">3. RRS entre deux points</span></h3>
+<p><span class="l-fr">Il n’y a pas de point du RRS à 19.8 Hz ; il faut donc interpoler entre 16 Hz et 20 Hz.<br>Les deux axes du graphique sont logarithmiques.<br>Une droite sur le graphique correspond donc à l’équation suivante.</span></p>
+<div class="eqb"><div><i>n = ln(a<sub>2</sub> / a<sub>1</sub>) / ln(f<sub>2</sub> / f<sub>1</sub>)</i></div><div><i>RRS(f) = a<sub>1</sub> · (f / f<sub>1</sub>)<sup>n</sup></i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">f<sub>1</sub>, a<sub>1</sub></i> : <span class="l-fr">fréquence et accélération du point de gauche, 16 Hz et 2.15 g</span></div><div class="wv"><i class="ws">f<sub>2</sub>, a<sub>2</sub></i> : <span class="l-fr">fréquence et accélération du point de droite, 20 Hz et 1.66 g</span></div><div class="wv"><i class="ws">n</i> : <span class="l-fr">pente de la droite sur le graphique log-log</span></div><div class="wv"><i class="ws">f</i> : <span class="l-fr">fréquence à calculer, 19.8 Hz</span></div></div></div>
+<div class="eqb"><div><i>n = ln(1.66 / 2.15) / ln(20 / 16) = −0.2587 / 0.2231 = −1.159</i></div><div><i>RRS(19.8) = 2.15 × (19.8 / 16)<sup>−1.159</sup> = 1.68 g</i></div></div>
+<h3 class="exh"><span class="l-fr">4. Marge</span></h3>
+<p><span class="l-fr">Le FRS lu à 19.8 Hz est de 2.40 g.</span></p>
+<div class="eqb"><div><i>Margin(19.8) = 1.68 / 2.40 = 0.70</i></div></div>
+<p><span class="l-fr">Les autres fréquences sont calculées de la même manière.</span></p>
+<div class="exw"><table class="ext"><tr><th><span class="l-fr">Fréquence (Hz)</span></th><th>RRS (g)</th><th>FRS (g)</th><th><span class="l-fr">Marge</span></th><th><span class="l-fr">Critère d’acceptation</span></th></tr><tr><td>12.5</td><td>3.46</td><td>2.99</td><td>1.16</td><td>O.K</td></tr><tr><td>14</td><td>2.78</td><td>2.97</td><td>0.94</td><td>N.G</td></tr><tr><td>16</td><td>2.15</td><td>1.50</td><td>1.43</td><td>O.K</td></tr><tr><td>18</td><td>1.88</td><td>2.40</td><td>0.78</td><td>N.G</td></tr><tr><td>19.8</td><td>1.68</td><td>2.40</td><td>0.70</td><td>N.G</td></tr><tr><td>20</td><td>1.66</td><td>2.40</td><td>0.69</td><td>N.G</td></tr><tr><td>22</td><td>1.77</td><td>2.40</td><td>0.74</td><td>N.G</td></tr><tr><td>24</td><td>1.88</td><td>2.30</td><td>0.82</td><td>N.G</td></tr><tr><td>25</td><td>1.93</td><td>1.81</td><td>1.07</td><td>O.K</td></tr></table></div>
+<p><span class="l-fr">La plus petite valeur du tableau est 0.69, à 20 Hz.<br>Le programme a donné 0.70 à 19.8 Hz.<br>L’écart est de l’ordre de l’erreur commise en lisant les courbes sur une image.</span></p>
+<div class="figs"><figure><picture><source media="(max-width:700px)" srcset="images/ex2_rrs_m.svg" width="430" height="400"><img src="images/ex2_rrs.svg" alt="RRS and FRS from 10 to 33 Hz. The shaded ranges are where the RRS is lower than the FRS." loading="lazy" width="820" height="400"></picture><figcaption><span class="l-fr">RRS et FRS de 10 à 33 Hz. Dans les plages colorées, le RRS est inférieur au FRS.</span></figcaption></figure></div>
+<h3 class="exh"><span class="l-fr">5. Examen du résultat</span></h3>
+<p><span class="l-fr">Si la marge n’est vérifiée qu’aux points du RRS, 16 Hz et 25 Hz sont O.K et seul 20 Hz est N.G.<br>Cependant, les valeurs interpolées montrent que le RRS est aussi insuffisant près de 14 Hz et d’environ 17.5 à 24 Hz.<br>La vérification doit donc porter sur toute la plage de fréquences, et pas seulement sur les points saisis.</span></p>
+<p><span class="l-fr">Au milieu, de 15 à 17 Hz, le FRS baisse et la marge est supérieure à 1.<br>Le programme indique une seule plage de 13.9 à 24.0 Hz, car il donne la première et la dernière fréquence où la marge est inférieure à 1.</span></p>
+<p><span class="l-fr">De combien faut-il relever le RRS ?<br>À 20 Hz, le FRS est de 2.40 g et le RRS de 1.66 g ; il faut donc le multiplier par au moins 2.40 / 1.66 = 1.45.<br>Si la table vibrante ne peut pas atteindre ce niveau, la plage de 14 à 24 Hz doit être couverte par un autre essai ou par une analyse.</span></p>
+</section>
+<!-- [추가 설명 끝] -->
+</article></div>
 <!-- 본문 끝 -->
 </main>
 <footer class="foot"><span><span class="l-fr">© 2025 Lee Sunghyung</span> · <a class="pp" href="fr/Privacy.html"><span class="l-fr">Politique de confidentialité</span></a></span><a href="mailto:mguklee0505@naver.com">mguklee0505@naver.com</a></footer>

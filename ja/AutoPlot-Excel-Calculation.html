@@ -87,8 +87,31 @@
 <section class="card sec" id="block-4"><small class="ey"><span class="l-ja">例題 2</span></small>
 <h2><span class="l-ja">試験予測の例題</span></h2>
 <p><span class="l-ja">この例題では、ステップ4のNew RRSで実施する検証試験を予測します。測定した試験IERSには統合した振動数軸上でNewRRS(f) / RRS(f)を乗じ、解析IERSはTarget_RRS = RRSのままとします。予測した試験IERSはすべてのグループと方向で解析IERSを包絡し、X方向の最小余裕は1.10であるため、比の表示は残りません。</span></p><div class="figs">
-<figure><img src="images/p_ex2_input.png" alt="" loading="lazy" width="1512" height="655"></figure>
-<figure><img src="images/p_ex2_result.png" alt="" loading="lazy" width="1512" height="667"></figure></div></section></article></div>
+<figure><img src="images/p_ex2_input.png" alt="Example 2 of the AutoPlot: input" loading="lazy" width="1512" height="655"></figure>
+<figure><img src="images/p_ex2_result.png" alt="Example 2 of the AutoPlot: result" loading="lazy" width="1512" height="667"></figure></div></section>
+<!-- [추가 설명 시작] -->
+<section class="card sec" id="steps">
+<h2><span class="l-ja">例題 2：計算過程</span></h2>
+<p><span class="l-ja">試験結果を予測する方法を、1つのピークを例に計算します。<br>数値は、<a href="ja/AutoPlot-Excel-to-Word.html#example">プログラムのページ</a>の例題で求めたものです。</span></p>
+<h3 class="exh"><span class="l-ja">1. 計算条件</span></h3>
+<div class="exw"><table class="ext"><tr><th><span class="l-ja">項目（12 Hz）</span></th><th><span class="l-ja">値 (g)</span></th></tr><tr><td><span class="l-ja">解析IERS</span></td><td>4.2</td></tr><tr><td><span class="l-ja">試験IERS（既存のRRSで測定）</span></td><td>3.5</td></tr><tr><td><span class="l-ja">既存のRRS</span></td><td>1.84</td></tr><tr><td>New RRS</td><td>2.43</td></tr></table></div>
+<h3 class="exh"><span class="l-ja">2. 試験IERSの予測値</span></h3>
+<p><span class="l-ja">機器の挙動が線形であれば、応答は入力に比例します。<br>したがって、測定したIERSに、既存の入力に対する新しい入力の比を掛けます。</span></p>
+<div class="eqb"><div><i>IERS<sub>pred</sub> = IERS<sub>T</sub> × NewRRS / RRS</i></div><div><i>= 3.5 × 2.43 / 1.84 = 4.62 g</i></div><div><i>IERS<sub>pred</sub> / IERS<sub>A</sub> = 4.62 / 4.2 = 1.10</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">IERS<sub>pred</sub></i> : <span class="l-ja">試験IERSの予測値</span></div><div class="wv"><i class="ws">IERS<sub>T</sub></i> : <span class="l-ja">試験IERSの測定値</span></div><div class="wv"><i class="ws">IERS<sub>A</sub></i> : <span class="l-ja">解析IERS</span></div></div></div>
+<p><span class="l-ja">試験IERSの予測値は、解析IERSより10 %高くなります。</span></p>
+<h3 class="exh"><span class="l-ja">3. 余裕が1.10になる理由</span></h3>
+<p><span class="l-ja">ピークにおけるNew RRSは1.10 × r<sub>p</sub> × RRSで、r<sub>p</sub>はIERS<sub>A</sub> / IERS<sub>T</sub>です。これを上の式に代入すると、1.10以外の項はすべて打ち消し合います。</span></p>
+<div class="eqb"><div><i>IERS<sub>pred</sub> / IERS<sub>A</sub></i></div><div><i>= (IERS<sub>T</sub> / IERS<sub>A</sub>) × 1.10 × (IERS<sub>A</sub> / IERS<sub>T</sub>) = 1.10</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">r<sub>p</sub></i> : <span class="l-ja">ピークにおける超過比、4.2 / 3.5 = 1.2</span></div><div class="wv"><i class="ws">1.10</i> : <span class="l-ja">10 %の余裕係数</span></div></div></div>
+<p><span class="l-ja">つまり、ピークを決定したグループの余裕は、常に余裕係数と同じ値になります。<br>上の結果の表では、Group 1のX方向が最小で、1.10です。<br>他のグループと方向はこれより大きく、1.18～1.19です。</span></p>
+<h3 class="exh"><span class="l-ja">4. ピークが移動する場合</span></h3>
+<p><span class="l-ja">ボルトで組み立てたキャビネットは、振動が大きくなるほど剛性が低下するため、実際の試験ではピークが低い振動数側へ移動することがあります。<br>ここでは、ピークにおける増幅率3.5 / 1.84 = 1.90は変わらず、ピークの振動数だけが変化すると仮定します。</span></p>
+<div class="exw"><table class="ext"><tr><th><span class="l-ja">試験のピーク (Hz)</span></th><th>RRS (g)</th><th>New RRS (g)</th><th><span class="l-ja">IERSの予測値 (g)</span></th><th><span class="l-ja">/ 解析4.2 g</span></th><th><span class="l-ja">判定</span></th></tr><tr><td>9.6 (−20.0 %)</td><td>2.00</td><td>2.20</td><td>4.18</td><td>0.996</td><td>N.G</td></tr><tr><td>10.5 (−12.5 %)</td><td>1.96</td><td>2.43</td><td>4.62</td><td>1.100</td><td>O.K</td></tr><tr><td>12 (0 %)</td><td>1.84</td><td>2.43</td><td>4.62</td><td>1.100</td><td>O.K</td></tr><tr><td>13.5 (+12.5 %)</td><td>1.72</td><td>2.43</td><td>4.62</td><td>1.100</td><td>O.K</td></tr><tr><td>14.4 (+20.0 %)</td><td>1.65</td><td>1.81</td><td>3.45</td><td>0.821</td><td>N.G</td></tr></table></div>
+<div class="figs"><figure><picture><source media="(max-width:700px)" srcset="images/ex2_auto_m.svg" width="430" height="380"><img src="images/ex2_auto.svg" alt="Predicted margin when the peak moves. The shaded range is the peak broadened by ±15 % (10.2 to 13.8 Hz)." loading="lazy" width="820" height="380"></picture><figcaption><span class="l-ja">ピークが移動した場合の余裕の予測値です。着色した範囲は、±15 %拡幅したピークの範囲（10.2～13.8 Hz）です。</span></figcaption></figure></div>
+<h3 class="exh"><span class="l-ja">5. 結果の検討</span></h3>
+<p><span class="l-ja">±15 %の範囲内ではNew RRSが一定なので、ピークが移動しても余裕は1.10のままです。<br>範囲外の9.6 Hzと14.4 Hzでは、余裕が1を下回ります。<br>したがって、本試験の前に、共振探査試験で得た固有振動数を、New RRSに用いた振動数と比較します。<br>差が15 %を超える場合は、New RRSを計算し直す必要があります。</span></p>
+</section>
+<!-- [추가 설명 끝] -->
+</article></div>
 <!-- 본문 끝 -->
 </main>
 <footer class="foot"><span><span class="l-ja">© 2025 Lee Sunghyung</span> · <a class="pp" href="ja/Privacy.html"><span class="l-ja">プライバシーポリシー</span></a></span><a href="mailto:mguklee0505@naver.com">mguklee0505@naver.com</a></footer>

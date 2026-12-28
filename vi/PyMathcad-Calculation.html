@@ -87,8 +87,33 @@
 <section class="card sec" id="block-4"><small class="ey"><span class="l-vi">VÍ DỤ 2</span></small>
 <h2><span class="l-vi">Ví dụ kiểm tra bu lông neo</span></h2>
 <p><span class="l-vi">Ví dụ này kiểm tra các bu lông neo M12 của tủ 412 kg dưới tác động SSE (tỷ số cản 3 %) bằng phản lực lấy từ Extract Nodal Load. SRSS cho V = 5.443 kN và T = 11.915 kN, do đó f_t = 141.3 MPa và f_v = 64.6 MPa so với giá trị cho phép 300 MPa và 160 MPa. Tỷ số tương tác là 0.385, if() in ra O.K và bảng tính được xuất ra file PDF khổ A4.</span></p><div class="figs">
-<figure><img src="images/c_ex2_input.png" alt="" loading="lazy" width="1713" height="604"></figure>
-<figure><img src="images/c_ex2_result.png" alt="" loading="lazy" width="1486" height="844"></figure></div></section></article></div>
+<figure><img src="images/c_ex2_input.png" alt="Example 2 of the anchor bolt worksheet: input" loading="lazy" width="1713" height="604"></figure>
+<figure><img src="images/c_ex2_result.png" alt="Example 2 of the anchor bolt worksheet: result" loading="lazy" width="1486" height="844"></figure></div></section>
+<!-- [추가 설명 시작] -->
+<section class="card sec" id="steps">
+<h2><span class="l-vi">Ví dụ 2: Tính toán từng bước</span></h2>
+<p><span class="l-vi">Bảng tính của ví dụ này được trình bày lần lượt từ quy đổi đơn vị đến đánh giá kết quả.</span></p>
+<h3 class="exh"><span class="l-vi">1. Số liệu cho trước</span></h3>
+<div class="exw"><table class="ext"><tr><th><span class="l-vi">Hạng mục</span></th><th><span class="l-vi">Giá trị</span></th></tr><tr><td><span class="l-vi">Lực cắt V (node 64)</span></td><td>5.443 kN</td></tr><tr><td><span class="l-vi">Lực kéo T (node 43)</span></td><td>11.915 kN</td></tr><tr><td><span class="l-vi">Diện tích chịu kéo của M12, A<sub>s</sub></span></td><td>84.3 mm²</td></tr><tr><td><span class="l-vi">Ứng suất kéo cho phép F<sub>t</sub></span></td><td>300 MPa</td></tr><tr><td><span class="l-vi">Ứng suất cắt cho phép F<sub>v</sub></span></td><td>160 MPa</td></tr></table></div>
+<p><span class="l-vi">A<sub>s</sub> là diện tích của phần ren.<br>Diện tích này nhỏ hơn diện tích của phần thân 12 mm (113.1 mm²), nên ứng suất được tính với A<sub>s</sub>.</span></p>
+<h3 class="exh"><span class="l-vi">2. Ứng suất</span></h3>
+<div class="eqb"><div><i>f<sub>t</sub> := T / A<sub>s</sub> = 11,915 N / 84.3 mm² = 141.3 MPa</i></div><div><i>f<sub>v</sub> := V / A<sub>s</sub> = 5,443 N / 84.3 mm² = 64.6 MPa</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">f<sub>t</sub></i> : <span class="l-vi">ứng suất kéo của bu lông</span></div><div class="wv"><i class="ws">f<sub>v</sub></i> : <span class="l-vi">ứng suất cắt của bu lông</span></div></div></div>
+<p><span class="l-vi">1 kN bằng 1,000 N và 1 N/mm² bằng 1 MPa.<br>Bảng tính tự động thực hiện việc quy đổi này.<br>Mỗi ứng suất đều nhỏ hơn giá trị cho phép, nhưng bu lông chịu kéo và chịu cắt đồng thời.<br>Vì vậy, hai ứng suất phải được kiểm tra kết hợp.</span></p>
+<h3 class="exh"><span class="l-vi">3. Tương tác kéo và cắt</span></h3>
+<div class="eqb"><div><i>IR := (f<sub>t</sub> / F<sub>t</sub>)² + (f<sub>v</sub> / F<sub>v</sub>)²</i></div><div><i>= (141.3 / 300)² + (64.6 / 160)² = 0.222 + 0.163 = 0.385</i></div><div><i>if(IR ≤ 1, "O.K", "N.G") = "O.K"</i></div><div><i>SF = 1 / √IR = 1.61</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">IR</i> : <span class="l-vi">tỷ số tương tác</span></div><div class="wv"><i class="ws">SF</i> : <span class="l-vi">hệ số an toàn. Tải trọng có thể tăng lên theo hệ số này cho đến khi IR bằng 1.</span></div></div></div>
+<p><span class="l-vi">IR tỷ lệ với bình phương của tải trọng.<br>Vì vậy, hệ số an toàn không phải là 1 / 0.385 = 2.60 mà là 1 / √0.385 = 1.61.</span></p>
+<h3 class="exh"><span class="l-vi">4. Kiểm tra từng bu lông</span></h3>
+<p><span class="l-vi">Lực cắt lớn nhất và lực kéo lớn nhất xảy ra ở hai node khác nhau.<br>Trong phép tính trên, cả hai giá trị được đặt lên cùng một bu lông (giá trị bao).<br>Tiếp theo, so sánh kết quả này với giá trị thực tế của từng node.</span></p>
+<div class="exw"><table class="ext"><tr><th>Node</th><th>1</th><th>22</th><th>43</th><th>64</th><th>Envelope</th></tr><tr><td>V (N)</td><td>3,107</td><td>3,132</td><td>622</td><td>5,443</td><td>5,443</td></tr><tr><td>T (N)</td><td>4,450</td><td>4,192</td><td>11,915</td><td>11,643</td><td>11,915</td></tr><tr><td>f<sub>v</sub> (MPa)</td><td>36.9</td><td>37.2</td><td>7.4</td><td>64.6</td><td>64.6</td></tr><tr><td>f<sub>t</sub> (MPa)</td><td>52.8</td><td>49.7</td><td>141.3</td><td>138.1</td><td>141.3</td></tr><tr><td>IR</td><td>0.084</td><td>0.081</td><td>0.224</td><td>0.375</td><td>0.385</td></tr><tr><td><span class="l-vi">Hệ số an toàn</span></td><td>3.45</td><td>3.51</td><td>2.11</td><td>1.63</td><td>1.61</td></tr></table></div>
+<div class="figs"><figure><picture><source media="(max-width:700px)" srcset="images/ex2_bolt_m.svg" width="430" height="400"><img src="images/ex2_bolt.svg" alt="Stresses of the four bolts and the limit of the interaction (dashed line)" loading="lazy" width="820" height="400"></picture><figcaption><span class="l-vi">Ứng suất của bốn bu lông và giới hạn tương tác (đường nét đứt)</span></figcaption></figure></div>
+<h3 class="exh"><span class="l-vi">5. Nhận xét kết quả</span></h3>
+<p><span class="l-vi">Bu lông thực sự chi phối là node 64 với IR = 0.375.<br>Giá trị bao 0.385 lớn hơn một chút, nên thiên về an toàn.<br>Nếu giá trị này thỏa mãn tiêu chí thì cả bốn bu lông đều thỏa mãn, nên chỉ cần trình bày một phép tính trong báo cáo.</span></p>
+<p><span class="l-vi">Phép tính này chưa xét đến hiệu ứng prying.<br>Lực kéo có thể tăng đến mức nào?<br>Với cùng lực cắt, IR bằng 1 khi lực kéo có giá trị như sau.</span></p>
+<div class="eqb"><div><i>T<sub>max</sub> = F<sub>t</sub> · A<sub>s</sub> · √( 1 − (f<sub>v</sub> / F<sub>v</sub>)² )</i></div><div><i>= 300 × 84.3 × √( 1 − 0.163 ) = 23,140 N</i></div><div><i>T<sub>max</sub> / T = 23,140 / 11,915 = 1.94</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">T<sub>max</sub></i> : <span class="l-vi">lực kéo lớn nhất thỏa mãn điều kiện tương tác</span></div></div></div>
+<p><span class="l-vi">Vì vậy, bu lông này thỏa mãn tiêu chí nếu lực kéo kể cả prying không vượt quá 1.94 lần giá trị tính toán.</span></p>
+</section>
+<!-- [추가 설명 끝] -->
+</article></div>
 <!-- 본문 끝 -->
 </main>
 <footer class="foot"><span><span class="l-vi">© 2025 Lee Sunghyung</span> · <a class="pp" href="vi/Privacy.html"><span class="l-vi">Chính sách quyền riêng tư</span></a></span><a href="mailto:mguklee0505@naver.com">mguklee0505@naver.com</a></footer>
