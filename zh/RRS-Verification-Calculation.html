@@ -91,28 +91,28 @@
 <figure><img src="images/r_ex2_result.png" alt="Example 2 of the RRS verification: result" loading="lazy" width="1512" height="693"></figure></div></section>
 <!-- [추가 설명 시작] -->
 <section class="card sec" id="steps">
-<h2><span class="l-en fb">Example 2, Step by Step</span></h2>
-<p><span class="l-en fb">The minimum margin of 0.70 is calculated here with the numbers of this example.<br>The FRS is given as a graph, so the values below are read from the curve and rounded to two decimals.</span></p>
-<h3 class="exh"><span class="l-en fb">1. Terms</span></h3>
-<div class="eqb"><div><i>Margin(f) = RRS(f) / FRS(f)</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">FRS</i> : <span class="l-en fb">floor response spectrum, the level that occurs at the floor where the equipment is installed</span></div><div class="wv"><i class="ws">RRS</i> : <span class="l-en fb">required response spectrum, the level required for the test</span></div><div class="wv"><i class="ws">Margin</i> : <span class="l-en fb">ratio of the two. If it is smaller than 1, the RRS is lower than the FRS.</span></div></div></div>
-<h3 class="exh"><span class="l-en fb">2. Given values</span></h3>
-<p><span class="l-en fb">Only the RRS points around the deficient range are used.</span></p>
-<div class="exw"><table class="ext"><tr><th><span class="l-en fb">Frequency (Hz)</span></th><th>12.5</th><th>16</th><th>20</th><th>25</th></tr><tr><td>RRS (g)</td><td>3.46</td><td>2.15</td><td>1.66</td><td>1.93</td></tr></table></div>
-<h3 class="exh"><span class="l-en fb">3. RRS between two points</span></h3>
-<p><span class="l-en fb">There is no RRS point at 19.8 Hz, so it has to be interpolated between 16 Hz and 20 Hz.<br>Both axes of the graph are logarithmic.<br>Therefore, a straight line on the graph means the following equation.</span></p>
-<div class="eqb"><div><i>n = ln(a<sub>2</sub> / a<sub>1</sub>) / ln(f<sub>2</sub> / f<sub>1</sub>)</i></div><div><i>RRS(f) = a<sub>1</sub> · (f / f<sub>1</sub>)<sup>n</sup></i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">f<sub>1</sub>, a<sub>1</sub></i> : <span class="l-en fb">frequency and acceleration of the left point, 16 Hz and 2.15 g</span></div><div class="wv"><i class="ws">f<sub>2</sub>, a<sub>2</sub></i> : <span class="l-en fb">frequency and acceleration of the right point, 20 Hz and 1.66 g</span></div><div class="wv"><i class="ws">n</i> : <span class="l-en fb">slope of the line on the log-log graph</span></div><div class="wv"><i class="ws">f</i> : <span class="l-en fb">frequency to be calculated, 19.8 Hz</span></div></div></div>
+<h2><span class="l-zh">示例 2 分步计算</span></h2>
+<p><span class="l-zh">下面用本示例的数值计算最小裕度 0.70。<br>FRS 以曲线图的形式给出，因此下面的 FRS 值从曲线上读取，并保留两位小数。</span></p>
+<h3 class="exh"><span class="l-zh">1. 术语</span></h3>
+<div class="eqb"><div><i>Margin(f) = RRS(f) / FRS(f)</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">FRS</i> : <span class="l-zh">楼层反应谱，即设备安装楼层处产生的加速度水平</span></div><div class="wv"><i class="ws">RRS</i> : <span class="l-zh">要求反应谱，即试验所要求的加速度水平</span></div><div class="wv"><i class="ws">Margin</i> : <span class="l-zh">两者的比值。小于 1 时，RRS 低于 FRS。</span></div></div></div>
+<h3 class="exh"><span class="l-zh">2. 已知条件</span></h3>
+<p><span class="l-zh">只使用裕度不足区间附近的 RRS 点。</span></p>
+<div class="exw"><table class="ext"><tr><th><span class="l-zh">频率 (Hz)</span></th><th>12.5</th><th>16</th><th>20</th><th>25</th></tr><tr><td>RRS (g)</td><td>3.46</td><td>2.15</td><td>1.66</td><td>1.93</td></tr></table></div>
+<h3 class="exh"><span class="l-zh">3. 两点之间的 RRS</span></h3>
+<p><span class="l-zh">19.8 Hz 处没有 RRS 点，因此必须在 16 Hz 和 20 Hz 之间插值。<br>图的两个坐标轴都采用对数刻度。<br>因此，图上的直线对应下面的公式。</span></p>
+<div class="eqb"><div><i>n = ln(a<sub>2</sub> / a<sub>1</sub>) / ln(f<sub>2</sub> / f<sub>1</sub>)</i></div><div><i>RRS(f) = a<sub>1</sub> · (f / f<sub>1</sub>)<sup>n</sup></i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">f<sub>1</sub>, a<sub>1</sub></i> : <span class="l-zh">左侧点的频率和加速度，16 Hz 和 2.15 g</span></div><div class="wv"><i class="ws">f<sub>2</sub>, a<sub>2</sub></i> : <span class="l-zh">右侧点的频率和加速度，20 Hz 和 1.66 g</span></div><div class="wv"><i class="ws">n</i> : <span class="l-zh">双对数坐标图上直线的斜率</span></div><div class="wv"><i class="ws">f</i> : <span class="l-zh">待求的频率，19.8 Hz</span></div></div></div>
 <div class="eqb"><div><i>n = ln(1.66 / 2.15) / ln(20 / 16) = −0.2587 / 0.2231 = −1.159</i></div><div><i>RRS(19.8) = 2.15 × (19.8 / 16)<sup>−1.159</sup> = 1.68 g</i></div></div>
-<h3 class="exh"><span class="l-en fb">4. Margin</span></h3>
-<p><span class="l-en fb">The FRS read at 19.8 Hz is 2.40 g.</span></p>
+<h3 class="exh"><span class="l-zh">4. 裕度</span></h3>
+<p><span class="l-zh">从曲线上读得 19.8 Hz 处的 FRS 为 2.40 g。</span></p>
 <div class="eqb"><div><i>Margin(19.8) = 1.68 / 2.40 = 0.70</i></div></div>
-<p><span class="l-en fb">The other frequencies are calculated in the same way.</span></p>
-<div class="exw"><table class="ext"><tr><th><span class="l-en fb">Frequency (Hz)</span></th><th>RRS (g)</th><th>FRS (g)</th><th><span class="l-en fb">Margin</span></th><th><span class="l-en fb">Judgement</span></th></tr><tr><td>12.5</td><td>3.46</td><td>2.99</td><td>1.16</td><td>O.K</td></tr><tr><td>14</td><td>2.78</td><td>2.97</td><td>0.94</td><td>N.G</td></tr><tr><td>16</td><td>2.15</td><td>1.50</td><td>1.43</td><td>O.K</td></tr><tr><td>18</td><td>1.88</td><td>2.40</td><td>0.78</td><td>N.G</td></tr><tr><td>19.8</td><td>1.68</td><td>2.40</td><td>0.70</td><td>N.G</td></tr><tr><td>20</td><td>1.66</td><td>2.40</td><td>0.69</td><td>N.G</td></tr><tr><td>22</td><td>1.77</td><td>2.40</td><td>0.74</td><td>N.G</td></tr><tr><td>24</td><td>1.88</td><td>2.30</td><td>0.82</td><td>N.G</td></tr><tr><td>25</td><td>1.93</td><td>1.81</td><td>1.07</td><td>O.K</td></tr></table></div>
-<p><span class="l-en fb">The smallest value in the table is 0.69 at 20 Hz.<br>The program gave 0.70 at 19.8 Hz.<br>The difference is about the error of reading the curves from an image.</span></p>
-<div class="figs"><figure><picture><source media="(max-width:700px)" srcset="images/ex2_rrs_m.svg" width="430" height="400"><img src="images/ex2_rrs.svg" alt="RRS and FRS from 10 to 33 Hz. The shaded ranges are where the RRS is lower than the FRS." loading="lazy" width="820" height="400"></picture><figcaption><span class="l-en fb">RRS and FRS from 10 to 33 Hz. The shaded ranges are where the RRS is lower than the FRS.</span></figcaption></figure></div>
-<h3 class="exh"><span class="l-en fb">5. Review of the result</span></h3>
-<p><span class="l-en fb">If the margin is checked only at the RRS points, 16 Hz and 25 Hz are O.K and only 20 Hz is N.G.<br>But the interpolated values show that the RRS is also low near 14 Hz and from about 17.5 to 24 Hz.<br>Therefore, the check has to be done over the whole frequency range, not only at the points that were entered.</span></p>
-<p><span class="l-en fb">In the middle, at 15 to 17 Hz, the FRS drops and the margin is larger than 1.<br>The program reports 13.9 to 24.0 Hz as one range because it gives the first and the last frequency below 1.</span></p>
-<p><span class="l-en fb">How much does the RRS have to be raised?<br>At 20 Hz, the FRS is 2.40 g and the RRS is 1.66 g, so at least 2.40 / 1.66 = 1.45 times is needed.<br>If the shake table cannot reach this level, the range from 14 to 24 Hz has to be covered by another test or by analysis.</span></p>
+<p><span class="l-zh">其他频率用同样的方法计算。</span></p>
+<div class="exw"><table class="ext"><tr><th><span class="l-zh">频率 (Hz)</span></th><th>RRS (g)</th><th>FRS (g)</th><th><span class="l-zh">裕度</span></th><th><span class="l-zh">判定</span></th></tr><tr><td>12.5</td><td>3.46</td><td>2.99</td><td>1.16</td><td>O.K</td></tr><tr><td>14</td><td>2.78</td><td>2.97</td><td>0.94</td><td>N.G</td></tr><tr><td>16</td><td>2.15</td><td>1.50</td><td>1.43</td><td>O.K</td></tr><tr><td>18</td><td>1.88</td><td>2.40</td><td>0.78</td><td>N.G</td></tr><tr><td>19.8</td><td>1.68</td><td>2.40</td><td>0.70</td><td>N.G</td></tr><tr><td>20</td><td>1.66</td><td>2.40</td><td>0.69</td><td>N.G</td></tr><tr><td>22</td><td>1.77</td><td>2.40</td><td>0.74</td><td>N.G</td></tr><tr><td>24</td><td>1.88</td><td>2.30</td><td>0.82</td><td>N.G</td></tr><tr><td>25</td><td>1.93</td><td>1.81</td><td>1.07</td><td>O.K</td></tr></table></div>
+<p><span class="l-zh">表中的最小值是 20 Hz 处的 0.69。<br>程序给出的结果是 19.8 Hz 处的 0.70。<br>两者之差与从图像读取曲线时产生的误差相当。</span></p>
+<div class="figs"><figure><picture><source media="(max-width:700px)" srcset="images/ex2_rrs_m.svg" width="430" height="400"><img src="images/ex2_rrs.svg" alt="RRS and FRS from 10 to 33 Hz. The shaded ranges are where the RRS is lower than the FRS." loading="lazy" width="820" height="400"></picture><figcaption><span class="l-zh">10~33 Hz 的 RRS 和 FRS。阴影部分是 RRS 低于 FRS 的区间。</span></figcaption></figure></div>
+<h3 class="exh"><span class="l-zh">5. 结果分析</span></h3>
+<p><span class="l-zh">如果只在 RRS 的各点处检查裕度，则 16 Hz 和 25 Hz 为 O.K，只有 20 Hz 为 N.G。<br>但插值结果表明，在 14 Hz 附近以及约 17.5~24 Hz 范围内，RRS 也偏低。<br>因此，必须在整个频率范围内检查裕度，而不能只检查输入的点。</span></p>
+<p><span class="l-zh">在中间的 15~17 Hz，FRS 下降，裕度大于 1。<br>程序把 13.9~24.0 Hz 作为一个区间给出，是因为它输出的是裕度小于 1 的第一个频率和最后一个频率。</span></p>
+<p><span class="l-zh">RRS 需要提高多少？<br>20 Hz 处的 FRS 为 2.40 g，RRS 为 1.66 g，因此至少需要提高到 2.40 / 1.66 = 1.45 倍。<br>如果振动台达不到这一水平，14~24 Hz 范围就必须用其他试验或分析来验证。</span></p>
 </section>
 <!-- [추가 설명 끝] -->
 </article></div>

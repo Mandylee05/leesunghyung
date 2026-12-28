@@ -83,33 +83,33 @@
 </div>
 <!-- [추가 설명 시작] -->
 <section class="card sec qtx" id="summary">
-<h2><span class="l-en fb">Summary of the 13 stories</span></h2>
-<h3>1. <span class="l-en fb">Loss function</span></h3>
-<p><span class="l-en fb">The target weight of a pastry is 100 g.<br>At 95 g the customer loses, and at 105 g the shop loses because more filling is used.<br>The loss is proportional to the square of the distance from the target.<br>If the loss at 1 g away is 1, the loss at 5 g away is 5 × 5 = 25.<br>Therefore, being inside the allowable range is not enough.<br>The closer to the target, the smaller the loss.</span></p>
-<h3>2. <span class="l-en fb">Interaction</span></h3>
-<p><span class="l-en fb">With a low heat, 4 minutes is better than 2 minutes.<br>With a high heat, 2 minutes is better and 4 minutes burns the pastry.<br>That is, the effect of the time depends on the heat.<br>This is called an interaction.<br>If only one condition is changed at a time, this cannot be found.<br>All four combinations of heat and time have to be compared.</span></p>
-<h3>3. <span class="l-en fb">Variation</span></h3>
-<p><span class="l-en fb">Three pastries of one shop weigh 98, 100 and 102 g, and those of the other weigh 90, 100 and 110 g.<br>The average is 100 g for both, but the standard deviations are 2 g and 10 g.<br>A customer receives one pastry, not the average.<br>Therefore, the variation has to be checked together with the average.</span></p>
-<h3>4. <span class="l-en fb">Analysis of variance</span></h3>
-<p><span class="l-en fb">The original batter gave 99, 100 and 101 g, and the new batter gave 103, 104 and 105 g.<br>Within the same batter the weights differ by about 1 g, and the averages of the two batters differ by 4 g.<br>The variance between the batters is 24 and the variance within a batter is 1, so the ratio F is 24.<br>This is larger than 7.71, the limit at a significance level of 5 %.<br>Therefore, the difference is judged to come from the batter, not from chance.</span></p>
-<h3>5. <span class="l-en fb">Signal-to-noise ratio</span></h3>
-<p><span class="l-en fb">The same voice is heard well in a quiet place, but not in a noisy place.<br>What matters is not the loudness of the voice but how many times louder it is than the noise.<br>This is the SN ratio.<br>In quality engineering, the ratio of the squared values is expressed in dB. A ratio of 10 is 10 dB, and a ratio of 100 is 20 dB.<br>The larger the SN ratio, the less the result is affected by the noise.</span></p>
-<h3>6. <span class="l-en fb">Orthogonal array</span></h3>
-<p><span class="l-en fb">When three conditions (heat, time, batter) have two levels each, there are 2 × 2 × 2 = 8 combinations.<br>With an orthogonal array, only 4 of them are tested.<br>Each level appears the same number of times, so the effect of each condition can be compared fairly.<br>The more conditions there are, the larger the difference is.<br>For 7 conditions with two levels, 128 combinations are reduced to 8 tests.<br>However, if there is a strong interaction, it is mixed with the effect of another condition, so the best result has to be confirmed by one more test.</span></p>
-<h3>7. <span class="l-en fb">Parameter design</span></h3>
-<p><span class="l-en fb">The pastries weigh 110 g on a cold day and 90 g on a hot day, because the amount of water that evaporates is different.<br>The weather cannot be changed, but whether to use a lid can be decided.<br>With the lid closed, the difference became 10 g instead of 20 g.<br>In this way, parameter design reduces the effect of the noise without removing the noise itself.</span></p>
-<h3>8. <span class="l-en fb">Dynamic characteristic</span></h3>
-<p><span class="l-en fb">When the handle is pressed by 1, 2 and 3 notches, a good pot pours 20, 40 and 60 g.<br>In this case, the output is proportional to the input, and the slope is 20 g per notch.<br>A pot that pours more than 20 g at 1 notch and less than 40 g at 2 notches is not proportional, so the amount cannot be adjusted.<br>Therefore, equipment with an input is evaluated over the whole input range, not at one point.</span></p>
-<h3>9. <span class="l-en fb">Accumulation analysis</span></h3>
-<p><span class="l-en fb">Ten pastries of each shop were sorted into three grades: well baked, slightly burnt and badly burnt.<br>One shop has 8, 1 and 1, and the other has 4, 5 and 1.<br>If only the badly burnt ones are counted, both are 1 and there is no difference.<br>When the counts are added up in order, they become 8, 9, 10 and 4, 9, 10, and the difference appears at the first grade.<br>Accumulation analysis is used when the result is a grade, not a measured number.</span></p>
-<h3>10. <span class="l-en fb">Dummy-level technique</span></h3>
-<p><span class="l-en fb">The table has three places for each condition, but there are only two fillings, red bean and custard.<br>If one place is left empty, some of the tests cannot be done, and the comparison of the other conditions also becomes unfair.<br>So one of the two, red bean, is written once more in the empty place.<br>In this case, red bean is tested twice as often, so the results are compared with the average, not with the sum.</span></p>
-<h3>11. <span class="l-en fb">Regression equation</span></h3>
-<p><span class="l-en fb">The number of pastries sold for five days was 22 at 2 °C, 15 at 4 °C, 13 at 6 °C, 11 at 8 °C and 4 at 10 °C.<br>The line that fits these five points best is: number sold = 25 − 2 × temperature.<br>At 3 °C, 25 − 2 × 3 = 19 pastries are expected.<br>This equation is valid only within the measured range.<br>At 13 °C, for example, the result is negative, so it cannot be used.</span></p>
-<h3>12. <span class="l-en fb">Simulation</span></h3>
-<p><span class="l-en fb">A bag is thrown into a basket, and the angle of the hand changes by up to 3° each time.<br>The distance is proportional to sin(2 × angle).<br>If the angle is 20°, an error of 3° changes the distance by about 12 to 13 %.<br>If the angle is 45°, the same error changes it by only 0.5 %.<br>In a computer, the throw can be repeated 1,000 times without wasting pastries, and a condition that is not sensitive to the error can be found.</span></p>
-<h3>13. <span class="l-en fb">Quality engineering</span></h3>
-<p><span class="l-en fb">The stories above are one process.<br>First, the loss from missing the target is calculated (1, 3).<br>Next, the conditions are tested with a small number of tests (2, 4, 6, 10).<br>Then the condition that is least affected by the noise is selected with the SN ratio (5, 7, 8), and it is confirmed by another test.<br>In seismic tests, too, the results vary with the tightening torque of the bolts and the condition of the equipment, so the same way of thinking can be used.</span></p>
+<h2><span class="l-zh">13 个故事的内容总结</span></h2>
+<h3>1. <span class="l-zh">损失函数</span></h3>
+<p><span class="l-zh">鲷鱼烧的目标重量是 100 g。<br>重 95 g 时顾客吃亏；重 105 g 时馅料用得更多，店家吃亏。<br>损失与偏离目标的量的平方成正比。<br>设偏离 1 g 时的损失为 1，则偏离 5 g 时的损失为 5 × 5 = 25。<br>因此，仅仅落在允许范围内是不够的。<br>越接近目标，损失越小。</span></p>
+<h3>2. <span class="l-zh">交互作用</span></h3>
+<p><span class="l-zh">火小时，烤 4 分钟比烤 2 分钟好。<br>火大时，烤 2 分钟更好，烤 4 分钟就会烤焦。<br>也就是说，时间的效果随火力而变化。<br>这称为交互作用。<br>如果每次只改变一个条件，就发现不了交互作用。<br>必须比较火力和时间的全部四种组合。</span></p>
+<h3>3. <span class="l-zh">离散程度</span></h3>
+<p><span class="l-zh">一家店的三个鲷鱼烧重 98、100、102 g，另一家店的重 90、100、110 g。<br>两家的平均值都是 100 g，但标准差分别为 2 g 和 10 g。<br>顾客拿到的是一个鲷鱼烧，而不是平均值。<br>因此，必须同时检查平均值和离散程度。</span></p>
+<h3>4. <span class="l-zh">方差分析</span></h3>
+<p><span class="l-zh">用原来的面糊烤出的鲷鱼烧重 99、100、101 g，用新面糊烤出的重 103、104、105 g。<br>同一种面糊内，重量相差约 1 g；两种面糊的平均值相差 4 g。<br>两种面糊之间的方差为 24，同一种面糊内的方差为 1，因此比值 F 为 24。<br>这大于显著性水平 5 % 时的界限值 7.71。<br>因此，可以判断这一差别来自面糊，而不是偶然。</span></p>
+<h3>5. <span class="l-zh">信噪比</span></h3>
+<p><span class="l-zh">同样的说话声，在安静的地方听得清楚，在嘈杂的地方却听不清楚。<br>重要的不是说话声有多大，而是它比噪声大多少倍。<br>这就是信噪比（SN 比）。<br>在质量工程学中，平方值之比用 dB 表示。比值为 10 时是 10 dB，比值为 100 时是 20 dB。<br>信噪比越大，结果受噪声的影响越小。</span></p>
+<h3>6. <span class="l-zh">正交表</span></h3>
+<p><span class="l-zh">三个条件（火力、时间、面糊）各取两个水平时，共有 2 × 2 × 2 = 8 种组合。<br>使用正交表时，只需试验其中的 4 种。<br>每个水平出现的次数相同，因此可以公平地比较各条件的效果。<br>条件越多，差别越大。<br>有 7 个条件、每个条件两个水平时，128 种组合可以减少到 8 次试验。<br>但是，如果存在较强的交互作用，它会与其他条件的效果混在一起，因此最佳条件必须再试验一次加以确认。</span></p>
+<h3>7. <span class="l-zh">参数设计</span></h3>
+<p><span class="l-zh">鲷鱼烧在冷天重 110 g，在热天重 90 g，因为烤制时蒸发的水分量不同。<br>天气无法改变，但盖不盖盖子可以自己决定。<br>盖上盖子后，差别不再是 20 g，而是 10 g。<br>像这样，参数设计不消除噪声本身，而是减小噪声的影响。</span></p>
+<h3>8. <span class="l-zh">动态特性</span></h3>
+<p><span class="l-zh">把手柄按下 1、2、3 格时，好的面糊壶分别倒出 20、40、60 g。<br>此时输出与输入成正比，斜率为每格 20 g。<br>按 1 格时倒出多于 20 g、按 2 格时倒出少于 40 g 的壶不成正比，因此无法控制用量。<br>因此，对于有输入的设备，应在整个输入范围内评价，而不是只在一个点上评价。</span></p>
+<h3>9. <span class="l-zh">累积分析</span></h3>
+<p><span class="l-zh">把每家店的十个鲷鱼烧分成三个等级：烤得好、稍微烤焦、严重烤焦。<br>一家店为 8、1、1 个，另一家店为 4、5、1 个。<br>如果只数严重烤焦的，两家都是 1 个，看不出差别。<br>把个数按顺序累加，则为 8、9、10 和 4、9、10，差别在第一个等级就显现出来。<br>累积分析用于结果是等级而不是测量数值的情况。</span></p>
+<h3>10. <span class="l-zh">拟水平法</span></h3>
+<p><span class="l-zh">表格中每个条件有三个位置，但馅料只有红豆和卡仕达两种。<br>如果空出一个位置，部分试验就无法进行，其他条件的比较也会变得不公平。<br>因此，把两者中的一种，即红豆，在空位上再写一次。<br>此时，红豆的试验次数是另一种的两倍，因此用平均值而不是合计值来比较结果。</span></p>
+<h3>11. <span class="l-zh">回归方程</span></h3>
+<p><span class="l-zh">五天里卖出的鲷鱼烧数量为：2 °C 时 22 个，4 °C 时 15 个，6 °C 时 13 个，8 °C 时 11 个，10 °C 时 4 个。<br>与这五个点最吻合的直线是：卖出数量 = 25 − 2 × 气温。<br>3 °C 时，预计卖出 25 − 2 × 3 = 19 个。<br>该方程只在测量范围内有效。<br>例如，13 °C 时结果为负数，因此不能使用。</span></p>
+<h3>12. <span class="l-zh">模拟</span></h3>
+<p><span class="l-zh">把袋子扔进篮子时，手的角度每次最多会变化 3°。<br>距离与 sin(2 × 角度) 成正比。<br>角度为 20° 时，3° 的误差使距离变化约 12~13 %。<br>角度为 45° 时，同样的误差只使距离变化 0.5 %。<br>在计算机中，可以重复投掷 1,000 次而不浪费鲷鱼烧，从而找出对误差不敏感的条件。</span></p>
+<h3>13. <span class="l-zh">质量工程学</span></h3>
+<p><span class="l-zh">以上的故事构成一个过程。<br>首先，计算偏离目标造成的损失（1、3）。<br>接着，用少量试验检验各种条件（2、4、6、10）。<br>然后，用信噪比选出受噪声影响最小的条件（5、7、8），再通过试验加以确认。<br>在抗震试验中，结果也会随螺栓的拧紧力矩和设备的状态而变化，因此可以采用同样的思路。</span></p>
 </section>
 <!-- [추가 설명 끝] -->
 <p class="qthanks"><span class="l-zh">本页的理论和例题参考了<a href="http://q-engineering.pe.kr/" target="_blank" rel="noopener">质量工程学讲座</a>（韩语）。<br>衷心感谢讲座作者公开这么好的内容。</span></p>
