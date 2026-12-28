@@ -31,7 +31,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+Arabic:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap">
 <!-- 모양: home/home.css(공통) + home/page.css(내부 페이지). 영어·한국어 글이 한 파일에 같이 있고 class l-en / l-ko 로 하나만 보입니다 -->
 <link rel="stylesheet" href="home/home.css?v=d343e31f">
-<link rel="stylesheet" href="home/page.css?v=e2d16a4c">
+<link rel="stylesheet" href="home/page.css?v=1b014d5d">
 <link rel="stylesheet" href="home/pdemo.css?v=a67b6542">
 <link rel="stylesheet" href="home/theme.css?v=4a5c96fa">
 <style>
@@ -118,7 +118,7 @@ html[dir=rtl] .sk figcaption{direction:rtl}
 <main class="wrap">
 <!-- 본문 시작 -->
 <div class="crumb"><a href="bn/"><span class="l-bn">হোম</span></a> › <span class="l-bn">ANSYS প্রশিক্ষণ</span> › <b><span class="l-bn">সপ্তাহ 2</span></b></div>
-<section class="hero3"><div class="ht"><small><span class="l-bn">ANSYS প্রশিক্ষণ</span> · <span class="l-bn">সপ্তাহ 2</span></small><h1><span class="l-bn">APDL-এ সংযুক্ত ও অরৈখিক বিশ্লেষণ: জোড়া, তাপীয় পীড়ন, প্লাস্টিসিটি, স্পর্শ</span></h1>
+<section class="hero3"><div class="ht"><small><span class="l-bn">ANSYS প্রশিক্ষণ</span> · <span class="l-bn">সপ্তাহ 2</span></small><h1><span class="l-bn">APDL-এ সংযুক্ত ও অরৈখিক বিশ্লেষণ: জোড়া, তাপীয় পীড়ন, প্লাস্টিসিটি, স্পর্শ</span></h1><!-- [수정일 시작] 이 사이는 build.py 가 자동으로 채웁니다. 날짜는 _common/dates.json 에 있습니다 --><p class="upd"><span class="l-bn">হালনাগাদ: <time datetime="2026-12-12" dir="ltr">2026-12-12</time></span></p><!-- [수정일 끝] -->
 <p class="lead"><span class="l-bn">সপ্তাহ 2-এ আলাদা করে বানানো মডেল জোড়া দেওয়া হয় এবং APDL-এ তাপীয় পীড়ন, প্লাস্টিসিটি, স্পর্শ ও ঘর্ষণ সমাধান করা হয়।<br>মোট 9টি উদাহরণ। প্রতিটিতে আগে ধারণাচিত্র ও রিপ্লে, তারপর কাজের ধাপ অনুযায়ী কোডের ব্যাখ্যা।<br>ফলাফল হাতে করা হিসাবের সঙ্গে মেলানো হয়েছে।</span></p></div>
 <nav class="extoc" aria-label="Examples"><b><span class="l-bn">এই সপ্তাহের উদাহরণ</span></b><ol><li><a href="bn/ANSYS-Training-Week2.html#g1"><i>1</i><span><span class="l-bn">Coupling দিয়ে দুটি Mesh জোড়া</span></span></a></li><li><a href="bn/ANSYS-Training-Week2.html#g2"><i>2</i><span><span class="l-bn">বাধা সমীকরণ দিয়ে Solid ও বিম জোড়া</span></span></a></li><li><a href="bn/ANSYS-Training-Week2.html#g3"><i>3</i><span><span class="l-bn">দুই প্রান্ত আটকানো দণ্ডের তাপীয় পীড়ন</span></span></a></li><li><a href="bn/ANSYS-Training-Week2.html#g4"><i>4</i><span><span class="l-bn">তাপীয় ফলাফল কাঠামো বিশ্লেষণে পাঠানো</span></span></a></li><li><a href="bn/ANSYS-Training-Week2.html#g5"><i>5</i><span><span class="l-bn">অ্যারে ও লুপ দিয়ে ভারের ইতিহাস</span></span></a></li><li><a href="bn/ANSYS-Training-Week2.html#g6"><i>6</i><span><span class="l-bn">নতির পরে টেনে ছেড়ে দেওয়া</span></span></a></li><li><a href="bn/ANSYS-Training-Week2.html#g7"><i>7</i><span><span class="l-bn">সিলিন্ডার ও মেঝের স্পর্শ</span></span></a></li><li><a href="bn/ANSYS-Training-Week2.html#g8"><i>8</i><span><span class="l-bn">ঘর্ষণসহ ব্লক টানা</span></span></a></li><li><a href="bn/ANSYS-Training-Week2.html#g9"><i>9</i><span><span class="l-bn">নিরেট সিলিন্ডার চেপে আকার দেওয়া</span></span></a></li></ol></nav><p class="pd-note extn"><span class="l-bn">বাঁ দিকে গ্রাফিক্স উইন্ডো, ওপরে ডানে কমান্ড উইন্ডো এবং নিচে ডানে আউটপুট উইন্ডো। স্ক্রিনটি ব্যক্তিগত শেখার জন্য হাতে আঁকা এবং ANSYS-এর সঙ্গে এর কোনো সম্পর্ক নেই। আউটপুটের লাইন ও ফলাফল 2024 R2-তে একই কমান্ড চালিয়ে নেওয়া।</span></p></section>
 <div class="grid one">

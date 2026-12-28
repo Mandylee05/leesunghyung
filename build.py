@@ -15,7 +15,7 @@ leesunghyung.com 메뉴 반영 + 링크 검사 스크립트
 페이지 안에서 <!-- [홈 메뉴 시작] --> ~ <!-- [홈 메뉴 끝] -->, <!-- [검색·공유 시작] --> ~ <!-- [검색·공유 끝] --> 사이는
 이 스크립트가 덮어씁니다. 그 사이는 직접 고치지 마세요.
 """
-import os, re, sys, glob, html, hashlib
+import os, re, sys, glob, html, hashlib, json, datetime
 from urllib.parse import unquote
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -274,6 +274,44 @@ def apply_ad(text, name, seo):
           f'<ins class="adsbygoogle" style="display:block" data-ad-client="{a(pub)}" data-ad-slot="{a(slot)}" data-ad-format="auto" data-full-width-responsive="true"></ins>'
           '<script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>\n' + AD_END + "\n")
     return text[:at] + ad + text[at:]
+
+# ── 2-3-0. 제목 아래 수정일 한 줄 ───────────────────────────
+UPD_START = "<!-- [수정일 시작] 이 사이는 build.py 가 자동으로 채웁니다. 날짜는 _common/dates.json 에 있습니다 -->"
+UPD_END = "<!-- [수정일 끝] -->"
+UPD_LABEL = {"en": "Updated {}", "ko": "{} 수정", "zh": "更新于 {}", "zt": "更新於 {}", "ja": "{} 更新", "es": "Actualizado: {}",
+             "fr": "Mis à jour : {}", "de": "Aktualisiert: {}", "vi": "Cập nhật: {}", "hi": "अपडेट: {}", "ar": "آخر تحديث: {}",
+             "bn": "হালনাগাদ: {}", "id": "Diperbarui: {}", "ms": "Dikemas kini: {}"}
+DATES = os.path.join(COMMON, "dates.json")
+
+def body_hash(text):
+    """본문의 영어·한국어 글 지문. 메뉴·광고·이동 단추·태그 모양이 바뀌는 것은 글이 바뀐 것으로 보지 않습니다."""
+    m = re.search(r"<!-- 본문 시작 -->(.*?)<!-- 본문 끝 -->", text, re.S)
+    t = re.sub(r"<!-- \[(광고|주차 카드|수정일) 시작\].*?<!-- \[\1 끝\] -->", "", m.group(1) if m else "", flags=re.S)
+    t = re.sub(r"<!--.*?-->|<(script|style)\b.*?</\1>", "", t, flags=re.S)
+    t = re.sub(r'<div class="(?:crumb|hbtn|cta)">.*?</div>', "", t, flags=re.S)
+    words = [re.sub(r"\s+", "", re.sub(r"<[^>]+>", "", keep_one_lang(t, l))) for l in ("en", "ko")]
+    return hashlib.md5("\n".join(words).encode("utf-8")).hexdigest()[:12]
+
+def apply_updated(text, name, seo, dates):
+    """제목(h1) 바로 아래에 글을 마지막으로 고친 날을 넣습니다.
+    - 본문 글이 지난번과 달라졌으면 그 페이지 날짜를 오늘(한국 시간)로 바꾸고, 같으면 그대로 둡니다
+    - 홈과 seo.txt [사이트] date-skip 에 적은 페이지는 넣지 않습니다"""
+    text = re.sub(r"<!-- \[수정일 시작\][^>]*-->.*?<!-- \[수정일 끝\] -->", "", text, flags=re.S)
+    if name == "index.html" or name in seo.get("사이트", {}).get("date-skip", "").split():
+        dates.pop(name, None)
+        return text
+    h1 = re.search(r'<section class="hero3">.*?</h1>', text, re.S)
+    if not h1:
+        print(f"  [경고] {name}: 제목(.hero3 h1)이 없어 수정일을 건너뜀")
+        return text
+    now = body_hash(text)
+    if dates.get(name, {}).get("text") != now:
+        day = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).strftime("%Y-%m-%d")
+        dates[name] = {"date": day, "text": now}
+    d = dates[name]["date"]
+    day = f'<time datetime="{d}" dir="ltr">{d}</time>'
+    line = "".join(f'<span class="l-{l}">{UPD_LABEL[l].format(day)}</span>' for l in LANGS)
+    return text[:h1.end()] + UPD_START + f'<p class="upd">{line}</p>' + UPD_END + text[h1.end():]
 
 # ── 2-3-1. 교육 페이지 끝 주차 카드 (다른 주차로 이어 보기) ─────────────
 def render_weeks(name):
@@ -621,6 +659,7 @@ def main():
     version_css()   # css 안 그림 주소 먼저 (css 지문이 이걸 반영하도록)
     seo = read_seo(os.path.join(COMMON, "seo.txt"))
     HOME_TITLES.update(home_titles()); I18N_SEO.update(read_i18n_seo())
+    dates = json.load(open(DATES, encoding="utf-8")) if os.path.isfile(DATES) else {}
     changed = 0
     for p in pages:
         name = os.path.basename(p)
@@ -642,6 +681,7 @@ def main():
             new = replace_region(new, "주차 카드", render_weeks(name), name)
         if "[홈 목록 시작]" in new:
             new = replace_region(new, "홈 목록", render_home_list(), name)
+        new = apply_updated(new, name, seo, dates)
         new = apply_lang(new, name)
         new = add_versions(new)
         if new != old:
@@ -649,6 +689,9 @@ def main():
                 f.write(new)
             changed += 1
     print(f"원본(_src) {len(pages)}개 확인, {changed}개 갱신")
+    with open(DATES, "w", encoding="utf-8", newline="\n") as f:
+        json.dump(dates, f, ensure_ascii=False, indent=1, sort_keys=True)
+        f.write("\n")
     fix_old_ko()
     write_english(pages)
     write_copies(pages, seo)
