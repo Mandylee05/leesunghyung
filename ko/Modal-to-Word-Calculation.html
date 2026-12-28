@@ -87,9 +87,36 @@
 <p><span class="l-ko">계산서의 표는 형식이 일정해야 검토하기 쉽습니다.<br>프로그램은 진동수와 방향별 Ratio, 유효질량 열을 정해진 순서로 만들고, 지배 모드는 굵게 표시하고 숫자는 같은 자릿수로 맞춥니다.<br>이렇게 하면 해석 결과가 바뀌어도 같은 양식의 표를 바로 다시 만들 수 있습니다.</span></p></section>
 <section class="card sec" id="block-4"><small class="ey"><span class="l-ko">예제문제 2</span></small>
 <h2><span class="l-ko">무거운 탑재물 예제</span></h2>
-<p><span class="l-ko">이번 예제에서는 같은 강재 캐비닛 상부에 220 kg 릴레이 랙을 추가하고(총 632 kg), 새 Participation Factor 텍스트를 5열과 10차 + 주요 옵션으로 붙여넣습니다.<br>처음 두 모드는 17.77 Hz와 22.49 Hz에서 10.57 Hz와 12.59 Hz로 낮아지는데, 한마디로 수평 RRS(Damping 3 %, 0.5~50 Hz)의 Peak에 더 가까워진다는 뜻입니다.<br>수직 지배 모드 13도 219.6 Hz에서 152.7 Hz로 낮아집니다.<br>표에는 모드 1~10, 모드 13, 모드 20과 합계 행이 나오고, 지배 질량 474.4 kg(X), 464.3 kg(Y), 360.7 kg(Z)이 굵게 표시됩니다.</span></p><div class="figs">
-<figure><img src="images/m_ex2_input.png" alt="" loading="lazy" width="1764" height="604"></figure>
-<figure><img src="images/m_ex2_result.png" alt="" loading="lazy" width="1675" height="655"></figure></div></section><!-- [광고 시작] 이 사이는 _common/seo.txt 의 adsense-slot 으로 build.py 가 자동으로 채웁니다. 직접 고치지 마세요 -->
+<p><span class="l-ko">이번 예제에서는 같은 강재 캐비닛 상부에 240 kg 릴레이 랙을 추가하고(총 652 kg), 새 Participation Factor 텍스트를 5열과 10차 + 주요 옵션으로 붙여넣습니다.<br>처음 두 모드는 17.77 Hz와 22.49 Hz에서 10.57 Hz와 12.59 Hz로 낮아져서, 수평 RRS(Damping 3 %, 0.5~50 Hz)의 Peak에 더 가까워집니다.<br>수직 지배 모드 13도 219.6 Hz에서 152.7 Hz로 낮아집니다.<br>표에는 모드 1~10, 모드 13, 모드 20과 합계 행이 나오고, 지배 질량 474.4 kg(X), 464.3 kg(Y), 360.7 kg(Z)이 굵게 표시됩니다.</span></p><div class="figs">
+<figure><img src="images/m_ex2_input.png" alt="Example 2 of the modal result: input" loading="lazy" width="1764" height="604"></figure>
+<figure><img src="images/m_ex2_result.png" alt="Example 2 of the modal result: result" loading="lazy" width="1675" height="655"></figure></div></section>
+<!-- [추가 설명 시작] -->
+<section class="card sec" id="steps">
+<h2><span class="l-ko">예제문제 2 풀이</span></h2>
+<p><span class="l-ko">표에 들어가는 값을 ANSYS 출력에서 다시 계산하고, 모드 20개가 충분한지 확인해보겠습니다.</span></p>
+<h3 class="exh"><span class="l-ko">1. 출력 한 줄의 뜻</span></h3>
+<p><span class="l-ko">X 방향의 첫 번째 줄은 아래와 같습니다.</span></p>
+<div class="exw"><table class="ext"><tr><th><span class="l-ko">열 이름</span></th><th><span class="l-ko">값</span></th><th><span class="l-ko">뜻</span></th></tr><tr><td>MODE</td><td>1</td><td><span class="l-ko">모드 번호</span></td></tr><tr><td>FREQUENCY</td><td>10.5689</td><td><span class="l-ko">고유진동수 (Hz)</span></td></tr><tr><td>PARTIC.FACTOR</td><td>21.78095</td><td>Participation Factor</td></tr><tr><td>RATIO</td><td>1.000000</td><td><span class="l-ko">가장 큰 값에 대한 비율</span></td></tr><tr><td>EFFECTIVE MASS</td><td>474.4097</td><td><span class="l-ko">유효질량 (kg)</span></td></tr><tr><td>CUMULATIVE MASS FRACTION</td><td>0.751168</td><td><span class="l-ko">유효질량의 누적 비율</span></td></tr></table></div>
+<div class="eqb"><div><i>M<sub>eff,i</sub> = Γ<sub>i</sub>²  →  21.78095² = 474.41 kg</i></div><div><i>RATIO<sub>i</sub> = |Γ<sub>i</sub>| / |Γ|<sub>max</sub>  →  Mode 5: 7.48532 / 21.78095 = 0.344</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">Γ<sub>i</sub></i> : <span class="l-ko">i차 모드의 Participation Factor. ANSYS는 Mode Shape를 질량 정규화하므로 제곱하면 유효질량이 됩니다.</span></div><div class="wv"><i class="ws">M<sub>eff,i</sub></i> : <span class="l-ko">i차 모드의 유효질량</span></div><div class="wv"><i class="ws">|Γ|<sub>max</sub></i> : <span class="l-ko">해당 방향에서 가장 큰 Participation Factor</span></div></div></div>
+<p><span class="l-ko">RATIO는 질량의 비율이 아니라 Participation Factor의 비율이므로, 방향마다 지배 모드에서 1.0이 됩니다.</span></p>
+<h3 class="exh"><span class="l-ko">2. 전체 질량에 대한 비율</span></h3>
+<p><span class="l-ko">모델의 전체 질량은 412.4 + 240 = 652.4 kg입니다.<br>CUMULATIVE MASS FRACTION은 전체 질량이 아니라, 추출한 모드 20개의 합계(631.6 kg)에 대한 비율입니다.</span></p>
+<div class="eqb"><div><i>474.41 / 631.563 = 0.751</i></div><div><i>474.41 / 652.4 = 0.727</i></div></div>
+<div class="exw"><table class="ext"><tr><th><span class="l-ko">방향</span></th><th><span class="l-ko">지배 모드</span></th><th><span class="l-ko">20개 모드 합계 (kg)</span></th><th><span class="l-ko">/ 652.4 kg</span></th><th><span class="l-ko">누락 질량 (kg)</span></th></tr><tr><td>X</td><td><span class="l-ko">1차, 10.57 Hz</span></td><td>631.6</td><td>96.8 %</td><td>20.8</td></tr><tr><td>Y</td><td><span class="l-ko">2차, 12.59 Hz</span></td><td>631.4</td><td>96.8 %</td><td>21.0</td></tr><tr><td>Z</td><td><span class="l-ko">13차, 152.7 Hz</span></td><td>577.9</td><td>88.6 %</td><td>74.5</td></tr></table></div>
+<div class="figs"><figure><picture><source media="(max-width:700px)" srcset="images/ex2_modal_m.svg" width="430" height="380"><img src="images/ex2_modal.svg" alt="Cumulative effective mass. The Z direction stays near 0 until mode 9." loading="lazy" width="820" height="380"></picture><figcaption><span class="l-ko">모드 수에 따른 누적 유효질량입니다. Z 방향은 9차까지 거의 0입니다.</span></figcaption></figure></div>
+<h3 class="exh"><span class="l-ko">3. X 방향의 지배 모드와 지진력</span></h3>
+<p><span class="l-ko">10.57 Hz의 Spectrum 가속도는 4.29 g입니다(SSE, Damping 3 %).</span></p>
+<div class="eqb"><div><i>V<sub>1</sub> = 474.4 × 4.29 × 9.81 = 19,965 N</i></div><div><i>V<sub>miss</sub> = 20.8 × 0.86 × 9.81 = 175 N</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">V<sub>1</sub></i> : <span class="l-ko">1차 모드의 밑단 전단력</span></div><div class="wv"><i class="ws">V<sub>miss</sub></i> : <span class="l-ko">누락 질량의 힘. 바닥과 함께 움직이므로 ZPA 0.86 g를 사용합니다.</span></div></div></div>
+<p><span class="l-ko">X 방향은 모드 1개가 응답을 결정하며, 누락 질량의 영향은 작습니다.</span></p>
+<h3 class="exh"><span class="l-ko">4. Z 방향의 지진력</span></h3>
+<p><span class="l-ko">Z 방향의 유효질량은 50 Hz보다 높은 10차(116 Hz)부터 나타납니다.<br>즉, 이 모드들은 모두 강체와 같아서 바닥과 함께 움직입니다.<br>응답이 동시에 발생하므로 SRSS로 조합하지 않고 그대로 더합니다.</span></p>
+<div class="eqb"><div><i>V<sub>Z</sub> = 652.4 × 0.56 × 9.81 = 3,584 N</i></div><div><i>SRSS → 2,123 N</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">V<sub>Z</sub></i> : <span class="l-ko">전체 질량의 수직 지진력</span></div><div class="wv"><i class="ws">0.56 g</i> : <span class="l-ko">이 예제의 수직 ZPA (SSE)</span></div><div class="wv"><i class="ws">SRSS</i> : <span class="l-ko">20개 모드를 SRSS로 조합하고 누락 질량을 무시한 결과</span></div></div></div>
+<p><span class="l-ko">SRSS로만 조합하면 수직 방향의 힘을 실제보다 41 % 작게 평가하게 됩니다.<br>이 때문에 Gupta 방법과 RG 1.92에서는 강체 응답과 누락 질량을 ZPA로 따로 고려합니다.</span></p>
+<h3 class="exh"><span class="l-ko">5. 결과 검토</span></h3>
+<p><span class="l-ko">같은 20개 모드를 추출했지만 X 방향의 합계는 96.8 %이고, Z 방향은 88.6 %뿐입니다.<br>따라서 비율은 방향마다 확인해야 하며, 90 %보다 작으면 모드를 더 추출하거나 누락 질량을 더합니다.</span></p>
+</section>
+<!-- [추가 설명 끝] -->
+<!-- [광고 시작] 이 사이는 _common/seo.txt 의 adsense-slot 으로 build.py 가 자동으로 채웁니다. 직접 고치지 마세요 -->
 <aside class="adwrap"><span class="adlb"><span class="l-ko">광고</span></span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2481485017653035" data-ad-slot="8620536983" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
 <!-- [광고 끝] -->
 </article></div>

@@ -81,7 +81,7 @@
 <h2><span class="l-ko">3. CSD 계산</span></h2><div class="eqs">
 <figure class="eq"><figcaption><span class="l-ko">Cross Spectrum 계산</span></figcaption><img src="images/CrossSpectral.png" alt="Cross Spectral Calculation" loading="lazy" width="893" height="72"></figure>
 <figure class="eq"><figcaption><span class="l-ko">CSD 계산</span></figcaption><img src="images/CSD-1.png" alt="CSD Calculation" loading="lazy" width="564" height="91"></figure></div>
-<p class="where"><span class="l-ko">여기서<br>FFT results<sub>1</sub>, FFT results<sub>2</sub> : 두 신호의 FFT 결과<br>conj( ) : 켤레복소수<br>Cross spectrum : 한 FFT와 다른 FFT 켤레복소수의 곱<br>CSD : 교차 스펙트럼 밀도<br><i>N1</i>, <i>N2</i> : 두 신호의 데이터 길이<br><br>CSD는 두 신호가 같은 주파수에서 함께 움직이는 정도를 나타냅니다.<br>한 신호의 FFT에 다른 신호 FFT의 켤레복소수를 곱해서 구하기 때문에, 크기뿐 아니라 두 신호의 위상 차이도 담고 있습니다.<br>한마디로, Coherence 식의 분자가 되는 값이라는 뜻입니다.</span></p></section>
+<p class="where"><span class="l-ko">여기서<br>FFT results<sub>1</sub>, FFT results<sub>2</sub> : 두 신호의 FFT 결과<br>conj( ) : 켤레복소수<br>Cross spectrum : 한 FFT와 다른 FFT 켤레복소수의 곱<br>CSD : 교차 스펙트럼 밀도<br><i>N1</i>, <i>N2</i> : 두 신호의 데이터 길이<br><br>CSD는 두 신호가 같은 주파수에서 함께 움직이는 정도를 나타냅니다.<br>한 신호의 FFT에 다른 신호 FFT의 켤레복소수를 곱해서 구하기 때문에, 크기뿐 아니라 두 신호의 위상 차이도 담고 있습니다.<br>이 값은 Coherence 식의 분자가 됩니다.</span></p></section>
 <section class="card sec" id="sec-8e77">
 <h2><span class="l-ko">4. Coherence 계산</span></h2><div class="eqs">
 <figure class="eq"><figcaption><span class="l-ko">Magnitude-Squared Coherence 계산</span></figcaption><img src="images/calculation_1.png" alt="Magnitude-Squared Coherence Calculation" loading="lazy" width="664" height="147"></figure>
@@ -89,9 +89,37 @@
 <p class="where"><span class="l-ko">여기서<br><i>C</i><sub><i>x,y</i></sub>(<i>f</i>) : 신호 x, y의 Coherence<br><i>G</i><sub><i>xy</i></sub>(<i>f</i>) : x, y의 교차 스펙트럼 밀도(CSD)<br><i>G</i><sub><i>xx</i></sub>(<i>f</i>), <i>G</i><sub><i>yy</i></sub>(<i>f</i>) : x, y 각각의 PSD<br><i>f</i> : 진동수 [Hz]<br><br>Coherence는 CSD 크기의 제곱을 두 PSD의 곱으로 나눈 값으로, 0이면 두 신호가 서로 무관하고 1이면 완전한 선형 관계라는 뜻입니다.<br>내진검증에서는 3방향 지진 입력이 서로 독립이어야 하므로, 이 값으로 입력 시간이력을 확인합니다.<br>여러 구간을 나눠 평균(Welch 방법)해야 잡음 때문에 값이 1에 가깝게 치우치는 것을 막을 수 있습니다.</span></p></section>
 <section class="card sec" id="block-4"><small class="ey"><span class="l-ko">예제문제 2</span></small>
 <h2><span class="l-ko">3방향 지진 입력 예제</span></h2>
-<p><span class="l-ko">이번 예제에서는 3방향 합성 지진 가속도(X, Y: PGA 0.30 g, Z: PGA 0.20 g, 20 s, dt = 0.005 s) 사이의 Coherence를 확인합니다.<br>Coherence는 Welch 방법(Hann 창, 1024점, 50 % Overlap)으로 계산하고, 0.5~50 Hz의 1/3 옥타브 대역별로 평균했습니다.<br>각 쌍의 평균 Coherence는 약 0.23~0.25이고, 상관계수는 0.05 미만입니다.<br>한마디로, 세 방향의 입력이 서로 상관성이 없다는 뜻입니다.</span></p><div class="figs">
-<figure><img src="images/coh_input.png" alt="" loading="lazy" width="1600" height="832"></figure>
-<figure><img src="images/coh_result.png" alt="" loading="lazy" width="1480" height="893"></figure></div></section><!-- [광고 시작] 이 사이는 _common/seo.txt 의 adsense-slot 으로 build.py 가 자동으로 채웁니다. 직접 고치지 마세요 -->
+<p><span class="l-ko">이번 예제에서는 3방향 합성 지진 가속도(X, Y: PGA 0.30 g, Z: PGA 0.20 g, 20 s, dt = 0.005 s) 사이의 Coherence를 확인합니다.<br>Coherence는 Welch 방법(Hann 창, 1024점, 50 % Overlap)으로 계산하고, 0.5~50 Hz의 1/3 옥타브 대역별로 평균했습니다.<br>각 쌍의 평균 Coherence는 약 0.23~0.25이고, 상관계수는 0.05 미만입니다.<br>즉, 세 방향 입력의 상관성은 평균적으로 낮습니다.</span></p><div class="figs">
+<figure><img src="images/coh_input.png" alt="Example 2 of the Coherence: input" loading="lazy" width="1600" height="832"></figure>
+<figure><img src="images/coh_result.png" alt="Example 2 of the Coherence: result" loading="lazy" width="1480" height="893"></figure></div></section>
+<!-- [추가 설명 시작] -->
+<section class="card sec" id="steps">
+<h2><span class="l-ko">예제문제 2 풀이</span></h2>
+<p><span class="l-ko">이 예제의 설정으로 구간의 개수와 주파수 분해능을 계산하고, 결과표의 값을 검토해보겠습니다.</span></p>
+<h3 class="exh"><span class="l-ko">1. 주어진 값</span></h3>
+<div class="exw"><table class="ext"><tr><th><span class="l-ko">항목</span></th><th><span class="l-ko">값</span></th></tr><tr><td><span class="l-ko">기록 길이</span></td><td>20 s</td></tr><tr><td><span class="l-ko">시간 간격 dt</span></td><td>0.005 s</td></tr><tr><td><span class="l-ko">데이터 수 N</span></td><td>4,000</td></tr><tr><td><span class="l-ko">구간 길이 L</span></td><td><span class="l-ko">1,024점</span></td></tr><tr><td>Overlap</td><td>50 %</td></tr></table></div>
+<h3 class="exh"><span class="l-ko">2. 구간의 개수</span></h3>
+<p><span class="l-ko">Welch 방법은 기록을 여러 구간으로 나누고, 구간별 FFT 결과를 평균하는 방법입니다.<br>Overlap이 50 %이면, 다음 구간은 구간 길이의 절반만큼 뒤에서 시작합니다.</span></p>
+<div class="eqb"><div><i>D = L × (1 − 0.5) = 512</i></div><div><i>K = floor{ (N − L) / D } + 1</i></div><div><i>= floor{ (4,000 − 1,024) / 512 } + 1 = 5 + 1 = 6</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">L</i> : <span class="l-ko">구간 길이, 1,024점 = 5.12초</span></div><div class="wv"><i class="ws">D</i> : <span class="l-ko">다음 구간이 시작하는 간격</span></div><div class="wv"><i class="ws">N</i> : <span class="l-ko">데이터 수</span></div><div class="wv"><i class="ws">K</i> : <span class="l-ko">구간의 개수</span></div><div class="wv"><i class="ws">floor</i> : <span class="l-ko">소수점 아래를 버린 값</span></div></div></div>
+<div class="figs"><figure><picture><source media="(max-width:700px)" srcset="images/ex2_coh_m.svg" width="430" height="330"><img src="images/ex2_coh.svg" alt="The six segments of the 20 s record. The last two lie in the part where the motion is small." loading="lazy" width="820" height="330"></picture><figcaption><span class="l-ko">20초 기록에서 6개 구간의 위치입니다. 마지막 두 구간은 진동이 작은 부분에 있습니다.</span></figcaption></figure></div>
+<h3 class="exh"><span class="l-ko">3. 주파수 분해능</span></h3>
+<div class="eqb"><div><i>Δf = 1 / (L · dt) = 1 / (1,024 × 0.005) = 0.195 Hz</i></div><div><i>f<sub>c</sub> / 2<sup>1/6</sup> ≤ f &lt; f<sub>c</sub> · 2<sup>1/6</sup></i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">Δf</i> : <span class="l-ko">결과가 나오는 주파수의 간격</span></div><div class="wv"><i class="ws">f<sub>c</sub></i> : <span class="l-ko">1/3 옥타브 대역의 중심 주파수</span></div></div></div>
+<p><span class="l-ko">결과표의 값은 1/3 옥타브 대역별로 평균한 값입니다.<br>대역의 폭은 주파수에 비례하므로, 대역 안에 들어가는 점의 개수가 주파수마다 다릅니다.</span></p>
+<div class="exw"><table class="ext"><tr><th><span class="l-ko">중심 주파수 (Hz)</span></th><th><span class="l-ko">대역 (Hz)</span></th><th><span class="l-ko">점의 개수</span></th></tr><tr><td>0.79</td><td>0.70 ~ 0.89</td><td>1</td></tr><tr><td>1.00</td><td>0.89 ~ 1.12</td><td>1</td></tr><tr><td>3.17</td><td>2.82 ~ 3.56</td><td>4</td></tr><tr><td>10.08</td><td>8.98 ~ 11.31</td><td>12</td></tr><tr><td>31.75</td><td>28.29 ~ 35.64</td><td>38</td></tr></table></div>
+<p><span class="l-ko">1 Hz에서는 점이 1개뿐이므로, 2 Hz 이하의 값은 0.025에서 0.352까지 크게 흩어집니다.<br>반면 25 Hz 이상에서는 많은 점을 평균하므로, 값이 0.19~0.28 사이에 모입니다.</span></p>
+<h3 class="exh"><span class="l-ko">4. 평균이 0.24 정도인 이유</span></h3>
+<p><span class="l-ko">두 신호가 완전히 독립이어도, 구간의 개수가 적으면 Coherence는 0이 되지 않습니다.<br>독립인 신호의 평균은 대략 1 / K입니다.</span></p>
+<div class="eqb"><div><i>1 / K = 1 / 6 = 0.17</i></div></div>
+<p><span class="l-ko">이 예제의 결과인 0.23~0.25는 이 값보다 큽니다.<br>진동이 큰 부분이 약 3~11초뿐이어서, 6개 구간이 평균에 똑같이 기여하지 않기 때문입니다.<br>독립된 Random 신호 300쌍을 같은 설정으로 계산해보면, 크기가 일정한 신호의 평균은 0.17입니다.<br>이 예제처럼 크기가 변하는 신호의 평균은 0.24입니다.<br>즉, 0.23~0.25는 방향 사이에 아무 관계가 없어도 나타나는 수준입니다.</span></p>
+<h3 class="exh"><span class="l-ko">5. 결과 검토</span></h3>
+<div class="exw"><table class="ext"><tr><th><span class="l-ko">방향</span></th><th><span class="l-ko">평균</span></th><th><span class="l-ko">대역별 최대값</span></th><th><span class="l-ko">상관계수</span></th></tr><tr><td>X-Y</td><td>0.245</td><td>0.370 (6.35 Hz)</td><td>0.020</td></tr><tr><td>Y-Z</td><td>0.241</td><td>0.347 (2.52 Hz)</td><td>0.033</td></tr><tr><td>Z-X</td><td>0.229</td><td>0.508 (3.17 Hz)</td><td>0.047</td></tr></table></div>
+<p><span class="l-ko">평균은 모두 낮지만, Z-X는 3.17 Hz 대역에서 0.5를 넘습니다.<br>따라서 평균뿐만 아니라 대역별 값도 함께 확인해야 합니다.<br>이 대역에는 점이 4개뿐이고 구간도 6개이므로, 이 결과만으로는 두 방향에 실제로 관계가 있는지 판단하기 어렵습니다.</span></p>
+<p><span class="l-ko">이런 경우에는 구간의 개수를 늘려서 다시 계산합니다.<br>구간을 짧게 하면 Δf도 커지므로, 기록을 길게 하는 것이 좋습니다.</span></p>
+<div class="exw"><table class="ext"><tr><th><span class="l-ko">기록 길이</span></th><th><span class="l-ko">구간 길이</span></th><th><span class="l-ko">구간 수 K</span></th><th>Δf (Hz)</th><th>1 / K</th></tr><tr><td>20 s</td><td><span class="l-ko">1,024점</span></td><td>6</td><td>0.195</td><td>0.17</td></tr><tr><td>20 s</td><td><span class="l-ko">512점</span></td><td>14</td><td>0.391</td><td>0.07</td></tr><tr><td>40 s</td><td><span class="l-ko">1,024점</span></td><td>14</td><td>0.195</td><td>0.07</td></tr><tr><td>80 s</td><td><span class="l-ko">1,024점</span></td><td>30</td><td>0.195</td><td>0.03</td></tr></table></div>
+<p><span class="l-ko">구간을 충분히 늘려도 0.5를 넘으면, 시간이력을 다시 만들어야 합니다.</span></p>
+</section>
+<!-- [추가 설명 끝] -->
+<!-- [광고 시작] 이 사이는 _common/seo.txt 의 adsense-slot 으로 build.py 가 자동으로 채웁니다. 직접 고치지 마세요 -->
 <aside class="adwrap"><span class="adlb"><span class="l-ko">광고</span></span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2481485017653035" data-ad-slot="8620536983" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
 <!-- [광고 끝] -->
 </article></div>

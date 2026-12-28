@@ -87,8 +87,31 @@
 <section class="card sec" id="block-4"><small class="ey"><span class="l-de">BEISPIEL 2</span></small>
 <h2><span class="l-de">Beispiel: Versuchsprognose</span></h2>
 <p><span class="l-de">Dieses Beispiel prognostiziert den Qualifizierungsversuch, der mit dem New RRS aus Schritt 4 durchgeführt wird. Das gemessene Versuchs-IERS wird auf einer zusammengeführten Frequenzachse mit NewRRS(f) / RRS(f) multipliziert, während für das Analyse-IERS Target_RRS = RRS beibehalten wird. Das prognostizierte Versuchs-IERS umhüllt das Analyse-IERS in jeder Gruppe und Richtung mit einer minimalen Reserve von 1.10 in X, sodass keine Verhältnisbeschriftung übrig bleibt.</span></p><div class="figs">
-<figure><img src="images/p_ex2_input.png" alt="" loading="lazy" width="1512" height="655"></figure>
-<figure><img src="images/p_ex2_result.png" alt="" loading="lazy" width="1512" height="667"></figure></div></section></article></div>
+<figure><img src="images/p_ex2_input.png" alt="Example 2 of the AutoPlot: input" loading="lazy" width="1512" height="655"></figure>
+<figure><img src="images/p_ex2_result.png" alt="Example 2 of the AutoPlot: result" loading="lazy" width="1512" height="667"></figure></div></section>
+<!-- [추가 설명 시작] -->
+<section class="card sec" id="steps">
+<h2><span class="l-en fb">Example 2, Step by Step</span></h2>
+<p><span class="l-en fb">The prediction method is calculated with one peak.<br>The numbers are from the worked example on the <a href="de/AutoPlot-Excel-to-Word.html#example">program page</a>.</span></p>
+<h3 class="exh"><span class="l-en fb">1. Given values</span></h3>
+<div class="exw"><table class="ext"><tr><th><span class="l-en fb">Item (12 Hz)</span></th><th><span class="l-en fb">Value (g)</span></th></tr><tr><td><span class="l-en fb">Analysis IERS</span></td><td>4.2</td></tr><tr><td><span class="l-en fb">Test IERS, measured with the old RRS</span></td><td>3.5</td></tr><tr><td><span class="l-en fb">Old RRS</span></td><td>1.84</td></tr><tr><td>New RRS</td><td>2.43</td></tr></table></div>
+<h3 class="exh"><span class="l-en fb">2. Predicted test IERS</span></h3>
+<p><span class="l-en fb">If the behavior of the equipment is linear, the response is proportional to the input.<br>Therefore, the measured IERS is multiplied by the ratio of the new input to the old input.</span></p>
+<div class="eqb"><div><i>IERS<sub>pred</sub> = IERS<sub>T</sub> × NewRRS / RRS</i></div><div><i>= 3.5 × 2.43 / 1.84 = 4.62 g</i></div><div><i>IERS<sub>pred</sub> / IERS<sub>A</sub> = 4.62 / 4.2 = 1.10</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">IERS<sub>pred</sub></i> : <span class="l-en fb">predicted test IERS</span></div><div class="wv"><i class="ws">IERS<sub>T</sub></i> : <span class="l-en fb">measured test IERS</span></div><div class="wv"><i class="ws">IERS<sub>A</sub></i> : <span class="l-en fb">analysis IERS</span></div></div></div>
+<p><span class="l-en fb">The predicted test IERS is higher than the analysis IERS by 10 %.</span></p>
+<h3 class="exh"><span class="l-en fb">3. Why the margin is 1.10</span></h3>
+<p><span class="l-en fb">The New RRS at the peak is 1.10 × r<sub>p</sub> × RRS, and r<sub>p</sub> is IERS<sub>A</sub> / IERS<sub>T</sub>. When this is put into the equation above, all terms cancel out except 1.10.</span></p>
+<div class="eqb"><div><i>IERS<sub>pred</sub> / IERS<sub>A</sub></i></div><div><i>= (IERS<sub>T</sub> / IERS<sub>A</sub>) × 1.10 × (IERS<sub>A</sub> / IERS<sub>T</sub>) = 1.10</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">r<sub>p</sub></i> : <span class="l-en fb">exceedance ratio at the peak, 4.2 / 3.5 = 1.2</span></div><div class="wv"><i class="ws">1.10</i> : <span class="l-en fb">margin factor of 10 %</span></div></div></div>
+<p><span class="l-en fb">That is, the margin of the group that determined the peak is always the same as the margin factor.<br>In the result table above, Group 1 in the X direction has the smallest value, 1.10.<br>The other groups and directions are larger, 1.18 to 1.19.</span></p>
+<h3 class="exh"><span class="l-en fb">4. If the peak moves</span></h3>
+<p><span class="l-en fb">The stiffness of a bolted cabinet decreases when the vibration becomes larger, so the peak of the actual test can move to a lower frequency.<br>It is assumed that the amplification at the peak, 3.5 / 1.84 = 1.90, does not change, and only the frequency of the peak changes.</span></p>
+<div class="exw"><table class="ext"><tr><th><span class="l-en fb">Peak in the test (Hz)</span></th><th>RRS (g)</th><th>New RRS (g)</th><th><span class="l-en fb">Predicted IERS (g)</span></th><th><span class="l-en fb">/ Analysis 4.2 g</span></th><th><span class="l-en fb">Judgement</span></th></tr><tr><td>9.6 (−20.0 %)</td><td>2.00</td><td>2.20</td><td>4.18</td><td>0.996</td><td>N.G</td></tr><tr><td>10.5 (−12.5 %)</td><td>1.96</td><td>2.43</td><td>4.62</td><td>1.100</td><td>O.K</td></tr><tr><td>12 (0 %)</td><td>1.84</td><td>2.43</td><td>4.62</td><td>1.100</td><td>O.K</td></tr><tr><td>13.5 (+12.5 %)</td><td>1.72</td><td>2.43</td><td>4.62</td><td>1.100</td><td>O.K</td></tr><tr><td>14.4 (+20.0 %)</td><td>1.65</td><td>1.81</td><td>3.45</td><td>0.821</td><td>N.G</td></tr></table></div>
+<div class="figs"><figure><picture><source media="(max-width:700px)" srcset="images/ex2_auto_m.svg" width="430" height="380"><img src="images/ex2_auto.svg" alt="Predicted margin when the peak moves. The shaded range is the peak broadened by ±15 % (10.2 to 13.8 Hz)." loading="lazy" width="820" height="380"></picture><figcaption><span class="l-en fb">Predicted margin when the peak moves. The shaded range is the peak broadened by ±15 % (10.2 to 13.8 Hz).</span></figcaption></figure></div>
+<h3 class="exh"><span class="l-en fb">5. Review of the result</span></h3>
+<p><span class="l-en fb">Inside the ±15 % range, the New RRS is constant, so the margin stays at 1.10 even if the peak moves.<br>Outside the range, the margin becomes smaller than 1 at 9.6 Hz and 14.4 Hz.<br>Therefore, before the main test, the natural frequency from the resonance search test is compared with the frequency used for the New RRS.<br>If the difference is larger than 15 %, the New RRS has to be calculated again.</span></p>
+</section>
+<!-- [추가 설명 끝] -->
+</article></div>
 <!-- 본문 끝 -->
 </main>
 <footer class="foot"><span><span class="l-de">© 2025 Lee Sunghyung</span> · <a class="pp" href="de/Privacy.html"><span class="l-de">Datenschutzerklärung</span></a></span><a href="mailto:mguklee0505@naver.com">mguklee0505@naver.com</a></footer>

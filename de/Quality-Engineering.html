@@ -34,7 +34,7 @@
 <link rel="stylesheet" href="home/page.css?v=e2d16a4c">
 <link rel="stylesheet" href="home/theme.css?v=4a5c96fa">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@800;900&display=swap">
-<link rel="stylesheet" href="home/qe.css?v=a6c1584c">
+<link rel="stylesheet" href="home/qe.css?v=46231498">
 </head>
 <body class="pg">
 <header class="card top">
@@ -81,6 +81,37 @@
 <div class="qi" id="L12"><h2><button type="button" aria-expanded="false" aria-controls="B12"><b>12.</b><span><span class="l-de">Tausend Würfe im Computer</span></span></button></h2><div class="qb" id="B12" hidden></div></div>
 <div class="qi" id="L13"><h2><button type="button" aria-expanded="false" aria-controls="B13"><b>13.</b><span><span class="l-de">Einfache Worterklärungen und häufige Fragen</span></span></button></h2><div class="qb" id="B13" hidden></div></div>
 </div>
+<!-- [추가 설명 시작] -->
+<section class="card sec qtx" id="summary">
+<h2><span class="l-en fb">Summary of the 13 stories</span></h2>
+<h3>1. <span class="l-en fb">Loss function</span></h3>
+<p><span class="l-en fb">The target weight of a pastry is 100 g.<br>At 95 g the customer loses, and at 105 g the shop loses because more filling is used.<br>The loss is proportional to the square of the distance from the target.<br>If the loss at 1 g away is 1, the loss at 5 g away is 5 × 5 = 25.<br>Therefore, being inside the allowable range is not enough.<br>The closer to the target, the smaller the loss.</span></p>
+<h3>2. <span class="l-en fb">Interaction</span></h3>
+<p><span class="l-en fb">With a low heat, 4 minutes is better than 2 minutes.<br>With a high heat, 2 minutes is better and 4 minutes burns the pastry.<br>That is, the effect of the time depends on the heat.<br>This is called an interaction.<br>If only one condition is changed at a time, this cannot be found.<br>All four combinations of heat and time have to be compared.</span></p>
+<h3>3. <span class="l-en fb">Variation</span></h3>
+<p><span class="l-en fb">Three pastries of one shop weigh 98, 100 and 102 g, and those of the other weigh 90, 100 and 110 g.<br>The average is 100 g for both, but the standard deviations are 2 g and 10 g.<br>A customer receives one pastry, not the average.<br>Therefore, the variation has to be checked together with the average.</span></p>
+<h3>4. <span class="l-en fb">Analysis of variance</span></h3>
+<p><span class="l-en fb">The original batter gave 99, 100 and 101 g, and the new batter gave 103, 104 and 105 g.<br>Within the same batter the weights differ by about 1 g, and the averages of the two batters differ by 4 g.<br>The variance between the batters is 24 and the variance within a batter is 1, so the ratio F is 24.<br>This is larger than 7.71, the limit at a significance level of 5 %.<br>Therefore, the difference is judged to come from the batter, not from chance.</span></p>
+<h3>5. <span class="l-en fb">Signal-to-noise ratio</span></h3>
+<p><span class="l-en fb">The same voice is heard well in a quiet place, but not in a noisy place.<br>What matters is not the loudness of the voice but how many times louder it is than the noise.<br>This is the SN ratio.<br>In quality engineering, the ratio of the squared values is expressed in dB. A ratio of 10 is 10 dB, and a ratio of 100 is 20 dB.<br>The larger the SN ratio, the less the result is affected by the noise.</span></p>
+<h3>6. <span class="l-en fb">Orthogonal array</span></h3>
+<p><span class="l-en fb">When three conditions (heat, time, batter) have two levels each, there are 2 × 2 × 2 = 8 combinations.<br>With an orthogonal array, only 4 of them are tested.<br>Each level appears the same number of times, so the effect of each condition can be compared fairly.<br>The more conditions there are, the larger the difference is.<br>For 7 conditions with two levels, 128 combinations are reduced to 8 tests.<br>However, if there is a strong interaction, it is mixed with the effect of another condition, so the best result has to be confirmed by one more test.</span></p>
+<h3>7. <span class="l-en fb">Parameter design</span></h3>
+<p><span class="l-en fb">The pastries weigh 110 g on a cold day and 90 g on a hot day, because the amount of water that evaporates is different.<br>The weather cannot be changed, but whether to use a lid can be decided.<br>With the lid closed, the difference became 10 g instead of 20 g.<br>In this way, parameter design reduces the effect of the noise without removing the noise itself.</span></p>
+<h3>8. <span class="l-en fb">Dynamic characteristic</span></h3>
+<p><span class="l-en fb">When the handle is pressed by 1, 2 and 3 notches, a good pot pours 20, 40 and 60 g.<br>In this case, the output is proportional to the input, and the slope is 20 g per notch.<br>A pot that pours more than 20 g at 1 notch and less than 40 g at 2 notches is not proportional, so the amount cannot be adjusted.<br>Therefore, equipment with an input is evaluated over the whole input range, not at one point.</span></p>
+<h3>9. <span class="l-en fb">Accumulation analysis</span></h3>
+<p><span class="l-en fb">Ten pastries of each shop were sorted into three grades: well baked, slightly burnt and badly burnt.<br>One shop has 8, 1 and 1, and the other has 4, 5 and 1.<br>If only the badly burnt ones are counted, both are 1 and there is no difference.<br>When the counts are added up in order, they become 8, 9, 10 and 4, 9, 10, and the difference appears at the first grade.<br>Accumulation analysis is used when the result is a grade, not a measured number.</span></p>
+<h3>10. <span class="l-en fb">Dummy-level technique</span></h3>
+<p><span class="l-en fb">The table has three places for each condition, but there are only two fillings, red bean and custard.<br>If one place is left empty, some of the tests cannot be done, and the comparison of the other conditions also becomes unfair.<br>So one of the two, red bean, is written once more in the empty place.<br>In this case, red bean is tested twice as often, so the results are compared with the average, not with the sum.</span></p>
+<h3>11. <span class="l-en fb">Regression equation</span></h3>
+<p><span class="l-en fb">The number of pastries sold for five days was 22 at 2 °C, 15 at 4 °C, 13 at 6 °C, 11 at 8 °C and 4 at 10 °C.<br>The line that fits these five points best is: number sold = 25 − 2 × temperature.<br>At 3 °C, 25 − 2 × 3 = 19 pastries are expected.<br>This equation is valid only within the measured range.<br>At 13 °C, for example, the result is negative, so it cannot be used.</span></p>
+<h3>12. <span class="l-en fb">Simulation</span></h3>
+<p><span class="l-en fb">A bag is thrown into a basket, and the angle of the hand changes by up to 3° each time.<br>The distance is proportional to sin(2 × angle).<br>If the angle is 20°, an error of 3° changes the distance by about 12 to 13 %.<br>If the angle is 45°, the same error changes it by only 0.5 %.<br>In a computer, the throw can be repeated 1,000 times without wasting pastries, and a condition that is not sensitive to the error can be found.</span></p>
+<h3>13. <span class="l-en fb">Quality engineering</span></h3>
+<p><span class="l-en fb">The stories above are one process.<br>First, the loss from missing the target is calculated (1, 3).<br>Next, the conditions are tested with a small number of tests (2, 4, 6, 10).<br>Then the condition that is least affected by the noise is selected with the SN ratio (5, 7, 8), and it is confirmed by another test.<br>In seismic tests, too, the results vary with the tightening torque of the bolts and the condition of the equipment, so the same way of thinking can be used.</span></p>
+</section>
+<!-- [추가 설명 끝] -->
 <p class="qthanks"><span class="l-de">Theorie und Beispiele auf dieser Seite stützen sich auf den <a href="http://q-engineering.pe.kr/" target="_blank" rel="noopener">Quality-Engineering-Kurs</a> (auf Koreanisch).<br>Herzlichen Dank an den Autor, der diesen guten Kurs veröffentlicht hat.</span></p>
 </article>
 <!-- 본문 끝 -->

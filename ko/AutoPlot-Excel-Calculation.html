@@ -87,9 +87,32 @@
 <p class="where"><span class="l-ko">여기서<br><i>g</i><sub><i>p</i></sub> : Peak 진동수에서의 요구 수준<br><i>f</i><sub><i>p</i></sub> : Peak 진동수(±15 % 확장)<br>RRS(<i>f</i><sub><i>p</i></sub>) : Peak 진동수에서의 기존 RRS<br>NewRRS(<i>f</i>) : 새 요구 응답 Spectrum<br>1.10 : 여유 계수<br><i>H</i>, <i>V</i> : 수평·수직 방향<br><br>기존 RRS가 일부 구간에서 부족하면, 다음 시험에 쓸 RRS를 다시 정해야 합니다.<br>프로그램은 Peak 확장(Peak Broadening)으로 진동수 불확실성을 반영하고, 여유를 곱한 뒤 기존 RRS와의 Envelope을 만듭니다.<br>이렇게 하면 모든 구간에서 요구 수준을 만족하는 시험 입력을 만들 수 있습니다.</span></p></section>
 <section class="card sec" id="block-4"><small class="ey"><span class="l-ko">예제문제 2</span></small>
 <h2><span class="l-ko">시험 예측 예제</span></h2>
-<p><span class="l-ko">이번 예제에서는 4단계의 New RRS로 수행할 검증 시험을 미리 예측해 봅니다.<br>측정된 시험 IERS에 통합 주파수 축에서 NewRRS(f) / RRS(f)를 곱하고, 해석 IERS는 Target_RRS = RRS를 그대로 유지합니다.<br>예측 시험 IERS는 모든 그룹·방향에서 해석 IERS를 포락하고, 최소 여유는 X 방향 1.10입니다.<br>한마디로, 비율 표기가 하나도 남지 않는다는 뜻입니다.</span></p><div class="figs">
-<figure><img src="images/p_ex2_input.png" alt="" loading="lazy" width="1512" height="655"></figure>
-<figure><img src="images/p_ex2_result.png" alt="" loading="lazy" width="1512" height="667"></figure></div></section><!-- [광고 시작] 이 사이는 _common/seo.txt 의 adsense-slot 으로 build.py 가 자동으로 채웁니다. 직접 고치지 마세요 -->
+<p><span class="l-ko">이번 예제에서는 4단계의 New RRS로 수행할 검증 시험을 미리 예측해 봅니다.<br>측정된 시험 IERS에 통합 주파수 축에서 NewRRS(f) / RRS(f)를 곱하고, 해석 IERS는 Target_RRS = RRS를 그대로 유지합니다.<br>예측 시험 IERS는 모든 그룹·방향에서 해석 IERS를 포락하고, 최소 여유는 X 방향 1.10입니다.<br>따라서 비율이 표기되는 구간이 없습니다.</span></p><div class="figs">
+<figure><img src="images/p_ex2_input.png" alt="Example 2 of the AutoPlot: input" loading="lazy" width="1512" height="655"></figure>
+<figure><img src="images/p_ex2_result.png" alt="Example 2 of the AutoPlot: result" loading="lazy" width="1512" height="667"></figure></div></section>
+<!-- [추가 설명 시작] -->
+<section class="card sec" id="steps">
+<h2><span class="l-ko">예제문제 2 풀이</span></h2>
+<p><span class="l-ko">시험 결과를 예측하는 방법을 Peak 1개로 계산해보겠습니다.<br>숫자는 <a href="ko/AutoPlot-Excel-to-Word.html#example">프로그램 페이지의 계산 예제</a>에서 구한 값을 그대로 사용합니다.</span></p>
+<h3 class="exh"><span class="l-ko">1. 주어진 값</span></h3>
+<div class="exw"><table class="ext"><tr><th><span class="l-ko">항목 (12 Hz)</span></th><th><span class="l-ko">값 (g)</span></th></tr><tr><td><span class="l-ko">해석 IERS</span></td><td>4.2</td></tr><tr><td><span class="l-ko">시험 IERS (기존 RRS로 측정한 값)</span></td><td>3.5</td></tr><tr><td><span class="l-ko">기존 RRS</span></td><td>1.84</td></tr><tr><td>New RRS</td><td>2.43</td></tr></table></div>
+<h3 class="exh"><span class="l-ko">2. 예측 시험 IERS</span></h3>
+<p><span class="l-ko">기기의 거동이 선형이면 응답은 입력에 비례합니다.<br>따라서 측정한 IERS에 새 입력과 기존 입력의 비율을 곱합니다.</span></p>
+<div class="eqb"><div><i>IERS<sub>pred</sub> = IERS<sub>T</sub> × NewRRS / RRS</i></div><div><i>= 3.5 × 2.43 / 1.84 = 4.62 g</i></div><div><i>IERS<sub>pred</sub> / IERS<sub>A</sub> = 4.62 / 4.2 = 1.10</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">IERS<sub>pred</sub></i> : <span class="l-ko">예측 시험 IERS</span></div><div class="wv"><i class="ws">IERS<sub>T</sub></i> : <span class="l-ko">측정한 시험 IERS</span></div><div class="wv"><i class="ws">IERS<sub>A</sub></i> : <span class="l-ko">해석 IERS</span></div></div></div>
+<p><span class="l-ko">예측한 시험 IERS는 해석 IERS보다 10 % 큽니다.</span></p>
+<h3 class="exh"><span class="l-ko">3. 여유가 1.10인 이유</span></h3>
+<p><span class="l-ko">Peak에서 New RRS는 1.10 × r<sub>p</sub> × RRS이고, r<sub>p</sub>는 IERS<sub>A</sub> / IERS<sub>T</sub>입니다.<br>이를 위 식에 넣으면 1.10을 제외한 나머지는 모두 상쇄됩니다.</span></p>
+<div class="eqb"><div><i>IERS<sub>pred</sub> / IERS<sub>A</sub></i></div><div><i>= (IERS<sub>T</sub> / IERS<sub>A</sub>) × 1.10 × (IERS<sub>A</sub> / IERS<sub>T</sub>) = 1.10</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">r<sub>p</sub></i> : <span class="l-ko">Peak에서의 초과 비율, 4.2 / 3.5 = 1.2</span></div><div class="wv"><i class="ws">1.10</i> : <span class="l-ko">여유 계수 10 %</span></div></div></div>
+<p><span class="l-ko">즉, Peak를 정한 그룹의 여유는 항상 여유 계수와 같습니다.<br>위 결과표에서는 Group 1의 X 방향이 1.10으로 가장 작습니다.<br>다른 그룹과 방향은 1.18~1.19로 이보다 큽니다.</span></p>
+<h3 class="exh"><span class="l-ko">4. Peak가 이동하는 경우</span></h3>
+<p><span class="l-ko">볼트로 조립한 캐비닛은 진동이 커지면 강성이 낮아지므로, 실제 시험에서는 Peak가 낮은 진동수로 이동할 수 있습니다.<br>Peak에서의 증폭 비율 3.5 / 1.84 = 1.90은 그대로이고, Peak의 진동수만 바뀐다고 가정해보겠습니다.</span></p>
+<div class="exw"><table class="ext"><tr><th><span class="l-ko">시험의 Peak (Hz)</span></th><th>RRS (g)</th><th>New RRS (g)</th><th><span class="l-ko">예측 IERS (g)</span></th><th><span class="l-ko">/ 해석 4.2 g</span></th><th><span class="l-ko">판정</span></th></tr><tr><td>9.6 (−20.0 %)</td><td>2.00</td><td>2.20</td><td>4.18</td><td>0.996</td><td>N.G</td></tr><tr><td>10.5 (−12.5 %)</td><td>1.96</td><td>2.43</td><td>4.62</td><td>1.100</td><td>O.K</td></tr><tr><td>12 (0 %)</td><td>1.84</td><td>2.43</td><td>4.62</td><td>1.100</td><td>O.K</td></tr><tr><td>13.5 (+12.5 %)</td><td>1.72</td><td>2.43</td><td>4.62</td><td>1.100</td><td>O.K</td></tr><tr><td>14.4 (+20.0 %)</td><td>1.65</td><td>1.81</td><td>3.45</td><td>0.821</td><td>N.G</td></tr></table></div>
+<div class="figs"><figure><picture><source media="(max-width:700px)" srcset="images/ex2_auto_m.svg" width="430" height="380"><img src="images/ex2_auto.svg" alt="Predicted margin when the peak moves. The shaded range is the peak broadened by ±15 % (10.2 to 13.8 Hz)." loading="lazy" width="820" height="380"></picture><figcaption><span class="l-ko">Peak가 이동할 때의 여유입니다. 색칠한 부분은 ±15 % 확장한 범위(10.2~13.8 Hz)입니다.</span></figcaption></figure></div>
+<h3 class="exh"><span class="l-ko">5. 결과 검토</span></h3>
+<p><span class="l-ko">±15 % 범위 안에서는 New RRS가 일정하므로, Peak가 이동해도 여유는 1.10으로 유지됩니다.<br>하지만 범위를 벗어난 9.6 Hz와 14.4 Hz에서는 여유가 1보다 작아집니다.<br>따라서 본시험 전에 공진탐색시험으로 구한 고유진동수를 New RRS에 사용한 진동수와 비교합니다.<br>차이가 15 %보다 크면 New RRS를 다시 계산해야 합니다.</span></p>
+</section>
+<!-- [추가 설명 끝] -->
+<!-- [광고 시작] 이 사이는 _common/seo.txt 의 adsense-slot 으로 build.py 가 자동으로 채웁니다. 직접 고치지 마세요 -->
 <aside class="adwrap"><span class="adlb"><span class="l-ko">광고</span></span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2481485017653035" data-ad-slot="8620536983" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
 <!-- [광고 끝] -->
 </article></div>

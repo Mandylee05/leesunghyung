@@ -74,7 +74,7 @@
 <h2><span class="l-ko">2. FFT 계산</span></h2><div class="eqs">
 <figure class="eq"><figcaption><span class="l-ko">Discrete Fourier Transform(DFT)</span></figcaption><img src="images/fft_eq_fft1.png" alt="Discrete Fourier Transform" loading="lazy" width="551" height="263"></figure>
 <figure class="eq"><figcaption><span class="l-ko">각 주파수 칸의 주파수</span></figcaption><img src="images/fft_eq_fft2.png" alt="Frequency of Each Bin" loading="lazy" width="379" height="324"></figure></div>
-<p class="where"><span class="l-ko">여기서<br><i>X</i>[<i>k</i>] : k번째 주파수 칸의 FFT 결과(복소수)<br><i>x</i>[<i>n</i>] : 시간이력의 n번째 데이터<br><i>k</i>, <i>n</i> : 주파수 칸 번호와 데이터 번호<br><i>N</i> : 데이터 수<br><i>j</i> : 허수 단위<br><i>f</i><sub><i>k</i></sub> : k번째 주파수 칸의 진동수<br><i>F</i><sub><i>s</i></sub> : Sampling 주파수<br><br>FFT는 시간이력을 여러 주파수의 정현파 합으로 분해하는 DFT를 빠르게 계산하는 방법입니다.<br>각 주파수 칸은 k·Fs/N의 주파수에 대응하고, 결과는 그 주파수 성분의 크기와 위상을 가진 복소수입니다.<br>한마디로, 시간 신호 안에 어떤 진동수가 들어 있는지 꺼내 보는 단계라는 뜻입니다.</span></p></section>
+<p class="where"><span class="l-ko">여기서<br><i>X</i>[<i>k</i>] : k번째 주파수 칸의 FFT 결과(복소수)<br><i>x</i>[<i>n</i>] : 시간이력의 n번째 데이터<br><i>k</i>, <i>n</i> : 주파수 칸 번호와 데이터 번호<br><i>N</i> : 데이터 수<br><i>j</i> : 허수 단위<br><i>f</i><sub><i>k</i></sub> : k번째 주파수 칸의 진동수<br><i>F</i><sub><i>s</i></sub> : Sampling 주파수<br><br>FFT는 시간이력을 여러 주파수의 정현파 합으로 분해하는 DFT를 빠르게 계산하는 방법입니다.<br>각 주파수 칸은 k·Fs/N의 주파수에 대응하고, 결과는 그 주파수 성분의 크기와 위상을 가진 복소수입니다.<br>이 단계에서 시간이력에 어떤 진동수가 들어 있는지 알 수 있습니다.</span></p></section>
 <section class="card sec" id="sec-f563">
 <h2>3. Amplitude Spectrum</h2><div class="eqs">
 <figure class="eq"><figcaption><span class="l-ko">양측 진폭</span></figcaption><img src="images/fft_eq_amp1.png" alt="Two-Sided Amplitude" loading="lazy" width="370" height="163"></figure>
@@ -88,8 +88,30 @@
 <section class="card sec" id="block-4"><small class="ey"><span class="l-ko">예제문제 2</span></small>
 <h2><span class="l-ko">층 가속도 Spectrum 예제</span></h2>
 <p><span class="l-ko">이번 예제에서는 원전 건물의 합성 층 가속도 시간이력(N = 4000, dt = 0.005 s, Fs = 200 Hz, PGA 1.20 G)을 분석합니다.<br>이 기록은 0.5~50 Hz로 대역을 제한한 뒤, Damping 3 %인 구조 모드 세 개를 통과시켜 만든 데이터입니다.<br>FFT 분석기의 주파수 분해능은 0.05 Hz이고, 최소 진폭 0.05 G를 넘는 지배 Peak로 3.20 Hz(0.123 G), 8.35 Hz(0.104 G), 14.20 Hz(0.099 G)를 찾습니다.</span></p><div class="figs">
-<figure><img src="images/fft_ex2_input.png" alt="" loading="lazy" width="2100" height="630"></figure>
-<figure><img src="images/fft_ex2_result.png" alt="" loading="lazy" width="1638" height="756"></figure></div></section><!-- [광고 시작] 이 사이는 _common/seo.txt 의 adsense-slot 으로 build.py 가 자동으로 채웁니다. 직접 고치지 마세요 -->
+<figure><img src="images/fft_ex2_input.png" alt="Example 2 of the FFT: input" loading="lazy" width="2100" height="630"></figure>
+<figure><img src="images/fft_ex2_result.png" alt="Example 2 of the FFT: result" loading="lazy" width="1638" height="756"></figure></div></section>
+<!-- [추가 설명 시작] -->
+<section class="card sec" id="steps">
+<h2><span class="l-ko">예제문제 2 풀이</span></h2>
+<p><span class="l-ko">데이터 수와 시간 간격으로 이 예제의 결과표를 다시 계산해보겠습니다.</span></p>
+<h3 class="exh"><span class="l-ko">1. Sampling 확인</span></h3>
+<div class="eqb"><div><i>T = N · dt = 4,000 × 0.005 = 20 s</i></div><div><i>F<sub>s</sub> = 1 / dt = 200 Hz ,  f<sub>Nyq</sub> = F<sub>s</sub> / 2 = 100 Hz</i></div><div><i>Δf = F<sub>s</sub> / N = 1 / T = 0.05 Hz</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">T</i> : <span class="l-ko">기록 길이</span></div><div class="wv"><i class="ws">N</i> : <span class="l-ko">데이터 수, 4,000개</span></div><div class="wv"><i class="ws">dt</i> : <span class="l-ko">시간 간격, 0.005초</span></div><div class="wv"><i class="ws">F<sub>s</sub></i> : <span class="l-ko">Sampling 주파수</span></div><div class="wv"><i class="ws">f<sub>Nyq</sub></i> : <span class="l-ko">Nyquist 주파수, 분석할 수 있는 최고 주파수</span></div><div class="wv"><i class="ws">Δf</i> : <span class="l-ko">주파수 분해능</span></div></div></div>
+<p><span class="l-ko">Nyquist 주파수가 100 Hz이므로, 관심 범위인 0.5~50 Hz를 분석할 수 있습니다.</span></p>
+<h3 class="exh"><span class="l-ko">2. Peak의 주파수 번호</span></h3>
+<div class="eqb"><div><i>k = f / Δf ,  |X[k]| = P<sub>1</sub> · N / 2 ,  period = 1 / f</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">k</i> : <span class="l-ko">FFT 결과의 주파수 번호</span></div><div class="wv"><i class="ws">f</i> : <span class="l-ko">Peak의 진동수</span></div><div class="wv"><i class="ws">|X[k]|</i> : <span class="l-ko">FFT 결과의 크기</span></div><div class="wv"><i class="ws">P<sub>1</sub></i> : <span class="l-ko">단측 진폭</span></div></div></div>
+<div class="exw"><table class="ext"><tr><th>Peak</th><th>f (Hz)</th><th>k</th><th>|X[k]|</th><th>P<sub>1</sub> (G)</th><th><span class="l-ko">주기 (s)</span></th></tr><tr><td>1</td><td>3.20</td><td>64</td><td>245.8</td><td>0.1229</td><td>0.3125</td></tr><tr><td>2</td><td>8.35</td><td>167</td><td>208.6</td><td>0.1043</td><td>0.1198</td></tr><tr><td>3</td><td>14.20</td><td>284</td><td>198.8</td><td>0.0994</td><td>0.0704</td></tr></table></div>
+<p><span class="l-ko">예를 들어, 3.20 Hz는 64번째 주파수입니다(3.20 / 0.05 = 64).<br>FFT 결과의 크기 245.8을 N = 4,000으로 나누고 2배를 하면 진폭 0.1229 G가 됩니다.</span></p>
+<h3 class="exh"><span class="l-ko">3. 기록 길이와 Peak</span></h3>
+<p><span class="l-ko">만일 같은 진동을 더 짧게 기록하면 어떻게 될까요?<br>8.35 Hz, 0.104 G의 Sine을 5초, 10초, 20초 동안 기록한 경우를 계산해보겠습니다.<br>FFT 결과는 Δf의 배수에서만 나오므로, Peak는 가장 가까운 주파수에서 나타납니다.</span></p>
+<div class="eqb"><div><i>δ = | f / Δf − k | ,  P<sub>1</sub> = A · sin(πδ) / (πδ)</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">δ</i> : <span class="l-ko">신호의 주파수와 가장 가까운 주파수 번호의 차이</span></div><div class="wv"><i class="ws">A</i> : <span class="l-ko">Sine의 실제 진폭, 0.104 G</span></div></div></div>
+<div class="exw"><table class="ext"><tr><th><span class="l-ko">기록 길이</span></th><th>Δf (Hz)</th><th>f / Δf</th><th>δ</th><th><span class="l-ko">Peak 위치 (Hz)</span></th><th><span class="l-ko">진폭 (G)</span></th></tr><tr><td>5 s</td><td>0.20</td><td>41.75</td><td>0.25</td><td>8.40</td><td>0.094</td></tr><tr><td>10 s</td><td>0.10</td><td>83.5</td><td>0.50</td><td>8.30, 8.40</td><td>0.066</td></tr><tr><td>20 s</td><td>0.05</td><td>167</td><td>0</td><td>8.35</td><td>0.104</td></tr></table></div>
+<div class="figs"><figure><picture><source media="(max-width:700px)" srcset="images/ex2_fft_m.svg" width="430" height="560"><img src="images/ex2_fft.svg" alt="Amplitude spectrum of the same 8.35 Hz sine with three record lengths. The dashed line is the actual amplitude." loading="lazy" width="820" height="330"></picture><figcaption><span class="l-ko">같은 8.35 Hz Sine을 세 가지 길이로 기록한 결과입니다. 점선은 실제 진폭입니다.</span></figcaption></figure></div>
+<h3 class="exh"><span class="l-ko">4. 결과 검토</span></h3>
+<p><span class="l-ko">10초로 기록하면 진폭이 0.066 G로, 실제 값인 0.104 G보다 36 % 작게 계산됩니다.<br>최소 진폭 0.05 G보다는 크므로 Peak로 찾지만, 실제 진폭이 0.078 G인 Peak는 0.050 G로 계산되어 놓치게 됩니다.<br>따라서 최소 진폭에 가까운 Peak가 있으면, 기록 길이와 Δf를 먼저 확인합니다.</span></p>
+<p><span class="l-ko">Peak 세 개의 진폭을 더하면 0.327 G로, PGA 1.20 G보다 훨씬 작습니다.<br>층 가속도는 Sine 세 개로 이루어진 신호가 아니며, 나머지 진동은 Peak 주변의 여러 주파수에 나누어져 있습니다.<br>따라서 Amplitude Spectrum은 지배 진동수를 찾는 데 사용하고, 기기검증에 사용하는 크기는 응답스펙트럼으로 구합니다.</span></p>
+</section>
+<!-- [추가 설명 끝] -->
+<!-- [광고 시작] 이 사이는 _common/seo.txt 의 adsense-slot 으로 build.py 가 자동으로 채웁니다. 직접 고치지 마세요 -->
 <aside class="adwrap"><span class="adlb"><span class="l-ko">광고</span></span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2481485017653035" data-ad-slot="8620536983" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
 <!-- [광고 끝] -->
 </article></div>

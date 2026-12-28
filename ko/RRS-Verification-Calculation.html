@@ -74,7 +74,7 @@
 <h2><span class="l-ko">2. 격자 인식</span></h2><div class="eqs">
 <figure class="eq"><figcaption><span class="l-ko">격자선 추출</span></figcaption><img src="images/r_eq_grid1.png" alt="Grid Line Extraction" loading="lazy" width="578" height="146"></figure>
 <figure class="eq"><figcaption><span class="l-ko">그래프 영역 경계</span></figcaption><img src="images/r_eq_grid2.png" alt="Plot Area Bounds" loading="lazy" width="539" height="146"></figure></div>
-<p class="where"><span class="l-ko">여기서<br><i>B</i>(<i>x</i>, <i>y</i>) : 어두운 픽셀 표시(1 = 어두움)<br><i>I</i>(<i>x</i>, <i>y</i>) : 픽셀 밝기(0–255)<br><i>L</i><sub><i>h</i></sub>, <i>L</i><sub><i>v</i></sub> : 가로선·세로선의 길이<br><i>W</i>, <i>H</i> : 이미지 너비와 높이<br><i>n</i><sub><i>lines</i></sub> : 시작·끝이 같은 격자선 수<br><i>x</i><sub><i>L</i></sub>, <i>x</i><sub><i>R</i></sub>, <i>y</i><sub><i>T</i></sub>, <i>y</i><sub><i>B</i></sub> : 그래프 영역의 왼쪽·오른쪽·위·아래 경계<br><br>그래프 이미지는 픽셀 좌표만 가지고 있기 때문에, 우선 실제 축이 이미지의 어디에 있는지 찾아야 합니다.<br>프로그램은 어두운 픽셀로 이루어진 긴 가로·세로 선을 격자선으로 추출하고, 같은 위치에서 반복되는 선으로 그래프 영역의 경계를 정합니다.<br>한마디로, 이미지 좌표와 그래프 좌표를 이어 주는 기준을 만드는 단계라는 뜻입니다.</span></p></section>
+<p class="where"><span class="l-ko">여기서<br><i>B</i>(<i>x</i>, <i>y</i>) : 어두운 픽셀 표시(1 = 어두움)<br><i>I</i>(<i>x</i>, <i>y</i>) : 픽셀 밝기(0–255)<br><i>L</i><sub><i>h</i></sub>, <i>L</i><sub><i>v</i></sub> : 가로선·세로선의 길이<br><i>W</i>, <i>H</i> : 이미지 너비와 높이<br><i>n</i><sub><i>lines</i></sub> : 시작·끝이 같은 격자선 수<br><i>x</i><sub><i>L</i></sub>, <i>x</i><sub><i>R</i></sub>, <i>y</i><sub><i>T</i></sub>, <i>y</i><sub><i>B</i></sub> : 그래프 영역의 왼쪽·오른쪽·위·아래 경계<br><br>그래프 이미지는 픽셀 좌표만 가지고 있기 때문에, 우선 실제 축이 이미지의 어디에 있는지 찾아야 합니다.<br>프로그램은 어두운 픽셀로 이루어진 긴 가로·세로 선을 격자선으로 추출하고, 같은 위치에서 반복되는 선으로 그래프 영역의 경계를 정합니다.<br>이 단계에서 이미지 좌표와 그래프 좌표를 이어 주는 기준이 만들어집니다.</span></p></section>
 <section class="card sec" id="sec-f563">
 <h2><span class="l-ko">3. Log 변환</span></h2><div class="eqs">
 <figure class="eq"><figcaption><span class="l-ko">진동수 축 변환</span></figcaption><img src="images/r_eq_map1.png" alt="Frequency Axis Mapping" loading="lazy" width="646" height="135"></figure>
@@ -87,9 +87,36 @@
 <p class="where"><span class="l-ko">여기서<br>RRS(<i>f</i>) : 시험의 요구 응답 Spectrum<br>FRS(<i>f</i>) : 층 응답 Spectrum<br>Margin(<i>f</i>) : 진동수 f에서의 여유율<br><i>f</i> : 진동수 [Hz]<br><br>기기 검증 시험에서는 RRS가 관심 진동수 범위(0.5~50 Hz) 전체에서 FRS를 포락해야 합니다.<br>프로그램은 각 진동수에서 RRS/FRS 비율을 여유율로 계산하고, 1보다 작은 구간을 찾아 표시합니다.<br>그 구간이 없으면 시험 입력이 요구 Spectrum을 만족한다고 볼 수 있습니다.</span></p></section>
 <section class="card sec" id="block-4"><small class="ey"><span class="l-ko">예제문제 2</span></small>
 <h2><span class="l-ko">계측기 랙 재시험 예제</span></h2>
-<p><span class="l-ko">이번 예제에서는 안전성 관련 계측기 랙 재시험의 수직 시험 Spectrum을 FRS(SSE, Damping 3 %, V-S 방향, 0.5~50 Hz)와 비교합니다.<br>내진테이블 한계 때문에 14 Hz 이상에서는 수직 입력이 제한되었고, RRS 19개 점은 Excel에서 붙여넣었습니다.<br>프로그램은 Direction 표기를 V-S로 읽고, 그래프 영역(x 102~837 px, y 112~568 px)을 찾아서 RRS 선을 그렸습니다.<br>그 결과, 13.9~24.0 Hz 구간에서 빨간 선이 FRS 아래로 내려가고, 최소 여유율은 19.8 Hz에서 0.70입니다.<br>한마디로, RRS가 FRS를 포락하지 못하기 때문에 이 구간은 재시험하거나 별도의 근거를 제시해야 한다는 뜻입니다.</span></p><div class="figs">
-<figure><img src="images/r_ex2_input.png" alt="" loading="lazy" width="1449" height="642"></figure>
-<figure><img src="images/r_ex2_result.png" alt="" loading="lazy" width="1512" height="693"></figure></div></section><!-- [광고 시작] 이 사이는 _common/seo.txt 의 adsense-slot 으로 build.py 가 자동으로 채웁니다. 직접 고치지 마세요 -->
+<p><span class="l-ko">이번 예제에서는 안전성 관련 계측기 랙 재시험의 수직 시험 Spectrum을 FRS(SSE, Damping 3 %, V-S 방향, 0.5~50 Hz)와 비교합니다.<br>내진테이블 한계 때문에 14 Hz 이상에서는 수직 입력이 제한되었고, RRS 19개 점은 Excel에서 붙여넣었습니다.<br>프로그램은 Direction 표기를 V-S로 읽고, 그래프 영역(x 102~837 px, y 112~568 px)을 찾아서 RRS 선을 그렸습니다.<br>그 결과, 13.9~24.0 Hz 구간에서 빨간 선이 FRS 아래로 내려가고, 최소 여유율은 19.8 Hz에서 0.70입니다.<br>RRS가 FRS를 포락하지 못하므로, 이 구간은 재시험하거나 별도의 근거를 제시해야 합니다.</span></p><div class="figs">
+<figure><img src="images/r_ex2_input.png" alt="Example 2 of the RRS verification: input" loading="lazy" width="1449" height="642"></figure>
+<figure><img src="images/r_ex2_result.png" alt="Example 2 of the RRS verification: result" loading="lazy" width="1512" height="693"></figure></div></section>
+<!-- [추가 설명 시작] -->
+<section class="card sec" id="steps">
+<h2><span class="l-ko">예제문제 2 풀이</span></h2>
+<p><span class="l-ko">여유율의 최소값 0.70이 어떻게 나오는지, 이 예제의 값을 대입해서 계산해보겠습니다.<br>FRS는 그래프로 주어지므로, 아래의 FRS 값은 곡선에서 읽어 소수점 둘째 자리로 정리한 값입니다.</span></p>
+<h3 class="exh"><span class="l-ko">1. 용어</span></h3>
+<div class="eqb"><div><i>Margin(f) = RRS(f) / FRS(f)</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">FRS</i> : <span class="l-ko">층응답스펙트럼. 기기가 설치되는 층에서 발생하는 수준</span></div><div class="wv"><i class="ws">RRS</i> : <span class="l-ko">요구응답스펙트럼. 시험에서 요구하는 수준</span></div><div class="wv"><i class="ws">Margin</i> : <span class="l-ko">두 값의 비율. 1보다 작으면 RRS가 FRS보다 낮습니다.</span></div></div></div>
+<h3 class="exh"><span class="l-ko">2. 주어진 값</span></h3>
+<p><span class="l-ko">RRS 19개 점 가운데, 부족한 구간 주변의 점만 사용합니다.</span></p>
+<div class="exw"><table class="ext"><tr><th><span class="l-ko">진동수 (Hz)</span></th><th>12.5</th><th>16</th><th>20</th><th>25</th></tr><tr><td>RRS (g)</td><td>3.46</td><td>2.15</td><td>1.66</td><td>1.93</td></tr></table></div>
+<h3 class="exh"><span class="l-ko">3. 점과 점 사이의 RRS</span></h3>
+<p><span class="l-ko">19.8 Hz에는 RRS의 점이 없으므로, 16 Hz와 20 Hz 사이에서 보간해야 합니다.<br>그래프의 두 축이 모두 Log Scale이므로, 그래프에서 직선으로 이은 선은 아래의 식과 같습니다.</span></p>
+<div class="eqb"><div><i>n = ln(a<sub>2</sub> / a<sub>1</sub>) / ln(f<sub>2</sub> / f<sub>1</sub>)</i></div><div><i>RRS(f) = a<sub>1</sub> · (f / f<sub>1</sub>)<sup>n</sup></i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">f<sub>1</sub>, a<sub>1</sub></i> : <span class="l-ko">왼쪽 점의 진동수와 가속도, 16 Hz와 2.15 g</span></div><div class="wv"><i class="ws">f<sub>2</sub>, a<sub>2</sub></i> : <span class="l-ko">오른쪽 점의 진동수와 가속도, 20 Hz와 1.66 g</span></div><div class="wv"><i class="ws">n</i> : <span class="l-ko">Log 그래프에서 직선의 기울기</span></div><div class="wv"><i class="ws">f</i> : <span class="l-ko">구하려는 진동수, 19.8 Hz</span></div></div></div>
+<div class="eqb"><div><i>n = ln(1.66 / 2.15) / ln(20 / 16) = −0.2587 / 0.2231 = −1.159</i></div><div><i>RRS(19.8) = 2.15 × (19.8 / 16)<sup>−1.159</sup> = 1.68 g</i></div></div>
+<h3 class="exh"><span class="l-ko">4. 여유율</span></h3>
+<p><span class="l-ko">19.8 Hz에서 읽은 FRS는 2.40 g입니다.</span></p>
+<div class="eqb"><div><i>Margin(19.8) = 1.68 / 2.40 = 0.70</i></div></div>
+<p><span class="l-ko">나머지 진동수도 같은 방법으로 계산하면 아래와 같습니다.</span></p>
+<div class="exw"><table class="ext"><tr><th><span class="l-ko">진동수 (Hz)</span></th><th>RRS (g)</th><th>FRS (g)</th><th><span class="l-ko">여유율</span></th><th><span class="l-ko">판정</span></th></tr><tr><td>12.5</td><td>3.46</td><td>2.99</td><td>1.16</td><td>O.K</td></tr><tr><td>14</td><td>2.78</td><td>2.97</td><td>0.94</td><td>N.G</td></tr><tr><td>16</td><td>2.15</td><td>1.50</td><td>1.43</td><td>O.K</td></tr><tr><td>18</td><td>1.88</td><td>2.40</td><td>0.78</td><td>N.G</td></tr><tr><td>19.8</td><td>1.68</td><td>2.40</td><td>0.70</td><td>N.G</td></tr><tr><td>20</td><td>1.66</td><td>2.40</td><td>0.69</td><td>N.G</td></tr><tr><td>22</td><td>1.77</td><td>2.40</td><td>0.74</td><td>N.G</td></tr><tr><td>24</td><td>1.88</td><td>2.30</td><td>0.82</td><td>N.G</td></tr><tr><td>25</td><td>1.93</td><td>1.81</td><td>1.07</td><td>O.K</td></tr></table></div>
+<p><span class="l-ko">표에서는 20 Hz의 0.69가 가장 작습니다.<br>프로그램의 결과인 19.8 Hz, 0.70과의 차이는 이미지에서 곡선을 읽을 때 생기는 오차 정도입니다.</span></p>
+<div class="figs"><figure><picture><source media="(max-width:700px)" srcset="images/ex2_rrs_m.svg" width="430" height="400"><img src="images/ex2_rrs.svg" alt="RRS and FRS from 10 to 33 Hz. The shaded ranges are where the RRS is lower than the FRS." loading="lazy" width="820" height="400"></picture><figcaption><span class="l-ko">10~33 Hz의 RRS와 FRS입니다. 색칠한 부분은 RRS가 FRS보다 낮은 구간입니다.</span></figcaption></figure></div>
+<h3 class="exh"><span class="l-ko">5. 결과 검토</span></h3>
+<p><span class="l-ko">만일 RRS의 점에서만 비교하면, 16 Hz와 25 Hz는 O.K이고 20 Hz만 N.G입니다.<br>하지만 보간한 값으로 비교하면 14 Hz 부근과 약 17.5~24 Hz에서도 RRS가 부족합니다.<br>따라서 입력한 점뿐만 아니라, 진동수 전체에서 여유율을 확인해야 합니다.</span></p>
+<p><span class="l-ko">가운데인 15~17 Hz에서는 FRS가 낮아지므로 여유율이 1보다 큽니다.<br>프로그램의 결과인 13.9~24.0 Hz는 여유율이 1보다 작은 처음과 마지막 진동수를 나타낸 값입니다.</span></p>
+<p><span class="l-ko">그렇다면 RRS를 얼마나 올려야 할까요?<br>20 Hz에서 FRS는 2.40 g, RRS는 1.66 g이므로 최소한 2.40 / 1.66 = 1.45배가 필요합니다.<br>내진테이블이 이 수준까지 낼 수 없으면, 14~24 Hz 구간은 다른 시험이나 해석으로 검증해야 합니다.</span></p>
+</section>
+<!-- [추가 설명 끝] -->
+<!-- [광고 시작] 이 사이는 _common/seo.txt 의 adsense-slot 으로 build.py 가 자동으로 채웁니다. 직접 고치지 마세요 -->
 <aside class="adwrap"><span class="adlb"><span class="l-ko">광고</span></span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2481485017653035" data-ad-slot="8620536983" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
 <!-- [광고 끝] -->
 </article></div>

@@ -87,8 +87,35 @@
 <section class="card sec" id="block-4"><small class="ey"><span class="l-fr">EXEMPLE 2</span></small>
 <h2><span class="l-fr">Exemple de charges d'ancrage</span></h2>
 <p><span class="l-fr">Cet exemple lit les trois listes de réactions SSE (spectres X, Y et Z, amortissement de 3 %) de l'armoire synthétique en acier de 412 kg avec le mode All ; chacun des quatre nœuds d'ancrage reçoit ainsi FX, FY et FZ dans trois feuilles. Les directions sont ensuite combinées par SRSS pour chaque nœud : le nœud 64 gouverne le cisaillement avec 5 443 N et le nœud 43 gouverne la traction avec 11 915 N, soit la part sismique à laquelle s'ajoutent le poids propre et l'effet de levier des boulons pour la vérification des ancrages.</span></p><div class="figs">
-<figure><img src="images/e_ex2_input.png" alt="" loading="lazy" width="1474" height="667"></figure>
-<figure><img src="images/e_ex2_result.png" alt="" loading="lazy" width="1575" height="642"></figure></div></section></article></div>
+<figure><img src="images/e_ex2_input.png" alt="Example 2 of the nodal load: input" loading="lazy" width="1474" height="667"></figure>
+<figure><img src="images/e_ex2_result.png" alt="Example 2 of the nodal load: result" loading="lazy" width="1575" height="642"></figure></div></section>
+<!-- [추가 설명 시작] -->
+<section class="card sec" id="steps">
+<h2><span class="l-en fb">Example 2, Step by Step</span></h2>
+<p><span class="l-en fb">Two anchors that govern the result, node 64 and node 43, are calculated from the three output files.</span></p>
+<h3 class="exh"><span class="l-en fb">1. Reactions in the three files</span></h3>
+<p><span class="l-en fb">Each file has the reactions for the earthquake in one direction.</span></p>
+<div class="exw"><table class="ext"><tr><th>Node</th><th><span class="l-en fb">Reaction (N)</span></th><th><span class="l-en fb">X earthquake</span></th><th><span class="l-en fb">Y earthquake</span></th><th><span class="l-en fb">Z earthquake</span></th><th>SRSS</th></tr><tr><td>64</td><td>FX</td><td>5,429.1</td><td>297.8</td><td>56.6</td><td>5,438</td></tr><tr><td>64</td><td>FY</td><td>32.8</td><td>243.3</td><td>11.2</td><td>246</td></tr><tr><td>64</td><td>FZ</td><td>10,732.0</td><td>4,501.8</td><td>343.4</td><td>11,643</td></tr><tr><td>43</td><td>FX</td><td>583.2</td><td>38.0</td><td>5.6</td><td>584</td></tr><tr><td>43</td><td>FY</td><td>26.9</td><td>212.1</td><td>6.6</td><td>214</td></tr><tr><td>43</td><td>FZ</td><td>11,212.0</td><td>4,026.1</td><td>216.3</td><td>11,915</td></tr></table></div>
+<h3 class="exh"><span class="l-en fb">2. Combination of the directions</span></h3>
+<p><span class="l-en fb">The maximum responses in the three directions do not occur at the same time, so they are combined by SRSS.</span></p>
+<div class="eqb"><div><i>F<sub>j</sub> = √( F<sub>j,X</sub>² + F<sub>j,Y</sub>² + F<sub>j,Z</sub>² )</i></div><div><i>FX (Node 64) = √( 5,429.1² + 297.8² + 56.6² ) = 5,438 N</i></div><div><i>FZ (Node 43) = √( 11,212² + 4,026.1² + 216.3² ) = 11,915 N</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">F<sub>j</sub></i> : <span class="l-en fb">combined reaction in direction j (FX, FY, FZ)</span></div><div class="wv"><i class="ws">F<sub>j,X</sub>, F<sub>j,Y</sub>, F<sub>j,Z</sub></i> : <span class="l-en fb">reaction in direction j due to the X, Y, Z earthquake</span></div></div></div>
+<h3 class="exh"><span class="l-en fb">3. Shear and tension</span></h3>
+<p><span class="l-en fb">FX and FY are parallel to the floor, so they are the shear of the anchor.<br>FZ is perpendicular to the floor, so it is the tension.</span></p>
+<div class="eqb"><div><i>V = √( FX² + FY² ) ,  T = FZ</i></div><div><i>V (Node 64) = √( 5,438² + 246² ) = 5,443 N</i></div><div><i>T (Node 43) = 11,915 N</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">V</i> : <span class="l-en fb">shear of the anchor</span></div><div class="wv"><i class="ws">T</i> : <span class="l-en fb">tension of the anchor</span></div></div></div>
+<div class="figs"><figure><picture><source media="(max-width:700px)" srcset="images/ex2_nodal_m.svg" width="430" height="335"><img src="images/ex2_nodal.svg" alt="Shear V and tension T of the four anchors (SSE, seismic load only)" loading="lazy" width="820" height="340"></picture><figcaption><span class="l-en fb">Shear V and tension T of the four anchors (SSE, seismic load only)</span></figcaption></figure></div>
+<h3 class="exh"><span class="l-en fb">4. Check of the values</span></h3>
+<p><span class="l-en fb">Are these values reasonable?<br>They can be checked with the overturning moment for the X earthquake.<br>The two anchors on each side resist the moment as a pair of forces, 0.8 m apart.</span></p>
+<div class="eqb"><div><i>M = F<sub>Z</sub> · s = (10,972 + 661) × 0.8 = 9,306 N·m</i></div><div><i>h = M / V<sub>X</sub> = 9,306 / 7,156 = 1.3 m</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">F<sub>Z</sub></i> : <span class="l-en fb">average vertical reaction of the two anchors on the braced side (10,972 N) and on the other side (661 N)</span></div><div class="wv"><i class="ws">s</i> : <span class="l-en fb">anchor spacing in the X direction, 0.8 m</span></div><div class="wv"><i class="ws">V<sub>X</sub></i> : <span class="l-en fb">total base shear for the X earthquake, 7,156 N</span></div><div class="wv"><i class="ws">h</i> : <span class="l-en fb">height at which the seismic force acts</span></div></div></div>
+<p><span class="l-en fb">The masses are on the 700 mm and 1,400 mm shelves, so 1.3 m is a reasonable height.<br>If h is higher than the cabinet or close to 0, a file may be missing or the units may be wrong.</span></p>
+<p><span class="l-en fb">Node 64 takes 76 % of the shear in the X direction (5,429 / 7,156), because the brace starts from this point.<br>That is, the load is not divided equally among the four anchors, so the total load divided by 4 must not be used for the check.</span></p>
+<h3 class="exh"><span class="l-en fb">5. Dead weight</span></h3>
+<p><span class="l-en fb">The values above are only the seismic load.<br>If the center of gravity is at the center of the base, the dead weight is divided into four.</span></p>
+<div class="eqb"><div><i>W / 4 = 412.4 × 9.81 / 4 = 1,011 N</i></div><div><i>T − W / 4 = 11,915 − 1,011 = 10,904 N</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">W</i> : <span class="l-en fb">weight of the cabinet</span></div><div class="wv"><i class="ws">T</i> : <span class="l-en fb">seismic tension of node 43</span></div></div></div>
+<p><span class="l-en fb">The dead weight reduces the tension by only 8 %.<br>If the center of gravity is not certain, the tension without this reduction, 11,915 N, is used as a conservative value.</span></p>
+<p><span class="l-en fb">The check of the anchor bolt with these values is on the <a href="fr/PyMathcad-Calculation.html">PyMathcad calculation page</a>.</span></p>
+</section>
+<!-- [추가 설명 끝] -->
+</article></div>
 <!-- 본문 끝 -->
 </main>
 <footer class="foot"><span><span class="l-fr">© 2025 Lee Sunghyung</span> · <a class="pp" href="fr/Privacy.html"><span class="l-fr">Politique de confidentialité</span></a></span><a href="mailto:mguklee0505@naver.com">mguklee0505@naver.com</a></footer>

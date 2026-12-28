@@ -88,8 +88,35 @@
 <section class="card sec" id="block-4"><small class="ey"><span class="l-ko">예제문제 2</span></small>
 <h2><span class="l-ko">펌프 지지 프레임 예제</span></h2>
 <p><span class="l-ko">안전성 관련 펌프 지지 프레임(w = 1,500 mm, d = 1,200 mm)을 C자형으로 3면 용접한 용접군을 검토한 예제입니다.<br>필릿 용접은 8 mm, 비드는 75 mm, 피치는 200 mm이므로 목두께는 5.656 mm이고 비드 22개(1,650 mm)가 배치됩니다.<br>도심은 왼쪽 용접선에서 x̄ = 545.5 mm 위치로 이동합니다.<br>비드 정밀 적분으로 구한 값은 Ix = 2.80 × 10⁹ mm⁴, Iz = 2.50 × 10⁹ mm⁴, Jy = 5.30 × 10⁹ mm⁴이며,<br>간단한 피치 비율(η = 0.375)로 구한 값보다 8~13 % 큽니다.</span></p><div class="figs">
-<figure><img src="images/w_ex2_input.png" alt="" loading="lazy" width="1449" height="541"></figure>
-<figure><img src="images/w_ex2_result.png" alt="" loading="lazy" width="1512" height="661"></figure></div></section><!-- [광고 시작] 이 사이는 _common/seo.txt 의 adsense-slot 으로 build.py 가 자동으로 채웁니다. 직접 고치지 마세요 -->
+<figure><img src="images/w_ex2_input.png" alt="Example 2 of the weld group: input" loading="lazy" width="1449" height="541"></figure>
+<figure><img src="images/w_ex2_result.png" alt="Example 2 of the weld group: result" loading="lazy" width="1512" height="661"></figure></div></section>
+<!-- [추가 설명 시작] -->
+<section class="card sec" id="steps">
+<h2><span class="l-ko">예제문제 2 풀이</span></h2>
+<p><span class="l-ko">비드 하나하나의 위치로 C자형 용접부의 단면 특성을 계산해보겠습니다.</span></p>
+<h3 class="exh"><span class="l-ko">1. 주어진 값</span></h3>
+<div class="exw"><table class="ext"><tr><th><span class="l-ko">항목</span></th><th><span class="l-ko">값</span></th></tr><tr><td><span class="l-ko">너비 w × 깊이 d</span></td><td>1,500 × 1,200 mm</td></tr><tr><td><span class="l-ko">용접 형태</span></td><td><span class="l-ko">3면 (위, 아래, 왼쪽)</span></td></tr><tr><td><span class="l-ko">필릿 다리길이 s</span></td><td>8 mm</td></tr><tr><td><span class="l-ko">비드 길이 l, 피치 p</span></td><td>75 mm, 200 mm</td></tr></table></div>
+<div class="figs"><figure><picture><source media="(max-width:700px)" srcset="images/ex2_weld_m.svg" width="430" height="370"><img src="images/ex2_weld.svg" alt="Positions of the 22 beads and the centroid G. z is the distance from the center line to the center of a bead." loading="lazy" width="820" height="410"></picture><figcaption><span class="l-ko">비드 22개의 위치와 도심 G입니다. z는 중심선에서 비드 중심까지의 거리입니다.</span></figcaption></figure></div>
+<h3 class="exh"><span class="l-ko">2. 비드의 위치</span></h3>
+<p><span class="l-ko">비드는 변의 양 끝에 먼저 놓고, 나머지는 변의 가운데를 기준으로 좌우 대칭이 되게 200 mm 피치로 놓습니다.<br>이에 따라, 변의 가운데에서 비드 중심까지의 거리는 아래와 같습니다.<br>반대쪽에도 같은 비드가 있습니다.</span></p>
+<div class="exw"><table class="ext"><tr><th><span class="l-ko">변</span></th><th><span class="l-ko">비드 중심까지의 거리 (mm)</span></th><th><span class="l-ko">비드 수</span></th><th><span class="l-ko">용접 길이 (mm)</span></th></tr><tr><td><span class="l-ko">위, 아래 (1,500 mm)</span></td><td>100, 300, 500, 712.5</td><td><span class="l-ko">각 8개</span></td><td>600 × 2</td></tr><tr><td><span class="l-ko">왼쪽 (1,200 mm)</span></td><td>100, 300, 562.5</td><td><span class="l-ko">6개</span></td><td>450</td></tr><tr><td><b><span class="l-ko">합계</span></b></td><td><b></b></td><td><b><span class="l-ko">22개</span></b></td><td><b>1,650</b></td></tr></table></div>
+<h3 class="exh"><span class="l-ko">3. 도심</span></h3>
+<p><span class="l-ko">오른쪽에는 용접이 없으므로 도심이 왼쪽으로 치우칩니다.<br>거리는 왼쪽 용접선에서 잽니다.</span></p>
+<div class="eqb"><div><i>x̄ = Σ L<sub>i</sub> x<sub>i</sub> / Σ L<sub>i</sub></i></div><div><i>= (600 × 750 + 600 × 750 + 450 × 0) / 1,650 = 545.5 mm</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">x̄</i> : <span class="l-ko">왼쪽 용접선에서 도심까지의 거리</span></div><div class="wv"><i class="ws">L<sub>i</sub></i> : <span class="l-ko">i번째 변의 용접 길이</span></div><div class="wv"><i class="ws">x<sub>i</sub></i> : <span class="l-ko">왼쪽 용접선에서 i번째 변의 중심까지의 거리</span></div></div></div>
+<h3 class="exh"><span class="l-ko">4. 단면2차모멘트</span></h3>
+<p><span class="l-ko">우선, 수평축에 대한 I<sub>ux</sub>를 계산합니다.<br>위와 아래의 용접은 모두 600 mm 떨어져 있고, 왼쪽 용접의 비드는 거리가 서로 다릅니다.</span></p>
+<div class="eqb"><div><i>I<sub>left</sub> = 2 · Σ ( l · z² + l³ / 12 )</i></div><div><i>= 2 × { 75 × (100² + 300² + 562.5²) + 3 × 75³ / 12 }</i></div><div><i>= 62,671,875 mm³</i></div><div><i>I<sub>ux</sub> = 2 × 600 × 600² + 62,671,875 = 494,671,875 mm³</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">l</i> : <span class="l-ko">비드 길이, 75 mm</span></div><div class="wv"><i class="ws">z</i> : <span class="l-ko">축에서 비드 중심까지의 거리</span></div><div class="wv"><i class="ws">l³ / 12</i> : <span class="l-ko">비드 자신의 중심에 대한 단면2차모멘트</span></div><div class="wv"><i class="ws">2</i> : <span class="l-ko">중심선의 위쪽과 아래쪽</span></div></div></div>
+<p><span class="l-ko">다음으로, 수직축에 대한 I<sub>uz</sub>를 계산합니다.<br>왼쪽 용접선을 기준으로 구한 뒤, 평행축 정리로 도심까지 옮깁니다.</span></p>
+<div class="eqb"><div><i>I<sub>top</sub> = 2 × { 75 × (100² + 300² + 500² + 712.5²) + 4 × 75³ / 12 }</i></div><div><i>= 128,929,688 mm³</i></div><div><i>I<sub>uz</sub> = 2 × (128,929,688 + 600 × 750²) − 1,650 × 545.45²</i></div><div><i>= 441,950,284 mm³</i></div></div>
+<h3 class="exh"><span class="l-ko">5. 실제 단면 특성</span></h3>
+<div class="eqb"><div><i>t = 0.707 × 8 = 5.656 mm</i></div><div><i>I<sub>x</sub> = I<sub>ux</sub> · t = 2.80 × 10⁹ mm⁴</i></div><div><i>I<sub>z</sub> = I<sub>uz</sub> · t = 2.50 × 10⁹ mm⁴</i></div><div><i>J<sub>y</sub> = I<sub>x</sub> + I<sub>z</sub> = 5.30 × 10⁹ mm⁴</i></div><div><i>Z<sub>x</sub> = I<sub>x</sub> / 600 = 4.66 × 10⁶ mm³</i></div><div><i>Z<sub>z</sub> = I<sub>z</sub> / (1,500 − 545.5) = 2.62 × 10⁶ mm³</i></div><div class="wh"><div class="wt">where</div><div class="wv"><i class="ws">t</i> : <span class="l-ko">목두께</span></div><div class="wv"><i class="ws">I<sub>x</sub>, I<sub>z</sub></i> : <span class="l-ko">수평축과 수직축에 대한 단면2차모멘트</span></div><div class="wv"><i class="ws">J<sub>y</sub></i> : <span class="l-ko">극관성모멘트, 비틀림 응력에 사용</span></div><div class="wv"><i class="ws">Z<sub>x</sub>, Z<sub>z</sub></i> : <span class="l-ko">단면계수. 도심에서 가장 먼 용접까지의 거리로 나눕니다.</span></div></div></div>
+<h3 class="exh"><span class="l-ko">6. 결과 검토</span></h3>
+<div class="exw"><table class="ext"><tr><th><span class="l-ko">항목</span></th><th><span class="l-ko">비드 위치 적분</span></th><th><span class="l-ko">피치 비율 η = 0.375</span></th><th><span class="l-ko">차이</span></th></tr><tr><td>x̄ (mm)</td><td>545.5</td><td>535.7</td><td>+1.8 %</td></tr><tr><td>I<sub>x</sub> (mm⁴)</td><td>2.80 × 10⁹</td><td>2.60 × 10⁹</td><td>+7.8 %</td></tr><tr><td>I<sub>z</sub> (mm⁴)</td><td>2.50 × 10⁹</td><td>2.22 × 10⁹</td><td>+12.8 %</td></tr><tr><td>J<sub>y</sub> (mm⁴)</td><td>5.30 × 10⁹</td><td>4.81 × 10⁹</td><td>+10.1 %</td></tr></table></div>
+<p><span class="l-ko">피치 비율은 용접이 변 전체에 고르게 퍼져 있다고 가정한 값입니다.<br>실제로는 변의 양 끝에 비드가 있고 이 부분이 도심에서 멀기 때문에, 비드 위치로 계산한 값이 더 큽니다.<br>단면2차모멘트가 작을수록 응력은 크게 계산되므로, 이 예제에서는 피치 비율이 보수적입니다.</span></p>
+<p><span class="l-ko">만일 현장에서 양 끝의 비드를 생략하면, 실제 값은 계산한 값보다 작아집니다.<br>따라서 비드 위치로 계산할 때에는, 양 끝을 용접한다는 것을 도면에 표시해야 합니다.</span></p>
+</section>
+<!-- [추가 설명 끝] -->
+<!-- [광고 시작] 이 사이는 _common/seo.txt 의 adsense-slot 으로 build.py 가 자동으로 채웁니다. 직접 고치지 마세요 -->
 <aside class="adwrap"><span class="adlb"><span class="l-ko">광고</span></span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2481485017653035" data-ad-slot="8620536983" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
 <!-- [광고 끝] -->
 </article></div>

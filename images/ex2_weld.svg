@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 410" width="820" height="410" font-family="Inter,Arial,sans-serif">
+<rect x="0" width="820" height="410" fill="#fbfcf8"/>
+<rect x="250.0" y="70.0" width="345.0" height="276.0" rx="0" fill="#f1f5ee" stroke="#c9d3c3" stroke-width="1"/>
+<rect x="390.9" y="66.0" width="17.2" height="8.0" rx="2" fill="#b3372c" stroke="none" stroke-width="1"/>
+<rect x="390.9" y="342.0" width="17.2" height="8.0" rx="2" fill="#b3372c" stroke="none" stroke-width="1"/>
+<rect x="436.9" y="66.0" width="17.2" height="8.0" rx="2" fill="#b3372c" stroke="none" stroke-width="1"/>
+<rect x="436.9" y="342.0" width="17.2" height="8.0" rx="2" fill="#b3372c" stroke="none" stroke-width="1"/>
+<rect x="344.9" y="66.0" width="17.2" height="8.0" rx="2" fill="#b3372c" stroke="none" stroke-width="1"/>
+<rect x="344.9" y="342.0" width="17.2" height="8.0" rx="2" fill="#b3372c" stroke="none" stroke-width="1"/>
+<rect x="482.9" y="66.0" width="17.2" height="8.0" rx="2" fill="#b3372c" stroke="none" stroke-width="1"/>
+<rect x="482.9" y="342.0" width="17.2" height="8.0" rx="2" fill="#b3372c" stroke="none" stroke-width="1"/>
+<rect x="298.9" y="66.0" width="17.2" height="8.0" rx="2" fill="#b3372c" stroke="none" stroke-width="1"/>
+<rect x="298.9" y="342.0" width="17.2" height="8.0" rx="2" fill="#b3372c" stroke="none" stroke-width="1"/>
+<rect x="528.9" y="66.0" width="17.2" height="8.0" rx="2" fill="#b3372c" stroke="none" stroke-width="1"/>
+<rect x="528.9" y="342.0" width="17.2" height="8.0" rx="2" fill="#b3372c" stroke="none" stroke-width="1"/>
+<rect x="250.0" y="66.0" width="17.2" height="8.0" rx="2" fill="#b3372c" stroke="none" stroke-width="1"/>
+<rect x="250.0" y="342.0" width="17.2" height="8.0" rx="2" fill="#b3372c" stroke="none" stroke-width="1"/>
+<rect x="577.8" y="66.0" width="17.2" height="8.0" rx="2" fill="#b3372c" stroke="none" stroke-width="1"/>
+<rect x="577.8" y="342.0" width="17.2" height="8.0" rx="2" fill="#b3372c" stroke="none" stroke-width="1"/>
+<rect x="246.0" y="176.4" width="8.0" height="17.2" rx="2" fill="#b3372c" stroke="none" stroke-width="1"/>
+<rect x="246.0" y="222.4" width="8.0" height="17.2" rx="2" fill="#b3372c" stroke="none" stroke-width="1"/>
+<rect x="246.0" y="130.4" width="8.0" height="17.2" rx="2" fill="#b3372c" stroke="none" stroke-width="1"/>
+<rect x="246.0" y="268.4" width="8.0" height="17.2" rx="2" fill="#b3372c" stroke="none" stroke-width="1"/>
+<rect x="246.0" y="70.0" width="8.0" height="17.2" rx="2" fill="#b3372c" stroke="none" stroke-width="1"/>
+<rect x="246.0" y="328.8" width="8.0" height="17.2" rx="2" fill="#b3372c" stroke="none" stroke-width="1"/>
+<line x1="375.5" y1="52.0" x2="375.5" y2="364.0" stroke="#1c7a55" stroke-width="1.5" stroke-dasharray="6 4"/>
+<line x1="228.0" y1="208.0" x2="617.0" y2="208.0" stroke="#1c7a55" stroke-width="1.5" stroke-dasharray="6 4"/>
+<circle cx="375.5" cy="208.0" r="6" fill="#1c7a55" stroke="#fff" stroke-width="2"/>
+<text x="385.5" y="198.0" font-size="16" text-anchor="start" fill="#2e3a31" font-weight="600">G</text>
+<line x1="422.5" y1="42.0" x2="256.0" y2="42.0" stroke="#55645a" stroke-width="1.2"/>
+<polygon fill="#55645a" points="250.0,42.0 258.2,45.7 258.2,38.3"/>
+<line x1="422.5" y1="42.0" x2="589.0" y2="42.0" stroke="#55645a" stroke-width="1.2"/>
+<polygon fill="#55645a" points="595.0,42.0 586.8,38.3 586.8,45.7"/>
+<text x="422.5" y="35.0" font-size="14" text-anchor="middle" fill="#55645a" font-weight="400">w = 1,500 mm</text>
+<line x1="312.7" y1="376.0" x2="256.0" y2="376.0" stroke="#55645a" stroke-width="1.2"/>
+<polygon fill="#55645a" points="250.0,376.0 258.2,379.7 258.2,372.3"/>
+<line x1="312.7" y1="376.0" x2="369.5" y2="376.0" stroke="#55645a" stroke-width="1.2"/>
+<polygon fill="#55645a" points="375.5,376.0 367.2,372.3 367.2,379.7"/>
+<text x="312.7" y="403.0" font-size="14" text-anchor="middle" fill="#55645a" font-weight="400">x̄ = 545.5 mm</text>
+<text x="262.0" y="190.0" font-size="13" text-anchor="start" fill="#55645a" font-weight="400">z = 100</text>
+<text x="262.0" y="144.0" font-size="13" text-anchor="start" fill="#55645a" font-weight="400">z = 300</text>
+<text x="262.0" y="88.6" font-size="13" text-anchor="start" fill="#55645a" font-weight="400">z = 562.5</text>
+<text x="236.0" y="200.0" font-size="14" text-anchor="end" fill="#55645a" font-weight="400">d = 1,200 mm</text>
+</svg>
