@@ -46,6 +46,31 @@ def version_css():
         if new != old:
             open(c, "w", encoding="utf-8", newline="").write(new)
 
+# ── 0-1. 잠시 뺀 페이지 (_common/seo.txt [사이트] off-pages) ─────────────
+# 원본(_src/)과 메뉴 파일은 그대로 두고, 만들어지는 페이지에서만 뺍니다. off-pages 를 비우고 다시 실행하면 전부 되살아납니다.
+OFF_PAGES = set()
+
+def drop_off_buttons(text):
+    """잠시 뺀 페이지로 가는 단추(<a class="btn …">)를 만들어지는 페이지에서 뺍니다. 원본에는 남아 있습니다."""
+    for name in OFF_PAGES:
+        text = re.sub(r'<a class="btn[^"]*" href="' + re.escape(name) + r'(?:#[^"]*)?">.*?</a>', "", text, flags=re.S)
+    return text
+
+def write_off_pages():
+    """잠시 뺀 페이지의 주소(영어·언어 폴더)는 그 언어 홈으로 넘겨줌. 예전 링크나 검색으로 들어와도 빈 화면이 나오지 않게 함"""
+    for name in sorted(OFF_PAGES):
+        for l in LANGS:
+            d = LANG_DIR[l] + "/" if l != "en" else ""
+            new = (f'<!DOCTYPE html>\n<html lang="{HREFLANG[l]}"><head><meta charset="utf-8">\n<meta name="color-scheme" content="only light">\n'
+                   f'<!-- 잠시 뺀 페이지입니다. 홈으로 넘겨줍니다. 되살리려면 _common/seo.txt 의 off-pages 에서 {name} 을 지우고 python build.py -->\n'
+                   f'<title>Lee Sunghyung</title>\n<meta http-equiv="refresh" content="0; url=./">\n<link rel="canonical" href="{lang_url("index.html", l)}">\n'
+                   f"<script>location.replace('./')</script>\n</head><body><a href=\"./\">Home</a></body></html>\n")
+            out = os.path.join(ROOT, d, name)
+            if not os.path.isfile(out) or open(out, encoding="utf-8", newline="").read() != new:
+                open(out, "w", encoding="utf-8", newline="").write(new)
+    if OFF_PAGES:
+        print(f"잠시 뺀 페이지: {', '.join(sorted(OFF_PAGES))} (홈으로 넘겨줌)")
+
 # ── 1. 메뉴 파일 읽기 (모든 언어 파일은 줄 수·링크가 영어 파일과 같아야 합니다) ─────────────────────────────────────────────
 def read_menu(path):
     """menu-en.txt / menu-ko.txt 를 [(이름, 링크, [하위항목...]), ...] 로 읽습니다."""
@@ -60,6 +85,8 @@ def read_menu(path):
             name, href = [t.strip() for t in text.split("|", 1)]
         else:
             name, href = text.strip(), "#"
+        if href in OFF_PAGES:      # 잠시 뺀 페이지는 메뉴·검색·홈 목록에서 빠짐
+            continue
         if is_child:
             if not items:
                 sys.exit(f"[오류] {os.path.basename(path)} {no}번째 줄: 하위 항목 위에 그룹이 없습니다.")
@@ -505,7 +532,7 @@ def make_copy(text, name, lang, seo, page_names):
     - 사이트 안 페이지 링크(메뉴·다음 버튼 등)는 같은 언어 폴더로, 페이지 안 #목차 링크는 이 페이지로"""
     d = LANG_DIR[lang] + "/"
     here = d + ("" if name == "index.html" else name)
-    text = keep_one_lang(text, lang)
+    text = drop_off_buttons(keep_one_lang(text, lang))
     if lang not in search_langs(seo):   # 검색에 내보내지 않는 언어에는 광고도 넣지 않음
         text = re.sub(r"<!-- \[광고 시작\][^>]*-->.*?<!-- \[광고 끝\] -->\n?", "", text, flags=re.S)
     text = re.sub(r'<html lang="en"', f'<html lang="{lang}"' + (' dir="rtl"' if lang == "ar" else "") + f' data-lp="{d}"', text, count=1)
@@ -533,7 +560,7 @@ _OTHER_LANG = re.compile(r'\bclass="[^"]*\bl-(?:' + "|".join(l for l in LANGS if
 
 def make_english(text, name):
     """원본에서 영어 페이지(맨 위 폴더)를 만듭니다. 영어 글과 영어 제목만 남기고, 둘째 줄에 '만들어진 페이지' 표시를 넣습니다."""
-    text = keep_one_lang(text, "en")
+    text = drop_off_buttons(keep_one_lang(text, "en"))
     text = re.sub(r"<html\b[^>]*>", lambda m: re.sub(r'\sdata-title-(?!en=)[\w-]+="[^"]*"', "", m.group(0)), text, count=1)
     head, body = text.split("\n", 1)
     return head + "\n" + MADE.format(name=name) + "\n" + body
@@ -563,7 +590,7 @@ def check_sources(pages):
     for d in [""] + sorted(LANG_DIR.values()):
         for p in glob.glob(os.path.join(ROOT, d, "*.html")):
             name = os.path.basename(p)
-            if name not in names and 'http-equiv="refresh"' not in open(p, encoding="utf-8").read():
+            if name not in names and name not in OFF_PAGES and 'http-equiv="refresh"' not in open(p, encoding="utf-8").read():
                 left.setdefault(name, []).append(d + "/" + name if d else name)
     for name, files in left.items():
         print(f"  [경고] {name}: _src/ 에 원본이 없습니다. 새 페이지면 _src/ 폴더로 옮기고, 없앤 페이지면 이 파일도 지우세요 → {', '.join(files)}")
@@ -650,14 +677,18 @@ def check_menus():
             print(f"  [경고] menu-{l}.txt: 링크나 순서가 menu-en.txt 와 다릅니다")
 
 def main():
+    seo = read_seo(os.path.join(COMMON, "seo.txt"))
+    OFF_PAGES.update(seo.get("사이트", {}).get("off-pages", "").split())
+    for name in sorted(OFF_PAGES):
+        if name == "index.html" or not os.path.isfile(os.path.join(SRC, name)):
+            sys.exit(f"[오류] seo.txt off-pages: {name} 은(는) 뺄 수 없습니다 (홈이거나 _src/ 에 없음)")
     check_menus()
-    pages = sorted(glob.glob(os.path.join(SRC, "*.html")))
+    pages = sorted(p for p in glob.glob(os.path.join(SRC, "*.html")) if os.path.basename(p) not in OFF_PAGES)
     if not pages:
         sys.exit("[오류] _src/ 폴더에 원본 페이지가 없습니다.")
     moved = sorted(p for p in glob.glob(os.path.join(ROOT, "*.html")) if 'http-equiv="refresh"' in open(p, encoding="utf-8").read())   # 예전 주소를 넘겨주는 짧은 파일
     check_sources(pages)
     version_css()   # css 안 그림 주소 먼저 (css 지문이 이걸 반영하도록)
-    seo = read_seo(os.path.join(COMMON, "seo.txt"))
     HOME_TITLES.update(home_titles()); I18N_SEO.update(read_i18n_seo())
     dates = json.load(open(DATES, encoding="utf-8")) if os.path.isfile(DATES) else {}
     changed = 0
@@ -695,6 +726,7 @@ def main():
     fix_old_ko()
     write_english(pages)
     write_copies(pages, seo)
+    write_off_pages()
     write_sitemap(pages, seo)
     check_links(pages + moved)
 
